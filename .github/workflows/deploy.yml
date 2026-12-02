@@ -164,6 +164,13 @@ jobs:
       - name: Build site
         run: hugo --minify
 
+      # A feed that is not well-formed XML is rejected whole by its readers,
+      # R-bloggers among them, and nothing on the site shows it. Every .xml
+      # file of the build is parsed. A file that fails is reported as a
+      # warning and in the job summary, and the deploy goes on.
+      - name: Check that the feeds are well-formed XML
+        run: python3 .github/scripts/check_feeds.py public
+
       # A browser silently refuses a CDN file whose hash differs from the
       # integrity attribute on its tag, so a wrong hash in
       # themes/hugo-academic/data/assets.toml would strip, say, the R
