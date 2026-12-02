@@ -148,10 +148,21 @@
 
   {{ end }}
 
+  {{/* The fonts of the font set are served from this site: static/css/fonts.css holds
+       the @font-face rules that Google Fonts gives for these families, pointing at
+       copies of the font files in static/fonts, so that no visitor's browser is sent
+       to a third party for them. scripts/fetch_fonts.py wrote both and must be run
+       again if the font set changes. The address carries a checksum of the file,
+       because GitHub Pages lets browsers reuse a stylesheet for ten minutes. If the
+       file is removed, the fonts come from Google Fonts as before. */}}
+  {{ if fileExists "static/css/fonts.css" }}
+  <link rel="stylesheet" href="{{ "css/fonts.css" | relURL }}?v={{ substr (readFile "static/css/fonts.css" | md5) 0 10 }}">
+  {{ else }}
   {{/* We cannot use SRI with Google Fonts because the CSS is dynamically generated according to the user agent. */}}
   {{/* Hugo's htmlEscape cannot escape "|" in Google Font URIs so we implement our own escape functionality. */}}
   {{ with ($scr.Get "google_fonts") }}
   <link rel="stylesheet" {{ printf "href=\"https://fonts.googleapis.com/css?family=%s&display=swap\"" . | replaceRE "\\|" "%7C" | safeHTMLAttr }}>
+  {{ end }}
   {{ end }}
 
   {{ $css_comment := printf "/*!* Source Themes Academic v%s (https://sourcethemes.com/academic/) */\n" site.Data.academic.version }}
