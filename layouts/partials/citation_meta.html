@@ -30,14 +30,18 @@
 {{ end }}
 
 
-{{/* A publication's page takes its tags from the cite.bib in its bundle, which holds
-     every author, whereas the front matter keeps one formatted string that elides
-     long lists. A page without that file gets no tags. The year stands alone because
-     the day and month in the front matter only order the listings.
+{{/* A publication's page takes its authors from the cite.bib in its bundle, which
+     holds every author, whereas the front matter keeps one formatted string that
+     elides long lists. A page without that file gets no tags, and a file whose author
+     line cannot be read is reported in the build log. The title and the year come
+     from the front matter, the year alone because the day and month there only order
+     the listings.
 
-     Further tags depend on the kind of entry: an article gives its journal, volume,
-     issue and pages, a conference paper its proceedings and pages, and a thesis the
-     institution in its school field. A DOI is given where the file has a doi field,
+     Further tags come from the file and depend on the kind of entry, which is the
+     first that is not @string, @comment or @preamble: an article gives its journal,
+     volume, issue and pages, a conference paper its proceedings and pages, and a
+     thesis the institution in its school or institution field. A DOI is given where
+     the file has a doi field,
      which the files have only where the DOI identifies the cited version. There is
      no citation_pdf_url, which Scholar accepts only for a file in the page's own
      folder: the full texts are held elsewhere and each page links to its own. */}}
@@ -49,9 +53,13 @@
     {{ range split (partial "functions/bib_field" (dict "bib" $bib "field" "author")) " and " }}
       {{ with trim . " " }}{{ $authors = $authors | append . }}{{ end }}
     {{ end }}
+    {{ if not $authors }}{{ warnf "citation_meta: no author line found in %s" $file }}{{ end }}
     {{ if and $authors (not .Date.IsZero) }}
       {{ $kind := "" }}
-      {{ range findRE `(?m)^[ \t]*@\w+` $bib 1 }}{{ $kind = trim . " \t" | lower }}{{ end }}
+      {{ range findRE `(?m)^[\x{FEFF} \t]*@\w+` $bib }}
+        {{ $k := replaceRE `^[\x{FEFF} \t]*` "" . | lower }}
+        {{ if and (not $kind) (not (in (slice "@string" "@comment" "@preamble") $k)) }}{{ $kind = $k }}{{ end }}
+      {{ end }}
       {{ $pages := split (partial "functions/bib_field" (dict "bib" $bib "field" "pages") | replaceRE `[-–]+` "-") "-" }}
   <meta name="citation_title" content="{{ .Title | markdownify | plainify | htmlUnescape }}">
       {{ range $authors }}
@@ -72,8 +80,8 @@
         {{ with partial "functions/bib_field" (dict "bib" $bib "field" "booktitle") }}
   <meta name="citation_conference_title" content="{{ . }}">
         {{ end }}
-      {{ else if in (slice "@phdthesis" "@mastersthesis") $kind }}
-        {{ with partial "functions/bib_field" (dict "bib" $bib "field" "school") }}
+      {{ else if in (slice "@phdthesis" "@mastersthesis" "@thesis") $kind }}
+        {{ with partial "functions/bib_field" (dict "bib" $bib "field" "(?:school|institution)") }}
   <meta name="citation_dissertation_institution" content="{{ . }}">
         {{ end }}
       {{ end }}
