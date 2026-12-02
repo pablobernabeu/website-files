@@ -25,6 +25,10 @@
 {{/* Posts dated only through lastmod have no publish date of their own. */}}
 {{ $published := $page.PublishDate }}
 {{ if $published.IsZero }}{{ $published = $page.Date }}{{ end }}
+{{/* Without a lastmod of its own, a page is taken to be modified on its date,
+     which a later publishDate would otherwise contradict. */}}
+{{ $modified := $page.Lastmod }}
+{{ if $modified.Before $published }}{{ $modified = $published }}{{ end }}
 {{ $publisher := site.Params.org_name | default site.Title | markdownify | emojify }}
 {{ $logo_url := partial "functions/get_logo_url" $page -}}
 
@@ -45,7 +49,7 @@
   {{ if not $published.IsZero }}
   "datePublished": {{ $published.Format "2006-01-02T15:04:05Z07:00" }},
   {{ end }}
-  "dateModified": {{ $page.Lastmod.Format "2006-01-02T15:04:05Z07:00" }},
+  "dateModified": {{ $modified.Format "2006-01-02T15:04:05Z07:00" }},
   {{ if $authors }}
   "author": [
     {{ range $i, $name := $authors }}{{ if $i }},{{ end }}
