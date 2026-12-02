@@ -111,7 +111,7 @@ This course introduces students to the relationship between language, cognition 
 
 ### 2. Research Methods in the Psychology and Neurobiology of Language
 
-This course addresses the methodological challenges of studying language and cognition, and prepares students to design and conduct crosslinguistic research. Students will consider how to overcome the biases of WEIRD (Western, Educated, Industrialised, Rich and Democratic) samples and how to identify meaningful patterns across languages. Theoretical frameworks, such as modularity and holism, are combined with practical training in established experimental paradigms. Particular attention is given to psychophysical and neuroimaging techniques, including electroencephalography, magnetoencephalography, functional magnetic resonance imaging, eye-tracking and pupillometry.
+This course addresses the methodological challenges of studying language and cognition, and prepares students to design and conduct crosslinguistic research. Students will consider how to overcome the biases of WEIRD (Western, Educated, Industrialised, Rich and Democratic) samples and how to identify meaningful patterns across languages. Theoretical frameworks, such as modularity versus holism, are combined with practical training in established experimental paradigms. Particular attention is given to psychophysical and neuroimaging techniques, including electroencephalography, magnetoencephalography, functional magnetic resonance imaging, eye-tracking and pupillometry.
 
 ### 3. Electroencephalography
 
