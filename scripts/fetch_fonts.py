@@ -80,6 +80,7 @@ def main():
         names[remote] = name
 
     os.makedirs(FONT_DIR, exist_ok=True)
+    os.makedirs(os.path.dirname(STYLESHEET), exist_ok=True)
     for remote, name in names.items():
         data = fetch(remote)
         if data[:4] != b"wOF2":
