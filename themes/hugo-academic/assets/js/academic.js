@@ -800,10 +800,9 @@
     }
   }
 
-  // The overlay is opened and closed from three places (toggleSearchDialog above,
-  // lazy-search.js and its result links), and all of them agree only on the
-  // `searching` class on <body>. Watching that class keeps what follows true
-  // whichever of them acts. A closed overlay is hidden, because toggleSearchDialog
+  // The overlay is opened and closed from more than one place (toggleSearchDialog
+  // above and academic-search.js), and they agree only on the `searching` class
+  // on <body>. Watching that class keeps what follows true whichever of them acts. A closed overlay is hidden, because toggleSearchDialog
   // leaves an inline `visibility: visible` that kept its controls in the tab order.
   // Focus goes back to where it was before the overlay opened (unless it had already
   // left for the page itself, as after a click on plain text), without scrolling to
