@@ -3784,10 +3784,10 @@ article .featured-image {
   font-size: clamp(0.55rem, 1.8vw, 0.85rem) !important;
 }
 
-// Where the profile is stacked (up to 768px), its column is as wide as the
-// screen, so the addresses keep the size they have on a desktop. The middle
-// terms scale them down only where they would not otherwise fit on one line:
-// on the narrowest phones and at the largest settings of the text-size control.
+// Up to 768px, where the profile is stacked and its column is as wide as the
+// screen, the addresses keep the size they have on a desktop. The middle terms
+// scale them down only where they would not otherwise fit on one line: on the
+// narrowest phones and at the largest settings of the text-size control.
 @media (max-width: 768px) {
   #profile .profile-email {
     font-size: clamp(0.7rem, 4.6vw, 0.95rem);
