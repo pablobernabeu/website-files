@@ -436,6 +436,24 @@
         $navbarCollapse.collapse('hide');
       }
     });
+
+    // Keyboard, on the widths that have the menu button. Escape closes the open
+    // menu and returns focus to its button, and the menu closes when focus moves
+    // on from the navbar, so that it never covers the element that has focus.
+    $(document).on('keydown', function(e) {
+      if (e.key !== 'Escape' || window.innerWidth > 991) return;
+      const $menu = $('#navbar-content');
+      if ($menu.hasClass('show')) {
+        $menu.collapse('hide');
+        $('.navbar-toggler').trigger('focus');
+      }
+    });
+    $('#navbar-main').on('focusout', function(e) {
+      if (window.innerWidth > 991) return;
+      if (e.relatedTarget && !this.contains(e.relatedTarget)) {
+        $('#navbar-content.show').collapse('hide');
+      }
+    });
   });
 
   /* ---------------------------------------------------------------------------
@@ -837,7 +855,12 @@
       const focusLost = !document.activeElement || document.activeElement === document.body ||
         overlay.contains(document.activeElement);
       if (focusLost && lastFocusOutside && document.contains(lastFocusOutside)) {
-        lastFocusOutside.focus({ preventScroll: true });
+        // On small screens the menu that held the search link has collapsed by
+        // now, so the menu button takes focus in its place.
+        const target = lastFocusOutside.getClientRects().length
+          ? lastFocusOutside
+          : document.querySelector(".navbar-toggler");
+        if (target) target.focus({ preventScroll: true });
       }
     }).observe(document.body, { attributes: true, attributeFilter: ["class"] });
 
