@@ -1,0 +1,10 @@
+{{/* Value of one field of a BibTeX entry, without its braces, or "" where the entry
+     lacks the field. Takes (dict "bib" TEXT "field" NAME), where NAME is read as a
+     regular expression, so that "journal(?:title)?" finds either spelling. The field
+     must sit on a line of its own with its value in braces, as in the cite.bib files
+     of the publication pages. */}}
+{{ $value := "" }}
+{{ range findRE (printf `(?m)^[ \t]*%s[ \t]*=[ \t]*\{.*\},?[ \t\r]*$` .field) .bib 1 }}
+  {{ $value = . | replaceRE `^[^{]*\{` "" | replaceRE `\},?[ \t\r]*$` "" | replaceRE `[{}]` "" }}
+{{ end }}
+{{ return (trim $value " ") }}
