@@ -118,7 +118,7 @@ Amsel, B. D., Urbach, T. P., & Kutas, M. (2014). Empirically grounding grounded 
 
 Armstrong, R. A. (2014). When to use the Bonferroni correction. *Ophthalmic and Physiological Optics, 34*(5), 502-508. https://doi.org/10.1111/opo.12131
 
-Barr, D. J., Levy, R., Scheepers, C., & Tily, H. J. (2013). Random effects structure for confirmatory hypothesis testing: Keep it maximal. *Journal of Memory and Language, 68*, 255–278. http://dx.doi.org/10.1016/j.jml.2012.11.001
+Barr, D. J., Levy, R., Scheepers, C., & Tily, H. J. (2013). Random effects structure for confirmatory hypothesis testing: Keep it maximal. *Journal of Memory and Language, 68*, 255–278. https://doi.org/10.1016/j.jml.2012.11.001
 
 Barsalou, L. W. (2019). Establishing generalizable mechanisms. *Psychological Inquiry, 30*(4), 220-230. https://doi.org/10.1080/1047840X.2019.1693857
 
@@ -138,9 +138,9 @@ Hald, L. A., Marshall, J.-A., Janssen, D. P., & Garnham, A. (2011). Switching mo
 
 Hauk, O. (2016). Only time will tell–why temporal information is essential for our neuroscientific understanding of semantics. *Psychonomic Bulletin & Review, 23*(4), 1072-1079. https://doi.org/10.3758/s13423-015-0873-9
 
-Holm, S. (1979). A simple sequentially rejective multiple test procedure. *Scandinavian Journal of Statistics, 6*, 65-70. http://www.jstor.org/stable/4615733.
+Holm, S. (1979). A simple sequentially rejective multiple test procedure. *Scandinavian Journal of Statistics, 6*, 65-70. https://www.jstor.org/stable/4615733.
 
-Howe, P. D., & Perfors, A. (2018). An argument for how (and why) to incentivise replication. *Behavioral and Brain Sciences, 41*, e135-e135. http://dx.doi.org/10.1017/S0140525X18000705
+Howe, P. D., & Perfors, A. (2018). An argument for how (and why) to incentivise replication. *Behavioral and Brain Sciences, 41*, e135-e135. https://doi.org/10.1017/S0140525X18000705
 
 Kam, C. D., & Franzese, R. J. (2007). *Modeling and interpreting interactive hypotheses in regression analysis*. Ann Arbor, MI: University of Michigan Press.
 
