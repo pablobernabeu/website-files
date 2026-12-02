@@ -5645,7 +5645,11 @@ body.dark table th, body.dark table thead th {
 
 // LINKS
 
-#publication > div > div > div.col-12 > div > div.media-body > div.btn-links > a, div.article-container.pt-3 > div.btn-links.mb-3 > a:link, #publication > div > div > div.col-12 > * > div.media-body > div.btn-links > a:link, .btn-links a:link, #top > div.pub > div > a > button:link, #publication > div > div > div.col-12 > * > div.media-body > div.btn-links > button:link, div.grid-sizer > div > p > button, div.grid-sizer > div > p > a:link, #top > div.pub > div.article-container.pt-3 > div.btn-links.mb-3 > button, #publication > div > div > div.col-12 > div > div.media-body > div.btn-links > button {
+// The last selector of this rule and of the hover rule below gives the citation
+// buttons of a software page the look of the link buttons beside them, as on a
+// publication page. They had kept Bootstrap's blue outline and, when no script
+// ran to animate their label, its blue text.
+#publication > div > div > div.col-12 > div > div.media-body > div.btn-links > a, div.article-container.pt-3 > div.btn-links.mb-3 > a:link, #publication > div > div > div.col-12 > * > div.media-body > div.btn-links > a:link, .btn-links a:link, #top > div.pub > div > a > button:link, #publication > div > div > div.col-12 > * > div.media-body > div.btn-links > button:link, div.grid-sizer > div > p > button, div.grid-sizer > div > p > a:link, #top > div.pub > div.article-container.pt-3 > div.btn-links.mb-3 > button, #publication > div > div > div.col-12 > div > div.media-body > div.btn-links > button, #top > div.software-page > div.article-container.pt-3 > div.btn-links.mb-3 > button {
   background-image: none;
   color: var(--text-hover); 
   background-color: var(--bg-button) !important;
@@ -5660,7 +5664,7 @@ div.article-container.pt-3 > div.btn-links.mb-3 > a:visited, #publication > div 
   border-color: var(--text-visited);
 }
 
-#publication > div > div > div.col-12 > div > div.media-body > div.btn-links > a:hover, div.article-container.pt-3 > div.btn-links.mb-3 > a:hover, #top > div.pub > div.article-container.pt-3 > div.btn-links.mb-3 > a:hover, #publication > div > div > div.col-12 > * > div.media-body > div.btn-links > a:hover, .btn-links a:hover, div.grid-sizer > div > p > button:hover, div.grid-sizer > div > p > a:hover, div.media-body > h3 > a:hover, #publication > div > div > div.col-12 > div > div.media-body > div.btn-links > button:hover, #top > div.pub > div.article-container.pt-3 > div.btn-links.mb-3 > button:hover {
+#publication > div > div > div.col-12 > div > div.media-body > div.btn-links > a:hover, div.article-container.pt-3 > div.btn-links.mb-3 > a:hover, #top > div.pub > div.article-container.pt-3 > div.btn-links.mb-3 > a:hover, #publication > div > div > div.col-12 > * > div.media-body > div.btn-links > a:hover, .btn-links a:hover, div.grid-sizer > div > p > button:hover, div.grid-sizer > div > p > a:hover, div.media-body > h3 > a:hover, #publication > div > div > div.col-12 > div > div.media-body > div.btn-links > button:hover, #top > div.pub > div.article-container.pt-3 > div.btn-links.mb-3 > button:hover, #top > div.software-page > div.article-container.pt-3 > div.btn-links.mb-3 > button:hover {
   background-image: none;
   color: var(--text-hover); 
   background-color: var(--bg-button-hover) !important;
