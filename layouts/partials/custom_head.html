@@ -4,12 +4,16 @@
 
 {{ partial "citation_meta" . }}
 
-{{/* The theme's Google Fonts stylesheet is emitted earlier in site_head.html,
-     but the font files themselves live on a second host that nothing warms up.
-     The connection is opened here rather than waited for after the stylesheet
-     parses. crossorigin is required: webfonts are fetched in CORS mode, and
-     without it the browser opens a second, unused connection. */}}
+{{/* Only when the fonts come from Google Fonts, that is, when static/css/fonts.css
+     has been removed (see site_head.html). The Google Fonts stylesheet is then
+     emitted earlier in site_head.html, but the font files themselves live on a
+     second host that nothing warms up. The connection is opened here rather than
+     waited for after the stylesheet parses. crossorigin is required: webfonts are
+     fetched in CORS mode, and without it the browser opens a second, unused
+     connection. */}}
+{{ if not (fileExists "static/css/fonts.css") }}
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+{{ end }}
 
 <script>
   (function () {
