@@ -101,7 +101,7 @@ The aggregate score is the sum across the studies rated, up to a maximum of 4,80
 
 ## Leaderboard
 
-A real-time leaderboard (Figure 3) ranks participants by their aggregate prediction score, with one view for the top 200 of the last 24 hours and another for the all-time top 200. Participants appear under automatically assigned anonymous usernames (e.g., "Cheerful Penguin 42"), so the ranking stays competitive without revealing anyone's identity.
+A real-time leaderboard (Figure 3) ranks participants by their aggregate prediction score, with one view for the top 200 of the last 24 hours and another for the all-time top 200. Participants appear under automatically assigned anonymous usernames (e.g., 'Cheerful Penguin 42'), so the ranking stays competitive without revealing anyone's identity.
 
 <figure>
 <img loading="lazy" decoding="async" src="img/screenshot-leaderboard.png" alt="Top Predictors leaderboard in Unlock the Lab, with tabs for all-time leaders and the past 24 hours, and the top three anonymous usernames with their scores" style="max-width:100%; border-radius:6px; margin: 1em 0;">

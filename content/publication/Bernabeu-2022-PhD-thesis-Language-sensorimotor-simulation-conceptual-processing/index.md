@@ -90,7 +90,7 @@ graph TD
   D --> H["300 participants for<br/>language effects; over<br/>1,000 for vision effects"]
 {{< /diagram >}}
 
-### Podcasts
+### Related podcasts
 
 <i class="fa-solid fa-wand-magic-sparkles" style='color:darkgrey;'></i>&nbsp;<span style='color:darkgrey; font-style:italic; font-size:85%;'>Created using NotebookLM, with all the benefits and blind spots of human editing.</span>
 
