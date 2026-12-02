@@ -3788,17 +3788,18 @@ article .featured-image {
   }
 }
 
-// Beside the biography (from 992px) the profile column is about a third of the
-// window less 6rem. Where that is narrowest, just above 992px or with the
-// text-size control at its larger settings, an address at its full size would be
-// cut off with an ellipsis. The middle terms follow the width of the column,
-// and the cap of 15px is what the column holds at its widest. At the default
-// text size they take effect on the longer address only, below 1040px.
+// On the home page, beside the biography (from 992px), the profile column is
+// about a third of the window less 6rem. Where that is narrowest, just above
+// 992px or with the text-size control at its larger settings, an address at its
+// full size would be cut off with an ellipsis. The middle terms follow the width
+// of the column, and the cap of 15px is what the column holds at its widest. At
+// the default text size they take effect on the longer address only, below
+// 1040px. #bio keeps the rule from /authors/admin/, whose column is wider.
 @media (min-width: 992px) {
-  #profile .profile-email {
+  #bio #profile .profile-email {
     font-size: #{"clamp(0.65rem, calc(2.6vw - 0.48rem - 2px), 0.95rem)"};
   }
-  #profile .profile-email .oxford-email {
+  #bio #profile .profile-email .oxford-email {
     font-size: #{"clamp(0.5rem, calc(1.8vw - 0.33rem - 1px), min(0.85rem, 15px))"} !important;
   }
 }
