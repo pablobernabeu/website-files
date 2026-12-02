@@ -8753,6 +8753,31 @@ body.dark #navbar-main .dropdown-item:focus-visible {
   outline-color: #0e7490 !important;
 }
 
+// Buttons. Bootstrap's focus ring is a translucent shadow of about 2:1 against
+// the page on either theme, under the 3:1 that a focus indicator needs. A solid
+// outline in the cyan family of the navbar's ring gives 5.4:1 on the light theme
+// and 12.3:1 on the dark one. It shows for keyboard focus only (:focus-visible),
+// and an outline takes no space, so nothing moves.
+.btn:focus-visible {
+  outline: 2px solid #0e7490;
+  outline-offset: 2px;
+}
+
+body.dark .btn:focus-visible {
+  outline-color: #67e8f9;
+}
+
+// The citation dialog keeps its white panel on the dark theme.
+body.dark .modal .btn:focus-visible {
+  outline-color: #0e7490;
+}
+
+// The year and type filters of /publication/ have a ring of 2.6:1 on the dark page.
+body.dark select.pub-filters:focus-visible {
+  outline: 2px solid #67e8f9;
+  outline-offset: 2px;
+}
+
 // Search opens a dialog rather than navigating to a page section, so Scrollspy
 // must not make it look like the current navigation section.
 #navbar-main a.nav-link.js-search-trigger,
