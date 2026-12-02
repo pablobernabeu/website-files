@@ -2573,13 +2573,24 @@ body.dark {
 }
 
 // On scroll and only in desktop view, highlight section headings, tags in articles, bio info (name, title, email, socials), and the tag cloud at the bottom of the site. This work depends on CSS code in custom.scss, and JS code in academic.js.
+//
+// The elements start hidden only while <html> has the class js-reveal. A script in
+// layouts/partials/custom_head.html sets that class before the first paint and
+// takes it away if the scroll handler in academic.js has not started (jQuery did
+// not arrive from the CDN, or a script failed). Without JavaScript the class is
+// never set. In each of those cases the elements are simply shown, where they used
+// to stay invisible: the role and emails under the photo, the profile icons, the
+// tag cloud and the link buttons of software pages. :where() adds no specificity,
+// so with the class present every rule below ranks exactly as it did before.
 
 @media (min-width: 992px) {
   
-  div.col-12.col-lg-4.section-heading, div.col-12.col-lg-4.section-heading > h1, div.article-container.pt-3 > div.btn-links.mb-3 > a:link, div.btn-links.mb-3 > button:not(.full-text-btn), button:not(.full-text-btn) > h3, .portrait-title > h3, .social-icon, .tag-cloud a:link, #top > div.pub > div > a > button:not(.full-text-btn) {
-    opacity: 0;
-    transform: translateY(20px);
-    transition: all 0.03s ease-in-out;
+  :where(html.js-reveal) {
+    div.col-12.col-lg-4.section-heading, div.col-12.col-lg-4.section-heading > h1, div.article-container.pt-3 > div.btn-links.mb-3 > a:link, div.btn-links.mb-3 > button:not(.full-text-btn), button:not(.full-text-btn) > h3, .portrait-title > h3, .social-icon, .tag-cloud a:link, #top > div.pub > div > a > button:not(.full-text-btn) {
+      opacity: 0;
+      transform: translateY(20px);
+      transition: all 0.03s ease-in-out;
+    }
   }
   
   div.col-12.col-lg-4.section-heading.visible, div.col-12.col-lg-4.section-heading > h1.visible {
@@ -2684,16 +2695,19 @@ body.dark {
     visibility: visible !important; // Force visibility
   }
   
-  // Other elements: keep minimal animations for subtle effect
-  div.article-container.pt-3 > div.btn-links.mb-3 > a:link, 
-  div.btn-links.mb-3 > button, 
-  button > h3, 
-  .portrait-title > h3, 
-  .social-icon,
-  #top > div.pub > div > a > button {
-    opacity: 0;
-    transform: translateY(10px); // Reduced movement for snappy mobile animation
-    transition: all 0.15s ease-out; // Much faster transition for immediate response
+  // Other elements: keep minimal animations for subtle effect. Hidden only under
+  // html.js-reveal, as explained above the desktop rules.
+  :where(html.js-reveal) {
+    div.article-container.pt-3 > div.btn-links.mb-3 > a:link, 
+    div.btn-links.mb-3 > button, 
+    button > h3, 
+    .portrait-title > h3, 
+    .social-icon,
+    #top > div.pub > div > a > button {
+      opacity: 0;
+      transform: translateY(10px); // Reduced movement for snappy mobile animation
+      transition: all 0.15s ease-out; // Much faster transition for immediate response
+    }
   }
   
   // Mobile button links animation - quick and snappy
@@ -4547,15 +4561,23 @@ body.dark h3 a:hover, body.dark div a:hover {
 
 // Mobile-specific tag cloud styling with color transitions
 @media (max-width: 999px) {
-  // Mobile tag cloud elements setup for scroll animations (all states)
+  // Mobile tag cloud elements setup for scroll animations (all states). The hidden
+  // start applies only under html.js-reveal (see 'On scroll and only in desktop
+  // view' above), so that the tags are shown when no script can reveal them.
+  :where(html.js-reveal) {
+    .tag-cloud > a:link,
+    .tag-cloud > a:visited {
+      opacity: 0;
+      transform: translateY(20px);
+      transition: all 0.03s ease-in-out;
+      // Override any general color rules for mobile - start transparent
+      color: transparent;
+    }
+  }
+
   .tag-cloud > a:link,
   .tag-cloud > a:visited {
-    opacity: 0;
-    transform: translateY(20px);
-    transition: all 0.03s ease-in-out;
     text-decoration: none !important;
-    // Override any general color rules for mobile - start transparent
-    color: transparent;
   }
   
   // When visible (triggered by scroll), animate with color transition for unvisited links
