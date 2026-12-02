@@ -90,17 +90,14 @@ graph TD
   D --> H["300 participants for<br/>language effects; over<br/>1,000 for vision effects"]
 {{< /diagram >}}
 
-### Podcasts
+### Reference
+
+Bernabeu, P. (2022). *Language and sensorimotor simulation in conceptual processing: Multilevel analysis and statistical power* [Doctoral dissertation, Lancaster University]. Lancaster University. https://doi.org/10.17635/lancaster/thesis/1795
+
+### Related podcasts
 
 <i class="fa-solid fa-wand-magic-sparkles" style='color:darkgrey;'></i>&nbsp;<span style='color:darkgrey; font-style:italic; font-size:85%;'>Created using NotebookLM, with all the benefits and blind spots of human editing.</span>
 
 <iframe title="Podcast episode: The architecture of meaning: Inside the words we use" allow="autoplay *; encrypted-media *; fullscreen *; clipboard-write" frameborder="0" height="175" style="width:100%;max-width:720px;overflow:hidden;border-radius:10px;" sandbox="allow-forms allow-popups allow-same-origin allow-scripts allow-storage-access-by-user-activation allow-top-navigation-by-user-activation" src="https://embed.podcasts.apple.com/us/podcast/the-architecture-of-meaning-inside-the-words-we-use/id1837010092?i=1000724443996"></iframe>
 
 <iframe title="Podcast episode: Behind the curtains: Methods used to investigate conceptual processing" allow="autoplay *; encrypted-media *; fullscreen *; clipboard-write" frameborder="0" height="175" style="width:100%;max-width:720px;overflow:hidden;border-radius:10px;" sandbox="allow-forms allow-popups allow-same-origin allow-scripts allow-storage-access-by-user-activation allow-top-navigation-by-user-activation" src="https://embed.podcasts.apple.com/us/podcast/behind-the-curtains-methods-used-to-investigate/id1837010092?i=1000725594999"></iframe>
-
-
-### Reference
-
-Bernabeu, P. (2022). *Language and sensorimotor simulation in conceptual processing: Multilevel analysis and statistical power* [Doctoral dissertation, Lancaster University]. Lancaster University. https://doi.org/10.17635/lancaster/thesis/1795
-
-
