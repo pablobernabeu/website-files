@@ -8363,6 +8363,15 @@ body #publication > div > div > div.col-12 > div > div.media-body > div.btn-link
   }
 }
 
+/* Between 801px and 991px the heading sits in the centred column (see the rule
+   for the headings of list pages in that range), and this padding keeps the
+   search field of /publication/ under it */
+@media (min-width: 801px) and (max-width: 991px) {
+  .universal-wrapper .form-row.mb-4 > div:nth-child(1) {
+    padding-left: 0.25rem !important;
+  }
+}
+
 .universal-wrapper .form-row.mb-4 .filter-search {
   width: 100% !important;
 }
