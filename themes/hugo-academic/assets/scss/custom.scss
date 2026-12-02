@@ -962,6 +962,12 @@ body.dark .modal button.close:hover {
   background-color: #282a36 !important;
 }
 
+// Its title would otherwise take the dark theme's pale heading colour, which
+// gives 2.5:1 on the white panel.
+body.dark .modal-title {
+  color: #313131;
+}
+
 // On hover, every button takes the pale green fill of the site-wide button:hover
 // rule, on which Bootstrap's white hover label for this button cannot be read on the
 // light theme. The label takes the colour the site gives other buttons on hover.
