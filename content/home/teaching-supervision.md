@@ -57,21 +57,21 @@ During my PhD, I held a graduate teaching assistantship that involved 180 hours 
 
 | **Year**    | **Course and remit**                                                             |
 | :---------: | -------------------------------------------------------------------------------- |
-| **2021–22** | Introduction to developmental psychology (115) — Seminars and essay marking  |
-|             | Introduction to neuroscience (112) — Seminars  |
-|             | Introduction to cognitive psychology (111) — Seminars and essay marking  |
-|             | Social psychology in the digital age (113) — Seminars  |
-|             | Statistics for psychologists I (121) — Lab sessions  |
-| **2020–21** | Introduction to developmental psychology (115) — Seminars and essay marking  |
-|             | Introduction to neuroscience (112) — Seminars  |
-|             | Introduction to cognitive psychology (111) — Seminars and essay marking  |
-|             | Social psychology in the digital age (113) — Seminars  |
-|             | Statistics for psychologists I and II (121 and 122) — Lab sessions  |
-| **2019–20** | Understanding psychology (101) — Seminars and essay marking |
-|             | Cognitive psychology (201) — Seminars and essay marking |
-|             | Master's statistics (401) — Lab sessions |
-| **2018–19** | Understanding psychology (101) — Seminars and essay marking |
-|             | Investigating psychology: Analysis (102) — Lab sessions |
+| **2021–22** | Introduction to developmental psychology (115) – Seminars and essay marking  |
+|             | Introduction to neuroscience (112) – Seminars  |
+|             | Introduction to cognitive psychology (111) – Seminars and essay marking  |
+|             | Social psychology in the digital age (113) – Seminars  |
+|             | Statistics for psychologists I (121) – Lab sessions  |
+| **2020–21** | Introduction to developmental psychology (115) – Seminars and essay marking  |
+|             | Introduction to neuroscience (112) – Seminars  |
+|             | Introduction to cognitive psychology (111) – Seminars and essay marking  |
+|             | Social psychology in the digital age (113) – Seminars  |
+|             | Statistics for psychologists I and II (121 and 122) – Lab sessions  |
+| **2019–20** | Understanding psychology (101) – Seminars and essay marking |
+|             | Cognitive psychology (201) – Seminars and essay marking |
+|             | Master's statistics (401) – Lab sessions |
+| **2018–19** | Understanding psychology (101) – Seminars and essay marking |
+|             | Investigating psychology: Analysis (102) – Lab sessions |
 
 
 <div style="margin-top: 40px;"></div>
