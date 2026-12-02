@@ -101,10 +101,13 @@
      parsed (jQuery did not arrive from the CDN, or a script failed), or within
      four seconds on a connection where the scripts are still on their way, the
      class is removed and the elements are shown as they are. Without JavaScript
-     the class is never set. academic.js sets window.revealOnScrollReady. */}}
+     the class is never set. academic.js sets window.revealOnScrollReady. The
+     class is also set aside while the page is printed, so that the printed page
+     includes the elements that the reader had not yet scrolled to. */}}
 <script>
   (function () {
     var root = document.documentElement;
+    var revealing = false;
     root.classList.add("js-reveal");
     function showUnlessRevealing() {
       if (!window.revealOnScrollReady) root.classList.remove("js-reveal");
@@ -113,6 +116,13 @@
       setTimeout(showUnlessRevealing, 0);
     });
     setTimeout(showUnlessRevealing, 4000);
+    window.addEventListener("beforeprint", function () {
+      revealing = root.classList.contains("js-reveal");
+      root.classList.remove("js-reveal");
+    });
+    window.addEventListener("afterprint", function () {
+      if (revealing && window.revealOnScrollReady) root.classList.add("js-reveal");
+    });
   })();
 </script>
 
