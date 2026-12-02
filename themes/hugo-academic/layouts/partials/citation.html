@@ -1,9 +1,11 @@
 <!-- Citation modal -->
-<div id="modal" class="modal fade" role="dialog">
+{{/* tabindex lets Bootstrap move keyboard focus into the dialog when it opens,
+     and aria-labelledby gives the dialog its name. */}}
+<div id="modal" class="modal fade" role="dialog" tabindex="-1" aria-labelledby="modal-title">
   <div class="modal-dialog">
     <div class="modal-content">
       <div class="modal-header">
-        <h5 class="modal-title">{{ i18n "btn_cite" }}</h5>
+        <h5 class="modal-title" id="modal-title">{{ i18n "btn_cite" }}</h5>
         <button type="button" class="close" data-dismiss="modal" aria-label="Close">
           <span aria-hidden="true">&times;</span>
         </button>
