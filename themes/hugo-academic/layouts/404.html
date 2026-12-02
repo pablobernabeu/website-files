@@ -4,10 +4,23 @@
 
   <h1>{{ i18n "page_not_found" }}</h1>
 
+  {{/* Inside .article-style, as the text of the section pages is, so that the links
+       take the style of links in running text and not that of list titles. The
+       widths keep the text and the search box in the heading's column. The outer
+       div is there because custom.scss sets the width of every div at this depth
+       ('#top > div > div') with !important, which an inline style cannot override. */}}
+  <div>
+  <div style="max-width: 760px; margin-left: auto; margin-right: auto;">
+  <div class="article-style">
+    <p>The address may be mistyped, or the page may have moved. You can search the site below, or start from the <a href="{{ "/" | relURL }}">home page</a>, the <a href="{{ "publication/" | relURL }}">publications</a>, the <a href="{{ "presentation/" | relURL }}">presentations</a>, the <a href="{{ "software/" | relURL }}">software</a> or the <a href="{{ "post/" | relURL }}">blog</a>.</p>
+  </div>
+  </div>
+  </div>
+
   {{/* Show search box if Academic's search engine is enabled. */}}
   {{ if eq site.Params.search.engine 1 }}
-  <form class="d-flex align-items-center mb-3">
-    <input name="q" type="search" class="form-control" placeholder="{{ i18n "search_placeholder" }}" autocomplete="off">
+  <form class="d-flex align-items-center mb-3" style="max-width: 760px; margin-left: auto; margin-right: auto;">
+    <input name="q" type="search" class="form-control" aria-label="Search this site" placeholder="{{ i18n "search_placeholder" }}" autocomplete="off">
   </form>
   {{ end }}
 
