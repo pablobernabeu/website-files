@@ -1910,6 +1910,16 @@ article .article-container.pt-3 > div.btn-links.mb-3 > button:not(.full-text-btn
   margin-right: -2rem !important;
 }
 
+// Below the desktop layout the year and the entries are stacked, so the shift
+// to the right has nothing to line up with: it only narrowed the text on a
+// phone and pushed the thumbnails 8 pixels past the edge of the screen.
+@media (max-width: 991.98px) {
+  #presentation_list {
+    margin-left: 0 !important;
+    margin-right: 0 !important;
+  }
+}
+
 // Remove right padding and margin from presentation list right column
 #presentation_list > div.col-lg-10 {
   margin-right: 0 !important;
