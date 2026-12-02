@@ -3772,31 +3772,31 @@ article .featured-image {
   font-size: clamp(0.55rem, 1.8vw, 0.85rem) !important;
 }
 
-// Mobile adjustments for profile email
-@media (max-width: 400px) {
+// Where the profile is stacked (up to 768px), its column is as wide as the
+// screen, so the addresses keep the size they have on a desktop. The middle
+// terms scale them down only where they would not otherwise fit on one line:
+// on the narrowest phones and at the largest settings of the text-size control.
+@media (max-width: 768px) {
   #profile .profile-email {
-    font-size: clamp(0.45rem, 3.2vw, 0.7rem);
+    font-size: clamp(0.7rem, 4.6vw, 0.95rem);
   }
   #profile .profile-email .oxford-email {
-    font-size: clamp(0.4rem, 2.9vw, 0.65rem) !important;
+    font-size: clamp(0.65rem, 3.6vw, 0.85rem) !important;
   }
 }
 
-@media (min-width: 401px) and (max-width: 576px) {
+// Beside the biography (from 992px) the profile column is about a third of the
+// window less 6rem, and an address was cut off with an ellipsis where that is
+// narrowest: the longer one just above 992px, and both with the text-size
+// control at its larger settings. The middle terms follow the width of the
+// column, and the cap of 15px is what the column holds at its widest. At the
+// default text size, only the longer address changes, and only below 1040px.
+@media (min-width: 992px) {
   #profile .profile-email {
-    font-size: clamp(0.5rem, 3.5vw, 0.75rem);
+    font-size: #{"clamp(0.65rem, calc(2.6vw - 0.48rem - 2px), 0.95rem)"};
   }
   #profile .profile-email .oxford-email {
-    font-size: clamp(0.45rem, 3.2vw, 0.7rem) !important;
-  }
-}
-
-@media (min-width: 577px) and (max-width: 768px) {
-  #profile .profile-email {
-    font-size: clamp(0.6rem, 2.5vw, 0.8rem);
-  }
-  #profile .profile-email .oxford-email {
-    font-size: clamp(0.5rem, 2.2vw, 0.75rem) !important;
+    font-size: #{"clamp(0.5rem, calc(1.8vw - 0.33rem - 1px), min(0.85rem, 15px))"} !important;
   }
 }
 
