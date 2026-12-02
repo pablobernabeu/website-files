@@ -98,12 +98,13 @@
      cloud, link buttons). custom.scss hides them only while <html> has the
      class js-reveal, which this script sets before the first paint, so nothing
      flashes. If the scroll handler has not started by the time the document is
-     parsed (jQuery did not arrive from the CDN, or a script failed), or within
-     four seconds on a connection where the scripts are still on their way, the
-     class is removed and the elements are shown as they are. Without JavaScript
-     the class is never set. academic.js sets window.revealOnScrollReady. The
-     class is also set aside while the page is printed, so that the printed page
-     includes the elements that the reader had not yet scrolled to. */}}
+     parsed (jQuery did not arrive from the CDN, or a script failed), the class
+     is removed and the elements are shown as they are. Without JavaScript the
+     class is never set. academic.js sets window.revealOnScrollReady. The class
+     is also set aside while the page is printed, so that the printed page
+     includes the elements that the reader had not yet scrolled to. There is no
+     timer for slow connections: lifting the hidden state before the handler
+     starts would make it run its colour animation on text already on screen. */}}
 <script>
   (function () {
     var root = document.documentElement;
@@ -115,7 +116,6 @@
     document.addEventListener("DOMContentLoaded", function () {
       setTimeout(showUnlessRevealing, 0);
     });
-    setTimeout(showUnlessRevealing, 4000);
     window.addEventListener("beforeprint", function () {
       revealing = root.classList.contains("js-reveal");
       root.classList.remove("js-reveal");
