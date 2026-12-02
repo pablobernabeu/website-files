@@ -8788,12 +8788,6 @@ body.dark .modal .btn:focus-visible {
   outline-color: #0e7490;
 }
 
-// The year and type filters of /publication/ have a ring of 2.6:1 on the dark page.
-body.dark select.pub-filters:focus-visible {
-  outline: 2px solid #67e8f9;
-  outline-offset: 2px;
-}
-
 // Search opens a dialog rather than navigating to a page section, so Scrollspy
 // must not make it look like the current navigation section.
 #navbar-main a.nav-link.js-search-trigger,
