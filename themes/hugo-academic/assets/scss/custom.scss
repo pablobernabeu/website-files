@@ -718,6 +718,15 @@ body > div.container:last-of-type {
     overflow-x: hidden !important;
     overflow-y: hidden !important;
   }
+
+  /* A tag wider than the cloud (a long one on a narrow phone, or at the larger
+     text settings) wraps onto a second line, as it cannot be scrolled into
+     view. Tags that fit are unaffected. */
+  #tags .tag-cloud a {
+    max-width: 100% !important;
+    white-space: normal !important;
+    overflow-wrap: anywhere;
+  }
 }
 
 .footer-tag-cloud {
