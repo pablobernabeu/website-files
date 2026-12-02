@@ -189,7 +189,10 @@
     {{- $style = $style | minify | fingerprint "md5" -}}
   {{- end -}}
   <style>{{ $css_comment | safeCSS }}</style>
-  <link rel="stylesheet" href="{{ $style.RelPermalink }}">
+  {{/* The checksum changes the address whenever the stylesheet changes, so that a
+       browser holding the previous copy (GitHub Pages allows ten minutes) does
+       not pair it with new markup. The file keeps its name. */}}
+  <link rel="stylesheet" href="{{ $style.RelPermalink }}?v={{ substr (md5 $style.Content) 0 10 }}">
 
   {{ partial "marketing/google_analytics" . }}
   {{ partial "marketing/google_tag_manager" . }}
