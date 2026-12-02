@@ -445,6 +445,13 @@
       if ($menu.hasClass('show')) {
         $menu.collapse('hide');
         $('.navbar-toggler').trigger('focus');
+      } else if ($menu.hasClass('collapsing') && $('.navbar-toggler').attr('aria-expanded') === 'true') {
+        // Still opening: Bootstrap ignores a call to hide until the transition
+        // has ended, so the menu is closed as soon as it has.
+        $menu.one('shown.bs.collapse', function() {
+          $menu.collapse('hide');
+          $('.navbar-toggler').trigger('focus');
+        });
       }
     });
     $('#navbar-main').on('focusout', function(e) {
@@ -1372,11 +1379,35 @@
         });
       // Bootstrap gives focus back to the opener only for dialogs opened through
       // data-toggle, so it is done here, or focus would fall to <body> on closing.
+      // The view is also put back where it was when the dialog opened, in case
+      // focus has strayed onto the page behind it and the browser has scrolled
+      // there before Bootstrap brought it back.
       const opener = this;
+      const left = window.pageXOffset;
+      const top = window.pageYOffset;
       modal.one("hidden.bs.modal", function () {
+        window.scrollTo({ left: left, top: top, behavior: "auto" });
         if (document.contains(opener)) opener.focus({ preventScroll: true });
       });
       modal.modal("show");
+    });
+
+    // Tab and Shift+Tab go round the dialog's own controls, so that focus does
+    // not touch the page behind it at either end.
+    $("#modal").on("keydown", function (e) {
+      if (e.key !== "Tab") return;
+      const stops = $(this).find("a[href], button").filter(":visible");
+      if (!stops.length) return;
+      const first = stops[0];
+      const last = stops[stops.length - 1];
+      const at = document.activeElement;
+      if (e.shiftKey && (at === this || at === first)) {
+        e.preventDefault();
+        last.focus();
+      } else if (!e.shiftKey && at === last) {
+        e.preventDefault();
+        first.focus();
+      }
     });
 
     // Close modal on ESC key press
