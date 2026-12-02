@@ -38,6 +38,12 @@ body:not(.dark) {
   [style*="color:darkgrey" i], [style*="color:darkgray" i] {
     color: #6b6b6b !important;
   }
+  // On the tinted entries of the Videos section (#f1f1f1) #707070 falls to
+  // 4.38:1, so the year labels there take the darker grey (4.72:1).
+  .multimedia-entry.bg-alt [style*="color: grey" i],
+  .multimedia-entry.bg-alt [style*="color:grey" i] {
+    color: #6b6b6b !important;
+  }
 }
 
 // Override text color for dark theme
@@ -921,6 +927,12 @@ section.home-section .container {
 // inline style.
 body.dark #other-work [style*="5a826f" i] {
   color: #82bba1 !important;
+}
+
+// On the light theme the same green gives 4.0 to 4.1:1 on the striped rows of the
+// table (#f7f7f7 and #f9f9f9), so it is darkened slightly there (4.8:1 or more).
+body:not(.dark) #other-work [style*="5a826f" i] {
+  color: #4f7562 !important;
 }
 
 // The 'Load comments from Disqus' button below posts is brand blue (#2962ff), only
