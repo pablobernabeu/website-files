@@ -339,6 +339,7 @@ if (typeof Fuse === "function") {
     let query = $(this).val();
     if (query.length < 1) {
       $("#search-hits").empty();
+      $("#search-status").empty();
       return;
     }
 
