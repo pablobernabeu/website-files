@@ -2388,12 +2388,11 @@
       oaXhr.send();
     }
 
-    // Polite pool: identified requests get higher rate limits from CrossRef. A
-    // browser refuses to let a script set the User-Agent header (it logged
-    // 'Refused to set unsafe header' and sent nothing), so the contact address
-    // goes in the mailto parameter, which CrossRef documents for this purpose.
-    var url = 'https://api.crossref.org/works/' + encodeURIComponent(doi) +
-      '?mailto=' + encodeURIComponent('p.bernabeu@lancaster.ac.uk');
+    // The request is not identified to CrossRef. A browser refuses to let a
+    // script set the User-Agent header, which is how this used to be attempted.
+    // CrossRef's polite pool takes a contact address in a mailto query parameter
+    // instead ('?mailto=' + encodeURIComponent(address)), should one be wanted.
+    var url = 'https://api.crossref.org/works/' + encodeURIComponent(doi);
     var xhr = new XMLHttpRequest();
     xhr.open('GET', url, true);
     xhr.setRequestHeader('Accept', 'application/json');
