@@ -8271,6 +8271,27 @@ table caption {
   }
 }
 
+/* Between 801px and 991px the content column is centred, so the heading and
+   subtitle of a list page join it instead of staying at the left edge */
+@media (min-width: 801px) and (max-width: 991px) {
+  #top > div.universal-wrapper.pt-3 > h1,
+  #top > div.universal-wrapper.pt-3 > p {
+    margin-left: auto !important;
+    margin-right: auto !important;
+  }
+}
+
+/* Up to 800px the heading starts 0.75rem in, and the text and search box of
+   the 'Page not found' page, the only page with a div or a form directly in
+   this header, start with it */
+@media (max-width: 800px) {
+  #top > div.universal-wrapper.pt-3 > div,
+  #top > div.universal-wrapper.pt-3 > form {
+    margin-left: 0.75rem !important;
+    margin-right: 0 !important;
+  }
+}
+
 /* Search bar takes its own full row in publication filters */
 .universal-wrapper .form-row.mb-4 > div:nth-child(1) {
   flex: 0 0 100% !important;
