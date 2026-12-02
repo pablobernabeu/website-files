@@ -341,11 +341,6 @@ body.dark .article-header .article-header-caption a {
   margin-bottom: 0.5rem !important;
 }
 
-// Remove extra top margin from first video in multimedia section
-#multimedia > div > div > div:nth-child(2) > div:nth-child(1) {
-  margin-top: 0 !important;
-}
-
 // Reduce margin above the first multimedia entry's heading
 #multimedia .multimedia-entry:first-of-type {
   padding-top: 0 !important;
@@ -8086,28 +8081,7 @@ table caption {
   color: inherit;
 }
 
-// Multimedia section video sizing - maintain 16:9 aspect ratio
-// Desktop: 50% width, centered
-#multimedia > div > div > div > div[style*="position: relative"][style*="padding-top"] {
-  width: 50% !important;
-  padding-top: 28.125% !important; // 50% * 56.25% = 28.125% for 16:9 ratio
-  margin-left: auto !important;
-  margin-right: auto !important;
-  margin-top: 10px !important;
-  margin-bottom: 2rem !important;
-}
-
-// OSF iframe at bottom - centered (wider due to different aspect ratio)
-#multimedia > div > div > div > iframe[src*="osf.io"] {
-  display: block !important;
-  width: 70% !important;
-  height: 240px !important;
-  margin-left: auto !important;
-  margin-right: auto !important;
-  text-align: center !important;
-}
-
-// Multimedia thumbnail image - match video sizing
+// Multimedia thumbnail image: half the width of its entry on desktop
 .multimedia-thumbnail {
   width: 50%;
   margin-left: auto;
@@ -8120,26 +8094,13 @@ table caption {
   }
 }
 
-// Mobile: 90% width, centered
+// Mobile: thumbnail at 90% width
 @media (max-width: 991px) {
   #profile > div:nth-child(3) > div {
     margin-top: 0.5rem !important;
     margin-bottom: 1rem !important;
   }
 
-  #multimedia > div > div > div > div[style*="position: relative"][style*="padding-top"] {
-    width: 90% !important;
-    padding-top: 50.625% !important; // 90% * 56.25% = 50.625% for 16:9 ratio
-    margin-left: auto !important;
-    margin-right: auto !important;
-    margin-top: 10px !important;
-    margin-bottom: 2rem !important;
-  }
-  
-  #multimedia > div > div > div > iframe[src*="osf.io"] {
-    width: 90% !important;
-  }
-  
   .multimedia-thumbnail {
     width: 90%;
   }
