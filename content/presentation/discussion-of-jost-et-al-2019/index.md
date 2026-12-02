@@ -13,7 +13,7 @@ tags:
   - linguistics
   - psycholinguistics
   - statistical learning
-presentation_format: Talk
+presentation_format: Reading group discussion
 event: Reading group of the PoLaR Lab, UiT The Arctic University of Norway
 location: 
 address:
