@@ -710,9 +710,13 @@ body > div.container:last-of-type {
     margin-top: 4rem !important;
   }
   
-  /* Constrain tag cloud height on small screens */
+  /* Constrain tag cloud height on small screens. With overflow-y hidden, a
+     visible overflow-x computes to auto, and the overlay that draws the
+     connecting lines is 300px wider than the cloud, so a sideways swipe moved
+     the tags 150px to the left and left them there. */
   #tags .tag-cloud {
     max-height: none !important;
+    overflow-x: hidden !important;
     overflow-y: hidden !important;
   }
 }
