@@ -8,7 +8,7 @@ editable: false
 hide_metadata: true
 ---
 
-*Last updated: 3 August 2026*
+*Last updated: 2 December 2026*
 
 This is a static personal academic website. Its configuration does not enable site-owned analytics.
 
@@ -21,6 +21,8 @@ The details, and the choices open to you, are set out in the [Disqus privacy pol
 ## Embedded and external content
 
 Some pages embed media or interactive content from third-party providers, including YouTube, Apple Podcasts, SlideShare and OSF. Loading embedded content may send those providers technical request information and may allow them to use cookies under their own policies. Following an external link likewise takes you to a service governed by that service's privacy terms.
+
+Every page also loads scripts, styles and icons from [cdnjs](https://cdnjs.com/), a content delivery network run by Cloudflare, which receives technical request information such as your IP address.
 
 ## Contact
 
