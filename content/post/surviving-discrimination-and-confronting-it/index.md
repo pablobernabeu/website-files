@@ -112,7 +112,7 @@ I think that the biased response from the response from the Graduate Accommodati
 
 - Country of origin: three \*\*\*, one \*\*\*, one \*\*\*, one \*\*\* and one \*\*\* (I am the latter one).
 
-These differences must always be considered, as they can contribute to ingroup-outgroup bias in flats. Some of this bias could stem from xenophobia. Unfortunately, Lancaster University has had infamous cases of xenophobia in the past (https://scan.lancastersu.co.uk/2013/05/27/editorial-anonymous-bullying-on-facebook-groups-is-pure-cowardice/).
+These differences must always be considered, as they can contribute to ingroup-outgroup bias in flats. Some of this bias could stem from xenophobia. Unfortunately, Lancaster University has had infamous cases of xenophobia in the past (<https://scan.lancastersu.co.uk/2013/05/27/editorial-anonymous-bullying-on-facebook-groups-is-pure-cowardice/>).
 
 In conclusion, would you please consider the following remarks:
 
