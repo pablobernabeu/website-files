@@ -6,9 +6,24 @@
       <script src="{{ printf "/js/vendor/%s" ($scr.Get "vendor_js_filename") | relURL }}"></script>
     {{ else }}
       {{ printf "<script src=\"%s\" integrity=\"%s\" crossorigin=\"anonymous\"></script>" (printf $js.jQuery.url $js.jQuery.version) $js.jQuery.sri | safeHTML }}
+      {{/* Isotope and imagesLoaded lay out the filterable list of /publication/,
+           the only page with #container-publications (the theme's portfolio
+           widget, .projects-container, is not in use: a page that used it would
+           have to be added to this condition). academic.js calls .isotope() on
+           every page whether or not the container exists, so elsewhere the two
+           methods are defined as no-ops. That line must stay, and stay before
+           the bundle, or academic.js stops at its first call. */}}
+      {{ if and (eq .Kind "section") (eq .Section "publication") }}
       {{ printf "<script src=\"%s\" integrity=\"%s\" crossorigin=\"anonymous\"></script>" (printf $js.imagesLoaded.url $js.imagesLoaded.version) $js.imagesLoaded.sri | safeHTML }}
       {{ printf "<script src=\"%s\" integrity=\"%s\" crossorigin=\"anonymous\"></script>" (printf $js.isotope.url $js.isotope.version) $js.isotope.sri | safeHTML }}
+      {{ else }}
+      <script>if(window.jQuery&&!jQuery.fn.isotope){jQuery.fn.isotope=jQuery.fn.imagesLoaded=function(){return this}}</script>
+      {{ end }}
+      {{/* The lightbox, only where the page has a figure or gallery shortcode
+           (set in site_head.html). */}}
+      {{ if $scr.Get "lightbox" }}
       {{ printf "<script src=\"%s\" integrity=\"%s\" crossorigin=\"anonymous\"></script>" (printf $js.fancybox.url $js.fancybox.version) $js.fancybox.sri | safeHTML }}
+      {{ end }}
 
       {{/* Mermaid is deliberately not loaded here. It moved to the <head>, in
            layouts/partials/custom_head.html, so that the download starts while
@@ -17,7 +32,7 @@
            at DOMContentLoaded rather than on window "load". Emitting it here as
            well would fetch and initialise the library a second time. */}}
 
-      {{ if $.Scratch.Get "highlight_enabled" }}
+      {{ if $.Scratch.Get "highlight_js" }}
         {{ $v := $js.highlight.version }}
         {{ printf "<script src=\"%s\" integrity=\"%s\" crossorigin=\"anonymous\"></script>" (printf $js.highlight.url $v) $js.highlight.sri | safeHTML }}
         {{/* Each language pack has its own SRI in assets.toml. A language with no
@@ -45,8 +60,10 @@
       {{ printf "<script src=\"%s\" integrity=\"%s\" crossorigin=\"anonymous\"></script>" (printf $js.leaflet.url $js.leaflet.version) $js.leaflet.sri | safeHTML }}
     {{ end }}
 
-    {{/* Initialise code highlighting. */}}
-    {{ if $scr.Get "highlight_enabled" }}
+    {{/* Initialise code highlighting. The constant follows the same value as the
+         script tags above: were it true without them, academic.js would call a
+         library that is not there. */}}
+    {{ if $scr.Get "highlight_js" }}
     <script>const code_highlighting = true;</script>
     {{ else }}
     <script>const code_highlighting = false;</script>
