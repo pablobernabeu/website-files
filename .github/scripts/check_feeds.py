@@ -37,9 +37,10 @@ def main():
             path = os.path.join(folder, name)
             try:
                 ET.parse(path)
-            # ValueError is an encoding the parser does not support, and OSError a
-            # file that cannot be read: reported like any other, not raised.
-            except (ET.ParseError, ValueError, OSError) as error:
+            # ValueError and LookupError are encodings that the parser does not
+            # support or know, and OSError a file that cannot be read: reported
+            # like any other, not raised.
+            except (ET.ParseError, ValueError, LookupError, OSError) as error:
                 rejected.append((os.path.relpath(path, SITE_DIR), str(error)))
     rejected.sort()
 
