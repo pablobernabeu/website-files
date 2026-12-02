@@ -923,23 +923,13 @@
       element.classList.add("visible");
     });
 
-    // Also reset any elements that might have inline styles from animations
-    const elementsWithInlineStyles =
-      document.querySelectorAll("[style*='color']");
-    elementsWithInlineStyles.forEach((element) => {
-      // Check if this element has animation-related classes
-      if (
-        element.classList.contains("visible") ||
-        element.closest(".article-style") ||
-        element.closest(".tag-cloud") ||
-        element.closest(".biography-container")
-      ) {
-        // Remove inline color styles to let CSS take over
-        element.style.removeProperty("color");
-        // Force reflow
-        element.offsetHeight;
-      }
-    });
+    // Inline colours are left alone. A block here used to remove them from every
+    // revealed element and from everything inside .article-style and .tag-cloud,
+    // so a switch of theme took the topic colours from the tag cloud (which
+    // static/js/tag-cloud-network.js had just repainted for the new theme), the
+    // colour from the 'Expand' labels of folded code and any colour written in a
+    // post or a publication, until the page was loaded again. The reveal
+    // animations write no inline colour.
 
     // Force recalculation of CSS custom properties
     const root = document.documentElement;
