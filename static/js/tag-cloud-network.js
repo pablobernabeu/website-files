@@ -790,9 +790,11 @@
     // Click line to navigate between tags
     hitPath.addEventListener('click', (e) => {
       e.preventDefault();
-      conn.source.element.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      // Without the glide for a visitor who has asked for reduced motion.
+      const behavior = window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth';
+      conn.source.element.scrollIntoView({ behavior: behavior, block: 'center' });
       setTimeout(() => {
-        conn.target.element.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        conn.target.element.scrollIntoView({ behavior: behavior, block: 'center' });
       }, 800);
     });
   }

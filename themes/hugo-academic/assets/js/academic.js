@@ -6,6 +6,14 @@
  **************************************************/
 
 (function ($) {
+  // For a visitor who has asked the system to reduce motion, jQuery's animations
+  // jump to their end state: the animated scrolls (a click on 'CV+' in the menu
+  // travelled over 10,000 pixels in 0.8 s) and the fade of the search overlay.
+  // Their callbacks still run.
+  if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    $.fx.off = true;
+  }
+
   // A `window.location.reload` override used to sit here, guarding against a reload
   // mid-theme-switch. Its flag was only ever raised by the tri-state toggle that the
   // navbar dropdown replaced, so the override had become a pass-through wrapper around
