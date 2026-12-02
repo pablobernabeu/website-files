@@ -9255,3 +9255,14 @@ html.is-printing *::after {
     box-shadow: none;
   }
 }
+
+// A frame keeps the width given in its markup, so one of 700 pixels ran past the
+// edge of a phone, where the page clips it. The same goes for a web address with
+// no hyphen or space, which has nowhere to break.
+.article-container .article-style iframe {
+  max-width: 100%;
+}
+
+.article-container .article-style a {
+  overflow-wrap: break-word;
+}
