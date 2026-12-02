@@ -1,5 +1,6 @@
 ---
 title: Privacy notice
+summary: 'How this website handles comments, embedded content and requests to third parties.'
 date: "2026-08-03"
 draft: false
 share: false
