@@ -1203,7 +1203,32 @@
       }
     });
 
-    // Note: Dropdown hover behavior for font-size and theme menus is handled by navbar-dropdowns.js
+    // The text-size and theme menus open by hover and :focus-within on desktop
+    // (custom.scss) and by the `show` class on small screens (the tap handlers
+    // above). Their buttons' aria-expanded said "false" in every state, so a
+    // screen reader announced a collapsed control beside an open menu. It now
+    // follows what is displayed. (navbar-dropdowns.js, which holds a version of
+    // this, is not part of the bundle.)
+    $(".js-font-size-toggle, .js-theme-toggle").each(function () {
+      const toggle = this;
+      const dropdown = toggle.closest(".dropdown");
+      const menu = dropdown && dropdown.querySelector(".dropdown-menu");
+      if (!menu) return;
+      const update = function () {
+        const style = window.getComputedStyle(menu);
+        const open = style.display !== "none" && style.visibility !== "hidden";
+        toggle.setAttribute("aria-expanded", open ? "true" : "false");
+      };
+      ["focusin", "mouseenter", "click"].forEach(function (type) {
+        dropdown.addEventListener(type, update);
+      });
+      ["focusout", "mouseleave"].forEach(function (type) {
+        dropdown.addEventListener(type, function () {
+          window.setTimeout(update, 0);
+        });
+      });
+      new MutationObserver(update).observe(menu, { attributes: true, attributeFilter: ["class"] });
+    });
 
     // Live update of day/night mode on system preferences update (no refresh required).
     // Note: since we listen only for *dark* events, we won't detect other scheme changes such as light to no-preference.
