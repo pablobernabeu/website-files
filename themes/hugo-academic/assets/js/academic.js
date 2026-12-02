@@ -1316,6 +1316,12 @@
             $(".js-download-cite").attr("href", filename);
           }
         });
+      // Bootstrap gives focus back to the opener only for dialogs opened through
+      // data-toggle, so it is done here, or focus would fall to <body> on closing.
+      const opener = this;
+      modal.one("hidden.bs.modal", function () {
+        if (document.contains(opener)) opener.focus({ preventScroll: true });
+      });
       modal.modal("show");
     });
 
