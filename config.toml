@@ -42,8 +42,10 @@ paginatePath = "page"
 enableEmoji = true
 footnotereturnlinkcontents = "<sup>^</sup>"
 # The generative-AI post's experiment folder stays out of the built site. The post
-# links to it in the repository, where it keeps its history and README.
-ignoreFiles = ["\\.ipynb$", ".ipynb_checkpoints$", "\\.Rmd$", "\\.Rmarkdown$", "_cache$", "\\.knit\\.md$", "\\.utf8\\.md$", "scopus_key\\.txt$", "pending-dois\\.json$", "reproducible-research-with-generative-ai[\\\\/]experiment([\\\\/]|$)"]
+# links to it in the repository, where it keeps its history and README. Each
+# publication's fulltext.pdf stays out too: scripts/extract_refs_from_pdfs.py reads
+# it from the repository, and no page links to it.
+ignoreFiles = ["\\.ipynb$", ".ipynb_checkpoints$", "\\.Rmd$", "\\.Rmarkdown$", "_cache$", "\\.knit\\.md$", "\\.utf8\\.md$", "scopus_key\\.txt$", "pending-dois\\.json$", "fulltext\\.pdf$", "reproducible-research-with-generative-ai[\\\\/]experiment([\\\\/]|$)"]
 
 # Performance optimizations
 minify = true
