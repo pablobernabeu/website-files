@@ -8817,7 +8817,7 @@ body.dark .modal .btn:focus-visible {
 
 // The comments section clips what lies outside it, and its button starts at its
 // left edge, so the ring is drawn inside that button.
-section#comments .btn:focus-visible {
+#load-disqus-comments:focus-visible {
   outline-offset: -2px;
 }
 
