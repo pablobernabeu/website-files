@@ -2388,10 +2388,10 @@
       oaXhr.send();
     }
 
-    // The request is not identified to CrossRef. A browser refuses to let a
-    // script set the User-Agent header, which is how this used to be attempted.
-    // CrossRef's polite pool takes a contact address in a mailto query parameter
-    // instead ('?mailto=' + encodeURIComponent(address)), should one be wanted.
+    // The request is not identified to CrossRef: a browser refuses to let a
+    // script set the User-Agent header. CrossRef's polite pool takes a contact
+    // address in a mailto query parameter instead
+    // ('?mailto=' + encodeURIComponent(address)), should one be wanted.
     var url = 'https://api.crossref.org/works/' + encodeURIComponent(doi);
     var xhr = new XMLHttpRequest();
     xhr.open('GET', url, true);
