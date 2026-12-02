@@ -26,7 +26,7 @@ The details, and the choices open to you, are set out in the [Disqus privacy pol
 
 Some pages embed media or interactive content from third-party providers, including YouTube, Apple Podcasts, SlideShare and OSF. Loading embedded content may send those providers technical request information and may allow them to use cookies under their own policies. Following an external link likewise takes you to a service governed by that service's privacy terms.
 
-Every page also loads scripts, styles and icons from [cdnjs](https://cdnjs.com/), a content delivery network run by Cloudflare, which receives technical request information such as your IP address. Some pages request further resources when they open. Publication pages look up related references at [Crossref](https://www.crossref.org/) and [OpenAlex](https://openalex.org/), and some posts load scripts from [jsDelivr](https://www.jsdelivr.com/) or code samples through [emgithub](https://emgithub.com/). Those services receive the same kind of information.
+The site's pages also load scripts, styles and icons from [cdnjs](https://cdnjs.com/), a content delivery network run by Cloudflare, which receives technical request information such as your IP address. Some pages request further resources when they open. Publication pages look up related references at [Crossref](https://www.crossref.org/) and [OpenAlex](https://openalex.org/), and some posts load scripts from [jsDelivr](https://www.jsdelivr.com/) or code samples through [emgithub](https://emgithub.com/). Those services receive the same kind of information.
 
 ## Contact
 
