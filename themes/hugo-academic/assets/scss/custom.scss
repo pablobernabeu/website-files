@@ -398,6 +398,59 @@ body.dark#top div.universal-wrapper.software-archive .btn.js-cite-modal:hover {
   border-color: #4b5563 !important;
 }
 
+// The rest of the /software/ list. Its entries are those of the home page's
+// Software section, but the rules that size that section are scoped to it
+// (#software, .home-section), and those of the other section lists to their own
+// containers. Here the entries had been left with whichever broader rules
+// happened to match: link buttons at the theme's 0.6rem (9px), the citation at
+// 0.8rem, citation buttons in Bootstrap's blue outline beside grey link buttons,
+// a category that reads 'software' on every entry, and 7.5px between entries.
+// The buttons take the size of those in the presentation list, the citation takes
+// the size of the summary above it, and the citation buttons take the variables
+// of the link buttons beside them. The titles are in the group 'Format titles in
+// post, presentation and software lists'.
+.software-archive .media-body > .btn-links,
+.software-archive .media-body > .btn-links * {
+  font-size: 0.85rem !important;
+}
+
+.software-archive .media-body > .btn-links {
+  margin-top: 0.6rem !important;
+}
+
+.software-archive .media-body > .btn-links > a {
+  text-decoration: none !important;
+}
+
+// Light theme only: the two rules above cover the dark theme. On hover the label
+// takes the teal of hovered links ('Link hover colour' below), as the link
+// buttons do. Bootstrap's white hover label could not be read on the pale green
+// fill that every hovered button takes.
+body:not(.dark) .software-archive .btn.js-cite-modal {
+  color: var(--text-hover) !important;
+  background-color: var(--bg-button) !important;
+  border-color: var(--border-color) !important;
+}
+
+body:not(.dark) .software-archive .btn.js-cite-modal:hover {
+  color: #00796B !important;
+  background-color: var(--bg-button-hover) !important;
+}
+
+// .software-item is in the selector only to outrank the rule that sets 0.8rem on
+// these spans ('div > div > div > div > div.media-body > ... > span.pub-publication').
+.software-archive .software-item .media-body > .stream-meta.article-metadata * {
+  font-size: 0.9rem !important;
+}
+
+.software-archive .article-categories {
+  display: none;
+}
+
+.software-archive .software-item {
+  margin-bottom: 2rem;
+}
+
 // Increase bottom margin for blog section heading paragraph
 #blog > div > div > div.col-12.section-heading > p {
   margin-bottom: 1rem !important;
@@ -919,10 +972,11 @@ body.dark .modal button.close:hover {
   padding-top: 1.5rem !important;
 }
 
-// Format titles in post and presentation lists
+// Format titles in post, presentation and software lists
 #top > div > div > div.media-body > h3 > a,
 #top > div.universal-wrapper.pt-3 > p > a,
-#presentation_list > div.col-lg-10 > div > div.media-body > h3 > a {
+#presentation_list > div.col-lg-10 > div > div.media-body > h3 > a,
+.software-archive .media-body > h3 > a {
   font-size: 1.5rem !important;
   font-weight: 600 !important;
   color: #2c5282 !important;
@@ -936,7 +990,8 @@ body.dark .modal button.close:hover {
 
 #top > div > div > div.media-body > h3 > a:hover,
 #top > div.universal-wrapper.pt-3 > p > a:hover,
-#presentation_list > div.col-lg-10 > div > div.media-body > h3 > a:hover {
+#presentation_list > div.col-lg-10 > div > div.media-body > h3 > a:hover,
+.software-archive .media-body > h3 > a:hover {
   color: #1a365d !important;
   background-color: transparent !important;
   background-image: none !important;
@@ -945,7 +1000,8 @@ body.dark .modal button.close:hover {
 // `body.dark#top`, with no space, because #top is the <body> itself.
 body.dark#top > div > div > div.media-body > h3 > a,
 body.dark#top > div.universal-wrapper.pt-3 > p > a,
-body.dark #presentation_list > div.col-lg-10 > div > div.media-body > h3 > a {
+body.dark #presentation_list > div.col-lg-10 > div > div.media-body > h3 > a,
+body.dark .software-archive .media-body > h3 > a {
   color: #63b3ed !important;
   background-color: transparent !important;
   background-image: none !important;
@@ -953,7 +1009,8 @@ body.dark #presentation_list > div.col-lg-10 > div > div.media-body > h3 > a {
 
 body.dark#top > div > div > div.media-body > h3 > a:hover,
 body.dark#top > div.universal-wrapper.pt-3 > p > a:hover,
-body.dark #presentation_list > div.col-lg-10 > div > div.media-body > h3 > a:hover {
+body.dark #presentation_list > div.col-lg-10 > div > div.media-body > h3 > a:hover,
+body.dark .software-archive .media-body > h3 > a:hover {
   color: #90cdf4 !important;
   background-color: transparent !important;
   background-image: none !important;
