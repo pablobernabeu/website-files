@@ -2388,12 +2388,15 @@
       oaXhr.send();
     }
 
-    var url = 'https://api.crossref.org/works/' + encodeURIComponent(doi);
+    // Polite pool: identified requests get higher rate limits from CrossRef. A
+    // browser refuses to let a script set the User-Agent header (it logged
+    // 'Refused to set unsafe header' and sent nothing), so the contact address
+    // goes in the mailto parameter, which CrossRef documents for this purpose.
+    var url = 'https://api.crossref.org/works/' + encodeURIComponent(doi) +
+      '?mailto=' + encodeURIComponent('p.bernabeu@lancaster.ac.uk');
     var xhr = new XMLHttpRequest();
     xhr.open('GET', url, true);
     xhr.setRequestHeader('Accept', 'application/json');
-    // Polite pool: identified requests get higher rate limits from CrossRef
-    xhr.setRequestHeader('User-Agent', 'RelatedRefs/1.0 (mailto:p.bernabeu@lancaster.ac.uk)');
     xhr.timeout = 20000;
 
     xhr.onload = function () {
