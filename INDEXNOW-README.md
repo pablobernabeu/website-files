@@ -9,23 +9,16 @@ visitors' browsers.
 
 1. **Key verification file** — `static/ba7d2697a8f44966bd90543d188a8aac.txt`
    is deployed to the site root so search engines can verify ownership.
-2. **Configuration** — `config.toml` holds the IndexNow parameters (below). The
-   theme also emits `indexnow-*` `<meta>` tags from these values
-   (`themes/hugo-academic/layouts/partials/site_head.html`).
-3. **Submission** — `.github/workflows/indexnow-ping.yml` runs after every
+2. **Submission** — `.github/workflows/indexnow-ping.yml` runs after every
    successful "Deploy to GitHub Pages" run (plus a weekly cron and a manual
    trigger). It fetches the live `sitemap.xml`, extracts every `<loc>`, and
    POSTs the list to `https://api.indexnow.org/indexnow`.
 
 ## Configuration
 
-```toml
-[params.indexnow]
-  enabled = true
-  api_key = "ba7d2697a8f44966bd90543d188a8aac"
-  host = "pablobernabeu.github.io"
-  key_location = "https://pablobernabeu.github.io/ba7d2697a8f44966bd90543d188a8aac.txt"
-```
+The host and the key are set at the top of the workflow's submission step. The
+key must match the name and the content of the verification file. The pages
+themselves carry nothing for IndexNow.
 
 ## Manual submission
 
@@ -60,10 +53,3 @@ required.
 
 - [IndexNow documentation](https://www.indexnow.org/)
 - [Bing IndexNow getting started](https://www.bing.com/indexnow/getstarted)
-
-## Notes
-
-- `static/js/indexnow.js` is loaded by the theme (`site_js.html`, gated on
-  `indexnow.enabled`) and exposes `window.IndexNow` for manual submission. Its
-  per-visitor auto-submit has been **disabled** in favour of the deploy-time
-  workflow above, so it no longer fires a request on every page view.
