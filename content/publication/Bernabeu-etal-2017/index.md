@@ -86,7 +86,7 @@ Bernabeu, P., Willems, R. M., & Louwerse, M. M. (2017). Modality switch effects 
 <iframe title="Podcast episode: Behind the curtains: Methods used to investigate conceptual processing" allow="autoplay *; encrypted-media *; fullscreen *; clipboard-write" frameborder="0" height="175" style="width:100%;max-width:720px;overflow:hidden;border-radius:10px;" sandbox="allow-forms allow-popups allow-same-origin allow-scripts allow-storage-access-by-user-activation allow-top-navigation-by-user-activation" src="https://embed.podcasts.apple.com/us/podcast/behind-the-curtains-methods-used-to-investigate/id1837010092?i=1000725594999"></iframe>
 
 
-### Conference poster with additional analyses &nbsp;<a href='https://osf.io/97unm/files/dj52n' aria-label="Conference poster on OSF"><i class="fas fa-external-link-alt" aria-hidden="true"></i></a>
+### Conference poster with additional analyses &nbsp;<a href='https://osf.io/97unm/files/dj52n' aria-label="Conference poster on OSF"><i class="fas fa-external-link-alt" aria-hidden="true"></i></a> {#conference-poster}
 
 {{< document-viewer url="https://cdn.jsdelivr.net/gh/pablobernabeu/Modality-switch-effects-emerge-early-and-increase-throughout-conceptual-processing@bae8be8180e719dbb1214ffd3ce90643d1cb9144/Poster%20-%20Bernabeu%20et%20al.,%20Modality%20switch%20effects%20emerge%20early%20and%20increase%20throughout%20conceptual%20processing.pdf" height="470px" >}}
 
