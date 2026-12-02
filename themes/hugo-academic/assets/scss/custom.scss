@@ -8815,6 +8815,12 @@ body.dark .modal .btn:focus-visible {
   outline-color: #0e7490;
 }
 
+// The comments section clips what lies outside it, and its button starts at its
+// left edge, so the ring is drawn inside that button.
+section#comments .btn:focus-visible {
+  outline-offset: -2px;
+}
+
 // Search opens a dialog rather than navigating to a page section, so Scrollspy
 // must not make it look like the current navigation section.
 #navbar-main a.nav-link.js-search-trigger,
