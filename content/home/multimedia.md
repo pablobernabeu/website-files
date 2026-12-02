@@ -396,17 +396,17 @@ What happens in your brain when you understand a simple word? It seems instantan
 
 In this episode of Codex Mentis, we journey deep into the architecture of meaning to explore the battle between two powerful ideas. For decades, scientists were divided. Is your brain a vast, abstract dictionary, processing words like 'kick' by looking up amodal symbols and their connections to other symbols? Or is it a sophisticated simulator, where understanding 'kick' involves partially re-enacting the physical experience in your motor cortex?
 
-We begin with a landmark finding—the 'object orientation effect'—that seemed to provide a knockout punch for the simulation theory, only to see this cornerstone of embodied cognition crumble under the immense rigor of a massive, multi-lab replication study involving thousands of participants across 18 languages. This 'failed' replication didn't end the debate; it forced the entire field to evolve, moving beyond simple dichotomies and toward a more nuanced and profound understanding of the mind.
+We begin with a landmark finding—the 'object orientation effect'—that seemed to provide a knockout punch for the simulation theory, only to see this cornerstone of embodied cognition crumble under the immense rigor of a massive, multi-lab replication study involving thousands of participants across 18 languages. This 'failed' replication didn't end the debate; it challenges the field to evolve, moving beyond simple dichotomies and toward a more nuanced and profound understanding of the mind.
 
 This episode unpacks the state-of-the-art 'hybrid' model of conceptual processing, which is at the forefront of modern cognitive science. Discover how your brain pragmatically and flexibly uses two complementary systems in a dynamic partnership. The first is a fast, efficient language system that operates on statistical patterns, much like a modern AI, providing a 'shallow' but rapid understanding of a word's context. The second is a slower, more resource-intensive sensorimotor system that provides 'deep' grounding by simulating a word's connection to our lived, bodily experience.
 
 The episode delves into the groundbreaking research from Pablo Bernabeu's 2022 thesis, which reveals that the interplay between these two systems is not fixed but constantly adapts based on three critical levels:
 
-1. The task: The brain strategically deploys simulation only when a task demands deep semantic processing, conserving cognitive energy for shallower tasks.
+1. The task: The brain deploys simulation especially when a task demands deep semantic processing, and less so in shallower tasks.
 
-2. The word: Concrete concepts like 'hammer' rely more heavily on sensorimotor simulation than abstract concepts like 'justice'.
+2. The word: Concrete concepts like 'hammer' are thought to rely more heavily on sensorimotor simulation than abstract concepts like 'justice'.
 
-3. The individual: We explore the fascinating 'task-relevance advantage,' a consistent finding that a larger vocabulary isn't just about knowing more words, but about possessing the cognitive finesse to flexibly and efficiently deploy the right mental system for the job at hand.
+3. The individual: We explore the fascinating 'task-relevance advantage,' a finding suggesting that a larger vocabulary isn't just about knowing more words, but about possessing the cognitive finesse to flexibly focus on the information most relevant to the job at hand.
 
 We also pull back the curtain on the science itself, discussing the 'replication crisis' and the immense statistical power needed to reliably detect these subtle cognitive effects—often requiring over 1,000 participants for a single experiment. This methodological deep dive reveals why the science of the mind requires massive, collaborative efforts to move forward.
 
