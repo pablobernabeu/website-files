@@ -407,14 +407,12 @@ body.dark#top div.universal-wrapper.software-archive .btn.js-cite-modal:hover {
 // The rest of the /software/ list. Its entries are those of the home page's
 // Software section, but the rules that size that section are scoped to it
 // (#software, .home-section), and those of the other section lists to their own
-// containers. Here the entries had been left with whichever broader rules
-// happened to match: link buttons at the theme's 0.6rem (9px), the citation at
-// 0.8rem, citation buttons in Bootstrap's blue outline beside grey link buttons,
-// a category that reads 'software' on every entry, and 7.5px between entries.
-// The buttons take the size of those in the presentation list, the citation takes
-// the size of the summary above it, and the citation buttons take the variables
-// of the link buttons beside them. The titles are in the group 'Format titles in
-// post, presentation and software lists'.
+// containers, so without the rules below these entries fall to the theme's
+// defaults. The buttons take the size of those in the presentation list, the
+// citation takes the size of the summary above it, and the citation buttons take
+// the variables of the link buttons beside them. The category, which reads
+// 'software' on every entry, is not shown. The titles are in the group 'Format
+// titles in post, presentation and software lists'.
 .software-archive .media-body > .btn-links,
 .software-archive .media-body > .btn-links * {
   font-size: 0.85rem !important;
@@ -428,10 +426,11 @@ body.dark#top div.universal-wrapper.software-archive .btn.js-cite-modal:hover {
   text-decoration: none !important;
 }
 
-// Light theme only: the two rules above cover the dark theme. On hover the label
-// takes the teal of hovered links ('Link hover colour' below), as the link
-// buttons do. Bootstrap's white hover label could not be read on the pale green
-// fill that every hovered button takes.
+// Light theme only: the dark theme has its own pair of rules, before the
+// comment that introduces this block. On hover the label takes the teal of
+// hovered links ('Link hover colour' below), as the link buttons do. Bootstrap's
+// white hover label cannot be read on the pale green fill that every hovered
+// button takes.
 body:not(.dark) .software-archive .btn.js-cite-modal {
   color: var(--text-hover) !important;
   background-color: var(--bg-button) !important;
@@ -711,9 +710,9 @@ body > div.container:last-of-type {
   }
   
   /* Constrain tag cloud height on small screens. With overflow-y hidden, a
-     visible overflow-x computes to auto, and the overlay that draws the
-     connecting lines is 300px wider than the cloud, so a sideways swipe moved
-     the tags 150px to the left and left them there. */
+     visible overflow-x would compute to auto. The overlay that draws the
+     connecting lines is wider than the cloud, so a sideways swipe would then
+     scroll the tags out of place. */
   #tags .tag-cloud {
     max-height: none !important;
     overflow-x: hidden !important;
@@ -1921,8 +1920,8 @@ article .article-container.pt-3 > div.btn-links.mb-3 > button:not(.full-text-btn
 }
 
 // Below the desktop layout the year and the entries are stacked, so the shift
-// to the right has nothing to line up with: it only narrowed the text on a
-// phone and pushed the thumbnails 8 pixels past the edge of the screen.
+// to the right has nothing to line up with. It would narrow the text and push
+// the thumbnails past the edge of a small screen.
 @media (max-width: 991.98px) {
   #presentation_list {
     margin-left: 0 !important;
@@ -2667,10 +2666,10 @@ body.dark {
 // layouts/partials/custom_head.html sets that class before the first paint and
 // takes it away if the scroll handler in academic.js has not started (jQuery did
 // not arrive from the CDN, or a script failed). Without JavaScript the class is
-// never set. In each of those cases the elements are simply shown, where they used
-// to stay invisible: the role and emails under the photo, the profile icons, the
-// tag cloud and the link buttons of software pages. :where() adds no specificity,
-// so with the class present every rule below ranks exactly as it did before.
+// never set. In each of those cases the elements are simply shown: the role and
+// emails under the photo, the profile icons, the tag cloud and the link buttons
+// of software pages. :where() adds no specificity, so with the class present
+// every rule below ranks as it would without the wrapper.
 
 @media (min-width: 992px) {
   
@@ -3790,11 +3789,11 @@ article .featured-image {
 }
 
 // Beside the biography (from 992px) the profile column is about a third of the
-// window less 6rem, and an address was cut off with an ellipsis where that is
-// narrowest: the longer one just above 992px, and both with the text-size
-// control at its larger settings. The middle terms follow the width of the
-// column, and the cap of 15px is what the column holds at its widest. At the
-// default text size, only the longer address changes, and only below 1040px.
+// window less 6rem. Where that is narrowest, just above 992px or with the
+// text-size control at its larger settings, an address at its full size would be
+// cut off with an ellipsis. The middle terms follow the width of the column,
+// and the cap of 15px is what the column holds at its widest. At the default
+// text size they take effect on the longer address only, below 1040px.
 @media (min-width: 992px) {
   #profile .profile-email {
     font-size: #{"clamp(0.65rem, calc(2.6vw - 0.48rem - 2px), 0.95rem)"};
@@ -5673,8 +5672,7 @@ body.dark table th, body.dark table thead th {
 
 // The last selector of this rule and of the hover rule below gives the citation
 // buttons of a software page the look of the link buttons beside them, as on a
-// publication page. They had kept Bootstrap's blue outline and, when no script
-// ran to animate their label, its blue text.
+// publication page, in place of Bootstrap's blue outline and blue text.
 #publication > div > div > div.col-12 > div > div.media-body > div.btn-links > a, div.article-container.pt-3 > div.btn-links.mb-3 > a:link, #publication > div > div > div.col-12 > * > div.media-body > div.btn-links > a:link, .btn-links a:link, #top > div.pub > div > a > button:link, #publication > div > div > div.col-12 > * > div.media-body > div.btn-links > button:link, div.grid-sizer > div > p > button, div.grid-sizer > div > p > a:link, #top > div.pub > div.article-container.pt-3 > div.btn-links.mb-3 > button, #publication > div > div > div.col-12 > div > div.media-body > div.btn-links > button, #top > div.software-page > div.article-container.pt-3 > div.btn-links.mb-3 > button {
   background-image: none;
   color: var(--text-hover); 
@@ -9285,7 +9283,7 @@ html.is-printing *::after {
   }
 }
 
-// A frame keeps the width given in its markup, so one of 700 pixels ran past the
+// A frame keeps the width given in its markup, so a wide one would run past the
 // edge of a phone, where the page clips it. The same goes for a web address with
 // no hyphen or space, which has nowhere to break.
 .article-container .article-style iframe {

@@ -7,9 +7,8 @@
 
 (function ($) {
   // For a visitor who has asked the system to reduce motion, jQuery's animations
-  // jump to their end state: the animated scrolls (a click on 'CV+' in the menu
-  // travelled over 10,000 pixels in 0.8 s) and the fade of the search overlay.
-  // Their callbacks still run.
+  // jump to their end state: the animated scroll after a click on a menu link
+  // and the fade of the search overlay. Their callbacks still run.
   if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
     $.fx.off = true;
   }
@@ -828,8 +827,9 @@
 
   // The overlay is opened and closed from more than one place (toggleSearchDialog
   // above and academic-search.js), and they agree only on the `searching` class
-  // on <body>. Watching that class keeps what follows true whichever of them acts. A closed overlay is hidden, because toggleSearchDialog
-  // leaves an inline `visibility: visible` that kept its controls in the tab order.
+  // on <body>. Watching that class keeps what follows true whichever of them
+  // acts. A closed overlay is hidden, because toggleSearchDialog leaves an inline
+  // `visibility: visible` that would keep its controls in the tab order.
   // Focus goes back to where it was before the overlay opened (unless it had already
   // left for the page itself, as after a click on plain text), without scrolling to
   // it, and while the overlay is open Tab and Shift+Tab cycle through its controls.
@@ -954,13 +954,11 @@
       element.classList.add("visible");
     });
 
-    // Inline colours are left alone. A block here used to remove them from every
-    // revealed element and from everything inside .article-style and .tag-cloud,
-    // so a switch of theme took the topic colours from the tag cloud (which
-    // static/js/tag-cloud-network.js had just repainted for the new theme), the
-    // colour from the 'Expand' labels of folded code and any colour written in a
-    // post or a publication, until the page was loaded again. The reveal
-    // animations write no inline colour.
+    // Inline colours are left alone, so that a switch of theme keeps the topic
+    // colours of the tag cloud (which static/js/tag-cloud-network.js repaints for
+    // the new theme), the colour of the 'Expand' labels of folded code and any
+    // colour written in a post or a publication. The reveal animations write no
+    // inline colour.
 
     // Force recalculation of CSS custom properties
     const root = document.documentElement;
@@ -1236,10 +1234,10 @@
 
     // The text-size and theme menus open by hover and :focus-within on desktop
     // (custom.scss) and by the `show` class on small screens (the tap handlers
-    // above). Their buttons' aria-expanded said "false" in every state, so a
-    // screen reader announced a collapsed control beside an open menu. It now
-    // follows what is displayed. (navbar-dropdowns.js, which holds a version of
-    // this, is not part of the bundle.)
+    // above). The buttons' aria-expanded follows what is displayed, so that a
+    // screen reader does not announce a collapsed control beside an open menu.
+    // (navbar-dropdowns.js, which holds a version of this, is not part of the
+    // bundle.)
     $(".js-font-size-toggle, .js-theme-toggle").each(function () {
       const toggle = this;
       const dropdown = toggle.closest(".dropdown");

@@ -3,11 +3,11 @@
 Well-formedness check for the XML files of the built site.
 
 A feed that is not well-formed XML is rejected whole by the reader that fetches
-it, and nothing on the site says so. One post's inline SVG once put the
-sequence "]]>" into every feed that carried the post, the R category feed that
-R-bloggers republishes among them. This parses every .xml file under the site
-directory (the feeds and the sitemap) and reports each one that the parser
-rejects, with the position of the first error.
+it, and nothing on the site says so. One item that holds a character or a
+sequence that XML forbids is enough to break every feed that carries it, the R
+category feed that R-bloggers republishes among them. This parses every .xml
+file under the site directory (the feeds and the sitemap) and reports each one
+that the parser rejects, with the position of the first error.
 
 Exit code: 0 (advisory) by default, with a warning annotation for each file and
 a line in the job summary when run in GitHub Actions. Set FEED_CHECK_STRICT=1
