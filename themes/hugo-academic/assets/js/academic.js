@@ -1695,6 +1695,11 @@
 
       scrollAnimationsInitialized = true;
     }
+
+    // Tells the watchdog in layouts/partials/custom_head.html that the elements
+    // hidden under html.js-reveal now have a handler to reveal them. Not reached
+    // if the set-up above throws, in which case the watchdog shows them.
+    window.revealOnScrollReady = true;
   }
 
   // Initialize scroll animations on DOM ready

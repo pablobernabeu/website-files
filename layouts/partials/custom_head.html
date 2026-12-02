@@ -89,6 +89,29 @@
   })();
 </script>
 
+{{/* Some elements start invisible and are revealed on scroll by academic.js
+     (the role and emails under the profile photo, the profile icons, the tag
+     cloud, link buttons). custom.scss hides them only while <html> has the
+     class js-reveal, which this script sets before the first paint, so nothing
+     flashes. If the scroll handler has not started by the time the document is
+     parsed (jQuery did not arrive from the CDN, or a script failed), or within
+     four seconds on a connection where the scripts are still on their way, the
+     class is removed and the elements are shown as they are. Without JavaScript
+     the class is never set. academic.js sets window.revealOnScrollReady. */}}
+<script>
+  (function () {
+    var root = document.documentElement;
+    root.classList.add("js-reveal");
+    function showUnlessRevealing() {
+      if (!window.revealOnScrollReady) root.classList.remove("js-reveal");
+    }
+    document.addEventListener("DOMContentLoaded", function () {
+      setTimeout(showUnlessRevealing, 0);
+    });
+    setTimeout(showUnlessRevealing, 4000);
+  })();
+</script>
+
 {{ partial "publication-badges-css.html" . }}
 
 {{/* Search modal styling */}}
