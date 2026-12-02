@@ -4975,6 +4975,34 @@ div > div > div > table > tbody > tr > td,
   font-size: #{"clamp(15px, 0.85vw + 0.2rem, 15.5px)"} !important;
 }
 
+// On a phone, the two widest tables of the home page would run past the right
+// edge of their box, which scrolls sideways without showing that it does (the
+// wider of the two does so below 450px). Their longest words and their headers
+// set the least width they can take, so slightly smaller type and tighter cells
+// let them fit: from 390px in the first step and from 360px in the second.
+// 'section' keeps the rules to the home page, as a post has a div#workshops.
+@media (max-width: 459px) {
+  section#workshops table th,
+  section#workshops table td,
+  section#presentations table th,
+  section#presentations table td {
+    padding-left: 4px;
+    padding-right: 4px;
+    font-size: 13.5px !important;
+  }
+}
+
+@media (max-width: 389px) {
+  section#workshops table th,
+  section#workshops table td,
+  section#presentations table th,
+  section#presentations table td {
+    padding-left: 2px;
+    padding-right: 2px;
+    font-size: 13px !important;
+  }
+}
+
 // Collapsible abstracts on home page - collapsed by default, expandable on click
 // Applied to publication, software and blog sections
 //
