@@ -190,6 +190,10 @@ jobs:
             \( -name 'DOIs, ????-??-?? ????.csv' \
                -o -name 'additional DOIs, ????-??-?? ????.csv' \
                -o -name 'date and time of previous retrieval of DOIs.txt' \
+               -o -name 'pending-dois.json' \
+               -o -path '*/related[ -]references/related references.R' \
+               -o -path '*/related[ -]references/related references.csv' \
+               -o -path '*/related[ -]references/skip.csv' \
                -o -iname 'scopus*key*.txt' \) \
             -print -delete | wc -l)"
           echo "Removed $pruned_count generated or secret file(s)."
