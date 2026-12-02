@@ -1,7 +1,8 @@
 /* Retires the cache-first service worker that used to be served from this
-   address. Only static/js/deferred-loader.js and an unused backup partial
-   could register it, and no layout in the repository's history loaded
-   either, so it was probably never installed. A browser that did install it
+   address. Only a script that no layout in the repository's history loaded
+   (static/js/deferred-loader.js, since removed) and an unused backup partial
+   could register it, so it was probably never installed. A browser that did
+   install it
    checks this address for updates, receives this version, deletes the old
    caches and unregisters, so its later requests reach the network again. A
    browser that never held it never requests this file. */
