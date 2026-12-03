@@ -7,7 +7,7 @@ def get_path(path_str):
     # we might need to adjust the Windows-style paths.
     # However, I will try to use the paths as provided but adapted for a bash environment.
     # The user provided Windows paths to the repository on their own computer.
-    # This path is likely not present in the current environment. 
+    # These paths are likely not present in the current environment. 
     # I should check for the relative structure.
     
     # Assuming the current working directory is the root of the project.
