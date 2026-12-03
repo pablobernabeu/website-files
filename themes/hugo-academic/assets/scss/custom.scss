@@ -4910,9 +4910,10 @@ body.dark #software > div > div > div.col-12 > div > div.media-body > div.btn-li
 // Until Font Awesome has loaded, a link button's icon is drawn in a narrower
 // fallback font. On a first visit the row of buttons could then fit on one line
 // and, a moment later, wrap its last button and push the page down (a layout shift
-// of up to 0.4 on a publication page). Two icons used in these buttons are given
-// their Font Awesome 6 widths from the first paint. Font Awesome icons differ in
-// width, so an icon added to a link button needs its own width here.
+// of up to 0.4 on a publication page). The PDF icon, and the lock icon that a
+// view-only link would use, are given their Font Awesome 6 widths from the first
+// paint. Font Awesome icons differ in width, so an icon added to a link button
+// needs its own width here.
 .btn-links .fa-file-pdf {
   width: 1em;
   flex-shrink: 0;
