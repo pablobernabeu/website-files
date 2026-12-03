@@ -51,19 +51,8 @@ url_video: "https://osf.io/h36wr"
 links:
   - name: 'Stage 1 Registered Report'
     url: https://osf.io/preprints/psyarxiv/t2pjv_v1
-  - name: '<i class="fa-solid fa-lock-open"></i>&nbsp;View-only full text'
-    url: https://rdcu.be/eNjUA
 ---
 
-
-
-<a href='https://rdcu.be/eNjUA'>
-<button style = "background-color: white; color: black; border: 2px solid #DF2E2E; border-radius: 12px;">
-<h3 style = "margin-top: 6px !important; margin-bottom: 6px !important; margin-left: 8px !important; margin-right: 8px !important;">
-<i class="fa-solid fa-lock-open" style="color: #3f8344ff;"></i>&nbsp;<b>View-only</b> full text </h3></button>
-</a>
-
-<div style='margin-top:6%;'></div>
 
 
 ### Study at a glance
