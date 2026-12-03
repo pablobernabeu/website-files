@@ -77,7 +77,7 @@ graph TD
 
 ### Reference
 
-González Alonso, J., Bernabeu, P., Silva, G., DeLuca, V., Poch, C., Ivanova, I., & Rothman, J. (2025). Starting from the very beginning: Unraveling third language (L3) development with longitudinal data from artificial language learning and EEG. *International Journal of Multilingualism, 1*(22), 119–142. https://doi.org/10.1080/14790718.2024.2415993
+González Alonso, J., Bernabeu, P., Silva, G., DeLuca, V., Poch, C., Ivanova, I., & Rothman, J. (2025). Starting from the very beginning: Unraveling third language (L3) development with longitudinal data from artificial language learning and EEG. *International Journal of Multilingualism, 22*(1), 119–142. https://doi.org/10.1080/14790718.2024.2415993
 
 ### Materials
 
@@ -98,7 +98,7 @@ Pereira Soares, S. M., Kupisch, T., & Rothman, J. (2022). Testing potential tran
 <div style='margin-top:4%;'></div>
 
 
-### Podcasts
+### Related podcasts
 
 <i class="fa-solid fa-wand-magic-sparkles" style='color:darkgrey;'></i>&nbsp;<span style='color:darkgrey; font-style:italic; font-size:85%;'>Created using NotebookLM, with all the benefits and blind spots of human editing.</span>
 
