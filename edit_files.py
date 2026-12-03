@@ -6,7 +6,7 @@ def get_path(path_str):
     # If we're on a Linux-like system (typical for these environments), 
     # we might need to adjust the Windows-style paths.
     # However, I will try to use the paths as provided but adapted for a bash environment.
-    # The user provided: c:\Users\pablob\OneDrive - Nexus365\Documents\GitHub\website-files\...
+    # The user provided Windows paths to the repository on their own computer.
     # This path is likely not present in the current environment. 
     # I should check for the relative structure.
     
