@@ -74,7 +74,7 @@ graph TD
 
 ### Reference
 
-Bernabeu, P. (2017). *Modality switches occur early and extend late in conceptual processing: Evidence from ERPs*. PsyArXiv. https://doi.org/10.31234/osf.io/5gjvk
+Bernabeu, P. (2017). *Modality switches occur early and extend late in conceptual processing: Evidence from ERPs* [Master's thesis, Tilburg University and Radboud University]. PsyArXiv. https://doi.org/10.31234/osf.io/5gjvk
 
 ### Related podcasts
 
