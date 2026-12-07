@@ -50,7 +50,7 @@ education:
     - course: "PhD Psychology"
       institution: Lancaster University (United Kingdom)
       year: "2018--2022"
-      extra: "-&nbsp; Additional service: Peer review for *Cognitive Science* and for Psychological Science Accelerator; development of a website for the open science group in my department."
+      extra: "-&nbsp; Additional service: Peer review for *Cognitive Science* and for the Psychological Science Accelerator; development of a website for the open science group in my department."
     - course: "[Research Master Language and Communication](https://www.tilburguniversity.edu/education/masters-programmes/research-master-linguistics-and-communication-sciences)"
       institution: Tilburg University and Radboud University (the Netherlands)
       year: "2013--2017"
@@ -61,8 +61,8 @@ education:
       institution: Autonomous University of Madrid (Spain)
       year: "2007--2013"
       extra: '\-&nbsp; Grade: 7.30 out of 10 (2:1 Hons)'
-      extra2: '\-&nbsp; One-year Erasmus exchange at University of Jyv&auml;skyl&auml;, Finland'
-      extra3: '\-&nbsp; One-year SICUE exchange at University of Barcelona, Spain'
+      extra2: '\-&nbsp; One-year Erasmus exchange at the University of Jyv&auml;skyl&auml;, Finland'
+      extra3: '\-&nbsp; One-year SICUE exchange at the University of Barcelona, Spain'
       extra4: '\-&nbsp; Six-month Spanish teaching placement in Kaunas, Lithuania'
   furthercourses:
     - course: "[Professional conduct](https://staff.admin.ox.ac.uk/working-at-oxford/new-to-the-university/when-you-start#/)"
