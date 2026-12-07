@@ -37,31 +37,23 @@
      from the front matter, the year alone because the day and month there only order
      the listings.
 
-     The entry is the first in the file that is not @string, @comment or @preamble,
-     and every field is read from there on. Further tags depend on its kind: an
-     article gives its journal, volume, issue and pages, a conference paper its
-     proceedings and pages, and a thesis its school, or else its institution. A DOI
-     is given where the file has a doi field, which the files have only where the DOI
-     identifies the cited version. There is no citation_pdf_url, which Scholar
-     accepts only for a file in the page's own folder: the full texts are held
-     elsewhere and each page links to its own. */}}
+     The entry is read by functions/bib_entry.html, which the JSON-LD also uses.
+     Further tags depend on its kind: an article gives its journal, volume, issue
+     and pages, a conference paper its proceedings and pages, and a thesis its
+     school, or else its institution. A DOI is given where the file has a doi field,
+     which the files have only where the DOI identifies the cited version. There is
+     no citation_pdf_url, which Scholar accepts only for a file in the page's own
+     folder: the full texts are held elsewhere and each page links to its own. */}}
 {{ if and .IsPage (eq .Type "publication") }}
-  {{ $file := printf "content/%scite.bib" .File.Dir }}
-  {{ if fileExists $file }}
-    {{ $bib := readFile $file }}
-    {{ $kind := "" }}
-    {{ range findRE `(?m)^[\x{FEFF} \t]*@\w+` $bib }}
-      {{ $k := replaceRE `^[\x{FEFF} \t]*` "" . | lower }}
-      {{ if and (not $kind) (not (in (slice "@string" "@comment" "@preamble") $k)) }}{{ $kind = $k }}{{ end }}
-    {{ end }}
-    {{ with $kind }}{{ with findRE (printf `(?msi)^[\x{FEFF} \t]*%s\b.*` .) $bib 1 }}{{ $bib = index . 0 }}{{ end }}{{ end }}
-    {{ $authors := slice }}
-    {{ range split (partial "functions/bib_field" (dict "bib" $bib "field" "author")) " and " }}
-      {{ with trim . " " }}{{ $authors = $authors | append . }}{{ end }}
-    {{ end }}
+  {{ $entry := partial "functions/bib_entry" . }}
+  {{ $file := $entry.file }}
+  {{ if $file }}
+    {{ $bib := $entry.bib }}
+    {{ $kind := $entry.kind }}
+    {{ $authors := $entry.authors }}
     {{ if not $authors }}{{ warnf "citation_meta: no author line found in %s" $file }}{{ end }}
     {{ if and $authors (not .Date.IsZero) }}
-      {{ $pages := split (partial "functions/bib_field" (dict "bib" $bib "field" "pages") | replaceRE `[-–]+` "-") "-" }}
+      {{ $pages := split (partial "functions/bib_field" (dict "bib" $bib "field" "pages") | replaceRE `[ \t]*[-–]+[ \t]*` "-") "-" }}
   <meta name="citation_title" content="{{ .Title | markdownify | plainify | htmlUnescape }}">
       {{ range $authors }}
   <meta name="citation_author" content="{{ . }}">
@@ -94,7 +86,7 @@
   <meta name="citation_lastpage" content="{{ index $pages 1 }}">
         {{ end }}
       {{ end }}
-      {{ with partial "functions/bib_field" (dict "bib" $bib "field" "doi") }}
+      {{ with partial "functions/bib_field" (dict "bib" $bib "field" "doi") | replaceRE `^https?://(?:dx\.)?doi\.org/` "" }}
   <meta name="citation_doi" content="{{ . }}">
       {{ end }}
     {{ end }}

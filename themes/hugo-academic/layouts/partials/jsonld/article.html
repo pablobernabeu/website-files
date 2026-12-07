@@ -12,14 +12,18 @@
 
 {{ $author := partial "functions/get_author_name" $page | plainify | htmlUnescape }}
 
-{{/* A publication keeps its whole author list as one APA-formatted string, such as
-     "**Bernabeu, P.**, Lynott, D., & Connell, L.", so each "Surname, I. I." in it is
-     taken as one author. Should nothing match, the single author above stands. */}}
+{{/* A publication takes its authors from the cite.bib in its bundle, as its citation
+     tags do (layouts/partials/citation_meta.html), since the front matter stops at
+     the twentieth name of a longer list, as APA does. Without a readable author line
+     there, each "Surname, I. I." in the front matter's APA-formatted string, such as
+     "**Bernabeu, P.**, Lynott, D., & Connell, L.", is taken as one author. Should
+     nothing match, the single author above stands. */}}
 {{ $authors := slice }}
 {{ if eq $page.Type "publication" }}
-  {{ with $page.Params.authors }}
+  {{ $authors = (partial "functions/bib_entry" $page).authors }}
+  {{ if not $authors }}{{ with $page.Params.authors }}
     {{ $authors = findRE `[\p{L}][\p{L}'’-]*(?: [\p{L}][\p{L}'’-]*)*, \p{Lu}\.(?:[- ]?\p{Lu}\.)*` (index . 0 | replaceRE `\*\*` "") }}
-  {{ end }}
+  {{ end }}{{ end }}
 {{ end }}
 
 {{/* Posts dated only through lastmod have no publish date of their own. */}}
