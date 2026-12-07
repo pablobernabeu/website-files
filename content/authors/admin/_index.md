@@ -35,7 +35,7 @@ recent_work:
     - job: "Researcher"
       institution: "Department of Education, University of Oxford"
       year: "June 2025 -- _May 2027_"
-      extra: '-&nbsp; Additional service: Assistant, [Inaugural convening of AI in Education at Oxford University](https://aieou.web.ox.ac.uk/events); [AI Ambassador, AI Competency Centre](https://oerc.ox.ac.uk/ai-centre/about/ai-ambassadors); Member, Research Computing Advisory Board, University of Oxford; Member, Research Assistant hiring committee; Assessor, doctoral qualifying examination. Peer review: *NeuroImage*.'
+      extra: '-&nbsp; Additional service: Assistant, [Inaugural convening of AI in Education at Oxford University](https://web.archive.org/web/20260422012722/https://aieou.web.ox.ac.uk/events); [AI Ambassador, AI Competency Centre](https://web.archive.org/web/20260811090049/https://oerc.ox.ac.uk/ai-centre/about/ai-ambassadors); Member, Research Computing Advisory Board, University of Oxford; Member, Research Assistant hiring committee; Assessor, doctoral qualifying examination. Peer review: *NeuroImage*.'
     - job: "[Postdoctoral Fellow](https://nva.sikt.no/projects/2559611)"
       institution: "Center for Language, Brain and Learning, UiT The Arctic University of Norway"
       year: "Nov 2022 -- Feb 2025"
@@ -79,7 +79,7 @@ education:
       institution: Netherlands Graduate School of Linguistics
       extra: \-&nbsp; Course focussed on multilingualism, including the interesting and hotly debated topic of cognitive benefits.
       year: 2017
-    - course: "[Big data in society](https://www.vu.nl/en/programmes/short/summer-school/courses/big-data-in-society/index.aspx)"
+    - course: "[Big data in society](https://web.archive.org/web/20201031142434/https://www.vu.nl/en/programmes/short/summer-school/courses/big-data-in-society/index.aspx)"
       institution: Vrije Universiteit Amsterdam
       year: 2016
       extra: \-&nbsp; I honed my skills in R and learned about techniques such as topic modelling and crowdsourcing.
@@ -87,7 +87,7 @@ education:
     - course: Linear mixed-effects models in R
       institution: Max Planck Institute for Psycholinguistics
       year: 2016
-    - course: "[Statistics: Analyzing in R](https://www.ru.nl/prospectus/2016/socsci/courses-osiris/bs/sow-bs82-statistics-analyzing/)"
+    - course: "[Statistics: Analyzing in R](https://web.archive.org/web/20241218205522/https://www.ru.nl/prospectus/2016/socsci/courses-osiris/bs/sow-bs82-statistics-analyzing/)"
       institution: Radboud University
       year: 2016
     - course: "[Introduction to cognitive neuroscience](https://www.ru.nl/radboudsummerschool/)"
