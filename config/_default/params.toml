@@ -88,6 +88,11 @@ privacy_pack = false
 email = 'pcbernabeu@gmail.com'
 phone = ''
 
+# Contact address that the related-references script gives Crossref with each
+# lookup, as its polite pool asks (https://api.crossref.org). Leave it empty to
+# send none.
+crossref_mailto = ''
+
 # Address
 # For country_code, use the 2-letter ISO code (see https://en.wikipedia.org/wiki/ISO_3166-1_alpha-2 )
 address = {}
