@@ -15,6 +15,10 @@
 # does not use (maps, Algolia search, the documentation layout's anchors, the
 # cookie banner) have no copy, and MathJax still loads from jsDelivr.
 #
+# Font Awesome is copied whole, so that a local build shows any icon. Before
+# publishing, the deploy cuts the copy in ./public down to the icons the built
+# pages use, with scripts/subset_fontawesome.py.
+#
 # To change the version of a copied library, download the new version's files from
 # cdnjs into static/vendor/<library>/<version>/ (with any fonts its CSS names),
 # record the new version and SRI here and delete the old version's folder. Before
@@ -106,6 +110,8 @@
 # CSS
 
 [css.fontAwesome]
+  # Copied whole into static/vendor; subset to the icons in use when the site is
+  # deployed (see the note at the top).
   version = "6.7.2"
   sri = "sha512-Evv84Mr4kqVGRNSgIGL/F/aIDqQb7xQ2vcrdIwxfjThSH8CSR7PBEakCr51Ck+w+/U6swU2Im1vVX0SVk9ABhg=="
   url = "https://cdnjs.cloudflare.com/ajax/libs/font-awesome/%s/css/all.min.css"

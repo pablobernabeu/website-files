@@ -36,7 +36,9 @@ file from the page's own origin does not need. Each copy that a built page
 loads from /vendor/ must exist in the build and, where assets.toml records the
 hash of the cdnjs file it copies, match that hash; each font or other file
 that a copied stylesheet names in url() must exist too. Otherwise the exit
-status is 1 as well. These checks read SITE_DIR only, with no download.
+status is 1 as well. These checks read SITE_DIR only, with no download. They
+must run before scripts/subset_fontawesome.py, which rewrites the copy of
+Font Awesome in the build.
 
 Usage: verify_cdn_sri.py [SITE_DIR]   (default: public)
 """
