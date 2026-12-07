@@ -1148,11 +1148,15 @@ div.col-12.section-heading > h1 {
   }
 }
 
-// Style Related podcast(s) headings like h2, adjust margins
+// Style Related podcast(s) headings like h2, adjust margins. Pandoc (the
+// R Markdown pages) puts the id on a section around the heading, and Goldmark
+// (the Markdown pages) puts it on the heading itself, so both forms are needed.
 #related-podcast > h3,
 #related-podcast > h2,
 #related-podcasts > h3,
-#related-podcasts > h2 {
+#related-podcasts > h2,
+h3#related-podcast,
+h3#related-podcasts {
   margin-top: 2rem !important;
   margin-bottom: 0.3rem !important;
   font-size: 1.5rem !important;
@@ -1176,6 +1180,8 @@ h3#related-podcasts ~ p {
 }
 
 // Fix wand icon size, alignment, and right margin in podcast notice
+#related-podcast > p .fa-wand-magic-sparkles,
+#related-podcasts > p .fa-wand-magic-sparkles,
 h3#related-podcast ~ p .fa-wand-magic-sparkles,
 h3#related-podcasts ~ p .fa-wand-magic-sparkles {
   vertical-align: middle;
