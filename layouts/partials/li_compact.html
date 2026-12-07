@@ -60,10 +60,9 @@
     <div class="stream-meta article-metadata{{ if $show_scholar_li }} scholar-meta-row{{ end }}">
       {{ if eq $item.Type "presentation" }}
       <div>
-        <span>{{ partial "functions/get_event_dates" $item }}</span>
+        <span class="presentation-date">{{ partial "functions/get_event_dates" $item }}</span>
         {{ with $item.Params.location }}
-        <span class="middot-divider"></span>
-        <span>{{ . }}</span>
+        <span class="middot-divider"></span><span class="presentation-location">{{ . }}</span>
         {{ end }}
       </div>
       {{ end }}

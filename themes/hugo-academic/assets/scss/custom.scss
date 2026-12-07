@@ -1913,6 +1913,26 @@ article .article-container.pt-3 > div.btn-links.mb-3 > button:not(.full-text-btn
   display: inline-block !important;
 }
 
+// A location too long for the rest of the line wraps within its own text. The
+// middot before it is inline too, with no space between the two, so that the
+// line can break before the middot but never just after it, which would leave
+// the middot at the end of the line above.
+#presentation_list > div.col-lg-10 > div > div.media-body > div.stream-meta.article-metadata > div > span.middot-divider,
+#presentation_list > div.col-lg-10 > div > div.media-body > div.stream-meta.article-metadata > div > span.presentation-location {
+  display: inline !important;
+}
+
+// The space before the middot comes from the date's margin and the word space,
+// not from the middot's own padding, so that a middot that starts a new line
+// is flush with the date above it. Together they match the padding after it.
+#presentation_list > div.col-lg-10 > div > div.media-body > div.stream-meta.article-metadata > div > span.middot-divider {
+  padding-left: 0 !important;
+}
+
+#presentation_list > div.col-lg-10 > div > div.media-body > div.stream-meta.article-metadata > div > span.presentation-date {
+  margin-right: 0.15em !important;
+}
+
 // Increase font size and reduce top margin for presentation metadata
 #presentation_list > div.col-lg-10 > div > div.media-body > div.stream-meta.article-metadata {
   font-size: 1.1rem !important;
@@ -8580,17 +8600,21 @@ body.page-wrapper .article-container {
     margin-left: 0 !important;
   }
   
+  // The heading column is sized in em, so that it grows with the text size
+  // and its longest heading, 'Location', never runs into the value. The
+  // value column takes the rest of the row.
   #top > div.pub > div.article-container > div.row > div.col-md-10 > div.row > div.pub-row-heading {
     margin-right: 0 !important;
     padding-right: 0.75rem !important;
-    flex: 0 0 12% !important;
-    max-width: 12% !important;
+    flex: 0 0 6em !important;
+    max-width: none !important;
   }
   
   #top > div.pub > div.article-container > div.row > div.col-md-10 > div.row > div.col-md-9 {
     padding-left: 0 !important;
-    flex: 0 0 88% !important;
-    max-width: 88% !important;
+    flex: 1 1 0 !important;
+    min-width: 0 !important;
+    max-width: none !important;
   }
   
   #top > div.pub > div.article-container > div.row {
@@ -8604,17 +8628,21 @@ body.page-wrapper .article-container {
     margin-left: 0 !important;
   }
   
+  // The heading column is sized in em, so that it grows with the text size
+  // and its longest heading, 'Location', never runs into the value. The
+  // value column takes the rest of the row.
   #top > div.pub > div.article-container > div.row > div.col-md-10 > div.row > div.pub-row-heading {
     margin-right: 0 !important;
     padding-right: 0.75rem !important;
-    flex: 0 0 12% !important;
-    max-width: 12% !important;
+    flex: 0 0 6em !important;
+    max-width: none !important;
   }
   
   #top > div.pub > div.article-container > div.row > div.col-md-10 > div.row > div.col-md-9 {
     padding-left: 0 !important;
-    flex: 0 0 88% !important;
-    max-width: 88% !important;
+    flex: 1 1 0 !important;
+    min-width: 0 !important;
+    max-width: none !important;
   }
   
   #top > div.pub > div.article-container > div.row {
@@ -8648,6 +8676,17 @@ body.page-wrapper .article-container {
   #top > div.pub > div > div:nth-child(1) > div:nth-child(1),
   #top > div.pub > div > div:nth-child(3) > div:nth-child(1),
   #top > div.pub > div > div:nth-child(5) > div:nth-child(1) {
+    display: none !important;
+  }
+
+  // The same for every metadata row of a talk page, matched by structure
+  // instead of position, so that the Location row after the Event row lines
+  // up with the rows above it.
+  #top > div.pub > div.article-container > div.row > div.col-md-10 {
+    margin-left: 2% !important;
+  }
+
+  #top > div.pub > div.article-container > div.row > div.col-md-1:first-child {
     display: none !important;
   }
 }
