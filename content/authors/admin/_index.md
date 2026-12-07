@@ -36,7 +36,7 @@ recent_work:
       institution: "Department of Education, University of Oxford"
       year: "June 2025 -- _May 2027_"
       extra: '-&nbsp; Additional service: Assistant, [Inaugural convening of AI in Education at Oxford University](https://aieou.web.ox.ac.uk/events); [AI Ambassador, AI Competency Centre](https://oerc.ox.ac.uk/ai-centre/about/ai-ambassadors); Member, Research Computing Advisory Board, University of Oxford; Member, Research Assistant hiring committee; Assessor, doctoral qualifying examination. Peer review: *NeuroImage*.'
-    - job: "[Postdoctoral Fellow](https://app.cristin.no/projects/show.jsf?id=2559611)"
+    - job: "[Postdoctoral Fellow](https://nva.sikt.no/projects/2559611)"
       institution: "Center for Language, Brain and Learning, UiT The Arctic University of Norway"
       year: "Nov 2022 -- Feb 2025"
       extra: '-&nbsp; I worked at the [Department of Language and Culture](https://en.uit.no/enhet/isk), and specifically within the [PoLaR Lab](https://site.uit.no/polar) and [<span style = "white-space: nowrap;">C-LaBL</span>](https://uit.no/research/clabl). As the local manager of the [**LESS Project** (Linguistic Economy through transfer Source Selectivity)](https://nva.sikt.no/projects/2559611), I worked on a longitudinal study that investigates how bilingual people acquire an additional language, how this process is influenced by the characteristics of the languages, and how the process is instantiated in the brain. As part of this work, I contributed to designing our main study and developing materials in Norwegian and English, as well as creating materials in Spanish and English for a partner study in Spain. After documenting and pretesting these materials, I prepared a [preregistration](https://osf.io/tjr54) for the studies. I recruited participants, designed the protocol for electroencephalography (EEG) sessions, and trained students and research assistants in both the protocol and EEG methodology more broadly. I also established and managed an EEG lab, conducted numerous sessions, supervised those led by research assistants, and monitored the longitudinal progress per participant. I presented the study design at conferences and collaborated with research assistants to preprocess, visualise and analyse EEG and behavioural data.'
@@ -50,7 +50,7 @@ education:
     - course: "PhD Psychology"
       institution: Lancaster University (United Kingdom)
       year: "2018--2022"
-      extra: "-&nbsp; Additional service: Peer review for *Cognitive Science* and for Psychological Science Accelerator; development of website for open science group in my department."
+      extra: "-&nbsp; Additional service: Peer review for *Cognitive Science* and for Psychological Science Accelerator; development of a website for the open science group in my department."
     - course: "[Research Master Language and Communication](https://www.tilburguniversity.edu/education/masters-programmes/research-master-linguistics-and-communication-sciences)"
       institution: Tilburg University and Radboud University (the Netherlands)
       year: "2013--2017"
@@ -125,7 +125,7 @@ education:
 
 I conduct research and data analysis on digitally enhanced learning in childhood at the Department of Education, University of Oxford, as part of the [Learning in Families through Technology (LiFT) project](https://www.education.ox.ac.uk/project/lift-learning-in-families-through-technology). Part of my current work examines children's reading comprehension in digital formats and how the demands of a text interact with their skills and family context.
 
-Before joining Oxford, I held a postdoctoral fellowship at UiT The Arctic University of Norway, where I was the local manager of the [LESS project](https://nva.sikt.no/projects/2559611). Its longitudinal study used behavioural and EEG measures to investigate how bilingual people acquire an additional language and how this process is influenced by the languages they already know and by their executive functions. Earlier, I completed a PhD in Psychology at Lancaster University and a research master's in Language and Communication at Tilburg University.
+Before joining Oxford, I held a postdoctoral fellowship at UiT The Arctic University of Norway, where I was the local manager of the [LESS project](https://nva.sikt.no/projects/2559611). Its longitudinal study used behavioural and EEG measures to investigate how bilingual people acquire an additional language and how this process is influenced by the languages they already know and by their executive functions. Earlier, I completed a PhD in Psychology at Lancaster University and a research master's in Language and Communication at Tilburg University and Radboud University.
 
 My interests span cognitive psychology and neuroscience, linguistics, education and digital technologies, data science, research methods and open science. My research has involved behavioural and EEG experiments, corpus analysis and computational modelling. Materials from my research are available at [osf.io/25u3x](https://osf.io/25u3x).
 

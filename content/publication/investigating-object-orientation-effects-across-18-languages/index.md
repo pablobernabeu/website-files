@@ -4,7 +4,7 @@ aliases:
   - /publication/chen-etal-inprep/
 authors:
   - "Chen, S.-C., Buchanan, E. M., Kekecs, Z., Miller, J. K., Szabelska, A., Aczel, B., **Bernabeu, P.**, Forscher, P., Szuts, A., Vally, Z., Al-Hoorie, A. H., Helmy, M., da Silva, C. S. A., da Silva, L. O., de Moraes, Y. L., Hsu, R. M. C. S., Mafra, A. L., Valentova, J. V., Varella, M. A. C., … Chartier, C. R."
-date: "2025-10-01"
+date: "2025-10-22"
 diagram: true
 categories:
   - conceptual processing
