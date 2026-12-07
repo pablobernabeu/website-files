@@ -1,0 +1,4 @@
+# The copies of third-party libraries in static/vendor must stay byte for byte the
+# files cdnjs serves (the deploy checks them against their SRI hashes), so Git
+# never converts their line endings on checkout or commit.
+static/vendor/** -text

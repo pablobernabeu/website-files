@@ -180,7 +180,11 @@ jobs:
       # tag without crossorigin stops the deploy, while an unreachable CDN
       # only warns. The script stops downloading after TIME_BUDGET (180 s),
       # so even a CDN that hangs leaves it well inside this timeout, which
-      # would otherwise fail the job and block the deploy.
+      # would otherwise fail the job and block the deploy. The site's own
+      # copies of cdnjs files (static/vendor) are checked too, without a
+      # download: each copy a page loads, and each font its CSS names, must
+      # be in the build, and a copy must match the hash assets.toml records
+      # for the cdnjs file, or the deploy stops.
       - name: Verify Subresource Integrity of CDN files
         timeout-minutes: 5
         run: python3 .github/scripts/verify_cdn_sri.py public

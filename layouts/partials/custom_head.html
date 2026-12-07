@@ -189,7 +189,6 @@
      - diagrams get a little more width than the narrow prose column and scale
        responsively without an additional zoom interface. */}}
 {{ if or .Params.diagram site.Params.diagram }}
-<link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin />
 <style>
   /* The three states of a diagram. The source stays hidden in two of them --
      revealing it on failure trades a missing diagram for a broken-looking page. */
@@ -368,7 +367,7 @@
   })();
 </script>
 {{ $mermaid := site.Data.assets.js.mermaid }}
-{{ printf "<script defer src=\"%s\" integrity=\"%s\" crossorigin=\"anonymous\" title=\"mermaid\"></script>" (printf $mermaid.url $mermaid.version) $mermaid.sri | safeHTML }}
+{{ partial "functions/asset_tag" (dict "tag" "script" "url" (printf $mermaid.url $mermaid.version) "sri" $mermaid.sri "attrs" " defer title=\"mermaid\"") }}
 <script defer src="{{ "js/mermaid-enhance.js" | relURL }}"></script>
 {{ end }}
 
