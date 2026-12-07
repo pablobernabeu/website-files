@@ -152,7 +152,7 @@ There are no side-effects to increasing the number of iterations (see Remedy 6 i
 
 ## References
 
-Brauer, M., & Curtin, L. A. (2018). Mixed models in psychology: An introduction to the world of multilevel models. *Psychological Methods, 23*(3), 389-411. https://doi.org/10.1037/met0000132
+Brauer, M., & Curtin, J. J. (2018). Linear mixed-effects models and the analysis of nonindependent data: A unified framework to analyze categorical and continuous independent variables that vary within-subjects and/or within-items. *Psychological Methods, 23*(3), 389-411. https://doi.org/10.1037/met0000159
 
 Clark, H. H. (1973). The language-as-fixed-effect fallacy: A critique of language statistics in psychological research. *Journal of Verbal Learning and Verbal Behavior, 12*(4), 335-359. https://doi.org/10.1016/S0022-5371(73)80014-3
 
