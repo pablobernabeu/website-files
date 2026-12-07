@@ -1311,9 +1311,8 @@ textarea {
   margin-bottom: 1.5rem !important;
 }
 
-// The plain-language summary below a publication's abstract ends with the same
-// space. The note on how it was written takes the muted colour of secondary text,
-// which clears WCAG AA in both themes (#707070 and #94a3b8).
+// Plain-language summary of a publication. The note's muted colour meets WCAG AA
+// in both themes.
 .pub-lay-summary {
   margin-bottom: 1.5rem;
 }
@@ -8121,12 +8120,9 @@ body.dark h3 {
   }
 }
 
-// The opening line of the home page (`intro` in content/home/publication.md)
-// sits in the Publications heading block, before the title, and takes the size
-// and muted colour of the section subtitles from `.section-heading p`. Fixed
-// margins replace the 2% that paragraphs take, which varies with the width. On
-// desktop the rules above hide the whole block, so it is shown again when it
-// holds the line, while the title inside it stays hidden.
+// The home page's opening line (`intro` in content/home/publication.md), styled
+// as a section subtitle. On desktop the heading block, hidden above, is shown
+// again for it, with the title still hidden.
 #publication .section-heading > .home-intro {
   margin-top: 0;
   margin-bottom: 1rem;

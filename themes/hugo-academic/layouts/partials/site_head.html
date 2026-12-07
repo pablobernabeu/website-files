@@ -252,9 +252,7 @@
   {{- end -}}
   <meta property="og:locale" content="{{ site.LanguageCode | default "en-us" }}">
   {{ if .IsPage }}
-    {{/* The same dates as in jsonld/article.html: a publication's page takes the
-         year of the work, has a modified time only when it sets a lastmod other
-         than its date, and the modified time is never earlier. */}}
+    {{/* The same dates as in jsonld/article.html. */}}
     {{ $is_pub := eq .Type "publication" }}
     {{ $published := .PublishDate }}
     {{ if $is_pub }}{{ $published = .Date }}{{ end }}

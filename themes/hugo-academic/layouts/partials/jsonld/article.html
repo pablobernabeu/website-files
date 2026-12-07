@@ -26,12 +26,9 @@
   {{ end }}{{ end }}
 {{ end }}
 
-{{/* On a publication's page, date is when the work itself came out, and publishDate
-     may be an earlier date, such as that of a preprint or of the page's first version.
-     The block describes the work, so it takes the date, and gives only its year,
-     since the day and month of a publication's date often only order the lists
-     (the citation tags give the year alone too). Such a page has a modified date
-     only when its front matter sets a lastmod other than its date.
+{{/* A publication's page describes the work, so it takes the work's date (publishDate
+     may be a preprint's or the page's) and gives only the year, as the citation tags
+     do. It has a modified date only if it sets a lastmod other than its date.
      Posts dated only through lastmod have no publish date of their own. */}}
 {{ $is_pub := eq $page.Type "publication" }}
 {{ $published := $page.PublishDate }}

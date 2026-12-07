@@ -44,9 +44,7 @@ This document is part of teaching materials created for the workshop ['Open data
 Since this conference was originally going to take place in Madison, let's look at some [open data from the City of Madison](https://data-cityofmadison.opendata.arcgis.com/datasets/parks?geometry=-89.997%2C43.007%2C-88.679%2C43.183).
 
 ```{css, echo = FALSE}
-/* The chart is knitted 672 pixels wide. Where the text column is narrower,
-   as on phones, the figure and the chart take the width of the column, and
-   plotly draws the chart at that width. */
+/* Fit the 672-pixel chart to narrower columns, as on phones. */
 .figure,
 .plotly.html-widget {
   max-width: 100%;

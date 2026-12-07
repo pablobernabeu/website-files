@@ -11,14 +11,12 @@
     <p class="pub-abstract">{{ .Params.abstract | markdownify }}</p>
     {{ end }}
 
-    {{/* A summary of the work for readers outside the field, set by lay_summary in
-         the front matter. A blank line separates its paragraphs, written as \n\n
-         in a quoted YAML string. The note below it says how it was written. */}}
+    {{/* lay_summary, for readers outside the field. \n\n separates paragraphs. */}}
     {{ with .Params.lay_summary }}
     <h3>Plain-language summary</h3>
     <div class="pub-lay-summary">
       {{ range split . "\n\n" }}<p>{{ . | markdownify }}</p>{{ end }}
-      <p class="pub-lay-summary-note"><i class="fa-solid fa-wand-magic-sparkles" aria-hidden="true"></i>&nbsp; Drafted with generative AI from the full text, and checked against it.</p>
+      <p class="pub-lay-summary-note"><i class="fa-solid fa-wand-magic-sparkles" aria-hidden="true"></i>&nbsp; Drafted with generative AI from the full text.</p>
     </div>
     {{ end }}
 
