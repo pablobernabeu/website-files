@@ -205,8 +205,10 @@
   {{/* The "s" tag only selects the posts listed on the blog page, so its term page
        duplicates that list under a meaningless name. The publication types are a
        taxonomy only so that /publication/ can filter by them: no page links to
-       their term pages, which repeat parts of that list. */}}
-  {{ if or (and (eq .Kind "taxonomy") (eq .Data.Term "s")) (eq .Data.Plural "publication_types") }}
+       their term pages, which repeat parts of that list. The authors section holds
+       only the profile that the home page shows, without the home page's layout,
+       and no page links to /authors/ or /authors/admin/. */}}
+  {{ if or (and (eq .Kind "taxonomy") (eq .Data.Term "s")) (eq .Data.Plural "publication_types") (eq .Section "authors") }}
   <meta name="robots" content="noindex">
   {{ end }}
 
