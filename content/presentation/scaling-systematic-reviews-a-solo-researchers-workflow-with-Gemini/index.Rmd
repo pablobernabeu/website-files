@@ -20,7 +20,7 @@ tags:
   - R
 presentation_format: Lightning talk
 event: Gemini Pro Pilot Showcase and Wrap-up Event, University of Oxford
-event_url: 'https://oerc.ox.ac.uk/ai-centre/ai-centre-events/gemini-pro-pilot-showcase/'
+event_url: 'https://web.archive.org/web/20260325233812/https://oerc.ox.ac.uk/ai-centre/ai-centre-events/gemini-pro-pilot-showcase'
 location: ~
 address:
   street: ~
