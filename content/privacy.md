@@ -2,7 +2,7 @@
 title: Privacy notice
 summary: 'How this website handles comments, embedded content and requests to third parties.'
 date: "2026-08-03"
-lastmod: "2026-12-02"
+lastmod: "2026-12-07"
 draft: false
 share: false
 commentable: false
@@ -10,7 +10,7 @@ editable: false
 hide_metadata: true
 ---
 
-*Last updated: 2 December 2026*
+*Last updated: 7 December 2026*
 
 This is a static personal academic website. Its configuration does not enable site-owned analytics.
 
@@ -26,7 +26,7 @@ The details, and the choices open to you, are set out in the [Disqus privacy pol
 
 Some pages embed media or interactive content from third-party providers, including YouTube, Apple Podcasts, SlideShare and OSF. Loading embedded content may send those providers technical request information and may allow them to use cookies under their own policies. Following an external link likewise takes you to a service governed by that service's privacy terms.
 
-The site's pages also load scripts, styles and icons from [cdnjs](https://cdnjs.com/), a content delivery network run by Cloudflare, which receives technical request information such as your IP address. Some pages request further resources when they open. Publication pages look up related references at [Crossref](https://www.crossref.org/) and [OpenAlex](https://openalex.org/), and some posts load scripts from [jsDelivr](https://www.jsdelivr.com/) or code samples through [emgithub](https://emgithub.com/). Those services receive the same kind of information.
+The site's pages also load scripts, styles and icons from [cdnjs](https://cdnjs.com/), a content delivery network run by Cloudflare, which receives technical request information such as your IP address. Some pages request further resources. As you approach the list of related references on a publication page, or on a software page that has one, the page looks those references up at [Crossref](https://www.crossref.org/) and [OpenAlex](https://openalex.org/). Some posts, presentations and publication pages, and the pages of the online thesis, load scripts or documents from [jsDelivr](https://www.jsdelivr.com/). On the posts whose R code can be edited, pressing **Run** downloads webR from jsDelivr and R packages from [R-universe](https://r-universe.dev/) and the webR package repository. Some posts and a software page show code samples through [emgithub](https://emgithub.com/), and one post embeds a post from X (formerly Twitter). One slide deck loads its script from remarkjs.com and its icons from Font Awesome, and the map of one dashboard loads its tiles from [OpenStreetMap](https://www.openstreetmap.org/). Some pages also show images hosted elsewhere, such as on GitHub, Zenodo or Wikimedia Commons. Those services receive the same kind of information.
 
 ## Contact
 
