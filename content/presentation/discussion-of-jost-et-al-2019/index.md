@@ -15,13 +15,13 @@ tags:
   - statistical learning
 presentation_format: Reading group discussion
 event: Reading group of the PoLaR Lab, UiT The Arctic University of Norway
-location: 
+location: 'UiT The Arctic University of Norway, Tromsø, Norway'
 address:
   street: ~
-  city: ~
+  city: 'Tromsø'
   region: ~
   postcode: ~
-  country: ~
+  country: 'NO'
 summary: 'A reading group discussion of Jost et al. (2019), who found that statistically learned regularities of an artificial language were retained two weeks after training, and that simpler training input improved learning and retention.'
 abstract: ~
 date_end: ~

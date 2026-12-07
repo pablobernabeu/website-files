@@ -15,13 +15,13 @@ tags:
   - psycholinguistics
 presentation_format: Reading group discussion
 event: Reading group of the PoLaR Lab, UiT The Arctic University of Norway
-location: 
+location: 'UiT The Arctic University of Norway, Tromsø, Norway'
 address:
   street: ~
-  city: ~
+  city: 'Tromsø'
   region: ~
   postcode: ~
-  country: ~
+  country: 'NO'
 summary: 'A reading group discussion of Labotka et al. (2023), who found that adults learning two artificial languages acquired a negation morpheme better when its form was congruent with negation in English, their first language.'
 abstract: ~
 date_end: ~

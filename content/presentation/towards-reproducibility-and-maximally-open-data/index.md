@@ -15,7 +15,7 @@ tags:
 presentation_format: Talk
 event: Open Scholarship Prize Competition 2021, Open Scholarship Community Galway
 event_url: https://nuigalway.mediaspace.kaltura.com/media/OSW2021A+OSCG+Open+Scholarship+Prize+-+The+Final!/1_d7ekd3d3/121659351
-location: 
+location: 'Online'
 address:
   street: ~
   city: ~
