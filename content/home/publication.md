@@ -10,6 +10,10 @@ weight = 10  # Order that this section will appear.
 title = "Publications"
 subtitle = ""
 
+# The opening line of the home page, shown above the publications and the
+# section title. Keep it in step with the bio (content/authors/admin/_index.md).
+intro = "Researcher at the University of Oxford studying digitally enhanced learning in childhood, with a background in cognitive psychology and linguistics. [More about me](#bio)"
+
 [content]
   # Page type to display. E.g. post, talk, or publication.
   page_type = "publication"

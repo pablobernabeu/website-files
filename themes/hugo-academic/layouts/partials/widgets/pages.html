@@ -70,6 +70,11 @@
 <div class="row">
   {{ if eq $columns 1 }}
   <div class="col-12 section-heading">
+    {{/* An optional line set by `intro`, placed before the section's title. The
+         Publications section opens the home page, so its intro says whose site
+         this is. It sits inside the heading block so that the row keeps its two
+         columns, on which the nth-child rules in custom.scss depend. */}}
+    {{ with $st.Params.intro }}<p class="home-intro">{{ . | markdownify }}</p>{{ end }}
     <h2>{{ with $st.Title | markdownify | emojify }}{{ . | markdownify | emojify }}{{ end }}</h2>
     {{ with $st.Params.subTitle | markdownify | emojify }}<p>{{ . | markdownify | emojify }}</p>{{ end }}
   </div>
