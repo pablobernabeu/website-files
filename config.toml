@@ -45,8 +45,10 @@ footnotereturnlinkcontents = "<sup>^</sup>"
 # links to it in the repository, where it keeps its history and README. Each
 # publication's fulltext.pdf stays out too: scripts/extract_refs_from_pdfs.py reads
 # it from the repository when the publication has no query script, and no page
-# links to it.
-ignoreFiles = ["\\.ipynb$", ".ipynb_checkpoints$", "\\.Rmd$", "\\.Rmarkdown$", "_cache$", "\\.knit\\.md$", "\\.utf8\\.md$", "scopus_key\\.txt$", "pending-dois\\.json$", "fulltext\\.pdf$", "reproducible-research-with-generative-ai[\\\\/]experiment([\\\\/]|$)"]
+# links to it. So does the 'related references' folder of each publication, which
+# holds the reference collector's working files: Hugo 0.62 applies a file pattern
+# only at the top of a bundle, so the folder itself is named.
+ignoreFiles = ["\\.ipynb$", ".ipynb_checkpoints$", "\\.Rmd$", "\\.Rmarkdown$", "_cache$", "\\.knit\\.md$", "\\.utf8\\.md$", "scopus_key\\.txt$", "related[ -]references$", "fulltext\\.pdf$", "reproducible-research-with-generative-ai[\\\\/]experiment([\\\\/]|$)"]
 
 # Performance optimizations
 minify = true
