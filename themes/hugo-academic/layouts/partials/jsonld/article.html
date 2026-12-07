@@ -28,10 +28,14 @@
 
 {{/* On a publication's page, date is when the work itself came out, and publishDate
      may be an earlier date, such as that of a preprint or of the page's first version.
-     The block describes the work, so it takes the date.
+     The block describes the work, so it takes the date, and gives only its year,
+     since the day and month of a publication's date often only order the lists
+     (the citation tags give the year alone too). Such a page has a modified date
+     only when its front matter sets a lastmod other than its date.
      Posts dated only through lastmod have no publish date of their own. */}}
+{{ $is_pub := eq $page.Type "publication" }}
 {{ $published := $page.PublishDate }}
-{{ if eq $page.Type "publication" }}{{ $published = $page.Date }}{{ end }}
+{{ if $is_pub }}{{ $published = $page.Date }}{{ end }}
 {{ if $published.IsZero }}{{ $published = $page.Date }}{{ end }}
 {{/* Without a lastmod of its own, a page is taken to be modified on its date,
      which a later publishDate would otherwise contradict. */}}
@@ -55,9 +59,11 @@
   ],
   {{end}}
   {{ if not $published.IsZero }}
-  "datePublished": {{ $published.Format "2006-01-02T15:04:05Z07:00" }},
+  "datePublished": {{ if $is_pub }}{{ $published.Format "2006" }}{{ else }}{{ $published.Format "2006-01-02T15:04:05Z07:00" }}{{ end }},
   {{ end }}
+  {{ if or (not $is_pub) (not ($page.Lastmod.Equal $page.Date)) }}
   "dateModified": {{ $modified.Format "2006-01-02T15:04:05Z07:00" }},
+  {{ end }}
   {{ if $authors }}
   "author": [
     {{ range $i, $name := $authors }}{{ if $i }},{{ end }}
