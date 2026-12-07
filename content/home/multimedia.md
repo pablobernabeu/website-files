@@ -92,6 +92,33 @@ document.addEventListener('DOMContentLoaded', function() {
   // in the document makes the browser load it at once, so all the videos were
   // downloaded with the page despite loading="lazy".
 });
+
+// Each video below is a link to YouTube that shows a thumbnail kept on this
+// site, so the page does not contact YouTube until a video is played. Pressing
+// the link, by click or with Enter, puts the player in its place and starts
+// it. A click meant to open a new tab or window is left to the browser, and the
+// Lancaster talk, whose channel does not allow it to be embedded, stays a link.
+document.addEventListener('click', function(event) {
+  const link = event.target.closest('#multimedia a.video-placeholder:not(.video-placeholder-external)');
+  if (!link || event.button !== 0 || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) {
+    return;
+  }
+  const id = new URL(link.href).searchParams.get('v');
+  if (!id) {
+    return;
+  }
+  event.preventDefault();
+  const player = document.createElement('iframe');
+  player.src = 'https://www.youtube-nocookie.com/embed/' + encodeURIComponent(id) + '?autoplay=1';
+  player.title = (link.getAttribute('aria-label') || 'Play video: YouTube').replace(/^Play video: /, 'Video: ');
+  player.style.cssText = link.style.cssText;
+  player.style.border = '0';
+  player.setAttribute('allow', 'autoplay; encrypted-media; picture-in-picture; fullscreen');
+  player.setAttribute('allowfullscreen', '');
+  player.setAttribute('referrerpolicy', 'strict-origin-when-cross-origin');
+  link.replaceWith(player);
+  player.focus();
+});
 </script>
 
 
@@ -128,8 +155,7 @@ Hao, Q., Xu, F., Li, Y., & Evans, J. (2026). Artificial intelligence tools expan
 </div>
 
 <div style = "position: relative; margin-top: 10px; padding-top: 56.25%;">
-<iframe title="Video: Unlock the Lab: Your guide to reading science like a scientist" loading="lazy" src="https://www.youtube-nocookie.com/embed/kvkKu_a7fZI" frameborder="0" allowfullscreen
-style = "position:absolute; top:0; left:2.5%; width:95%; height:95%;"></iframe>
+<a class="video-placeholder" href="https://www.youtube.com/watch?v=kvkKu_a7fZI" aria-label="Play video: Unlock the Lab: Your guide to reading science like a scientist" style="position:absolute; top:0; left:2.5%; width:95%; height:95%;"><img src="/img/videos/kvkKu_a7fZI.webp" width="960" height="540" alt="" loading="lazy" decoding="async"></a>
 </div>
 
 </div>
@@ -167,8 +193,7 @@ Wentura, D., Shi, E., & Degner, J. (2024). Examining modal and amodal language p
 </div>
 
 <div style = "position: relative; margin-top: 10px; padding-top: 56.25%;">
-<iframe title="Video: Modality switch effects: The brain friction of switching senses" loading="lazy" src="https://www.youtube-nocookie.com/embed/for6EvX5wDE" frameborder="0" allowfullscreen
-style = "position:absolute; top:0; left:0; width:95%; height:95%;"></iframe>
+<a class="video-placeholder" href="https://www.youtube.com/watch?v=for6EvX5wDE" aria-label="Play video: Modality switch effects: The brain friction of switching senses" style="position:absolute; top:0; left:0; width:95%; height:95%;"><img src="/img/videos/for6EvX5wDE.webp" width="960" height="540" alt="" loading="lazy" decoding="async"></a>
 </div>
 
 </div>
@@ -212,8 +237,7 @@ Rubin, M. (2021). When to adjust alpha during multiple testing: A consideration 
 </div>
 
 <div style = "position: relative; margin-top: 10px; padding-top: 56.25%;">
-<iframe title="Video: The dead salmon problem: Multiple tests, minimality and data driven alternatives" loading="lazy" src="https://www.youtube-nocookie.com/embed/v5OF4qziTaE" frameborder="0" allowfullscreen
-style = "position:absolute; top:0; left:0; width:95%; height:95%;"></iframe>
+<a class="video-placeholder" href="https://www.youtube.com/watch?v=v5OF4qziTaE" aria-label="Play video: The dead salmon problem: Multiple tests, minimality and data driven alternatives" style="position:absolute; top:0; left:0; width:95%; height:95%;"><img src="/img/videos/v5OF4qziTaE.webp" width="960" height="540" alt="" loading="lazy" decoding="async"></a>
 </div>
 
 </div>
@@ -266,8 +290,7 @@ Warstadt, A., Mueller, A., Choshen, L., Wilcox, E., Zhuang, C., Ciro, J., Mosque
 </div>
 
 <div style = "position: relative; margin-top: 1.4rem; padding-top: 56.25%;">
-<iframe title="Video: The digital parrot or the universal machine? Debating the mind in the model" loading="lazy" src="https://www.youtube-nocookie.com/embed/7lOVAkCk-sc" frameborder="0" allowfullscreen
-style = "position:absolute; top:0; left:0; width:95%; height:95%;"></iframe>
+<a class="video-placeholder" href="https://www.youtube.com/watch?v=7lOVAkCk-sc" aria-label="Play video: The digital parrot or the universal machine? Debating the mind in the model" style="position:absolute; top:0; left:0; width:95%; height:95%;"><img src="/img/videos/7lOVAkCk-sc.webp" width="960" height="540" alt="" loading="lazy" decoding="async"></a>
 </div>
 
 </div>
@@ -287,8 +310,7 @@ View [sources and related content](/2025/speech-transcription-python).
 </div>
 
 <div style = "position: relative; margin-top: 10px; padding-top: 56.25%;">
-<iframe title="Video: Beyond the cloud: Reclaiming data sovereignty in speech transcription" loading="lazy" src="https://www.youtube-nocookie.com/embed/pPBhUgQBlBU" frameborder="0" allowfullscreen
-style = "position:absolute; top:0; left:0; width:95%; height:95%;"></iframe>
+<a class="video-placeholder" href="https://www.youtube.com/watch?v=pPBhUgQBlBU" aria-label="Play video: Beyond the cloud: Reclaiming data sovereignty in speech transcription" style="position:absolute; top:0; left:0; width:95%; height:95%;"><img src="/img/videos/pPBhUgQBlBU.webp" width="960" height="540" alt="" loading="lazy" decoding="async"></a>
 </div>
 
 </div>
@@ -328,8 +350,7 @@ View [sources and related content](/presentation/making-research-materials-finda
 </div>
 
 <div style = "position: relative; margin-top: 10px; padding-top: 56.25%;">
-<iframe title="Video: The modular mini-grammar: Building testable and reproducible artificial languages using FAIR principles" loading="lazy" src="https://www.youtube-nocookie.com/embed/NG9G1gQdOEo" frameborder="0" allowfullscreen
-style = "position:absolute; top:0; left:0; width:95%; height:95%;"></iframe>
+<a class="video-placeholder" href="https://www.youtube.com/watch?v=NG9G1gQdOEo" aria-label="Play video: The modular mini-grammar: Building testable and reproducible artificial languages using FAIR principles" style="position:absolute; top:0; left:0; width:95%; height:95%;"><img src="/img/videos/NG9G1gQdOEo.webp" width="960" height="540" alt="" loading="lazy" decoding="async"></a>
 </div>
 
 </div>
@@ -351,8 +372,7 @@ View [sources and related content](/publication/third-language-longitudinal-data
 </div>
 
 <div style = "position: relative; margin-top: 10px; padding-top: 56.25%;">
-<iframe title="Video: Third language learning and morphosyntactic transfer" loading="lazy" src="https://www.youtube-nocookie.com/embed/tcBCMajt16Y" frameborder="0" allowfullscreen
-style = "position:absolute; top:0; left:0; width:95%; height:95%;"></iframe>
+<a class="video-placeholder" href="https://www.youtube.com/watch?v=tcBCMajt16Y" aria-label="Play video: Third language learning and morphosyntactic transfer" style="position:absolute; top:0; left:0; width:95%; height:95%;"><img src="/img/videos/tcBCMajt16Y.webp" width="640" height="360" alt="" loading="lazy" decoding="async"></a>
 </div>
 
 </div>
@@ -378,8 +398,7 @@ View [sources and related content](/publication/pablo-bernabeu-2022-phd-thesis).
 </div>
 
 <div style = "position: relative; margin-top: 10px; padding-top: 56.25%;">
-<iframe title="Video: Behind the curtains: Methods used to investigate conceptual processing" loading="lazy" src="https://www.youtube-nocookie.com/embed/ftFoNsEbJcM" frameborder="0" allowfullscreen
-style = "position:absolute; top:0; left:0; width:95%; height:95%;"></iframe>
+<a class="video-placeholder" href="https://www.youtube.com/watch?v=ftFoNsEbJcM" aria-label="Play video: Behind the curtains: Methods used to investigate conceptual processing" style="position:absolute; top:0; left:0; width:95%; height:95%;"><img src="/img/videos/ftFoNsEbJcM.webp" width="960" height="540" alt="" loading="lazy" decoding="async"></a>
 </div>
 
 </div>
@@ -419,8 +438,7 @@ View [sources and related content](/publication/pablo-bernabeu-2022-phd-thesis).
 </div>
 
 <div style = "position: relative; margin-top: 10px; padding-top: 56.25%;">
-<iframe title="Video: The architecture of meaning: Inside the words we use" loading="lazy" src="https://www.youtube-nocookie.com/embed/Uii-4ybSmKM" frameborder="0" allowfullscreen
-style = "position:absolute; top:0; left:0; width:95%; height:95%;"></iframe>
+<a class="video-placeholder" href="https://www.youtube.com/watch?v=Uii-4ybSmKM" aria-label="Play video: The architecture of meaning: Inside the words we use" style="position:absolute; top:0; left:0; width:95%; height:95%;"><img src="/img/videos/Uii-4ybSmKM.webp" width="960" height="540" alt="" loading="lazy" decoding="async"></a>
 </div>
 
 </div>
@@ -432,8 +450,7 @@ style = "position:absolute; top:0; left:0; width:95%; height:95%;"></iframe>
 This live demonstration guides you through the process of segmenting event-related potentials (ERPs) in BrainVision Analyzer. The events of interest are represented by several markers, requiring some thought to time-lock each segmentation to the event onset.
 
 <div style = "position: relative; margin-top: 10px; padding-top: 56.25%;">
-<iframe title="Video: Segmentation of ERPs involving several markers and time adjustments in BrainVision Analyzer" loading="lazy" src="https://www.youtube-nocookie.com/embed/QXOpa-uOBVc" frameborder="0" allowfullscreen
-style = "position:absolute; top:0; left:0; width:95%; height:95%;"></iframe>
+<a class="video-placeholder" href="https://www.youtube.com/watch?v=QXOpa-uOBVc" aria-label="Play video: Segmentation of ERPs involving several markers and time adjustments in BrainVision Analyzer" style="position:absolute; top:0; left:0; width:95%; height:95%;"><img src="/img/videos/QXOpa-uOBVc.webp" width="960" height="540" alt="" loading="lazy" decoding="async"></a>
 </div>
 
 </div>
@@ -445,8 +462,7 @@ style = "position:absolute; top:0; left:0; width:95%; height:95%;"></iframe>
 This tutorial walks through the key steps: creating grand averages across participants, computing difference waves between experimental conditions, selecting appropriate map types, and defining time windows for visualisation.
 
 <div style = "position: relative; margin-top: 10px; padding-top: 56.25%;">
-<iframe title="Video: Visualising EEG effects with topographic mapping in BrainVision Analyzer" loading="lazy" src="https://www.youtube-nocookie.com/embed/FI9FO7oJj_o" frameborder="0" allowfullscreen
-style = "position:absolute; top:0; left:0; width:95%; height:95%;"></iframe>
+<a class="video-placeholder" href="https://www.youtube.com/watch?v=FI9FO7oJj_o" aria-label="Play video: Visualising EEG effects with topographic mapping in BrainVision Analyzer" style="position:absolute; top:0; left:0; width:95%; height:95%;"><img src="/img/videos/FI9FO7oJj_o.webp" width="960" height="540" alt="" loading="lazy" decoding="async"></a>
 </div>
 
 </div>
@@ -456,8 +472,7 @@ style = "position:absolute; top:0; left:0; width:95%; height:95%;"></iframe>
 ### <span style='color:grey; font-size:70%;'>2025 ·</span>&nbsp; Naming results files exported from Gorilla Experiment Builder
 
 <div style = "position: relative; margin-top: 10px; padding-top: 56.25%;">
-<iframe title="Video: Naming results files exported from Gorilla Experiment Builder" loading="lazy" src="https://www.youtube-nocookie.com/embed/nVidNO8xcxE" frameborder="0" allowfullscreen
-style = "position:absolute; top:0; left:0; width:95%; height:95%;"></iframe>
+<a class="video-placeholder" href="https://www.youtube.com/watch?v=nVidNO8xcxE" aria-label="Play video: Naming results files exported from Gorilla Experiment Builder" style="position:absolute; top:0; left:0; width:95%; height:95%;"><img src="/img/videos/nVidNO8xcxE.webp" width="960" height="540" alt="" loading="lazy" decoding="async"></a>
 </div>
 
 </div>
@@ -467,8 +482,7 @@ style = "position:absolute; top:0; left:0; width:95%; height:95%;"></iframe>
 ### <span style='color:grey; font-size:70%;'>2024 ·</span>&nbsp; [Reducing the impedance in electroencephalography using a blunt needle, electrolyte gel and wiggling](/2024/lowering-impedance-in-electroencephalography-using-a-blunt-needle-electrolyte-gel-and-wiggling)
 
 <div style = "position: relative; margin-top: 10px; padding-top: 56.25%;">
-<iframe title="Video: Reducing the impedance in electroencephalography using a blunt needle, electrolyte gel and wiggling" loading="lazy" src="https://www.youtube-nocookie.com/embed/4KLtp-WnOOo" frameborder="0" allowfullscreen
-style = "position:absolute; top:0; left:0; width:95%; height:95%;"></iframe>
+<a class="video-placeholder" href="https://www.youtube.com/watch?v=4KLtp-WnOOo" aria-label="Play video: Reducing the impedance in electroencephalography using a blunt needle, electrolyte gel and wiggling" style="position:absolute; top:0; left:0; width:95%; height:95%;"><img src="/img/videos/4KLtp-WnOOo.webp" width="960" height="540" alt="" loading="lazy" decoding="async"></a>
 </div>
 
 </div>
@@ -478,8 +492,7 @@ style = "position:absolute; top:0; left:0; width:95%; height:95%;"></iframe>
 ### <span style='color:grey; font-size:70%;'>2024 ·</span>&nbsp; [Briefing participants to prevent muscle artifacts in electroencephalography sessions](/2024/preventing-muscle-artifacts-in-electroencephalography-sessions)
 
 <div style = "position: relative; margin-top: 10px; padding-top: 56.25%;">
-<iframe title="Video: Briefing participants to prevent muscle artifacts in electroencephalography sessions" loading="lazy" src="https://www.youtube-nocookie.com/embed/9Mbv6bUZlqY" frameborder="0" allowfullscreen
-style = "position:absolute; top:0; left:0; width:95%; height:95%;"></iframe>
+<a class="video-placeholder" href="https://www.youtube.com/watch?v=9Mbv6bUZlqY" aria-label="Play video: Briefing participants to prevent muscle artifacts in electroencephalography sessions" style="position:absolute; top:0; left:0; width:95%; height:95%;"><img src="/img/videos/9Mbv6bUZlqY.webp" width="960" height="540" alt="" loading="lazy" decoding="async"></a>
 </div>
 
 </div>
@@ -488,12 +501,9 @@ style = "position:absolute; top:0; left:0; width:95%; height:95%;"></iframe>
 
 ### <span style='color:grey; font-size:70%;'>2021 ·</span>&nbsp; [Linguistic and embodied systems in conceptual processing: Variation across individuals and items](/presentation/linguistic-and-embodied-systems-in-conceptual-processing-variation-across-individuals-and-items)
 
-<div class="multimedia-thumbnail" style="margin-top: 10px;">
-<a href='https://www.youtube.com/watch?v=y2bopgYWYvE&ab_channel=LancasterPsychology'>
-<img loading="lazy" decoding="async" width="1100" height="510" src='/presentation/linguistic-and-embodied-systems-in-conceptual-processing-variation-across-individuals-and-items/img/thumbnail.webp' alt="Video thumbnail: talk title slide and presenter webcam for Pablo Bernabeu's 2021 Lancaster University presentation"></a>
+<div style = "position: relative; margin-top: 10px; padding-top: 56.25%;">
+<a class="video-placeholder video-placeholder-external" href="https://www.youtube.com/watch?v=y2bopgYWYvE" aria-label="Watch on YouTube: Linguistic and embodied systems in conceptual processing: Variation across individuals and items" style="position:absolute; top:0; left:0; width:95%; height:95%;"><img src="/img/videos/y2bopgYWYvE.webp" width="960" height="540" alt="" loading="lazy" decoding="async"></a>
 </div>
-
-<div style = 'padding-bottom: 3.5%;'></div>
 
 </div>
 
@@ -502,8 +512,7 @@ style = "position:absolute; top:0; left:0; width:95%; height:95%;"></iframe>
 ### <span style='color:grey; font-size:70%;'>2020 ·</span>&nbsp; [Reproducibilidad en torno a una aplicación web](/presentation/2020-10-08-reproducibilidad-en-torno-a-una-aplicacion-web)
 
 <div style = "position: relative; margin-top: 10px; padding-top: 56.25%;">
-<iframe title="Video: Reproducibilidad en torno a una aplicación web" loading="lazy" src="https://www.youtube-nocookie.com/embed/1njLOAWqLPM" frameborder="0" allowfullscreen
-style = "position:absolute; top:0; left:0; width:95%; height:95%;"></iframe>
+<a class="video-placeholder" href="https://www.youtube.com/watch?v=1njLOAWqLPM" aria-label="Play video: Reproducibilidad en torno a una aplicación web" style="position:absolute; top:0; left:0; width:95%; height:95%;"><img src="/img/videos/1njLOAWqLPM.webp" width="960" height="540" alt="" loading="lazy" decoding="async"></a>
 </div>
 
 </div>
@@ -513,8 +522,7 @@ style = "position:absolute; top:0; left:0; width:95%; height:95%;"></iframe>
 ### <span style='color:grey; font-size:70%;'>2020 ·</span>&nbsp; Workshop on <i class="fa-brands fa-r-project" role="img" aria-label="R"></i>&nbsp;Markdown, dashboards and Binder (see [programme and materials](https://github.com/pablobernabeu/CarpentryCon-2020-workshop-Open-Data-Reproducibility))
 
 <div style = "position: relative; margin-top: 10px; padding-top: 56.25%;">
-<iframe title="Video: Workshop on R Markdown, dashboards and Binder" loading="lazy" src="https://www.youtube-nocookie.com/embed/wZsPD7CgJC0" frameborder="0" allowfullscreen
-style = "position:absolute; top:0; left:0; width:95%; height:95%;"></iframe>
+<a class="video-placeholder" href="https://www.youtube.com/watch?v=wZsPD7CgJC0" aria-label="Play video: Workshop on R Markdown, dashboards and Binder" style="position:absolute; top:0; left:0; width:95%; height:95%;"><img src="/img/videos/wZsPD7CgJC0.webp" width="960" height="540" alt="" loading="lazy" decoding="async"></a>
 </div>
 
 </div>
@@ -524,8 +532,7 @@ style = "position:absolute; top:0; left:0; width:95%; height:95%;"></iframe>
 ### <span style='color:grey; font-size:70%;'>2020 ·</span>&nbsp; Personal profile and experience at Lancaster University Department of Psychology
 
 <div style = "position: relative; margin-top: 10px; padding-top: 56.25%;">
-<iframe title="Video: Personal profile and experience at Lancaster University Department of Psychology" loading="lazy" src="https://www.youtube-nocookie.com/embed/ZEoan5tWqFg" frameborder="0" allowfullscreen
-style = "position:absolute; top:0; left:0; width:95%; height:95%;"></iframe>
+<a class="video-placeholder" href="https://www.youtube.com/watch?v=ZEoan5tWqFg" aria-label="Play video: Personal profile and experience at Lancaster University Department of Psychology" style="position:absolute; top:0; left:0; width:95%; height:95%;"><img src="/img/videos/ZEoan5tWqFg.webp" width="640" height="360" alt="" loading="lazy" decoding="async"></a>
 </div>
 
 </div>
@@ -535,8 +542,7 @@ style = "position:absolute; top:0; left:0; width:95%; height:95%;"></iframe>
 ### <span style='color:grey; font-size:70%;'>2020 ·</span>&nbsp; Embedding open research and reproducibility in the UG and PGT curricula
 
 <div style = "position: relative; margin-top: 10px; padding-top: 56.25%;">
-<iframe title="Video: Embedding open research and reproducibility in the UG and PGT curricula" loading="lazy" src="https://www.youtube-nocookie.com/embed/vzkDBZ1qWfY" frameborder="0" allowfullscreen
-style = "position:absolute; top:0; left:0; width:95%; height:95%;"></iframe>
+<a class="video-placeholder" href="https://www.youtube.com/watch?v=vzkDBZ1qWfY" aria-label="Play video: Embedding open research and reproducibility in the UG and PGT curricula" style="position:absolute; top:0; left:0; width:95%; height:95%;"><img src="/img/videos/vzkDBZ1qWfY.webp" width="960" height="540" alt="" loading="lazy" decoding="async"></a>
 </div>
 
 </div>
@@ -546,8 +552,7 @@ style = "position:absolute; top:0; left:0; width:95%; height:95%;"></iframe>
 ### <span style='color:grey; font-size:70%;'>2019 ·</span>&nbsp; Part of application for [Gorilla Grant](#funding-awards)
 
 <div style = "position: relative; margin-top: 10px; padding-top: 56.25%;">
-<iframe title="Video: Part of application for Gorilla Grant" loading="lazy" src="https://www.youtube-nocookie.com/embed/DTHFuC0Lw0Y" frameborder="0" allowfullscreen
-style = "position:absolute; top:0; left:0; width:95%; height:95%;"></iframe>
+<a class="video-placeholder" href="https://www.youtube.com/watch?v=DTHFuC0Lw0Y" aria-label="Play video: Part of application for Gorilla Grant" style="position:absolute; top:0; left:0; width:95%; height:95%;"><img src="/img/videos/DTHFuC0Lw0Y.webp" width="960" height="540" alt="" loading="lazy" decoding="async"></a>
 </div>
 
 </div>
@@ -557,8 +562,7 @@ style = "position:absolute; top:0; left:0; width:95%; height:95%;"></iframe>
 ### <span style='color:grey; font-size:70%;'>2019 ·</span>&nbsp; Part of application for [Software Sustainability Institute Fellowship](#funding-awards)
 
 <div style = "position: relative; margin-top: 10px; padding-top: 56.25%;">
-<iframe title="Video: Part of application for Software Sustainability Institute Fellowship" loading="lazy" src="https://www.youtube-nocookie.com/embed/F-MQ8BYwLn4" frameborder="0" allowfullscreen
-style = "position:absolute; top:0; left:0; width:95%; height:95%;"></iframe>
+<a class="video-placeholder" href="https://www.youtube.com/watch?v=F-MQ8BYwLn4" aria-label="Play video: Part of application for Software Sustainability Institute Fellowship" style="position:absolute; top:0; left:0; width:95%; height:95%;"><img src="/img/videos/F-MQ8BYwLn4.webp" width="480" height="270" alt="" loading="lazy" decoding="async"></a>
 </div>
 
 </div>

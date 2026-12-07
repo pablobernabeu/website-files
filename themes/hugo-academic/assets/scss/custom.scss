@@ -2691,7 +2691,8 @@ body.dark {
   .fancybox-image,
   [class*="logo"] img,
   [class*="icon"] img,
-  .avatar img {
+  .avatar img,
+  #multimedia .video-placeholder img {
     background-color: transparent !important;
     padding: 0 !important;
     border-radius: 0 !important;
@@ -8172,28 +8173,76 @@ table caption {
   color: inherit;
 }
 
-// Multimedia thumbnail image: half the width of its entry on desktop
-.multimedia-thumbnail {
-  width: 50%;
-  margin-left: auto;
-  margin-right: auto;
-  
+// Videos of the 'Videos and Podcasts' section. Each is a link to YouTube that
+// shows a thumbnail kept on this site, and the script in multimedia.md puts the
+// player in its place when it is pressed. The link has the box the player will
+// have, so nothing moves when the image loads or the player replaces it. The
+// play button is drawn here, without an icon font: a dark disc with a white
+// ring and triangle, which turns the green of the section's button on hover and
+// focus. Its colours are kept in forced-colours mode, which would otherwise
+// paint the disc in the system background, where a white triangle can vanish.
+#multimedia .video-placeholder {
+  display: block;
+
+  // The site's link rules underline the links of this section and give them a
+  // pale fill on hover, and some of those rules outrank a class selector.
+  &,
+  &:hover {
+    background-color: #000 !important;
+    text-decoration: none !important;
+  }
+
   img {
-    width: 100%;
-    height: auto;
     display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  &::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 64px;
+    height: 64px;
+    margin: -32px 0 0 -32px;
+    border-radius: 50%;
+    background: rgba(0, 0, 0, 0.72) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpath fill='%23fff' d='M38 28v44l36-22z'/%3E%3C/svg%3E") center / 100% no-repeat;
+    box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.9);
+    pointer-events: none;
+    forced-color-adjust: none;
+    transition: background-color 0.15s ease;
+  }
+
+  &:hover::before,
+  &:focus-visible::before {
+    background-color: #047857;
+  }
+
+  // The focus ring of the site's buttons
+  &:focus-visible {
+    outline: 2px solid #0e7490;
+    outline-offset: 2px;
   }
 }
 
-// Mobile: thumbnail at 90% width
+body.dark #multimedia .video-placeholder:focus-visible {
+  outline-color: #67e8f9;
+}
+
+@media (max-width: 575px) {
+  #multimedia .video-placeholder::before {
+    width: 52px;
+    height: 52px;
+    margin: -26px 0 0 -26px;
+  }
+}
+
 @media (max-width: 991px) {
   #profile > div:nth-child(3) > div {
     margin-top: 0.5rem !important;
     margin-bottom: 1rem !important;
-  }
-
-  .multimedia-thumbnail {
-    width: 90%;
   }
 }
 
