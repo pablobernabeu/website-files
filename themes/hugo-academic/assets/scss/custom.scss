@@ -8121,6 +8121,27 @@ body.dark h3 {
   }
 }
 
+// The opening line of the home page (`intro` in content/home/publication.md)
+// sits in the Publications heading block, before the title, and takes the size
+// and muted colour of the section subtitles from `.section-heading p`. Fixed
+// margins replace the 2% that paragraphs take, which varies with the width. On
+// desktop the rules above hide the whole block, so it is shown again when it
+// holds the line, while the title inside it stays hidden.
+#publication .section-heading > .home-intro {
+  margin-top: 0;
+  margin-bottom: 1rem;
+}
+
+@media (min-width: 992px) {
+  #publication .col-12.section-heading:has(> .home-intro) {
+    display: block !important;
+  }
+
+  #publication .section-heading > .home-intro {
+    margin-bottom: 1.75rem;
+  }
+}
+
 .col-12 .media.stream-item {
   display: flex !important;
   width: 100% !important;
