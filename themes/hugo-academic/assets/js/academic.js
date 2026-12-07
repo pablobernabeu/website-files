@@ -302,7 +302,7 @@
   });
 
   /* ---------------------------------------------------------------------------
-   * Hide mobile collapsable menu on clicking a link.
+   * Hide mobile collapsible menu on clicking a link.
    * --------------------------------------------------------------------------- */
 
   $(document).on("click", ".navbar-collapse.show", function (e) {
