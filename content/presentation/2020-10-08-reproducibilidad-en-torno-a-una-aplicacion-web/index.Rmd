@@ -4,6 +4,8 @@ author: Pablo
 date: 2020-10-08
 event: Reprohack en español, LatinR Conference 2020
 slug: 2020-10-08-reproducibilidad-en-torno-a-una-aplicacion-web
+aliases:
+  - /talk/2020-10-08-reproducibilidad-en-torno-a-una-aplicacion-web/
 categories: 
   - research and teaching applications
 tags:
@@ -27,7 +29,7 @@ address:
   region: ~
   postcode: ~
   country: ~
-summary: 'Las aplicaciones web nos ayudan a facilitar el uso de nuestro trabajo, ya que no requieren programación para utilizarlas. Crear estas aplicaciones en R, mediante paquetes como "shiny" o "flexdashboard", ofrece múltiples ventajas. Entre ellas destaca la reproducibilidad, tal como veremos en torno a una aplicación para la simulación de datos (https://github.com/pablobernabeu/Experimental-data-simulation).'
+summary: 'Las aplicaciones web nos ayudan a facilitar el uso de nuestro trabajo, ya que no requieren programación para utilizarlas. Crear estas aplicaciones en R, mediante paquetes como "shiny" o "flexdashboard", ofrece múltiples ventajas. Entre ellas destaca la reproducibilidad, tal como veremos en torno a una aplicación para la simulación de datos (<https://github.com/pablobernabeu/Experimental-data-simulation>).'
 abstract: ~
 date_end: ~
 all_day: no
