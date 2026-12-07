@@ -821,6 +821,20 @@ body.dark#top > div > div > h2 a {
   margin-right: auto !important;
 }
 
+// Fancybox appends its container to <body>, so the wrapper rules catch it:
+// height: auto (on body > *) collapses the fixed container to no height, and
+// the 850px cap above narrows its backdrop and stage. These rules give the
+// lightbox back the whole window.
+body > .fancybox-container {
+  height: 100% !important;
+}
+
+#top > .fancybox-container > div {
+  max-width: none !important;
+  margin-left: 0 !important;
+  margin-right: 0 !important;
+}
+
 /* Remove horizontal padding from universal-wrapper in mobile view */
 @media (max-width: 991px) {
   #top > div.universal-wrapper.pt-3 {
@@ -2654,6 +2668,7 @@ body.dark {
   .navbar-brand img,
   .imageContainer img,
   .imageModal-content,
+  .fancybox-image,
   [class*="logo"] img,
   [class*="icon"] img,
   .avatar img {
