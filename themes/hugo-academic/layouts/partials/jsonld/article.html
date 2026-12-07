@@ -26,8 +26,12 @@
   {{ end }}{{ end }}
 {{ end }}
 
-{{/* Posts dated only through lastmod have no publish date of their own. */}}
+{{/* On a publication's page, date is when the work itself came out, and publishDate
+     may be an earlier date, such as that of a preprint or of the page's first version.
+     The block describes the work, so it takes the date.
+     Posts dated only through lastmod have no publish date of their own. */}}
 {{ $published := $page.PublishDate }}
+{{ if eq $page.Type "publication" }}{{ $published = $page.Date }}{{ end }}
 {{ if $published.IsZero }}{{ $published = $page.Date }}{{ end }}
 {{/* Without a lastmod of its own, a page is taken to be modified on its date,
      which a later publishDate would otherwise contradict. */}}
