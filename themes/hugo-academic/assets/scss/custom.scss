@@ -8321,6 +8321,20 @@ table caption {
   }
 }
 
+/* The introduction of /presentation/, the only list page with body text, sits
+   in the list's own wrapper (1rem of padding in an 800px box), while the heading
+   above it is a centred 760px box, or 1.5rem in from the edge up to 800px. These
+   paddings start the text where the heading starts. */
+#top > div.universal-wrapper:not(.pt-3) > .row > .col-lg-12 > .article-style {
+  padding-left: calc(20px - 1rem);
+}
+
+@media (max-width: 800px) {
+  #top > div.universal-wrapper:not(.pt-3) > .row > .col-lg-12 > .article-style {
+    padding-left: 0.5rem;
+  }
+}
+
 /* Up to 800px the heading starts 0.75rem in, and the text and search box of
    the 'Page not found' page, the only page with a div or a form directly in
    this header, start with it */
