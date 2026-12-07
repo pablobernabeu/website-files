@@ -13,6 +13,7 @@ on:
       - "config/**"
       - "config.toml"
       - ".github/scripts/verify_cdn_sri.py"
+      - ".github/scripts/check_feeds.py"
   workflow_run:
     # The nightly collection merges its own pull request with GITHUB_TOKEN, and
     # GitHub deliberately raises no `push` event for token-authored commits.

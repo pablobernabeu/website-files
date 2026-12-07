@@ -52,10 +52,14 @@ def main():
 
     summary = os.environ.get("GITHUB_STEP_SUMMARY")
     if rejected and summary:
-        with open(summary, "a", encoding="utf-8") as handle:
-            handle.write(f"{len(rejected)} XML file(s) of the build are not well-formed, "
-                         "so their readers reject them:\n")
-            handle.writelines(f"- `{path}` ({error})\n" for path, error in rejected)
+        # A summary that cannot be written must not end the advisory check.
+        try:
+            with open(summary, "a", encoding="utf-8") as handle:
+                handle.write(f"{len(rejected)} XML file(s) of the build are not well-formed, "
+                             "so their readers reject them:\n")
+                handle.writelines(f"- `{path}` ({error})\n" for path, error in rejected)
+        except OSError as error:
+            print(f"::warning::Could not write the job summary: {error}")
 
     if rejected and STRICT:
         sys.exit(1)
