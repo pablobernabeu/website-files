@@ -3,6 +3,37 @@
 {{ $featured_image := ($page.Resources.ByType "image").GetMatch "*featured*" }}
 {{ $author := partial "functions/get_author_name" $page | plainify | htmlUnescape }}
 
+{{/* Google requires a location for an Event. Front matter 'location' holds a
+     short venue description, or 'Online' for a talk given online, which becomes
+     a VirtualLocation at the event's page (or at this page if the event has
+     none). A physical venue becomes a Place whose PostalAddress has only the
+     parts of the 'address' map that are set, as empty strings would be read
+     as values. The objects are built as maps so that the JSON escaper writes
+     them whole, commas included. */}}
+{{ $location := dict }}
+{{ $attendance := "" }}
+{{ with $page.Params.location }}
+  {{ $name := trim (. | plainify | htmlUnescape) " " }}
+  {{ if eq (lower $name) "online" }}
+    {{ $location = dict "@type" "VirtualLocation" "url" ($page.Params.event_url | default $page.Permalink) }}
+    {{ $attendance = "https://schema.org/OnlineEventAttendanceMode" }}
+  {{ else }}
+    {{ $location = dict "@type" "Place" "name" $name }}
+    {{ $postal := dict }}
+    {{ with $page.Params.address }}
+      {{ with .street }}{{ $postal = merge $postal (dict "streetAddress" .) }}{{ end }}
+      {{ with .city }}{{ $postal = merge $postal (dict "addressLocality" .) }}{{ end }}
+      {{ with .region }}{{ $postal = merge $postal (dict "addressRegion" .) }}{{ end }}
+      {{ with .postcode }}{{ $postal = merge $postal (dict "postalCode" .) }}{{ end }}
+      {{ with .country }}{{ $postal = merge $postal (dict "addressCountry" .) }}{{ end }}
+    {{ end }}
+    {{ with $postal }}
+      {{ $location = merge $location (dict "address" (merge . (dict "@type" "PostalAddress"))) }}
+    {{ end }}
+    {{ $attendance = "https://schema.org/OfflineEventAttendanceMode" }}
+  {{ end }}
+{{ end }}
+
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -12,21 +43,13 @@
     "@id": {{$page.Permalink}}
   },
   "name": {{$page.Title}},
-  {{ with $page.Params.location }}
-  "location": {
-    "@type": "Place",
-    "name": {{. | plainify}}{{if $page.Params.address}},
-    "address": {
-      "@type": "PostalAddress",
-      "streetAddress": {{$page.Params.address.street | default ""}},
-      "addressLocality": {{$page.Params.address.city | default ""}},
-      "postalCode": {{$page.Params.address.postcode | default ""}},
-      "addressRegion": {{$page.Params.address.region | default ""}},
-      "addressCountry": {{$page.Params.address.country | default ""}}
-    }
-    {{end}}
-  },
-  {{end}}
+  {{ with $location }}
+  "location": {{ . }},
+  "eventAttendanceMode": {{ $attendance }},
+  {{ end }}
+  {{/* schema.org defines EventScheduled as an event that 'is taking place or
+       has taken place on the startDate as scheduled', which fits past talks. */}}
+  "eventStatus": "https://schema.org/EventScheduled",
   {{ if $featured_image }}
   "image": [
     {{$featured_image.Permalink}}

@@ -13,6 +13,8 @@ on:
       - "config/**"
       - "config.toml"
       - ".github/scripts/verify_cdn_sri.py"
+      - ".github/scripts/check_feeds.py"
+      - "scripts/subset_fontawesome.py"
   workflow_run:
     # The nightly collection merges its own pull request with GITHUB_TOKEN, and
     # GitHub deliberately raises no `push` event for token-authored commits.
@@ -164,6 +166,13 @@ jobs:
       - name: Build site
         run: hugo --minify
 
+      # A feed that is not well-formed XML is rejected whole by its readers,
+      # R-bloggers among them, and nothing on the site shows it. Every .xml
+      # file of the build is parsed. A file that fails is reported as a
+      # warning and in the job summary, and the deploy goes on.
+      - name: Check that the feeds are well-formed XML
+        run: python3 .github/scripts/check_feeds.py public
+
       # A browser silently refuses a CDN file whose hash differs from the
       # integrity attribute on its tag, so a wrong hash in
       # themes/hugo-academic/data/assets.toml would strip, say, the R
@@ -172,18 +181,51 @@ jobs:
       # tag without crossorigin stops the deploy, while an unreachable CDN
       # only warns. The script stops downloading after TIME_BUDGET (180 s),
       # so even a CDN that hangs leaves it well inside this timeout, which
-      # would otherwise fail the job and block the deploy.
+      # would otherwise fail the job and block the deploy. The site's own
+      # copies of cdnjs files (static/vendor) are checked too, without a
+      # download: each copy a page loads, and each font its CSS names, must
+      # be in the build, and a copy must match the hash assets.toml records
+      # for the cdnjs file, or the deploy stops.
       - name: Verify Subresource Integrity of CDN files
         timeout-minutes: 5
         run: python3 .github/scripts/verify_cdn_sri.py public
 
+      # static/vendor keeps the whole of Font Awesome, so that a local build
+      # shows any icon, but every page would then load about 350 KB of CSS
+      # and fonts to draw a few dozen icons. Here the copy in ./public is cut
+      # down to the icons the built pages use; the script's docstring says
+      # how it finds them. It must run after the integrity check above, which
+      # compares the full copy with the hash recorded for the file on cdnjs.
+      # On any error the script leaves the full files in place, and these
+      # steps may fail without stopping the deploy, which then publishes the
+      # whole of Font Awesome.
+      - name: Set up Python for subsetting Font Awesome
+        continue-on-error: true
+        uses: actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97 # v7.0.0
+        with:
+          python-version: "3.12"
+
+      - name: Subset Font Awesome to the icons in use
+        continue-on-error: true
+        timeout-minutes: 5
+        run: |
+          python -m pip install --disable-pip-version-check fonttools==4.68.0 brotli==1.2.0
+          python scripts/subset_fontawesome.py public
+
+      # A *.subset-tmp file is a font or stylesheet that the subsetting step
+      # was still writing when its timeout stopped it.
       - name: Remove generated and secret files from published output
         run: |
           pruned_count="$(find public -type f \
             \( -name 'DOIs, ????-??-?? ????.csv' \
                -o -name 'additional DOIs, ????-??-?? ????.csv' \
                -o -name 'date and time of previous retrieval of DOIs.txt' \
-               -o -iname 'scopus*key*.txt' \) \
+               -o -name 'pending-dois.json' \
+               -o -path '*/related[ -]references/related references.R' \
+               -o -path '*/related[ -]references/related references.csv' \
+               -o -path '*/related[ -]references/skip.csv' \
+               -o -iname 'scopus*key*.txt' \
+               -o -name '*.subset-tmp' \) \
             -print -delete | wc -l)"
           echo "Removed $pruned_count generated or secret file(s)."
           # A published API key would be a disclosure, not just bloat, so fail loudly

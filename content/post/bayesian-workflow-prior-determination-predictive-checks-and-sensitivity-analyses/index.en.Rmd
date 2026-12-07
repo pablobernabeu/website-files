@@ -17,7 +17,7 @@ tags:
   - brms
   - s
 bibliography: [references.bib]
-csl: "`r system.file('rmd', 'apa7.csl', package = 'papaja')`"
+csl: ../../../csl/apa.csl
 documentclass: apa7
 subtitle: ''
 summary: 'This post presents a run-through of a Bayesian workflow in R. The content is *closely* based on Bernabeu (2022), which was in turn based on lots of other references, also cited here.'

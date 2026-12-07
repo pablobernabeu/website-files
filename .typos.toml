@@ -8,6 +8,8 @@ extend-exclude = [
   "themes/",
   "renv/",
   "static/rmarkdown-libs/",
+  # Copies of third-party libraries, kept as their authors published them
+  "static/vendor/",
   # Generated blog assets (HTML widgets, JS libs, sourcemaps)
   "content/**/index_files/**",
   "content/**/index.en_files/**",

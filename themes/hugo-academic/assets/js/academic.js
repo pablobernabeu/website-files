@@ -6,6 +6,13 @@
  **************************************************/
 
 (function ($) {
+  // For a visitor who has asked the system to reduce motion, jQuery's animations
+  // jump to their end state: the animated scroll after a click on a menu link
+  // and the fade of the search overlay. Their callbacks still run.
+  if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    $.fx.off = true;
+  }
+
   // A `window.location.reload` override used to sit here, guarding against a reload
   // mid-theme-switch. Its flag was only ever raised by the tri-state toggle that the
   // navbar dropdown replaced, so the override had become a pass-through wrapper around
@@ -295,7 +302,7 @@
   });
 
   /* ---------------------------------------------------------------------------
-   * Hide mobile collapsable menu on clicking a link.
+   * Hide mobile collapsible menu on clicking a link.
    * --------------------------------------------------------------------------- */
 
   $(document).on("click", ".navbar-collapse.show", function (e) {
@@ -428,6 +435,31 @@
         $navbarCollapse.collapse('hide');
       }
     });
+
+    // Keyboard, on the widths that have the menu button. Escape closes the open
+    // menu and returns focus to its button, and the menu closes when focus moves
+    // on from the navbar, so that it never covers the element that has focus.
+    $(document).on('keydown', function(e) {
+      if (e.key !== 'Escape' || window.innerWidth > 991) return;
+      const $menu = $('#navbar-content');
+      if ($menu.hasClass('show')) {
+        $menu.collapse('hide');
+        $('.navbar-toggler').trigger('focus');
+      } else if ($menu.hasClass('collapsing') && $('.navbar-toggler').attr('aria-expanded') === 'true') {
+        // Still opening: Bootstrap ignores a call to hide until the transition
+        // has ended, so the menu is closed as soon as it has.
+        $menu.one('shown.bs.collapse', function() {
+          $menu.collapse('hide');
+          $('.navbar-toggler').trigger('focus');
+        });
+      }
+    });
+    $('#navbar-main').on('focusout', function(e) {
+      if (window.innerWidth > 991) return;
+      if (e.relatedTarget && !this.contains(e.relatedTarget)) {
+        $('#navbar-content.show').collapse('hide');
+      }
+    });
   });
 
   /* ---------------------------------------------------------------------------
@@ -550,21 +582,46 @@
   // Publication container.
   let $grid_pubs = $("#container-publications");
 
-  // Initialise Isotope.
-  $grid_pubs.isotope({
-    itemSelector: ".isotope-item",
-    percentPosition: true,
-    masonry: {
-      // Use Bootstrap compatible grid layout.
-      columnWidth: ".grid-sizer",
-    },
-    filter: function () {
-      let $this = $(this);
-      let searchResults = searchRegex ? $this.text().match(searchRegex) : true;
-      let filterResults = filterValues ? $this.is(filterValues) : true;
-      return searchResults && filterResults;
-    },
-  });
+  // Whether a publication matches the search term and the filters.
+  function pubMatches(item) {
+    let $item = $(item);
+    let searchResults = searchRegex ? $item.text().match(searchRegex) : true;
+    let filterResults = filterValues ? $item.is(filterValues) : true;
+    return searchResults && filterResults;
+  }
+
+  // Initialise Isotope, if the method exists at all.
+  if (typeof $.fn.isotope === "function") {
+    $grid_pubs.isotope({
+      itemSelector: ".isotope-item",
+      percentPosition: true,
+      masonry: {
+        // Use Bootstrap compatible grid layout.
+        columnWidth: ".grid-sizer",
+      },
+      filter: function () {
+        return pubMatches(this);
+      },
+    });
+  }
+
+  // Isotope is running on the list only if the real plugin has stored its
+  // instance on the container. The method alone proves nothing, because
+  // site_js.html defines $.fn.isotope as a no-op when the library is missing.
+  const pubsUseIsotope = Boolean($grid_pubs.data("isotope"));
+
+  // Show the publications that match and hide the others. Without Isotope
+  // (if its download fails, say), the entries are hidden directly, so that the
+  // filters, the address and the Reset button behave just as they do with it.
+  function applyPubFilters() {
+    if (pubsUseIsotope) {
+      $grid_pubs.isotope();
+      return;
+    }
+    $grid_pubs.find(".isotope-item").each(function () {
+      this.hidden = !pubMatches(this);
+    });
+  }
 
   // Filter by search term.
   let $quickSearch = $(".filter-search").keyup(
@@ -577,7 +634,7 @@
       } else {
         searchRegex = null;
       }
-      $grid_pubs.isotope();
+      applyPubFilters();
     })
   );
 
@@ -620,7 +677,7 @@
     filterValues = concatValues(pubFilters);
 
     // Activate filters.
-    $grid_pubs.isotope();
+    applyPubFilters();
 
     // If filtering by publication type, update the URL hash to enable direct linking to results.
     if (filterGroup == "pubtype") {
@@ -650,7 +707,7 @@
     filterValues = concatValues(pubFilters);
 
     // Activate filters.
-    $grid_pubs.isotope();
+    applyPubFilters();
 
     // Set selected option.
     $(".pubtype-select").val(filterValue);
@@ -800,11 +857,11 @@
     }
   }
 
-  // The overlay is opened and closed from three places (toggleSearchDialog above,
-  // lazy-search.js and its result links), and all of them agree only on the
-  // `searching` class on <body>. Watching that class keeps what follows true
-  // whichever of them acts. A closed overlay is hidden, because toggleSearchDialog
-  // leaves an inline `visibility: visible` that kept its controls in the tab order.
+  // The overlay is opened and closed from more than one place (toggleSearchDialog
+  // above and academic-search.js), and they agree only on the `searching` class
+  // on <body>. Watching that class keeps what follows true whichever of them
+  // acts. A closed overlay is hidden, because toggleSearchDialog leaves an inline
+  // `visibility: visible` that would keep its controls in the tab order.
   // Focus goes back to where it was before the overlay opened (unless it had already
   // left for the page itself, as after a click on plain text), without scrolling to
   // it, and while the overlay is open Tab and Shift+Tab cycle through its controls.
@@ -830,7 +887,12 @@
       const focusLost = !document.activeElement || document.activeElement === document.body ||
         overlay.contains(document.activeElement);
       if (focusLost && lastFocusOutside && document.contains(lastFocusOutside)) {
-        lastFocusOutside.focus({ preventScroll: true });
+        // On small screens the menu that held the search link has collapsed by
+        // now, so the menu button takes focus in its place.
+        const target = lastFocusOutside.getClientRects().length
+          ? lastFocusOutside
+          : document.querySelector(".navbar-toggler");
+        if (target) target.focus({ preventScroll: true });
       }
     }).observe(document.body, { attributes: true, attributeFilter: ["class"] });
 
@@ -924,23 +986,11 @@
       element.classList.add("visible");
     });
 
-    // Also reset any elements that might have inline styles from animations
-    const elementsWithInlineStyles =
-      document.querySelectorAll("[style*='color']");
-    elementsWithInlineStyles.forEach((element) => {
-      // Check if this element has animation-related classes
-      if (
-        element.classList.contains("visible") ||
-        element.closest(".article-style") ||
-        element.closest(".tag-cloud") ||
-        element.closest(".biography-container")
-      ) {
-        // Remove inline color styles to let CSS take over
-        element.style.removeProperty("color");
-        // Force reflow
-        element.offsetHeight;
-      }
-    });
+    // Inline colours are left alone, so that a switch of theme keeps the topic
+    // colours of the tag cloud (which static/js/tag-cloud-network.js repaints for
+    // the new theme), the colour of the 'Expand' labels of folded code and any
+    // colour written in a post or a publication. The reveal animations write no
+    // inline colour.
 
     // Force recalculation of CSS custom properties
     const root = document.documentElement;
@@ -1214,7 +1264,31 @@
       }
     });
 
-    // Note: Dropdown hover behavior for font-size and theme menus is handled by navbar-dropdowns.js
+    // The text-size and theme menus open by hover and :focus-within on desktop
+    // (custom.scss) and by the `show` class on small screens (the tap handlers
+    // above). The buttons' aria-expanded follows what is displayed, so that a
+    // screen reader does not announce a collapsed control beside an open menu.
+    // This is the only code that sets aria-expanded on these two buttons.
+    $(".js-font-size-toggle, .js-theme-toggle").each(function () {
+      const toggle = this;
+      const dropdown = toggle.closest(".dropdown");
+      const menu = dropdown && dropdown.querySelector(".dropdown-menu");
+      if (!menu) return;
+      const update = function () {
+        const style = window.getComputedStyle(menu);
+        const open = style.display !== "none" && style.visibility !== "hidden";
+        toggle.setAttribute("aria-expanded", open ? "true" : "false");
+      };
+      ["focusin", "mouseenter", "click"].forEach(function (type) {
+        dropdown.addEventListener(type, update);
+      });
+      ["focusout", "mouseleave"].forEach(function (type) {
+        dropdown.addEventListener(type, function () {
+          window.setTimeout(update, 0);
+        });
+      });
+      new MutationObserver(update).observe(menu, { attributes: true, attributeFilter: ["class"] });
+    });
 
     // Live update of day/night mode on system preferences update (no refresh required).
     // Note: since we listen only for *dark* events, we won't detect other scheme changes such as light to no-preference.
@@ -1327,7 +1401,37 @@
             $(".js-download-cite").attr("href", filename);
           }
         });
+      // Bootstrap gives focus back to the opener only for dialogs opened through
+      // data-toggle, so it is done here, or focus would fall to <body> on closing.
+      // The view is also put back where it was when the dialog opened, in case
+      // focus has strayed onto the page behind it and the browser has scrolled
+      // there before Bootstrap brought it back.
+      const opener = this;
+      const left = window.pageXOffset;
+      const top = window.pageYOffset;
+      modal.one("hidden.bs.modal", function () {
+        window.scrollTo({ left: left, top: top, behavior: "auto" });
+        if (document.contains(opener)) opener.focus({ preventScroll: true });
+      });
       modal.modal("show");
+    });
+
+    // Tab and Shift+Tab go round the dialog's own controls, so that focus does
+    // not touch the page behind it at either end.
+    $("#modal").on("keydown", function (e) {
+      if (e.key !== "Tab") return;
+      const stops = $(this).find("a[href], button").filter(":visible");
+      if (!stops.length) return;
+      const first = stops[0];
+      const last = stops[stops.length - 1];
+      const at = document.activeElement;
+      if (e.shiftKey && (at === this || at === first)) {
+        e.preventDefault();
+        last.focus();
+      } else if (!e.shiftKey && at === last) {
+        e.preventDefault();
+        first.focus();
+      }
     });
 
     // Close modal on ESC key press
@@ -1383,7 +1487,8 @@
 
   // Automatic main menu dropdowns on mouse over.
   $("body").on("mouseenter mouseleave", ".dropdown", function (e) {
-    // Exclude font-size and theme dropdowns (handled by navbar-dropdowns.js)
+    // Exclude the text-size and theme dropdowns, which CSS opens on desktop and
+    // the tap handlers above open on small screens.
     if ($(this).hasClass('theme-dropdown') || $(this).find('.font-size-menu').length > 0) {
       return;
     }
@@ -1695,6 +1800,11 @@
 
       scrollAnimationsInitialized = true;
     }
+
+    // Tells the watchdog in layouts/partials/custom_head.html that the elements
+    // hidden under html.js-reveal now have a handler to reveal them. Not reached
+    // if the set-up above throws, in which case the watchdog shows them.
+    window.revealOnScrollReady = true;
   }
 
   // Initialize scroll animations on DOM ready
@@ -2270,6 +2380,45 @@
       enhancedNavigationHighlighting();
     } else {
       console.warn("enhancedNavigationHighlighting function not found");
+    }
+  });
+
+  // A home-page table that is wider than its column scrolls sideways, and a
+  // phone shows no scrollbar until it is touched. Each such table gets a class
+  // for each side beyond which more of it lies, and the stylesheet draws a
+  // shadow on that side (table-scroll-cue in custom.scss). A ResizeObserver on
+  // the table and its rows catches every change of width, including those of
+  // the text-size control, which leave the window's size alone.
+  document.addEventListener("DOMContentLoaded", function () {
+    const tables = document.querySelectorAll(".home-section table");
+    if (!tables.length) {
+      return;
+    }
+    function markScrollCues(table) {
+      const hidden = table.scrollWidth - table.clientWidth;
+      table.classList.toggle("scroll-cue-left", hidden > 1 && table.scrollLeft > 1);
+      table.classList.toggle("scroll-cue-right", hidden > 1 && table.scrollLeft < hidden - 1);
+    }
+    const observer = "ResizeObserver" in window
+      ? new ResizeObserver(function (entries) {
+          entries.forEach(function (entry) {
+            const table = entry.target.closest("table");
+            if (table) {
+              markScrollCues(table);
+            }
+          });
+        })
+      : null;
+    tables.forEach(function (table) {
+      markScrollCues(table);
+      table.addEventListener("scroll", function () { markScrollCues(table); }, { passive: true });
+      if (observer) {
+        observer.observe(table);
+        Array.prototype.forEach.call(table.children, function (part) { observer.observe(part); });
+      }
+    });
+    if (!observer) {
+      window.addEventListener("resize", function () { tables.forEach(markScrollCues); });
     }
   });
 })(jQuery);

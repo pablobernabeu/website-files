@@ -96,10 +96,30 @@
           });
         }
 
-        if (document.readyState === 'loading') {
-          document.addEventListener('DOMContentLoaded', initPubReset);
-        } else {
+        // Chrome counts a <select> focused by a click as focused from the
+        // keyboard (:focus-visible), so the filters' focus outline would show
+        // after a click. A click marks the field until a key is pressed in it
+        // or it loses focus, and custom.scss draws no outline on a marked one.
+        function markPointerFocus() {
+          var selects = document.querySelectorAll('.pub-filters');
+          function mark() { this.setAttribute('data-pointer-focus', ''); }
+          function unmark() { this.removeAttribute('data-pointer-focus'); }
+          for (var i = 0; i < selects.length; i++) {
+            selects[i].addEventListener('pointerdown', mark);
+            selects[i].addEventListener('keydown', unmark);
+            selects[i].addEventListener('blur', unmark);
+          }
+        }
+
+        function init() {
+          markPointerFocus();
           initPubReset();
+        }
+
+        if (document.readyState === 'loading') {
+          document.addEventListener('DOMContentLoaded', init);
+        } else {
+          init();
         }
       })();
       </script>

@@ -3,8 +3,8 @@ abstract: "Mental simulation theories of language comprehension propose that peo
 aliases:
   - /publication/chen-etal-inprep/
 authors:
-  - "Chen, S.-C., Buchanan, E. M., Kekecs, Z., Miller, J. K., Szabelska, A., Aczel, B., **Bernabeu, P.**, Forscher, P. S., Szuts, A., Vally, D. Z., Al-Hoorie, A. H., Helmy, M., da Silva, C. S. A., da Silva, L. O., de Moraes, Y. L., Hsu, R. M. C. S., Mafra, A. L., Valentova, J. V., Varella, M. A. C., … Chartier, C. R."
-date: "2025-10-01"
+  - "Chen, S.-C., Buchanan, E. M., Kekecs, Z., Miller, J. K., Szabelska, A., Aczel, B., **Bernabeu, P.**, Forscher, P., Szuts, A., Vally, Z., Al-Hoorie, A. H., Helmy, M., da Silva, C. S. A., da Silva, L. O., de Moraes, Y. L., Hsu, R. M. C. S., Mafra, A. L., Valentova, J. V., Varella, M. A. C., … Chartier, C. R."
+date: "2025-10-22"
 diagram: true
 categories:
   - conceptual processing
@@ -51,19 +51,8 @@ url_video: "https://osf.io/h36wr"
 links:
   - name: 'Stage 1 Registered Report'
     url: https://osf.io/preprints/psyarxiv/t2pjv_v1
-  - name: '<i class="fa-solid fa-lock-open"></i>&nbsp;View-only full text'
-    url: https://rdcu.be/eNjUA
 ---
 
-
-
-<a href='https://rdcu.be/eNjUA'>
-<button style = "background-color: white; color: black; border: 2px solid #DF2E2E; border-radius: 12px;">
-<h3 style = "margin-top: 6px !important; margin-bottom: 6px !important; margin-left: 8px !important; margin-right: 8px !important;">
-<i class="fa-solid fa-lock-open" style="color: #3f8344ff;"></i>&nbsp;<b>View-only</b> full text </h3></button>
-</a>
-
-<div style='margin-top:6%;'></div>
 
 
 ### Study at a glance
@@ -103,7 +92,11 @@ graph TD
 
 <div style='margin-top:3%;'></div>
 
-## Related podcasts
+### Reference
+
+Chen, S.-C., Buchanan, E. M., Kekecs, Z., Miller, J. K., Szabelska, A., Aczel, B., Bernabeu, P., Forscher, P., Szuts, A., Vally, Z., Al-Hoorie, A. H., Helmy, M., da Silva, C. S. A., da Silva, L. O., de Moraes, Y. L., Hsu, R. M. C. S., Mafra, A. L., Valentova, J. V., Varella, M. A. C., … Chartier, C. R. (2025). Investigating object orientation effects across 18 languages. _Current Psychology, 44_(24), 19148–19174. https://doi.org/10.1007/s12144-025-08304-x
+
+### Related podcasts
 
 <i class="fa-solid fa-wand-magic-sparkles" style='color:darkgrey;'></i>&nbsp;<span style='color:darkgrey; font-style:italic; font-size:85%;'>Created using NotebookLM, with all the benefits and blind spots of human editing.</span>
 
@@ -112,9 +105,3 @@ graph TD
 <iframe title="Podcast episode: Behind the curtains: Methods used to investigate conceptual processing" allow="autoplay *; encrypted-media *; fullscreen *; clipboard-write" frameborder="0" height="175" style="width:100%;max-width:720px;overflow:hidden;border-radius:10px;" sandbox="allow-forms allow-popups allow-same-origin allow-scripts allow-storage-access-by-user-activation allow-top-navigation-by-user-activation" src="https://embed.podcasts.apple.com/us/podcast/behind-the-curtains-methods-used-to-investigate/id1837010092?i=1000725594999"></iframe>
 
 <div style='margin-top:3%;'></div>
-
-
-## Reference
-
-Chen, S.-C., Buchanan, E. M., Kekecs, Z., Miller, J. K., Szabelska, A., Aczel, B., Bernabeu, P., Forscher, P. S., Szuts, A., Vally, D. Z., Al-Hoorie, A. H., Helmy, M., Silva, C. S. A. da, Silva, L. O. da, Moraes, Y. L. de, Hsu, R. M. C. S., Mafra, A. L., Valentova, J. V., Varella, M. A. C., … Chartier, C. R. (2025). Investigating object orientation effects across 18 languages. _Current Psychology_. https://doi.org/10.1007/s12144-025-08304-x
-

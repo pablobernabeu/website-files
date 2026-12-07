@@ -195,7 +195,7 @@ downloadButton('downloadPlot.1', 'Download HD plot')
 
 ## Rising to the Challenge
 
-In my first days with Shiny, I spent an eternity stuck on a single letter, "μ", which appeared in the labels of my plots (a micro-souvenir from hell, as I came to know it). The app ran perfectly on my laptop but could not be deployed online. Eventually, I read about UTF-8 encoding in a forum, and all I had to do was write "Âμ" instead of "μ". A better option I found later was `expression("\u03bc")`.
+In my first days with Shiny, I spent an eternity stuck on a single letter, 'μ', which appeared in the labels of my plots (a micro-souvenir from hell, as I came to know it). The app ran perfectly on my laptop but could not be deployed online. Eventually, I read about UTF-8 encoding in a forum, and all I had to do was write 'Âμ' instead of 'μ'. A better option I found later was `expression("\u03bc")`.
 
 Embedding images was also tricky, as I could not get the usual `www` folder to work. Instead, I uploaded the images to a website and entered their URLs in `img(src)`, which avoided folder paths altogether.
 

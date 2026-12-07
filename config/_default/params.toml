@@ -44,7 +44,7 @@ local_business_type = ''
 org_name = ''
 
 # Description for social sharing and search engines. If undefined, superuser role is used in place.
-description = 'Cognitive psychology and neuroscience, linguistics, education, data analysis, statistics and scientific technology. Research, tutorials and software.'
+description = 'Publications, software, presentations and tutorials on language, cognition, neuroscience, education, digital technologies, statistics and open science.'
 
 ############################
 ## Site Features
@@ -53,8 +53,9 @@ description = 'Cognitive psychology and neuroscience, linguistics, education, da
 # Enable source code highlighting? true/false
 # Documentation: https://sourcethemes.com/academic/docs/writing-markdown-latex/#highlighting-options
 highlight = true
-# A language or style added here also needs its SRI in themes/hugo-academic/data/assets.toml
-# ([js.highlight.languages] or [css.highlight.styles]); until then it loads without an integrity check.
+# A language or style added here also needs its file copied from cdnjs into
+# static/vendor/highlight.js/<version>/ and its SRI in themes/hugo-academic/data/assets.toml
+# ([js.highlight.languages] or [css.highlight.styles]). Without the copy it loads from cdnjs.
 highlight_languages = ['r', 'htmlbars', 'css', 'javascript']  # Add support for highlighting additional languages
 # highlight_style = 'github'  # For supported styles, see https://cdnjs.com/libraries/highlight.js/
 

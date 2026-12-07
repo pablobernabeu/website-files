@@ -20,14 +20,14 @@ tags:
   - R
 presentation_format: Lightning talk
 event: Gemini Pro Pilot Showcase and Wrap-up Event, University of Oxford
-event_url: 'https://oerc.ox.ac.uk/ai-centre/ai-centre-events/gemini-pro-pilot-showcase/'
-location: ~
+event_url: 'https://web.archive.org/web/20260325233812/https://oerc.ox.ac.uk/ai-centre/ai-centre-events/gemini-pro-pilot-showcase'
+location: 'Saïd Business School, University of Oxford, Oxford, UK'
 address:
   street: ~
-  city: ~
+  city: 'Oxford'
   region: ~
   postcode: ~
-  country: ~
+  country: 'GB'
 summary: ~
 diagram: true
 abstract: "Conducting systematic literature reviews is traditionally a laborious, manual process involving the extraction of distinct data points from hundreds of academic papers, but this presentation introduces a structured, multi-tool workflow using the Scopus API, NotebookLM and Gemini to automate and enhance this task. By employing a pipeline that includes batch processing PDFs in NotebookLM to prevent data omissions and using Gemini for high-level synthesis, the workflow saves an estimated 30+ hours of manual extraction per review and allows sole researchers to tackle large-scale projects previously requiring teams. Validated by emerging research and peer comparison, this approach democratises access to large-scale reviews, though it necessitates a shift in researcher responsibility toward rigorous prompt engineering and 'human-in-the-loop' validation to ensure accuracy and avoid model drift."

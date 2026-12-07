@@ -13,16 +13,16 @@ tags:
   - language learning
   - linguistics
   - psycholinguistics
-presentation_format: Talk
+presentation_format: Reading group discussion
 event: Reading group of the PoLaR Lab, UiT The Arctic University of Norway
-location: 
+location: 'UiT The Arctic University of Norway, Tromsø, Norway'
 address:
   street: ~
-  city: ~
+  city: 'Tromsø'
   region: ~
   postcode: ~
-  country: ~
-summary: ~
+  country: 'NO'
+summary: 'A reading group discussion of Labotka et al. (2023), who found that adults learning two artificial languages acquired a negation morpheme better when its form was congruent with negation in English, their first language.'
 abstract: ~
 date_end: ~
 all_day: yes
@@ -44,7 +44,7 @@ projects: []
 
 <br>
 
-<iframe title="Slides: Discussion of Labotka et al. (2023)" src="https://www.slideshare.net/slideshow/embed_code/key/fe4PiNvEjnepIA" width="700" height="394" frameborder="0" marginwidth="0" marginheight="0" scrolling="no" style="border:1px solid #CCC; border-width:1px; margin-bottom:5px; max-width: 100%;" allowfullscreen> </iframe> <div style="margin-bottom:5px"> <a href="https://www.slideshare.net/PabloBernabeu/presentation-of-labotka-et-al-2023" title="Discussion of Labotka et al. (2023)" target="_blank">Slideshare</a></div> 
+<iframe title="Slides: Discussion of Labotka et al. (2023)" src="https://www.slideshare.net/slideshow/embed_code/key/fe4PiNvEjnepIA" width="700" height="394" frameborder="0" marginwidth="0" marginheight="0" scrolling="no" style="border:1px solid #CCC; border-width:1px; margin-bottom:5px; max-width: 100%;" allowfullscreen> </iframe> <div style="margin-bottom:5px"> <a href="https://www.slideshare.net/PabloBernabeu/presentation-of-labotka-et-al-2023" title="Discussion of Labotka et al. (2023)" target="_blank" rel="noopener">SlideShare</a></div> 
 
 
 <hr>

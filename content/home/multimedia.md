@@ -9,7 +9,7 @@ active = true  # Activate this widget? true/false
 weight = 150  # Order that this section will appear.
 
 title = "Videos and Podcasts"
-subtitle = "Not the most riveting channel on <a href='https://www.youtube.com/@pablo-bernabeu/videos'><b>YouTube</b></a>—much less on <a href='https://open.spotify.com/show/4QXENVjprdaGkTvOexGvD3'><b>Spotify</b></a>, <a href='https://podcasts.apple.com/us/podcast/codex-mentis-science-and-technology-to-study-cognition/id1837010092'><b>Apple Podcasts</b></a>, <a href='https://www.audible.co.uk/podcast/Codex-Mentis-Science-and-technology-to-study-cognition/B0GNJC33DW'><b>Audible</b></a> or <a href='https://www.ivoox.com/en/podcast-codex-mentis-science-and-tech-to-study-cognition_sq_f12741704_1.html'><b>iVoox</b></a>."
+subtitle = "Not the most riveting channel on <a href='https://www.youtube.com/@pablo-bernabeu/videos'><b>YouTube</b></a>, much less on <a href='https://open.spotify.com/show/4QXENVjprdaGkTvOexGvD3'><b>Spotify</b></a>, <a href='https://podcasts.apple.com/us/podcast/codex-mentis-science-and-technology-to-study-cognition/id1837010092'><b>Apple Podcasts</b></a>, <a href='https://www.audible.co.uk/podcast/Codex-Mentis-Science-and-technology-to-study-cognition/B0GNJC33DW'><b>Audible</b></a> or <a href='https://www.ivoox.com/en/podcast-codex-mentis-science-and-tech-to-study-cognition_sq_f12741704_1.html'><b>iVoox</b></a>."
 
 [design]
 # Choose how many columns the section has. Valid values: 1 or 2.
@@ -87,34 +87,42 @@ document.addEventListener('DOMContentLoaded', function() {
     this.innerHTML = isExpanding ? '<i class="fas fa-chevron-up"></i>&nbsp;Collapse all video descriptions' : '<i class="fas fa-chevron-down"></i>&nbsp;Expand all video descriptions';
   });
 
-  // Alternating backgrounds: wrap each video entry (h3 + content) in a div
-  const h3s = document.querySelectorAll('#multimedia h3');
-  if (h3s.length > 0) {
-    const container = h3s[0].parentElement;
-    const children = Array.from(container.children);
-    const entries = [];
-    let currentGroup = null;
+  // The alternating backgrounds come from the .multimedia-entry wrappers written
+  // around each entry below. They used to be added here, but moving an iframe
+  // in the document makes the browser load it at once, so all the videos were
+  // downloaded with the page despite loading="lazy".
+});
 
-    for (const child of children) {
-      if (child.tagName === 'H3') {
-        if (currentGroup) entries.push(currentGroup);
-        currentGroup = [child];
-      } else if (currentGroup) {
-        currentGroup.push(child);
-      }
-    }
-    if (currentGroup) entries.push(currentGroup);
-
-    entries.forEach(function(group, i) {
-      const wrapper = document.createElement('div');
-      wrapper.className = 'multimedia-entry' + (i % 2 === 0 ? ' bg-alt' : '');
-      group[0].parentNode.insertBefore(wrapper, group[0]);
-      group.forEach(function(el) { wrapper.appendChild(el); });
-    });
+// Each video below is a link to YouTube that shows a thumbnail kept on this
+// site, so the page does not contact YouTube until a video is played. Pressing
+// the link, by click or with Enter, puts the player in its place and starts
+// it. A click meant to open a new tab or window is left to the browser, and the
+// Lancaster talk, whose channel does not allow it to be embedded, stays a link.
+document.addEventListener('click', function(event) {
+  const link = event.target.closest('#multimedia a.video-placeholder:not(.video-placeholder-external)');
+  if (!link || event.button !== 0 || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) {
+    return;
   }
+  const id = new URL(link.href).searchParams.get('v');
+  if (!id) {
+    return;
+  }
+  event.preventDefault();
+  const player = document.createElement('iframe');
+  player.src = 'https://www.youtube-nocookie.com/embed/' + encodeURIComponent(id) + '?autoplay=1';
+  player.title = (link.getAttribute('aria-label') || 'Play video: YouTube').replace(/^Play video: /, 'Video: ');
+  player.style.cssText = link.style.cssText;
+  player.style.border = '0';
+  player.setAttribute('allow', 'autoplay; encrypted-media; picture-in-picture; fullscreen');
+  player.setAttribute('allowfullscreen', '');
+  player.setAttribute('referrerpolicy', 'strict-origin-when-cross-origin');
+  link.replaceWith(player);
+  player.focus();
 });
 </script>
 
+
+<div class="multimedia-entry bg-alt">
 
 ### <span style='color:grey; font-size:70%;'>2026 ·</span>&nbsp; Unlock the Lab: Your guide to reading science like a scientist
 
@@ -147,10 +155,12 @@ Hao, Q., Xu, F., Li, Y., & Evans, J. (2026). Artificial intelligence tools expan
 </div>
 
 <div style = "position: relative; margin-top: 10px; padding-top: 56.25%;">
-<iframe title="Video: Unlock the Lab: Your guide to reading science like a scientist" loading="lazy" src="https://www.youtube-nocookie.com/embed/kvkKu_a7fZI" frameborder="0" allowfullscreen
-style = "position:absolute; top:0; left:2.5%; width:95%; height:95%;"></iframe>
+<a class="video-placeholder" href="https://www.youtube.com/watch?v=kvkKu_a7fZI" aria-label="Play video: Unlock the Lab: Your guide to reading science like a scientist" style="position:absolute; top:0; left:2.5%; width:95%; height:95%;"><img src="/img/videos/kvkKu_a7fZI.webp" width="960" height="540" alt="" loading="lazy" decoding="async"></a>
 </div>
 
+</div>
+
+<div class="multimedia-entry">
 
 ### <span style='color:grey; font-size:70%;'>2026 ·</span>&nbsp; Modality switch effects: The brain friction of switching senses
 
@@ -158,7 +168,7 @@ style = "position:absolute; top:0; left:2.5%; width:95%; height:95%;"></iframe>
 
 <div style='margin: -5px 0 2px 0;'><i class="fa-solid fa-wand-magic-sparkles" style='color:darkgrey; font-size:75%;'></i>&nbsp;<span style='color:darkgrey; font-style:italic; font-size:85%;'>Created using NotebookLM, with all the benefits and blind spots of human editing.</span></div>
 
-This episode explores whether the human mind functions as an abstract symbol processor or a physical simulator deeply rooted in bodily experience. We delve into the 'modality switch effect', a phenomenon where shifting from one sensory modality to another, such as from sound to sight, incurs a measurable cognitive penalty. Foundational research initially showed that people are consistently slower when verifying properties of concepts across different senses, suggesting the brain must physically reconfigure its neural resources to understand language. However, later studies proposed that our brains might be efficient rather than thorough, often relying on 'quick and fuzzy' linguistic shortcuts before booting up heavy sensory simulations. New evidence from event-related potential studies shows that this sensory activation occurs as early as 160 milliseconds after seeing a word, reinforcing the idea that grounding is a fundamental part of accessing meaning. We also discuss findings that demonstrate how even second languages, typically learned in abstract classroom settings, recruit the body's native sensory systems. Furthermore, the latest research indicates that these perceptual simulations are so automatic they activate even during 'shallow' tasks where participants are not explicitly trying to process word meaning. Finally, we consider what this means for a world increasingly dominated by flat screens and artificial intelligence, questioning if a lack of physical interaction might lead to a shallowing of human thought.
+This episode explores whether the human mind functions as an abstract symbol processor or a physical simulator deeply rooted in bodily experience. We delve into the 'modality switch effect', a phenomenon where shifting from one sensory modality to another, such as from sound to sight, incurs a measurable cognitive penalty. Foundational research initially showed that people are consistently slower when verifying properties of concepts across different senses, suggesting the brain must physically reconfigure its neural resources to understand language. However, later studies proposed that our brains might be efficient rather than thorough, often relying on 'quick and fuzzy' linguistic shortcuts before booting up heavy sensory simulations. New evidence from event-related potential studies shows that the switch effect occurs as early as 160 milliseconds after seeing a word, reinforcing the idea that grounding is a fundamental part of accessing meaning. We also discuss findings that suggest that even second languages, typically learned in abstract classroom settings, can recruit the body's native sensory systems. Furthermore, the latest research indicates that these perceptual simulations are so automatic they activate even during 'shallow' tasks where participants are not explicitly trying to process word meaning. Finally, we consider what this means for a world increasingly dominated by flat screens and artificial intelligence, questioning if a lack of physical interaction might lead to a shallowing of human thought.
 
 #### References (in order of appearance)
 
@@ -174,7 +184,7 @@ Hald, L. A., Marshall, J.-A., Janssen, D. P., & Garnham, A. (2011). Switching mo
 
 Bernabeu, P., Willems, R. M., & Louwerse, M. M. (2017). Modality switch effects emerge early and increase throughout conceptual processing: Evidence from ERPs. In G. Gunzelmann, A. Howes, T. Tenbrink, & E. J. Davelaar (Eds.), *Proceedings of the 39th Annual Conference of the Cognitive Science Society* (pp. 1629–1634). Austin, TX: Cognitive Science Society. https://doi.org/10.31234/osf.io/a5pcz
 
-Platonova, O., & Miklashevsky, A. (2025). Warm and fuzzy: Perceptual semantics can be activated even during shallow lexical processing. *Journal of Experimental Psychology: Learning, Memory, and Cognition*, *51*(9), 1471–1496. https://dx.doi.org/10.1037/xlm0001429
+Platonova, O., & Miklashevsky, A. (2025). Warm and fuzzy: Perceptual semantics can be activated even during shallow lexical processing. *Journal of Experimental Psychology: Learning, Memory, and Cognition*, *51*(9), 1471–1496. https://doi.org/10.1037/xlm0001429
 
 Wentura, D., Shi, E., & Degner, J. (2024). Examining modal and amodal language processing in proficient bilinguals: Evidence from the modality-switch paradigm. *Frontiers in Human Neuroscience*, *18*, Article 1426093. https://doi.org/10.3389/fnhum.2024.1426093
 
@@ -183,10 +193,12 @@ Wentura, D., Shi, E., & Degner, J. (2024). Examining modal and amodal language p
 </div>
 
 <div style = "position: relative; margin-top: 10px; padding-top: 56.25%;">
-<iframe title="Video: Modality switch effects: The brain friction of switching senses" loading="lazy" src="https://www.youtube-nocookie.com/embed/for6EvX5wDE" frameborder="0" allowfullscreen
-style = "position:absolute; top:0; left:0; width:95%; height:95%;"></iframe>
+<a class="video-placeholder" href="https://www.youtube.com/watch?v=for6EvX5wDE" aria-label="Play video: Modality switch effects: The brain friction of switching senses" style="position:absolute; top:0; left:0; width:95%; height:95%;"><img src="/img/videos/for6EvX5wDE.webp" width="960" height="540" alt="" loading="lazy" decoding="async"></a>
 </div>
 
+</div>
+
+<div class="multimedia-entry bg-alt">
 
 ### <span style='color:grey; font-size:70%;'>2026 ·</span>&nbsp; The dead salmon problem: Multiple tests, minimality and data driven alternatives
 
@@ -225,10 +237,12 @@ Rubin, M. (2021). When to adjust alpha during multiple testing: A consideration 
 </div>
 
 <div style = "position: relative; margin-top: 10px; padding-top: 56.25%;">
-<iframe title="Video: The dead salmon problem: Multiple tests, minimality and data driven alternatives" loading="lazy" src="https://www.youtube-nocookie.com/embed/v5OF4qziTaE" frameborder="0" allowfullscreen
-style = "position:absolute; top:0; left:0; width:95%; height:95%;"></iframe>
+<a class="video-placeholder" href="https://www.youtube.com/watch?v=v5OF4qziTaE" aria-label="Play video: The dead salmon problem: Multiple tests, minimality and data driven alternatives" style="position:absolute; top:0; left:0; width:95%; height:95%;"><img src="/img/videos/v5OF4qziTaE.webp" width="960" height="540" alt="" loading="lazy" decoding="async"></a>
 </div>
 
+</div>
+
+<div class="multimedia-entry">
 
 ### <span style='color:grey; font-size:70%;'>2026 ·</span>&nbsp; The digital parrot or the universal machine? Debating the mind in the model
 
@@ -240,9 +254,9 @@ Can a machine that writes Shakespearean sonnets about traffic jams actually help
 
 For fifty years, the 'nativist' view, championed by Noam Chomsky, argued that children are born with a 'built-in grammar' because the speech they hear is too messy and 'impoverished' to learn from scratch—a concept known as the Poverty of Stimulus. However, new research suggests LLMs provide an 'existence proof' that complex grammar can indeed be mastered through pure statistical patterns alone, potentially refuting half a century of linguistic theory.
 
-But are these models truly 'brain-like,' or are we looking at a 'Cessna vs. Bird' problem? While both an aircraft and a bird achieve flight, their internal mechanisms are worlds apart. We explore the rigorous 'Four Questions' framework from ethologist Niklas Tinbergen to see where the comparison between silicon and synapse breaks down—from the lack of biological evolution to the 'unimodal' nature of text-only training.
+But are these models truly 'brain-like,' or are we looking at a 'Cessna vs. Bird' problem? While both an aircraft and a bird achieve flight, their internal mechanisms are worlds apart. We explore the rigorous 'Four Questions' framework from ethologist Niko Tinbergen to see where the comparison between silicon and synapse breaks down—from the lack of biological evolution to the 'unimodal' nature of text-only training.
 
-We also tackle the 'Grounding Problem' and the 'Spanish Dictionary' thought experiment: can a model truly 'understand' a sunset if it has only ever read descriptions of one? We discuss the fascinating dissociation between formal linguistic competence (grammar) and functional competence (thought), and why the model's greatest failures—like its inability to handle unwritten sign languages or pass the BabyLM Challenge—might be its most important scientific gifts.
+We also tackle the 'Grounding Problem' and the 'Spanish Dictionary' thought experiment: can a model truly 'understand' a sunset if it has only ever read descriptions of one? We discuss the fascinating dissociation between formal linguistic competence (grammar) and functional competence (thought), and why the model's greatest failures—like its inability to handle unwritten sign languages or reach human-level results in the first BabyLM Challenge—might be its most important scientific gifts.
 
 Join us as we determine if LLMs are a new theory of the mind or simply the sharpest tool cognitive science has ever been handed.
 
@@ -276,10 +290,12 @@ Warstadt, A., Mueller, A., Choshen, L., Wilcox, E., Zhuang, C., Ciro, J., Mosque
 </div>
 
 <div style = "position: relative; margin-top: 1.4rem; padding-top: 56.25%;">
-<iframe title="Video: The digital parrot or the universal machine? Debating the mind in the model" loading="lazy" src="https://www.youtube-nocookie.com/embed/7lOVAkCk-sc" frameborder="0" allowfullscreen
-style = "position:absolute; top:0; left:0; width:95%; height:95%;"></iframe>
+<a class="video-placeholder" href="https://www.youtube.com/watch?v=7lOVAkCk-sc" aria-label="Play video: The digital parrot or the universal machine? Debating the mind in the model" style="position:absolute; top:0; left:0; width:95%; height:95%;"><img src="/img/videos/7lOVAkCk-sc.webp" width="960" height="540" alt="" loading="lazy" decoding="async"></a>
 </div>
 
+</div>
+
+<div class="multimedia-entry bg-alt">
 
 ### <span style='color:grey; font-size:70%;'>2026 ·</span>&nbsp; Beyond the cloud: Reclaiming data sovereignty in speech transcription
 
@@ -294,10 +310,12 @@ View [sources and related content](/2025/speech-transcription-python).
 </div>
 
 <div style = "position: relative; margin-top: 10px; padding-top: 56.25%;">
-<iframe title="Video: Beyond the cloud: Reclaiming data sovereignty in speech transcription" loading="lazy" src="https://www.youtube-nocookie.com/embed/pPBhUgQBlBU" frameborder="0" allowfullscreen
-style = "position:absolute; top:0; left:0; width:95%; height:95%;"></iframe>
+<a class="video-placeholder" href="https://www.youtube.com/watch?v=pPBhUgQBlBU" aria-label="Play video: Beyond the cloud: Reclaiming data sovereignty in speech transcription" style="position:absolute; top:0; left:0; width:95%; height:95%;"><img src="/img/videos/pPBhUgQBlBU.webp" width="960" height="540" alt="" loading="lazy" decoding="async"></a>
 </div>
 
+</div>
+
+<div class="multimedia-entry">
 
 ### <span style='color:grey; font-size:70%;'>2025 ·</span>&nbsp; The modular mini-grammar: Building testable and reproducible artificial languages using FAIR principles
 
@@ -332,10 +350,12 @@ View [sources and related content](/presentation/making-research-materials-finda
 </div>
 
 <div style = "position: relative; margin-top: 10px; padding-top: 56.25%;">
-<iframe title="Video: The modular mini-grammar: Building testable and reproducible artificial languages using FAIR principles" loading="lazy" src="https://www.youtube-nocookie.com/embed/NG9G1gQdOEo" frameborder="0" allowfullscreen
-style = "position:absolute; top:0; left:0; width:95%; height:95%;"></iframe>
+<a class="video-placeholder" href="https://www.youtube.com/watch?v=NG9G1gQdOEo" aria-label="Play video: The modular mini-grammar: Building testable and reproducible artificial languages using FAIR principles" style="position:absolute; top:0; left:0; width:95%; height:95%;"><img src="/img/videos/NG9G1gQdOEo.webp" width="960" height="540" alt="" loading="lazy" decoding="async"></a>
 </div>
 
+</div>
+
+<div class="multimedia-entry bg-alt">
 
 ### <span style='color:grey; font-size:70%;'>2025 ·</span>&nbsp; Third language learning and morphosyntactic transfer
 
@@ -352,10 +372,12 @@ View [sources and related content](/publication/third-language-longitudinal-data
 </div>
 
 <div style = "position: relative; margin-top: 10px; padding-top: 56.25%;">
-<iframe title="Video: Third language learning and morphosyntactic transfer" loading="lazy" src="https://www.youtube-nocookie.com/embed/tcBCMajt16Y" frameborder="0" allowfullscreen
-style = "position:absolute; top:0; left:0; width:95%; height:95%;"></iframe>
+<a class="video-placeholder" href="https://www.youtube.com/watch?v=tcBCMajt16Y" aria-label="Play video: Third language learning and morphosyntactic transfer" style="position:absolute; top:0; left:0; width:95%; height:95%;"><img src="/img/videos/tcBCMajt16Y.webp" width="640" height="360" alt="" loading="lazy" decoding="async"></a>
 </div>
 
+</div>
+
+<div class="multimedia-entry">
 
 ### <span style='color:grey; font-size:70%;'>2025 ·</span>&nbsp; Behind the curtains: Methods used to investigate conceptual processing
 
@@ -376,10 +398,12 @@ View [sources and related content](/publication/pablo-bernabeu-2022-phd-thesis).
 </div>
 
 <div style = "position: relative; margin-top: 10px; padding-top: 56.25%;">
-<iframe title="Video: Behind the curtains: Methods used to investigate conceptual processing" loading="lazy" src="https://www.youtube-nocookie.com/embed/ftFoNsEbJcM" frameborder="0" allowfullscreen
-style = "position:absolute; top:0; left:0; width:95%; height:95%;"></iframe>
+<a class="video-placeholder" href="https://www.youtube.com/watch?v=ftFoNsEbJcM" aria-label="Play video: Behind the curtains: Methods used to investigate conceptual processing" style="position:absolute; top:0; left:0; width:95%; height:95%;"><img src="/img/videos/ftFoNsEbJcM.webp" width="960" height="540" alt="" loading="lazy" decoding="async"></a>
 </div>
 
+</div>
+
+<div class="multimedia-entry bg-alt">
 
 ### <span style='color:grey; font-size:70%;'>2025 ·</span>&nbsp; The architecture of meaning: Inside the words we use
 
@@ -391,17 +415,17 @@ What happens in your brain when you understand a simple word? It seems instantan
 
 In this episode of Codex Mentis, we journey deep into the architecture of meaning to explore the battle between two powerful ideas. For decades, scientists were divided. Is your brain a vast, abstract dictionary, processing words like 'kick' by looking up amodal symbols and their connections to other symbols? Or is it a sophisticated simulator, where understanding 'kick' involves partially re-enacting the physical experience in your motor cortex?
 
-We begin with a landmark finding—the 'object orientation effect'—that seemed to provide a knockout punch for the simulation theory, only to see this cornerstone of embodied cognition crumble under the immense rigor of a massive, multi-lab replication study involving thousands of participants across 18 languages. This 'failed' replication didn't end the debate; it forced the entire field to evolve, moving beyond simple dichotomies and toward a more nuanced and profound understanding of the mind.
+We begin with a landmark finding—the 'object orientation effect'—that seemed to provide a knockout punch for the simulation theory, only to see this cornerstone of embodied cognition crumble under the immense rigour of a massive, multi-lab replication study involving thousands of participants across 18 languages. This 'failed' replication didn't end the debate; it challenged the field to evolve, moving beyond simple dichotomies and toward a more nuanced and profound understanding of the mind.
 
 This episode unpacks the state-of-the-art 'hybrid' model of conceptual processing, which is at the forefront of modern cognitive science. Discover how your brain pragmatically and flexibly uses two complementary systems in a dynamic partnership. The first is a fast, efficient language system that operates on statistical patterns, much like a modern AI, providing a 'shallow' but rapid understanding of a word's context. The second is a slower, more resource-intensive sensorimotor system that provides 'deep' grounding by simulating a word's connection to our lived, bodily experience.
 
 The episode delves into the groundbreaking research from Pablo Bernabeu's 2022 thesis, which reveals that the interplay between these two systems is not fixed but constantly adapts based on three critical levels:
 
-1. The task: The brain strategically deploys simulation only when a task demands deep semantic processing, conserving cognitive energy for shallower tasks.
+1. The task: The brain deploys simulation especially when a task demands deep semantic processing, and less so in shallower tasks.
 
-2. The word: Concrete concepts like 'hammer' rely more heavily on sensorimotor simulation than abstract concepts like 'justice'.
+2. The word: Concrete concepts like 'hammer' are thought to rely more heavily on sensorimotor simulation than abstract concepts like 'justice'.
 
-3. The individual: We explore the fascinating 'task-relevance advantage,' a consistent finding that a larger vocabulary isn't just about knowing more words, but about possessing the cognitive finesse to flexibly and efficiently deploy the right mental system for the job at hand.
+3. The individual: We explore the fascinating 'task-relevance advantage,' a finding suggesting that a larger vocabulary isn't just about knowing more words, but about possessing the cognitive finesse to flexibly focus on the information most relevant to the job at hand.
 
 We also pull back the curtain on the science itself, discussing the 'replication crisis' and the immense statistical power needed to reliably detect these subtle cognitive effects—often requiring over 1,000 participants for a single experiment. This methodological deep dive reveals why the science of the mind requires massive, collaborative efforts to move forward.
 
@@ -414,99 +438,136 @@ View [sources and related content](/publication/pablo-bernabeu-2022-phd-thesis).
 </div>
 
 <div style = "position: relative; margin-top: 10px; padding-top: 56.25%;">
-<iframe title="Video: The architecture of meaning: Inside the words we use" loading="lazy" src="https://www.youtube-nocookie.com/embed/Uii-4ybSmKM" frameborder="0" allowfullscreen
-style = "position:absolute; top:0; left:0; width:95%; height:95%;"></iframe>
+<a class="video-placeholder" href="https://www.youtube.com/watch?v=Uii-4ybSmKM" aria-label="Play video: The architecture of meaning: Inside the words we use" style="position:absolute; top:0; left:0; width:95%; height:95%;"><img src="/img/videos/Uii-4ybSmKM.webp" width="960" height="540" alt="" loading="lazy" decoding="async"></a>
 </div>
+
+</div>
+
+<div class="multimedia-entry">
 
 ### <span style='color:grey; font-size:70%;'>2025 ·</span>&nbsp; Segmentation of ERPs involving several markers and time adjustments in BrainVision Analyzer
 
 This live demonstration guides you through the process of segmenting event-related potentials (ERPs) in BrainVision Analyzer. The events of interest are represented by several markers, requiring some thought to time-lock each segmentation to the event onset.
 
 <div style = "position: relative; margin-top: 10px; padding-top: 56.25%;">
-<iframe title="Video: Segmentation of ERPs involving several markers and time adjustments in BrainVision Analyzer" loading="lazy" src="https://www.youtube-nocookie.com/embed/QXOpa-uOBVc" frameborder="0" allowfullscreen
-style = "position:absolute; top:0; left:0; width:95%; height:95%;"></iframe>
+<a class="video-placeholder" href="https://www.youtube.com/watch?v=QXOpa-uOBVc" aria-label="Play video: Segmentation of ERPs involving several markers and time adjustments in BrainVision Analyzer" style="position:absolute; top:0; left:0; width:95%; height:95%;"><img src="/img/videos/QXOpa-uOBVc.webp" width="960" height="540" alt="" loading="lazy" decoding="async"></a>
 </div>
+
+</div>
+
+<div class="multimedia-entry bg-alt">
 
 ### <span style='color:grey; font-size:70%;'>2025 ·</span>&nbsp; Visualising EEG effects with topographic mapping in BrainVision Analyzer
 
 This tutorial walks through the key steps: creating grand averages across participants, computing difference waves between experimental conditions, selecting appropriate map types, and defining time windows for visualisation.
 
 <div style = "position: relative; margin-top: 10px; padding-top: 56.25%;">
-<iframe title="Video: Visualising EEG effects with topographic mapping in BrainVision Analyzer" loading="lazy" src="https://www.youtube-nocookie.com/embed/FI9FO7oJj_o" frameborder="0" allowfullscreen
-style = "position:absolute; top:0; left:0; width:95%; height:95%;"></iframe>
+<a class="video-placeholder" href="https://www.youtube.com/watch?v=FI9FO7oJj_o" aria-label="Play video: Visualising EEG effects with topographic mapping in BrainVision Analyzer" style="position:absolute; top:0; left:0; width:95%; height:95%;"><img src="/img/videos/FI9FO7oJj_o.webp" width="960" height="540" alt="" loading="lazy" decoding="async"></a>
 </div>
+
+</div>
+
+<div class="multimedia-entry">
 
 ### <span style='color:grey; font-size:70%;'>2025 ·</span>&nbsp; Naming results files exported from Gorilla Experiment Builder
 
 <div style = "position: relative; margin-top: 10px; padding-top: 56.25%;">
-<iframe title="Video: Naming results files exported from Gorilla Experiment Builder" loading="lazy" src="https://www.youtube-nocookie.com/embed/nVidNO8xcxE" frameborder="0" allowfullscreen
-style = "position:absolute; top:0; left:0; width:95%; height:95%;"></iframe>
+<a class="video-placeholder" href="https://www.youtube.com/watch?v=nVidNO8xcxE" aria-label="Play video: Naming results files exported from Gorilla Experiment Builder" style="position:absolute; top:0; left:0; width:95%; height:95%;"><img src="/img/videos/nVidNO8xcxE.webp" width="960" height="540" alt="" loading="lazy" decoding="async"></a>
 </div>
+
+</div>
+
+<div class="multimedia-entry bg-alt">
 
 ### <span style='color:grey; font-size:70%;'>2024 ·</span>&nbsp; [Reducing the impedance in electroencephalography using a blunt needle, electrolyte gel and wiggling](/2024/lowering-impedance-in-electroencephalography-using-a-blunt-needle-electrolyte-gel-and-wiggling)
 
 <div style = "position: relative; margin-top: 10px; padding-top: 56.25%;">
-<iframe title="Video: Reducing the impedance in electroencephalography using a blunt needle, electrolyte gel and wiggling" loading="lazy" src="https://www.youtube-nocookie.com/embed/4KLtp-WnOOo" frameborder="0" allowfullscreen
-style = "position:absolute; top:0; left:0; width:95%; height:95%;"></iframe>
+<a class="video-placeholder" href="https://www.youtube.com/watch?v=4KLtp-WnOOo" aria-label="Play video: Reducing the impedance in electroencephalography using a blunt needle, electrolyte gel and wiggling" style="position:absolute; top:0; left:0; width:95%; height:95%;"><img src="/img/videos/4KLtp-WnOOo.webp" width="960" height="540" alt="" loading="lazy" decoding="async"></a>
 </div>
+
+</div>
+
+<div class="multimedia-entry">
 
 ### <span style='color:grey; font-size:70%;'>2024 ·</span>&nbsp; [Briefing participants to prevent muscle artifacts in electroencephalography sessions](/2024/preventing-muscle-artifacts-in-electroencephalography-sessions)
 
 <div style = "position: relative; margin-top: 10px; padding-top: 56.25%;">
-<iframe title="Video: Briefing participants to prevent muscle artifacts in electroencephalography sessions" loading="lazy" src="https://www.youtube-nocookie.com/embed/9Mbv6bUZlqY" frameborder="0" allowfullscreen
-style = "position:absolute; top:0; left:0; width:95%; height:95%;"></iframe>
+<a class="video-placeholder" href="https://www.youtube.com/watch?v=9Mbv6bUZlqY" aria-label="Play video: Briefing participants to prevent muscle artifacts in electroencephalography sessions" style="position:absolute; top:0; left:0; width:95%; height:95%;"><img src="/img/videos/9Mbv6bUZlqY.webp" width="960" height="540" alt="" loading="lazy" decoding="async"></a>
 </div>
+
+</div>
+
+<div class="multimedia-entry bg-alt">
 
 ### <span style='color:grey; font-size:70%;'>2021 ·</span>&nbsp; [Linguistic and embodied systems in conceptual processing: Variation across individuals and items](/presentation/linguistic-and-embodied-systems-in-conceptual-processing-variation-across-individuals-and-items)
 
-<div class="multimedia-thumbnail" style="margin-top: 10px;">
-<a href='https://www.youtube.com/watch?v=y2bopgYWYvE&ab_channel=LancasterPsychology'>
-<img src='/presentation/linguistic-and-embodied-systems-in-conceptual-processing-variation-across-individuals-and-items/img/thumbnail.png' alt="Video thumbnail: talk title slide and presenter webcam for Pablo Bernabeu's 2021 Lancaster University presentation"></a>
+<div style = "position: relative; margin-top: 10px; padding-top: 56.25%;">
+<a class="video-placeholder video-placeholder-external" href="https://www.youtube.com/watch?v=y2bopgYWYvE" aria-label="Watch on YouTube: Linguistic and embodied systems in conceptual processing: Variation across individuals and items" style="position:absolute; top:0; left:0; width:95%; height:95%;"><img src="/img/videos/y2bopgYWYvE.webp" width="960" height="540" alt="" loading="lazy" decoding="async"></a>
 </div>
 
-<div style = 'padding-bottom: 3.5%;'></div>
+</div>
+
+<div class="multimedia-entry">
 
 ### <span style='color:grey; font-size:70%;'>2020 ·</span>&nbsp; [Reproducibilidad en torno a una aplicación web](/presentation/2020-10-08-reproducibilidad-en-torno-a-una-aplicacion-web)
 
 <div style = "position: relative; margin-top: 10px; padding-top: 56.25%;">
-<iframe title="Video: Reproducibilidad en torno a una aplicación web" loading="lazy" src="https://www.youtube-nocookie.com/embed/1njLOAWqLPM" frameborder="0" allowfullscreen
-style = "position:absolute; top:0; left:0; width:95%; height:95%;"></iframe>
+<a class="video-placeholder" href="https://www.youtube.com/watch?v=1njLOAWqLPM" aria-label="Play video: Reproducibilidad en torno a una aplicación web" style="position:absolute; top:0; left:0; width:95%; height:95%;"><img src="/img/videos/1njLOAWqLPM.webp" width="960" height="540" alt="" loading="lazy" decoding="async"></a>
 </div>
 
-### <span style='color:grey; font-size:70%;'>2020 ·</span>&nbsp; Workshop on <i class="fa-brands fa-r-project" aria-label="R"></i>&nbsp;Markdown, dashboards and Binder (see [programme and materials](https://github.com/pablobernabeu/CarpentryCon-2020-workshop-Open-Data-Reproducibility))
+</div>
+
+<div class="multimedia-entry bg-alt">
+
+### <span style='color:grey; font-size:70%;'>2020 ·</span>&nbsp; Workshop on <i class="fa-brands fa-r-project" role="img" aria-label="R"></i>&nbsp;Markdown, dashboards and Binder (see [programme and materials](https://github.com/pablobernabeu/CarpentryCon-2020-workshop-Open-Data-Reproducibility))
 
 <div style = "position: relative; margin-top: 10px; padding-top: 56.25%;">
-<iframe title="Video: Workshop on R Markdown, dashboards and Binder" loading="lazy" src="https://www.youtube-nocookie.com/embed/wZsPD7CgJC0" frameborder="0" allowfullscreen
-style = "position:absolute; top:0; left:0; width:95%; height:95%;"></iframe>
+<a class="video-placeholder" href="https://www.youtube.com/watch?v=wZsPD7CgJC0" aria-label="Play video: Workshop on R Markdown, dashboards and Binder" style="position:absolute; top:0; left:0; width:95%; height:95%;"><img src="/img/videos/wZsPD7CgJC0.webp" width="960" height="540" alt="" loading="lazy" decoding="async"></a>
 </div>
+
+</div>
+
+<div class="multimedia-entry">
 
 ### <span style='color:grey; font-size:70%;'>2020 ·</span>&nbsp; Personal profile and experience at Lancaster University Department of Psychology
 
 <div style = "position: relative; margin-top: 10px; padding-top: 56.25%;">
-<iframe title="Video: Personal profile and experience at Lancaster University Department of Psychology" loading="lazy" src="https://www.youtube-nocookie.com/embed/ZEoan5tWqFg" frameborder="0" allowfullscreen
-style = "position:absolute; top:0; left:0; width:95%; height:95%;"></iframe>
+<a class="video-placeholder" href="https://www.youtube.com/watch?v=ZEoan5tWqFg" aria-label="Play video: Personal profile and experience at Lancaster University Department of Psychology" style="position:absolute; top:0; left:0; width:95%; height:95%;"><img src="/img/videos/ZEoan5tWqFg.webp" width="640" height="360" alt="" loading="lazy" decoding="async"></a>
 </div>
+
+</div>
+
+<div class="multimedia-entry bg-alt">
 
 ### <span style='color:grey; font-size:70%;'>2020 ·</span>&nbsp; Embedding open research and reproducibility in the UG and PGT curricula
 
 <div style = "position: relative; margin-top: 10px; padding-top: 56.25%;">
-<iframe title="Video: Embedding open research and reproducibility in the UG and PGT curricula" loading="lazy" src="https://www.youtube-nocookie.com/embed/vzkDBZ1qWfY" frameborder="0" allowfullscreen
-style = "position:absolute; top:0; left:0; width:95%; height:95%;"></iframe>
+<a class="video-placeholder" href="https://www.youtube.com/watch?v=vzkDBZ1qWfY" aria-label="Play video: Embedding open research and reproducibility in the UG and PGT curricula" style="position:absolute; top:0; left:0; width:95%; height:95%;"><img src="/img/videos/vzkDBZ1qWfY.webp" width="960" height="540" alt="" loading="lazy" decoding="async"></a>
 </div>
+
+</div>
+
+<div class="multimedia-entry">
 
 ### <span style='color:grey; font-size:70%;'>2019 ·</span>&nbsp; Part of application for [Gorilla Grant](#funding-awards)
 
 <div style = "position: relative; margin-top: 10px; padding-top: 56.25%;">
-<iframe title="Video: Part of application for Gorilla Grant" loading="lazy" src="https://www.youtube-nocookie.com/embed/DTHFuC0Lw0Y" frameborder="0" allowfullscreen
-style = "position:absolute; top:0; left:0; width:95%; height:95%;"></iframe>
+<a class="video-placeholder" href="https://www.youtube.com/watch?v=DTHFuC0Lw0Y" aria-label="Play video: Part of application for Gorilla Grant" style="position:absolute; top:0; left:0; width:95%; height:95%;"><img src="/img/videos/DTHFuC0Lw0Y.webp" width="960" height="540" alt="" loading="lazy" decoding="async"></a>
 </div>
+
+</div>
+
+<div class="multimedia-entry bg-alt">
 
 ### <span style='color:grey; font-size:70%;'>2019 ·</span>&nbsp; Part of application for [Software Sustainability Institute Fellowship](#funding-awards)
 
 <div style = "position: relative; margin-top: 10px; padding-top: 56.25%;">
-<iframe title="Video: Part of application for Software Sustainability Institute Fellowship" loading="lazy" src="https://www.youtube-nocookie.com/embed/F-MQ8BYwLn4" frameborder="0" allowfullscreen
-style = "position:absolute; top:0; left:0; width:95%; height:95%;"></iframe>
+<a class="video-placeholder" href="https://www.youtube.com/watch?v=F-MQ8BYwLn4" aria-label="Play video: Part of application for Software Sustainability Institute Fellowship" style="position:absolute; top:0; left:0; width:95%; height:95%;"><img src="/img/videos/F-MQ8BYwLn4.webp" width="480" height="270" alt="" loading="lazy" decoding="async"></a>
 </div>
+
+</div>
+
+<div class="multimedia-entry">
 
 ### <span style='color:grey; font-size:70%;'>2019 ·</span>&nbsp; Demonstration of procedure for bundled PSA Studies [002](/publication/investigating-object-orientation-effects-across-18-languages/) and [003](/publication/multi-region-investigation-of-man-as-default-in-attitudes/)
 
@@ -520,3 +581,5 @@ style = "position:absolute; top:0; left:0; width:95%; height:95%;"></iframe>
     allowfullscreen
     webkitallowfullscreen>
 </iframe>
+
+</div>

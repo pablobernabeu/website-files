@@ -1,0 +1,14 @@
+{{/* Value of one field of a BibTeX entry, without its braces or quotation marks, or
+     "" where the entry lacks the field. Takes (dict "bib" TEXT "field" NAME), where
+     NAME is read as a regular expression, regardless of case, so that
+     "journal(?:title)?" finds either spelling. The field must sit on a line of its
+     own, with its value in braces, in quotation marks or as a bare number, as in the
+     cite.bib files of the publication pages. Escaped characters such as \& lose their
+     backslash. Accents must be written as characters: a LaTeX command that remains,
+     such as {\"u}, is reported in the build log. */}}
+{{ $value := "" }}
+{{ range findRE (printf `(?mi)^[ \t]*%s[ \t]*=[ \t]*(?:\{.*\}|".*"|\d+)[ \t]*,?[ \t\r]*$` .field) .bib 1 }}
+  {{ $value = . | replaceRE `^[^=]*=[ \t]*` "" | replaceRE `[ \t]*,?[ \t\r]*$` "" | replaceRE `^"(.*)"$` "$1" | replaceRE `\\([&%$#_])` "$1" | replaceRE `[{}]` "" }}
+{{ end }}
+{{ if in $value `\` }}{{ warnf "bib_field: the %s field still holds a LaTeX command: %s" .field $value }}{{ end }}
+{{ return (trim $value " ") }}

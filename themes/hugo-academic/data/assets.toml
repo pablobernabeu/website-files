@@ -1,12 +1,37 @@
 # Versioning and Subresource Integrity (SRI) for Academic's JavaScript and CSS dependencies
 
-# When updating the version of an asset below, please also update the corresponding SRI.
-# How to update the SRI for an entry:
+# Each url below is the file's address on cdnjs (jsDelivr for MathJax), and each sri
+# is the hash cdnjs publishes for that file.
+#
+# The site serves its own copy of every cdnjs file its pages load, so that reading
+# the site sends no request to cdnjs. The copies are in static/vendor/, at the path
+# the file has on cdnjs after /ajax/libs/ (static/vendor/jquery/3.4.1/jquery.min.js
+# for https://cdnjs.cloudflare.com/ajax/libs/jquery/3.4.1/jquery.min.js), together
+# with the fonts their CSS names, and each is byte for byte the file cdnjs serves.
+# The theme's layouts/partials/functions/asset_tag.html writes each tag. Where a
+# copy exists, the tag names it and has no integrity attribute, which a file from
+# the site's own origin does not need. Otherwise the tag falls back to the url
+# below with its sri, and the build warns. The libraries of features this site
+# does not use (maps, Algolia search, the documentation layout's anchors, the
+# cookie banner) have no copy, and MathJax still loads from jsDelivr.
+#
+# Font Awesome is copied whole, so that a local build shows any icon. Before
+# publishing, the deploy cuts the copy in ./public down to the icons the built
+# pages use, with scripts/subset_fontawesome.py.
+#
+# To change the version of a copied library, download the new version's files from
+# cdnjs into static/vendor/<library>/<version>/ (with any fonts its CSS names),
+# record the new version and SRI here and delete the old version's folder. Before
+# each deploy, .github/scripts/verify_cdn_sri.py checks every copy the built pages
+# load against the SRI recorded here, and that the fonts their CSS names exist,
+# and stops the deploy if a copy differs or is missing.
+#
+# How to get the SRI for an entry:
 #   echo -n "sha512-" && curl --silent "https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.0/MathJax.js?config=TeX-AMS_CHTML" | openssl dgst -sha512 -binary | openssl enc -base64 -A
 # Or, the SRI for the appropriate asset can be copied from https://cdnjs.com/ .
-# A wrong SRI makes browsers refuse the file without any other sign, so before each deploy
-# .github/scripts/verify_cdn_sri.py downloads every cdnjs file the built pages pin and stops
-# the deploy if one does not match.
+# For a file loaded from cdnjs itself, a wrong SRI makes browsers refuse the file
+# without any other sign, so verify_cdn_sri.py also downloads every cdnjs file the
+# built pages pin and stops the deploy if one does not match.
 
 # JavaScript
 
@@ -21,7 +46,8 @@
 [js.highlight.languages]
   # One SRI per language in `highlight_languages` (config/_default/params.toml), for
   # https://cdnjs.cloudflare.com/ajax/libs/highlight.js/<version>/languages/<language>.min.js
-  # A language missing here still loads, but without an integrity check.
+  # and its copy in static/vendor/highlight.js/<version>/languages/. Without a copy a
+  # language loads from cdnjs, and without an integrity check if it is missing here too.
   r = "sha512-UABEhyZqgDb0DgXwnQJpCB9kbjied2Hq2I9whoKMhqv8SgpMNmtmNMK/Xs7Th2moV2qBe1OrGk0lXL4yvmX93A=="
   htmlbars = "sha512-YP7rdkoe+MalqddIbVifdo2ki7YQ8MZlfa6JuDvZiu1L4/uuDtbqDpySqAt5RLaaKVPfKDku7mfU3ZgdBfwP+g=="
   css = "sha512-6yTtzuEj/TX0jT78puEd7vlxY4+Z4TKLmH2WWzibIK8mKM9ADyvenFTVNlgVohdoVxlRPS3ZI+T1xZIr8sYUGA=="
@@ -84,6 +110,8 @@
 # CSS
 
 [css.fontAwesome]
+  # Copied whole into static/vendor; subset to the icons in use when the site is
+  # deployed (see the note at the top).
   version = "6.7.2"
   sri = "sha512-Evv84Mr4kqVGRNSgIGL/F/aIDqQb7xQ2vcrdIwxfjThSH8CSR7PBEakCr51Ck+w+/U6swU2Im1vVX0SVk9ABhg=="
   url = "https://cdnjs.cloudflare.com/ajax/libs/font-awesome/%s/css/all.min.css"
@@ -113,7 +141,9 @@
   url = "https://cdnjs.cloudflare.com/ajax/libs/highlight.js/%s/styles/%s.min.css"
 [css.highlight.styles]
   # github and dracula are the light and dark defaults; a `highlight_style` set in
-  # config/_default/params.toml needs its own entry here, or it loads without an integrity check.
+  # config/_default/params.toml needs a copy in static/vendor/highlight.js/<version>/styles/
+  # and its own entry here. Without a copy it loads from cdnjs, and without an integrity
+  # check if it has no entry either.
   github = "sha512-FwY1WVsm4UQgrOXt6kaQ53w83cOHa8fSvjFn/BvVOCYVPmkSR39k/xnU+8hht3zW6JL1TBd4C/aVQIAV58Cg6A=="
   dracula = "sha512-+1fKl2OrwYvsbtL8RwJMcow9kyV/FWIomw0OOSfMpprBHHAZRTvfLTSr8NBwAQ20AA+39xRwo8tkEv787Ykorg=="
 [css.cookieconsent]

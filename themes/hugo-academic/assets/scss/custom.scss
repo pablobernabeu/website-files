@@ -38,6 +38,12 @@ body:not(.dark) {
   [style*="color:darkgrey" i], [style*="color:darkgray" i] {
     color: #6b6b6b !important;
   }
+  // On the tinted entries of the Videos section (#f1f1f1) #707070 falls to
+  // 4.38:1, so the year labels there take the darker grey (4.72:1).
+  .multimedia-entry.bg-alt [style*="color: grey" i],
+  .multimedia-entry.bg-alt [style*="color:grey" i] {
+    color: #6b6b6b !important;
+  }
 }
 
 // Override text color for dark theme
@@ -335,11 +341,6 @@ body.dark .article-header .article-header-caption a {
   margin-bottom: 0.5rem !important;
 }
 
-// Remove extra top margin from first video in multimedia section
-#multimedia > div > div > div:nth-child(2) > div:nth-child(1) {
-  margin-top: 0 !important;
-}
-
 // Reduce margin above the first multimedia entry's heading
 #multimedia .multimedia-entry:first-of-type {
   padding-top: 0 !important;
@@ -396,6 +397,58 @@ body.dark#top div.universal-wrapper.software-archive .btn.js-cite-modal:not(:hov
 
 body.dark#top div.universal-wrapper.software-archive .btn.js-cite-modal:hover {
   border-color: #4b5563 !important;
+}
+
+// The rest of the /software/ list. Its entries are those of the home page's
+// Software section, but the rules that size that section are scoped to it
+// (#software, .home-section), and those of the other section lists to their own
+// containers, so without the rules below these entries fall to the theme's
+// defaults. The buttons take the size of those in the presentation list, the
+// citation takes the size of the summary above it, and the citation buttons take
+// the variables of the link buttons beside them. The category, which reads
+// 'software' on every entry, is not shown. The titles are in the group 'Format
+// titles in post, presentation and software lists'.
+.software-archive .media-body > .btn-links,
+.software-archive .media-body > .btn-links * {
+  font-size: 0.85rem !important;
+}
+
+.software-archive .media-body > .btn-links {
+  margin-top: 0.6rem !important;
+}
+
+.software-archive .media-body > .btn-links > a {
+  text-decoration: none !important;
+}
+
+// Light theme only: the dark theme has its own pair of rules, before the
+// comment that introduces this block. On hover the label takes the teal of
+// hovered links ('Link hover colour' below), as the link buttons do. Bootstrap's
+// white hover label cannot be read on the pale green fill that every hovered
+// button takes.
+body:not(.dark) .software-archive .btn.js-cite-modal {
+  color: var(--text-hover) !important;
+  background-color: var(--bg-button) !important;
+  border-color: var(--border-color) !important;
+}
+
+body:not(.dark) .software-archive .btn.js-cite-modal:hover {
+  color: #00796B !important;
+  background-color: var(--bg-button-hover) !important;
+}
+
+// .software-item is in the selector only to outrank the rule that sets 0.8rem on
+// these spans ('div > div > div > div > div.media-body > ... > span.pub-publication').
+.software-archive .software-item .media-body > .stream-meta.article-metadata * {
+  font-size: 0.9rem !important;
+}
+
+.software-archive .article-categories {
+  display: none;
+}
+
+.software-archive .software-item {
+  margin-bottom: 2rem;
 }
 
 // Increase bottom margin for blog section heading paragraph
@@ -651,10 +704,23 @@ body > div.container:last-of-type {
     margin-top: 4rem !important;
   }
   
-  /* Constrain tag cloud height on small screens */
+  /* Constrain tag cloud height on small screens. With overflow-y hidden, a
+     visible overflow-x would compute to auto. The overlay that draws the
+     connecting lines is wider than the cloud, so a sideways swipe would then
+     scroll the tags out of place. */
   #tags .tag-cloud {
     max-height: none !important;
+    overflow-x: hidden !important;
     overflow-y: hidden !important;
+  }
+
+  /* A tag wider than the cloud (a long one on a narrow phone, or at the larger
+     text settings) wraps onto a second line, as it cannot be scrolled into
+     view. Tags that fit are unaffected. */
+  #tags .tag-cloud a {
+    max-width: 100% !important;
+    white-space: normal !important;
+    overflow-wrap: anywhere;
   }
 }
 
@@ -753,6 +819,20 @@ body.dark#top > div > div > h2 a {
   max-width: 850px !important;
   margin-left: auto !important;
   margin-right: auto !important;
+}
+
+// Fancybox appends its container to <body>, so the wrapper rules catch it:
+// height: auto (on body > *) collapses the fixed container to no height, and
+// the 850px cap above narrows its backdrop and stage. These rules give the
+// lightbox back the whole window.
+body > .fancybox-container {
+  height: 100% !important;
+}
+
+#top > .fancybox-container > div {
+  max-width: none !important;
+  margin-left: 0 !important;
+  margin-right: 0 !important;
 }
 
 /* Remove horizontal padding from universal-wrapper in mobile view */
@@ -870,6 +950,12 @@ body.dark #other-work [style*="5a826f" i] {
   color: #82bba1 !important;
 }
 
+// On the light theme the same green gives 4.0 to 4.1:1 on the striped rows of the
+// table (#f7f7f7 and #f9f9f9), so it is darkened slightly there (4.8:1 or more).
+body:not(.dark) #other-work [style*="5a826f" i] {
+  color: #4f7562 !important;
+}
+
 // The 'Load comments from Disqus' button below posts is brand blue (#2962ff), only
 // 3.6:1 on the dark page, so on the dark theme it takes the dark-mode link blue at
 // rest (7.8:1).
@@ -897,6 +983,12 @@ body.dark .modal button.close:hover {
   background-color: #282a36 !important;
 }
 
+// Its title would otherwise take the dark theme's pale heading colour, which
+// gives 2.5:1 on the white panel.
+body.dark .modal-title {
+  color: #313131;
+}
+
 // On hover, every button takes the pale green fill of the site-wide button:hover
 // rule, on which Bootstrap's white hover label for this button cannot be read on the
 // light theme. The label takes the colour the site gives other buttons on hover.
@@ -919,10 +1011,11 @@ body.dark .modal button.close:hover {
   padding-top: 1.5rem !important;
 }
 
-// Format titles in post and presentation lists
+// Format titles in post, presentation and software lists
 #top > div > div > div.media-body > h3 > a,
 #top > div.universal-wrapper.pt-3 > p > a,
-#presentation_list > div.col-lg-10 > div > div.media-body > h3 > a {
+#presentation_list > div.col-lg-10 > div > div.media-body > h3 > a,
+.software-archive .media-body > h3 > a {
   font-size: 1.5rem !important;
   font-weight: 600 !important;
   color: #2c5282 !important;
@@ -936,7 +1029,8 @@ body.dark .modal button.close:hover {
 
 #top > div > div > div.media-body > h3 > a:hover,
 #top > div.universal-wrapper.pt-3 > p > a:hover,
-#presentation_list > div.col-lg-10 > div > div.media-body > h3 > a:hover {
+#presentation_list > div.col-lg-10 > div > div.media-body > h3 > a:hover,
+.software-archive .media-body > h3 > a:hover {
   color: #1a365d !important;
   background-color: transparent !important;
   background-image: none !important;
@@ -945,7 +1039,8 @@ body.dark .modal button.close:hover {
 // `body.dark#top`, with no space, because #top is the <body> itself.
 body.dark#top > div > div > div.media-body > h3 > a,
 body.dark#top > div.universal-wrapper.pt-3 > p > a,
-body.dark #presentation_list > div.col-lg-10 > div > div.media-body > h3 > a {
+body.dark #presentation_list > div.col-lg-10 > div > div.media-body > h3 > a,
+body.dark .software-archive .media-body > h3 > a {
   color: #63b3ed !important;
   background-color: transparent !important;
   background-image: none !important;
@@ -953,7 +1048,8 @@ body.dark #presentation_list > div.col-lg-10 > div > div.media-body > h3 > a {
 
 body.dark#top > div > div > div.media-body > h3 > a:hover,
 body.dark#top > div.universal-wrapper.pt-3 > p > a:hover,
-body.dark #presentation_list > div.col-lg-10 > div > div.media-body > h3 > a:hover {
+body.dark #presentation_list > div.col-lg-10 > div > div.media-body > h3 > a:hover,
+body.dark .software-archive .media-body > h3 > a:hover {
   color: #90cdf4 !important;
   background-color: transparent !important;
   background-image: none !important;
@@ -1066,11 +1162,15 @@ div.col-12.section-heading > h1 {
   }
 }
 
-// Style Related podcast(s) headings like h2, adjust margins
+// Style Related podcast(s) headings like h2, adjust margins. Pandoc (the
+// R Markdown pages) puts the id on a section around the heading, and Goldmark
+// (the Markdown pages) puts it on the heading itself, so both forms are needed.
 #related-podcast > h3,
 #related-podcast > h2,
 #related-podcasts > h3,
-#related-podcasts > h2 {
+#related-podcasts > h2,
+h3#related-podcast,
+h3#related-podcasts {
   margin-top: 2rem !important;
   margin-bottom: 0.3rem !important;
   font-size: 1.5rem !important;
@@ -1094,6 +1194,8 @@ h3#related-podcasts ~ p {
 }
 
 // Fix wand icon size, alignment, and right margin in podcast notice
+#related-podcast > p .fa-wand-magic-sparkles,
+#related-podcasts > p .fa-wand-magic-sparkles,
 h3#related-podcast ~ p .fa-wand-magic-sparkles,
 h3#related-podcasts ~ p .fa-wand-magic-sparkles {
   vertical-align: middle;
@@ -1811,6 +1913,26 @@ article .article-container.pt-3 > div.btn-links.mb-3 > button:not(.full-text-btn
   display: inline-block !important;
 }
 
+// A location too long for the rest of the line wraps within its own text. The
+// middot before it is inline too, with no space between the two, so that the
+// line can break before the middot but never just after it, which would leave
+// the middot at the end of the line above.
+#presentation_list > div.col-lg-10 > div > div.media-body > div.stream-meta.article-metadata > div > span.middot-divider,
+#presentation_list > div.col-lg-10 > div > div.media-body > div.stream-meta.article-metadata > div > span.presentation-location {
+  display: inline !important;
+}
+
+// The space before the middot comes from the date's margin and the word space,
+// not from the middot's own padding, so that a middot that starts a new line
+// is flush with the date above it. Together they match the padding after it.
+#presentation_list > div.col-lg-10 > div > div.media-body > div.stream-meta.article-metadata > div > span.middot-divider {
+  padding-left: 0 !important;
+}
+
+#presentation_list > div.col-lg-10 > div > div.media-body > div.stream-meta.article-metadata > div > span.presentation-date {
+  margin-right: 0.15em !important;
+}
+
 // Increase font size and reduce top margin for presentation metadata
 #presentation_list > div.col-lg-10 > div > div.media-body > div.stream-meta.article-metadata {
   font-size: 1.1rem !important;
@@ -1839,6 +1961,16 @@ article .article-container.pt-3 > div.btn-links.mb-3 > button:not(.full-text-btn
 #presentation_list {
   margin-left: 2rem !important;
   margin-right: -2rem !important;
+}
+
+// Below the desktop layout the year and the entries are stacked, so the shift
+// to the right has nothing to line up with. It would narrow the text and push
+// the thumbnails past the edge of a small screen.
+@media (max-width: 991.98px) {
+  #presentation_list {
+    margin-left: 0 !important;
+    margin-right: 0 !important;
+  }
 }
 
 // Remove right padding and margin from presentation list right column
@@ -2556,9 +2688,11 @@ body.dark {
   .navbar-brand img,
   .imageContainer img,
   .imageModal-content,
+  .fancybox-image,
   [class*="logo"] img,
   [class*="icon"] img,
-  .avatar img {
+  .avatar img,
+  #multimedia .video-placeholder img {
     background-color: transparent !important;
     padding: 0 !important;
     border-radius: 0 !important;
@@ -2573,13 +2707,24 @@ body.dark {
 }
 
 // On scroll and only in desktop view, highlight section headings, tags in articles, bio info (name, title, email, socials), and the tag cloud at the bottom of the site. This work depends on CSS code in custom.scss, and JS code in academic.js.
+//
+// The elements start hidden only while <html> has the class js-reveal. A script in
+// layouts/partials/custom_head.html sets that class before the first paint and
+// takes it away if the scroll handler in academic.js has not started (jQuery did
+// not arrive from the CDN, or a script failed). Without JavaScript the class is
+// never set. In each of those cases the elements are simply shown: the role and
+// emails under the photo, the profile icons, the tag cloud and the link buttons
+// of software pages. :where() adds no specificity, so with the class present
+// every rule below ranks as it would without the wrapper.
 
 @media (min-width: 992px) {
   
-  div.col-12.col-lg-4.section-heading, div.col-12.col-lg-4.section-heading > h1, div.article-container.pt-3 > div.btn-links.mb-3 > a:link, div.btn-links.mb-3 > button:not(.full-text-btn), button:not(.full-text-btn) > h3, .portrait-title > h3, .social-icon, .tag-cloud a:link, #top > div.pub > div > a > button:not(.full-text-btn) {
-    opacity: 0;
-    transform: translateY(20px);
-    transition: all 0.03s ease-in-out;
+  :where(html.js-reveal) {
+    div.col-12.col-lg-4.section-heading, div.col-12.col-lg-4.section-heading > h1, div.article-container.pt-3 > div.btn-links.mb-3 > a:link, div.btn-links.mb-3 > button:not(.full-text-btn), button:not(.full-text-btn) > h3, .portrait-title > h3, .social-icon, .tag-cloud a:link, #top > div.pub > div > a > button:not(.full-text-btn) {
+      opacity: 0;
+      transform: translateY(20px);
+      transition: all 0.03s ease-in-out;
+    }
   }
   
   div.col-12.col-lg-4.section-heading.visible, div.col-12.col-lg-4.section-heading > h1.visible {
@@ -2684,16 +2829,19 @@ body.dark {
     visibility: visible !important; // Force visibility
   }
   
-  // Other elements: keep minimal animations for subtle effect
-  div.article-container.pt-3 > div.btn-links.mb-3 > a:link, 
-  div.btn-links.mb-3 > button, 
-  button > h3, 
-  .portrait-title > h3, 
-  .social-icon,
-  #top > div.pub > div > a > button {
-    opacity: 0;
-    transform: translateY(10px); // Reduced movement for snappy mobile animation
-    transition: all 0.15s ease-out; // Much faster transition for immediate response
+  // Other elements: keep minimal animations for subtle effect. Hidden only under
+  // html.js-reveal, as explained above the desktop rules.
+  :where(html.js-reveal) {
+    div.article-container.pt-3 > div.btn-links.mb-3 > a:link, 
+    div.btn-links.mb-3 > button, 
+    button > h3, 
+    .portrait-title > h3, 
+    .social-icon,
+    #top > div.pub > div > a > button {
+      opacity: 0;
+      transform: translateY(10px); // Reduced movement for snappy mobile animation
+      transition: all 0.15s ease-out; // Much faster transition for immediate response
+    }
   }
   
   // Mobile button links animation - quick and snappy
@@ -3673,31 +3821,32 @@ article .featured-image {
   font-size: clamp(0.55rem, 1.8vw, 0.85rem) !important;
 }
 
-// Mobile adjustments for profile email
-@media (max-width: 400px) {
+// Up to 768px, where the profile is stacked and its column is as wide as the
+// screen, the addresses keep the size they have on a desktop. The middle terms
+// scale them down only where they would not otherwise fit on one line: on the
+// narrowest phones and at the largest settings of the text-size control.
+@media (max-width: 768px) {
   #profile .profile-email {
-    font-size: clamp(0.45rem, 3.2vw, 0.7rem);
+    font-size: clamp(0.7rem, 4.6vw, 0.95rem);
   }
   #profile .profile-email .oxford-email {
-    font-size: clamp(0.4rem, 2.9vw, 0.65rem) !important;
+    font-size: clamp(0.65rem, 3.6vw, 0.85rem) !important;
   }
 }
 
-@media (min-width: 401px) and (max-width: 576px) {
-  #profile .profile-email {
-    font-size: clamp(0.5rem, 3.5vw, 0.75rem);
+// On the home page, beside the biography (from 992px), the profile column is
+// about a third of the window less 6rem. Where that is narrowest, just above
+// 992px or with the text-size control at its larger settings, an address at its
+// full size would be cut off with an ellipsis. The middle terms follow the width
+// of the column, and the cap of 15px is what the column holds at its widest. At
+// the default text size they take effect on the longer address only, below
+// 1040px. #bio keeps the rule from /authors/admin/, whose column is wider.
+@media (min-width: 992px) {
+  #bio #profile .profile-email {
+    font-size: #{"clamp(0.65rem, calc(2.6vw - 0.48rem - 2px), 0.95rem)"};
   }
-  #profile .profile-email .oxford-email {
-    font-size: clamp(0.45rem, 3.2vw, 0.7rem) !important;
-  }
-}
-
-@media (min-width: 577px) and (max-width: 768px) {
-  #profile .profile-email {
-    font-size: clamp(0.6rem, 2.5vw, 0.8rem);
-  }
-  #profile .profile-email .oxford-email {
-    font-size: clamp(0.5rem, 2.2vw, 0.75rem) !important;
+  #bio #profile .profile-email .oxford-email {
+    font-size: #{"clamp(0.5rem, calc(1.8vw - 0.33rem - 1px), min(0.85rem, 15px))"} !important;
   }
 }
 
@@ -4547,15 +4696,23 @@ body.dark h3 a:hover, body.dark div a:hover {
 
 // Mobile-specific tag cloud styling with color transitions
 @media (max-width: 999px) {
-  // Mobile tag cloud elements setup for scroll animations (all states)
+  // Mobile tag cloud elements setup for scroll animations (all states). The hidden
+  // start applies only under html.js-reveal (see 'On scroll and only in desktop
+  // view' above), so that the tags are shown when no script can reveal them.
+  :where(html.js-reveal) {
+    .tag-cloud > a:link,
+    .tag-cloud > a:visited {
+      opacity: 0;
+      transform: translateY(20px);
+      transition: all 0.03s ease-in-out;
+      // Override any general color rules for mobile - start transparent
+      color: transparent;
+    }
+  }
+
   .tag-cloud > a:link,
   .tag-cloud > a:visited {
-    opacity: 0;
-    transform: translateY(20px);
-    transition: all 0.03s ease-in-out;
     text-decoration: none !important;
-    // Override any general color rules for mobile - start transparent
-    color: transparent;
   }
   
   // When visible (triggered by scroll), animate with color transition for unvisited links
@@ -4795,9 +4952,10 @@ body.dark #software > div > div > div.col-12 > div > div.media-body > div.btn-li
 // Until Font Awesome has loaded, a link button's icon is drawn in a narrower
 // fallback font. On a first visit the row of buttons could then fit on one line
 // and, a moment later, wrap its last button and push the page down (a layout shift
-// of up to 0.4 on a publication page). The two icons these buttons use are given
-// their Font Awesome 6 widths from the first paint. Font Awesome icons differ in
-// width, so an icon added to a link button needs its own width here.
+// of up to 0.4 on a publication page). The PDF icon and the open-padlock icon
+// (fa-lock-open) that a view-only link would use are given their Font Awesome 6
+// widths from the first paint. Font Awesome icons differ in width, so an icon
+// added to a link button needs its own width here.
 .btn-links .fa-file-pdf {
   width: 1em;
   flex-shrink: 0;
@@ -4858,6 +5016,54 @@ div > div > div > table > tbody > tr > td,
 :is(#publication, #software, #blog) .stream-meta.article-metadata,
 :is(#publication, #software, #blog) .stream-meta.article-metadata * {
   font-size: #{"clamp(15px, 0.85vw + 0.2rem, 15.5px)"} !important;
+}
+
+// On a phone, the two widest tables of the home page would run past the right
+// edge of their box, which scrolls sideways without showing that it does (the
+// wider of the two does so below 450px). Their longest words and their headers
+// set the least width they can take, so slightly smaller type and tighter cells
+// let them fit: from 390px in the first step and from 360px in the second.
+// The headers are sized in rem, which gives the same size at the default text
+// size and lets them follow the text-size control, as the other tables' headers
+// do. 'section' keeps the rules to the home page, as a post has a div#workshops.
+@media (max-width: 459px) {
+  section#workshops table th,
+  section#workshops table td,
+  section#presentations table th,
+  section#presentations table td {
+    padding-left: 4px;
+    padding-right: 4px;
+  }
+
+  section#workshops table td,
+  section#presentations table td {
+    font-size: 13.5px !important;
+  }
+
+  section#workshops table th,
+  section#presentations table th {
+    font-size: 0.9rem !important;
+  }
+}
+
+@media (max-width: 389px) {
+  section#workshops table th,
+  section#workshops table td,
+  section#presentations table th,
+  section#presentations table td {
+    padding-left: 2px;
+    padding-right: 2px;
+  }
+
+  section#workshops table td,
+  section#presentations table td {
+    font-size: 13px !important;
+  }
+
+  section#workshops table th,
+  section#presentations table th {
+    font-size: #{"calc(13rem / 15)"} !important;
+  }
 }
 
 // Collapsible abstracts on home page - collapsed by default, expandable on click
@@ -5197,14 +5403,13 @@ body.dark .document-viewer-toolbar {
   font-size: 0.85em;
 }
 
-// Reduce margin under article-metadata in web applications section
-#software .article-metadata > div {
-  margin-bottom: -0.3rem !important;
-}
-// Blog: don't pull the inner div up — the negative margin shrinks the metadata
-// box below one line-height and (with the inherited overflow:hidden) clips the
-// bottom of the year glyphs.
-#blog .article-metadata > div {
+// Software and blog: don't pull the inner div up. A negative margin shrinks the
+// metadata box below its content, and with the inherited overflow:hidden it
+// clipped the bottom of the last line (the year on the blog, "(CRAN) and PyPI"
+// in the software citations, on the home page and on /software/).
+#software .article-metadata > div,
+#blog .article-metadata > div,
+.software-archive .article-metadata > div {
   margin-bottom: 0 !important;
 }
 
@@ -5277,12 +5482,6 @@ body.dark .document-viewer-toolbar {
   
   #blog .stream-meta.article-metadata,
   #blog .stream-meta.article-metadata * {
-    font-size: 0.8rem !important;
-  }
-  
-  #software .stream-meta.article-metadata,
-  #software .stream-meta.article-metadata *,
-  #software .stream-meta.article-metadata span {
     font-size: 0.8rem !important;
   }
   
@@ -5568,7 +5767,10 @@ body.dark table th, body.dark table thead th {
 
 // LINKS
 
-#publication > div > div > div.col-12 > div > div.media-body > div.btn-links > a, div.article-container.pt-3 > div.btn-links.mb-3 > a:link, #publication > div > div > div.col-12 > * > div.media-body > div.btn-links > a:link, .btn-links a:link, #top > div.pub > div > a > button:link, #publication > div > div > div.col-12 > * > div.media-body > div.btn-links > button:link, div.grid-sizer > div > p > button, div.grid-sizer > div > p > a:link, #top > div.pub > div.article-container.pt-3 > div.btn-links.mb-3 > button, #publication > div > div > div.col-12 > div > div.media-body > div.btn-links > button {
+// The last selector of this rule and of the hover rule below gives the citation
+// buttons of a software page the look of the link buttons beside them, as on a
+// publication page, in place of Bootstrap's blue outline and blue text.
+#publication > div > div > div.col-12 > div > div.media-body > div.btn-links > a, div.article-container.pt-3 > div.btn-links.mb-3 > a:link, #publication > div > div > div.col-12 > * > div.media-body > div.btn-links > a:link, .btn-links a:link, #top > div.pub > div > a > button:link, #publication > div > div > div.col-12 > * > div.media-body > div.btn-links > button:link, div.grid-sizer > div > p > button, div.grid-sizer > div > p > a:link, #top > div.pub > div.article-container.pt-3 > div.btn-links.mb-3 > button, #publication > div > div > div.col-12 > div > div.media-body > div.btn-links > button, #top > div.software-page > div.article-container.pt-3 > div.btn-links.mb-3 > button {
   background-image: none;
   color: var(--text-hover); 
   background-color: var(--bg-button) !important;
@@ -5583,7 +5785,7 @@ div.article-container.pt-3 > div.btn-links.mb-3 > a:visited, #publication > div 
   border-color: var(--text-visited);
 }
 
-#publication > div > div > div.col-12 > div > div.media-body > div.btn-links > a:hover, div.article-container.pt-3 > div.btn-links.mb-3 > a:hover, #top > div.pub > div.article-container.pt-3 > div.btn-links.mb-3 > a:hover, #publication > div > div > div.col-12 > * > div.media-body > div.btn-links > a:hover, .btn-links a:hover, div.grid-sizer > div > p > button:hover, div.grid-sizer > div > p > a:hover, div.media-body > h3 > a:hover, #publication > div > div > div.col-12 > div > div.media-body > div.btn-links > button:hover, #top > div.pub > div.article-container.pt-3 > div.btn-links.mb-3 > button:hover {
+#publication > div > div > div.col-12 > div > div.media-body > div.btn-links > a:hover, div.article-container.pt-3 > div.btn-links.mb-3 > a:hover, #top > div.pub > div.article-container.pt-3 > div.btn-links.mb-3 > a:hover, #publication > div > div > div.col-12 > * > div.media-body > div.btn-links > a:hover, .btn-links a:hover, div.grid-sizer > div > p > button:hover, div.grid-sizer > div > p > a:hover, div.media-body > h3 > a:hover, #publication > div > div > div.col-12 > div > div.media-body > div.btn-links > button:hover, #top > div.pub > div.article-container.pt-3 > div.btn-links.mb-3 > button:hover, #top > div.software-page > div.article-container.pt-3 > div.btn-links.mb-3 > button:hover {
   background-image: none;
   color: var(--text-hover); 
   background-color: var(--bg-button-hover) !important;
@@ -7070,7 +7272,7 @@ body.dark .multimedia-summary {
   border-radius: 6px;
 }
 
-// Consistent h3 margins in multimedia to prevent layout shift when JS wraps entries
+// Consistent h3 margins in the multimedia entries
 #multimedia h3 {
   margin-top: 0.6rem !important;
 }
@@ -7971,62 +8173,76 @@ table caption {
   color: inherit;
 }
 
-// Multimedia section video sizing - maintain 16:9 aspect ratio
-// Desktop: 50% width, centered
-#multimedia > div > div > div > div[style*="position: relative"][style*="padding-top"] {
-  width: 50% !important;
-  padding-top: 28.125% !important; // 50% * 56.25% = 28.125% for 16:9 ratio
-  margin-left: auto !important;
-  margin-right: auto !important;
-  margin-top: 10px !important;
-  margin-bottom: 2rem !important;
-}
+// Videos of the 'Videos and Podcasts' section. Each is a link to YouTube that
+// shows a thumbnail kept on this site, and the script in multimedia.md puts the
+// player in its place when it is pressed. The link has the box the player will
+// have, so nothing moves when the image loads or the player replaces it. The
+// play button is drawn here, without an icon font: a dark disc with a white
+// ring and triangle, which turns the green of the section's button on hover and
+// focus. Its colours are kept in forced-colours mode, which would otherwise
+// paint the disc in the system background, where a white triangle can vanish.
+#multimedia .video-placeholder {
+  display: block;
 
-// OSF iframe at bottom - centered (wider due to different aspect ratio)
-#multimedia > div > div > div > iframe[src*="osf.io"] {
-  display: block !important;
-  width: 70% !important;
-  height: 240px !important;
-  margin-left: auto !important;
-  margin-right: auto !important;
-  text-align: center !important;
-}
+  // The site's link rules underline the links of this section and give them a
+  // pale fill on hover, and some of those rules outrank a class selector.
+  &,
+  &:hover {
+    background-color: #000 !important;
+    text-decoration: none !important;
+  }
 
-// Multimedia thumbnail image - match video sizing
-.multimedia-thumbnail {
-  width: 50%;
-  margin-left: auto;
-  margin-right: auto;
-  
   img {
-    width: 100%;
-    height: auto;
     display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  &::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 64px;
+    height: 64px;
+    margin: -32px 0 0 -32px;
+    border-radius: 50%;
+    background: rgba(0, 0, 0, 0.72) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpath fill='%23fff' d='M38 28v44l36-22z'/%3E%3C/svg%3E") center / 100% no-repeat;
+    box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.9);
+    pointer-events: none;
+    forced-color-adjust: none;
+    transition: background-color 0.15s ease;
+  }
+
+  &:hover::before,
+  &:focus-visible::before {
+    background-color: #047857;
+  }
+
+  // The focus ring of the site's buttons
+  &:focus-visible {
+    outline: 2px solid #0e7490;
+    outline-offset: 2px;
   }
 }
 
-// Mobile: 90% width, centered
+body.dark #multimedia .video-placeholder:focus-visible {
+  outline-color: #67e8f9;
+}
+
+@media (max-width: 575px) {
+  #multimedia .video-placeholder::before {
+    width: 52px;
+    height: 52px;
+    margin: -26px 0 0 -26px;
+  }
+}
+
 @media (max-width: 991px) {
   #profile > div:nth-child(3) > div {
     margin-top: 0.5rem !important;
     margin-bottom: 1rem !important;
-  }
-
-  #multimedia > div > div > div > div[style*="position: relative"][style*="padding-top"] {
-    width: 90% !important;
-    padding-top: 50.625% !important; // 90% * 56.25% = 50.625% for 16:9 ratio
-    margin-left: auto !important;
-    margin-right: auto !important;
-    margin-top: 10px !important;
-    margin-bottom: 2rem !important;
-  }
-  
-  #multimedia > div > div > div > iframe[src*="osf.io"] {
-    width: 90% !important;
-  }
-  
-  .multimedia-thumbnail {
-    width: 90%;
   }
 }
 
@@ -8164,6 +8380,41 @@ table caption {
   }
 }
 
+/* Between 801px and 991px the content column is centred, so the heading and
+   subtitle of a list page join it instead of staying at the left edge */
+@media (min-width: 801px) and (max-width: 991px) {
+  #top > div.universal-wrapper.pt-3 > h1,
+  #top > div.universal-wrapper.pt-3 > p {
+    margin-left: auto !important;
+    margin-right: auto !important;
+  }
+}
+
+/* The introduction of /presentation/, the only list page with body text, sits
+   in the list's own wrapper (1rem of padding in an 800px box), while the heading
+   above it is a centred 760px box, or 1.5rem in from the edge up to 800px. These
+   paddings start the text where the heading starts. */
+#top > div.universal-wrapper:not(.pt-3) > .row > .col-lg-12 > .article-style {
+  padding-left: calc(20px - 1rem);
+}
+
+@media (max-width: 800px) {
+  #top > div.universal-wrapper:not(.pt-3) > .row > .col-lg-12 > .article-style {
+    padding-left: 0.5rem;
+  }
+}
+
+/* Up to 800px the heading starts 0.75rem in, and the text and search box of
+   the 'Page not found' page, the only page with a div or a form directly in
+   this header, start with it */
+@media (max-width: 800px) {
+  #top > div.universal-wrapper.pt-3 > div,
+  #top > div.universal-wrapper.pt-3 > form {
+    margin-left: 0.75rem !important;
+    margin-right: 0 !important;
+  }
+}
+
 /* Search bar takes its own full row in publication filters */
 .universal-wrapper .form-row.mb-4 > div:nth-child(1) {
   flex: 0 0 100% !important;
@@ -8238,6 +8489,15 @@ body #publication > div > div > div.col-12 > div > div.media-body > div.btn-link
   }
 }
 
+/* Between 801px and 991px the heading sits in the centred column (see the rule
+   for the headings of list pages in that range), and this padding keeps the
+   search field of /publication/ under it */
+@media (min-width: 801px) and (max-width: 991px) {
+  .universal-wrapper .form-row.mb-4 > div:nth-child(1) {
+    padding-left: 0.25rem !important;
+  }
+}
+
 .universal-wrapper .form-row.mb-4 .filter-search {
   width: 100% !important;
 }
@@ -8246,6 +8506,30 @@ body #publication > div > div > div.col-12 > div > div.media-body > div.btn-link
 .universal-wrapper .form-row.mb-4 .pub-filters {
   padding-right: 0.5rem !important;
   min-width: 100px !important;
+}
+
+// Focus on the year and type filters. The theme marks a focused field with a
+// blue shadow (and on the light theme a blue border), and the shadow is 3.3:1
+// against the light page but 2.6:1 against the dark one, under the 3:1 that a
+// focus indicator needs. Both also show after a click. The filters take the
+// outline of the buttons instead (5.4:1 on the light theme, 12.3:1 on the dark
+// one), for keyboard focus only, and keep their border as it is at rest. Chrome
+// counts a <select> focused by a click as focused from the keyboard, so a click
+// marks the field with data-pointer-focus (layouts/section/publication.html)
+// until a key is pressed in it or it loses focus, and a marked field shows no
+// outline.
+.universal-wrapper .form-row.mb-4 .pub-filters:focus {
+  border-color: #ced4da;
+  box-shadow: none;
+}
+
+.universal-wrapper .form-row.mb-4 .pub-filters:focus-visible:not([data-pointer-focus]) {
+  outline: 2px solid #0e7490;
+  outline-offset: 2px;
+}
+
+body.dark .universal-wrapper .form-row.mb-4 .pub-filters:focus-visible:not([data-pointer-focus]) {
+  outline-color: #67e8f9;
 }
 
 .universal-wrapper .form-row.mb-4 > div:nth-child(2),
@@ -8365,17 +8649,21 @@ body.page-wrapper .article-container {
     margin-left: 0 !important;
   }
   
+  // The heading column is sized in em, so that it grows with the text size
+  // and its longest heading, 'Location', never runs into the value. The
+  // value column takes the rest of the row.
   #top > div.pub > div.article-container > div.row > div.col-md-10 > div.row > div.pub-row-heading {
     margin-right: 0 !important;
     padding-right: 0.75rem !important;
-    flex: 0 0 12% !important;
-    max-width: 12% !important;
+    flex: 0 0 6em !important;
+    max-width: none !important;
   }
   
   #top > div.pub > div.article-container > div.row > div.col-md-10 > div.row > div.col-md-9 {
     padding-left: 0 !important;
-    flex: 0 0 88% !important;
-    max-width: 88% !important;
+    flex: 1 1 0 !important;
+    min-width: 0 !important;
+    max-width: none !important;
   }
   
   #top > div.pub > div.article-container > div.row {
@@ -8389,17 +8677,21 @@ body.page-wrapper .article-container {
     margin-left: 0 !important;
   }
   
+  // The heading column is sized in em, so that it grows with the text size
+  // and its longest heading, 'Location', never runs into the value. The
+  // value column takes the rest of the row.
   #top > div.pub > div.article-container > div.row > div.col-md-10 > div.row > div.pub-row-heading {
     margin-right: 0 !important;
     padding-right: 0.75rem !important;
-    flex: 0 0 12% !important;
-    max-width: 12% !important;
+    flex: 0 0 6em !important;
+    max-width: none !important;
   }
   
   #top > div.pub > div.article-container > div.row > div.col-md-10 > div.row > div.col-md-9 {
     padding-left: 0 !important;
-    flex: 0 0 88% !important;
-    max-width: 88% !important;
+    flex: 1 1 0 !important;
+    min-width: 0 !important;
+    max-width: none !important;
   }
   
   #top > div.pub > div.article-container > div.row {
@@ -8433,6 +8725,17 @@ body.page-wrapper .article-container {
   #top > div.pub > div > div:nth-child(1) > div:nth-child(1),
   #top > div.pub > div > div:nth-child(3) > div:nth-child(1),
   #top > div.pub > div > div:nth-child(5) > div:nth-child(1) {
+    display: none !important;
+  }
+
+  // The same for every metadata row of a talk page, matched by structure
+  // instead of position, so that the Location row after the Event row lines
+  // up with the rows above it.
+  #top > div.pub > div.article-container > div.row > div.col-md-10 {
+    margin-left: 2% !important;
+  }
+
+  #top > div.pub > div.article-container > div.row > div.col-md-1:first-child {
     display: none !important;
   }
 }
@@ -8600,6 +8903,72 @@ div > div > div > table > thead > tr > th {
   margin-bottom: -1rem !important;
 }
 
+// Home-page tables scroll sideways when they are wider than the column (the
+// theme makes every table a block with overflow-x: auto), which happens below
+// 360px at the default text size and up to about 400px at the larger ones, and
+// a phone's overlay scrollbar shows nothing until the table is touched. A
+// script in academic.js gives such a table the class scroll-cue-left or
+// scroll-cue-right for each side beyond which more of it lies, and a shadow is
+// drawn on that side. It is attached to the box (scroll), so it stays at the
+// edge while the content moves, and a table that fits never gets the classes.
+// The striped rows would hide the shadow, so they are made translucent, in a
+// colour that gives the same stripe as before over each section's colour
+// (alpha 0.25 lets the shadow through at three quarters of its strength).
+// Hovered rows keep the theme's opaque colour.
+@function sta-overlay($target, $under, $a: 0.25) {
+  @return rgba(
+    (red($target) - red($under) * (1 - $a)) / $a,
+    (green($target) - green($under) * (1 - $a)) / $a,
+    (blue($target) - blue($under) * (1 - $a)) / $a,
+    $a
+  );
+}
+
+@mixin table-stripes-over($section, $stripe) {
+  > tbody > tr:nth-child(odd):not(:hover) > td,
+  > tbody > tr:nth-child(odd):not(:hover) > th {
+    background-color: sta-overlay($stripe, $section);
+  }
+}
+
+@mixin table-scroll-cue($edge) {
+  $left: linear-gradient(to right, $edge, rgba($edge, 0)) left center / 14px 100% no-repeat scroll;
+  $right: linear-gradient(to left, $edge, rgba($edge, 0)) right center / 14px 100% no-repeat scroll;
+
+  &.scroll-cue-left {
+    background: $left;
+  }
+
+  &.scroll-cue-right {
+    background: $right;
+  }
+
+  &.scroll-cue-left.scroll-cue-right {
+    background: $left, $right;
+  }
+}
+
+// #f9f9f9 and rgb(50, 52, 64) are the theme's stripes (_root.scss, _dark.scss).
+// The dark rules come last, since .dark .home-section table and
+// .home-section:nth-of-type(even) table are equally specific.
+.home-section table {
+  @include table-stripes-over($sta-home-section-odd, #f9f9f9);
+  @include table-scroll-cue(rgba(0, 0, 0, 0.18));
+}
+
+.home-section:nth-of-type(even) table {
+  @include table-stripes-over($sta-home-section-even, #f9f9f9);
+}
+
+.dark .home-section table {
+  @include table-stripes-over($sta-dark-home-section-odd, rgb(50, 52, 64));
+  @include table-scroll-cue(rgba(0, 0, 0, 0.55));
+}
+
+.dark .home-section:nth-of-type(even) table {
+  @include table-stripes-over($sta-dark-home-section-even, rgb(50, 52, 64));
+}
+
 // Increase bottom margin in teaching-supervision heading
 #teaching-supervision > div > div > div > h1 {
   margin-bottom: 1.5rem !important;
@@ -8658,6 +9027,31 @@ body.dark #navbar-main .nav-link:focus-visible,
 body.dark #navbar-main .navbar-toggler:focus-visible,
 body.dark #navbar-main .dropdown-item:focus-visible {
   outline-color: #0e7490 !important;
+}
+
+// Buttons. Bootstrap's focus ring is a translucent shadow of about 2:1 against
+// the page on either theme, under the 3:1 that a focus indicator needs. A solid
+// outline in the cyan family of the navbar's ring gives 5.4:1 on the light theme
+// and 12.3:1 on the dark one. It shows for keyboard focus only (:focus-visible),
+// and an outline takes no space, so nothing moves.
+.btn:focus-visible {
+  outline: 2px solid #0e7490;
+  outline-offset: 2px;
+}
+
+body.dark .btn:focus-visible {
+  outline-color: #67e8f9;
+}
+
+// The citation dialog keeps its white panel on the dark theme.
+body.dark .modal .btn:focus-visible {
+  outline-color: #0e7490;
+}
+
+// The comments section clips what lies outside it, and its button starts at its
+// left edge, so the ring is drawn inside that button.
+#load-disqus-comments:focus-visible {
+  outline-offset: -2px;
 }
 
 // Search opens a dialog rather than navigating to a page section, so Scrollspy
@@ -9136,4 +9530,15 @@ html.is-printing *::after {
   .article-style pre {
     box-shadow: none;
   }
+}
+
+// A frame keeps the width given in its markup, so a wide one would run past the
+// edge of a phone, where the page clips it. The same goes for a web address with
+// no hyphen or space, which has nowhere to break.
+.article-container .article-style iframe {
+  max-width: 100%;
+}
+
+.article-container .article-style a {
+  overflow-wrap: break-word;
 }

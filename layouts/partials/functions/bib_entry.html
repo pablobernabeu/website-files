@@ -1,0 +1,28 @@
+{{/* The cited entry of the cite.bib in a publication's bundle, for its citation tags
+     and its JSON-LD. Takes the page and returns (dict "file" PATH "kind" TYPE
+     "bib" TEXT "authors" NAMES), whose file is "" where the bundle has no cite.bib.
+     The entry is the first in the file that is not @string, @comment or @preamble,
+     its kind is its type in lower case, such as "@article", and bib holds its text
+     alone, up to the next line that opens an entry, so that a second entry in the
+     file cannot lend it a field. The authors are the names of its author line, in
+     the order given, and the slice is empty where that line cannot be read. */}}
+{{ $out := dict "file" "" "kind" "" "bib" "" "authors" (slice) }}
+{{ $file := printf "content/%scite.bib" .File.Dir }}
+{{ if fileExists $file }}
+  {{ $bib := readFile $file }}
+  {{ $kind := "" }}
+  {{ range findRE `(?m)^[\x{FEFF} \t]*@\w+` $bib }}
+    {{ $k := replaceRE `^[\x{FEFF} \t]*` "" . | lower }}
+    {{ if and (not $kind) (not (in (slice "@string" "@comment" "@preamble") $k)) }}{{ $kind = $k }}{{ end }}
+  {{ end }}
+  {{ with $kind }}{{ with findRE (printf `(?msi)^[\x{FEFF} \t]*%s\b.*` .) $bib 1 }}{{ $bib = index . 0 }}{{ end }}{{ end }}
+  {{/* An @ that opens a line inside a field value is not followed by a brace or a
+       parenthesis, so it does not end the entry. */}}
+  {{ $bib = replaceRE `(?s)\n[ \t]*@\w+[ \t]*[{(].*` "" $bib }}
+  {{ $authors := slice }}
+  {{ range split (partial "functions/bib_field" (dict "bib" $bib "field" "author")) " and " }}
+    {{ with trim . " " }}{{ $authors = $authors | append . }}{{ end }}
+  {{ end }}
+  {{ $out = dict "file" $file "kind" $kind "bib" $bib "authors" $authors }}
+{{ end }}
+{{ return $out }}

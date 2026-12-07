@@ -1,15 +1,19 @@
 {{/* Custom <head> additions: bibliographic tags, dark-theme flash prevention,
-     search-modal CSS/JS, the shared search-index loader, tag-cloud network, search
-     query/results persistence and IndexNow. */}}
+     search-modal CSS/JS, the shared search-index loader, tag-cloud network and
+     search query/results persistence. */}}
 
 {{ partial "citation_meta" . }}
 
-{{/* The theme's Google Fonts stylesheet is emitted earlier in site_head.html,
-     but the font files themselves live on a second host that nothing warms up.
-     The connection is opened here rather than waited for after the stylesheet
-     parses. crossorigin is required: webfonts are fetched in CORS mode, and
-     without it the browser opens a second, unused connection. */}}
+{{/* Only when the fonts come from Google Fonts, that is, when static/css/fonts.css
+     has been removed (see site_head.html). The Google Fonts stylesheet is then
+     emitted earlier in site_head.html, but the font files themselves live on a
+     second host that nothing warms up. The connection is opened here rather than
+     waited for after the stylesheet parses. crossorigin is required: webfonts are
+     fetched in CORS mode, and without it the browser opens a second, unused
+     connection. */}}
+{{ if not (fileExists "static/css/fonts.css") }}
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+{{ end }}
 
 <script>
   (function () {
@@ -89,6 +93,39 @@
   })();
 </script>
 
+{{/* Some elements start invisible and are revealed on scroll by academic.js
+     (the role and emails under the profile photo, the profile icons, the tag
+     cloud, link buttons). custom.scss hides them only while <html> has the
+     class js-reveal, which this script sets before the first paint, so nothing
+     flashes. If the scroll handler has not started by the time the document is
+     parsed (jQuery did not arrive from the CDN, or a script failed), the class
+     is removed and the elements are shown as they are. Without JavaScript the
+     class is never set. academic.js sets window.revealOnScrollReady. The class
+     is also set aside while the page is printed, so that the printed page
+     includes the elements that the reader had not yet scrolled to. There is no
+     timer for slow connections: lifting the hidden state before the handler
+     starts would make it run its colour animation on text already on screen. */}}
+<script>
+  (function () {
+    var root = document.documentElement;
+    var revealing = false;
+    root.classList.add("js-reveal");
+    function showUnlessRevealing() {
+      if (!window.revealOnScrollReady) root.classList.remove("js-reveal");
+    }
+    document.addEventListener("DOMContentLoaded", function () {
+      setTimeout(showUnlessRevealing, 0);
+    });
+    window.addEventListener("beforeprint", function () {
+      revealing = root.classList.contains("js-reveal");
+      root.classList.remove("js-reveal");
+    });
+    window.addEventListener("afterprint", function () {
+      if (revealing && window.revealOnScrollReady) root.classList.add("js-reveal");
+    });
+  })();
+</script>
+
 {{ partial "publication-badges-css.html" . }}
 
 {{/* Search modal styling */}}
@@ -152,7 +189,6 @@
      - diagrams get a little more width than the narrow prose column and scale
        responsively without an additional zoom interface. */}}
 {{ if or .Params.diagram site.Params.diagram }}
-<link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin />
 <style>
   /* The three states of a diagram. The source stays hidden in two of them --
      revealing it on failure trades a missing diagram for a broken-looking page. */
@@ -331,7 +367,7 @@
   })();
 </script>
 {{ $mermaid := site.Data.assets.js.mermaid }}
-{{ printf "<script defer src=\"%s\" integrity=\"%s\" crossorigin=\"anonymous\" title=\"mermaid\"></script>" (printf $mermaid.url $mermaid.version) $mermaid.sri | safeHTML }}
+{{ partial "functions/asset_tag" (dict "tag" "script" "url" (printf $mermaid.url $mermaid.version) "sri" $mermaid.sri "attrs" " defer title=\"mermaid\"") }}
 <script defer src="{{ "js/mermaid-enhance.js" | relURL }}"></script>
 {{ end }}
 
@@ -600,6 +636,16 @@
     "@type": "Organization",
     "name": "University of Oxford"
   },
+  {{- with site.GetPage "/authors/admin" }}{{ with (.Resources.ByType "image").GetMatch "*avatar*" }}
+  "image": "{{ (.Fill "270x270 Center").Permalink }}",
+  {{- end }}{{ end }}
+  "alumniOf": [
+    { "@type": "CollegeOrUniversity", "name": "Lancaster University" },
+    { "@type": "CollegeOrUniversity", "name": "Tilburg University" },
+    { "@type": "CollegeOrUniversity", "name": "Radboud University" },
+    { "@type": "CollegeOrUniversity", "name": "Autonomous University of Madrid" }
+  ],
+  "knowsAbout": ["Education and digital technologies", "Cognitive psychology", "Cognitive neuroscience", "Linguistics", "Data science", "Research methods", "Open science"],
   "sameAs": [
     "https://orcid.org/0000-0003-1083-2460",
     "https://scholar.google.com/citations?user=DxD0QDoAAAAJ&hl=en",

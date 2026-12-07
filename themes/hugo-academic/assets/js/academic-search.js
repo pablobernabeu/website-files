@@ -59,6 +59,7 @@ function initSearch(force, fuse) {
   // If query deleted or empty, clear results immediately and update URL.
   if (query.length < 1) {
     $("#search-hits").empty();
+    $("#search-status").empty();
     // Remove query parameter from URL
     let cleanURL =
       window.location.protocol +
@@ -73,6 +74,7 @@ function initSearch(force, fuse) {
   // Check for timer event (enter key not pressed) and query less than minimum length required.
   if (!force && query.length < fuseOptions.minMatchCharLength) {
     $("#search-hits").empty();
+    $("#search-status").empty();
     return;
   }
 
@@ -112,6 +114,10 @@ function searchAcademic(query, fuse) {
       '<div class="search-no-results">' + i18n.no_results + "</div>"
     );
   }
+  // The same message for screen readers, in the status element beside the results.
+  $("#search-status").text(
+    results.length > 0 ? results.length + " " + i18n.results : i18n.no_results
+  );
 }
 
 // Parse search results.
@@ -333,6 +339,7 @@ if (typeof Fuse === "function") {
     let query = $(this).val();
     if (query.length < 1) {
       $("#search-hits").empty();
+      $("#search-status").empty();
       return;
     }
 

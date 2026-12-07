@@ -28,6 +28,9 @@
     {{ $desc = .Params.abstract | markdownify | emojify }}
   {{ else if .IsPage }}
     {{ $desc = .Summary | markdownify | emojify }}
+  {{ else if and .Params.subtitle (not .IsHome) }}
+    {{/* A section page with its own subtitle (e.g. /publication/) is described by it. */}}
+    {{ $desc = .Params.subtitle | markdownify | plainify | htmlUnescape }}
   {{ else if and site.Params.description (not .IsHome) }}
     {{/* List/section/taxonomy pages (categories, tags, /post/, /publication/, etc.) have no
          page-specific summary, so they all fell back to the exact same site-wide description —
@@ -37,20 +40,13 @@
          that returns template.HTML, which printf then flattens to a plain string, stripping the
          "already safe" marker — the attribute's normal auto-escaping then escapes it a second
          time (e.g. "Applications & dashboards" became "&amp;amp;"). Plain .Title auto-escapes once. */}}
-    {{ $desc = printf "%s: %s" .Title site.Params.description }}
+    {{ $desc = cond (ne .Title "") (printf "%s: %s" .Title site.Params.description) site.Params.description }}
   {{ else if site.Params.description }}
     {{ $desc = site.Params.description }}
   {{ else }}
     {{ $desc = $superuser_role }}
   {{ end }}
   <meta name="description" content="{{ $desc }}">
-
-  {{/* IndexNow meta tags for search engine submission */}}
-  {{ if site.Params.indexnow.enabled }}
-  <meta name="indexnow-key" content="{{ site.Params.indexnow.api_key }}">
-  <meta name="indexnow-host" content="{{ site.Params.indexnow.host }}">
-  <meta name="indexnow-key-location" content="{{ site.Params.indexnow.key_location }}">
-  {{ end }}
 
   {{ range .Translations }}
   <link rel="alternate" hreflang="{{ .Lang }}" href="{{ .Permalink }}">
@@ -72,7 +68,9 @@
   <script src="{{ $mathjax_config.RelPermalink }}"></script>
   {{ end }}
 
-  {{/* Attempt to load local vendor CSS, otherwise load from CDN. */}}
+  {{/* Attempt to load local vendor CSS, otherwise load from CDN. In the second
+       branch, which is the one in use, each library is served from the site's own
+       copy in static/vendor where there is one (see functions/asset_tag.html). */}}
   {{ $scr.Set "vendor_css_filename" "main.min.css" }}
   {{ $scr.Set "vendor_js_filename" "main.min.js" }}
   {{ if and (fileExists (printf "static/css/vendor/%s" ($scr.Get "vendor_css_filename"))) (fileExists (printf "static/js/vendor/%s" ($scr.Get "vendor_js_filename"))) }}
@@ -80,9 +78,16 @@
     <link rel="stylesheet" href="{{ printf "/css/vendor/%s" ($scr.Get "vendor_css_filename") | relURL }}">
   {{ else }}
     {{ $scr.Set "use_cdn" 1 }}
-    {{ printf "<link rel=\"stylesheet\" href=\"%s\" integrity=\"%s\" crossorigin=\"anonymous\">" (printf $css.academicons.url $css.academicons.version) $css.academicons.sri | safeHTML }}
-    {{ printf "<link rel=\"stylesheet\" href=\"%s\" integrity=\"%s\" crossorigin=\"anonymous\">" (printf $css.fontAwesome.url $css.fontAwesome.version) $css.fontAwesome.sri | safeHTML }}
-    {{ printf "<link rel=\"stylesheet\" href=\"%s\" integrity=\"%s\" crossorigin=\"anonymous\">" (printf $css.fancybox.url $css.fancybox.version) $css.fancybox.sri | safeHTML }}
+    {{ partial "functions/asset_tag" (dict "tag" "style" "url" (printf $css.academicons.url $css.academicons.version) "sri" $css.academicons.sri) }}
+    {{ partial "functions/asset_tag" (dict "tag" "style" "url" (printf $css.fontAwesome.url $css.fontAwesome.version) "sri" $css.fontAwesome.sri) }}
+    {{/* The lightbox (fancybox) serves the figure and gallery shortcodes only, so
+         its stylesheet here and its script in site_js.html are left out of every
+         page that uses neither. An image marked up by hand with data-fancybox on
+         such a page would open as a plain file. */}}
+    {{ $scr.Set "lightbox" (or (.HasShortcode "figure") (.HasShortcode "gallery")) }}
+    {{ if $scr.Get "lightbox" }}
+    {{ partial "functions/asset_tag" (dict "tag" "style" "url" (printf $css.fancybox.url $css.fancybox.version) "sri" $css.fancybox.sri) }}
+    {{ end }}
 
     {{/* Default to enabling highlighting, but allow the user to override it in .Params or site.Params.
          Use $scr to store "highlight_enabled", so that we can read it again in footer.html. */}}
@@ -92,40 +97,46 @@
     {{ else if isset site.Params "highlight" }}
       {{ $scr.Set "highlight_enabled" site.Params.highlight }}
     {{ end }}
+    {{/* The highlighting scripts are loaded in site_js.html only where the page's
+         own content has a code block. The two small style sheets below stay on
+         every page: the citation dialog takes its box from them, and the theme
+         switch looks for their links. */}}
+    {{ $scr.Set "highlight_js" (and ($scr.Get "highlight_enabled") (gt (len (findRE "<pre" .Content 1)) 0)) }}
     {{ if ($scr.Get "highlight_enabled") }}
       {{ $v := $css.highlight.version }}
-      {{/* Each style has its own SRI in assets.toml. A style with no entry there
-           gets an empty integrity attribute, which browsers treat as no check at
-           all, so it still loads; for a `highlight_style` set in params.toml the
-           build also warns about it. */}}
+      {{/* Each style has its own SRI in assets.toml, which the tag carries only
+           when the style has no copy in static/vendor and loads from cdnjs. A
+           style with no entry there then gets an empty integrity attribute, which
+           browsers treat as no check at all, so it still loads; for a
+           `highlight_style` set in params.toml the build also warns about it. */}}
       {{ $styles_sri := $css.highlight.styles | default dict }}
       {{ with site.Params.highlight_style }}
         {{ $sri := index $styles_sri . | default "" }}
         {{ if not $sri }}
-          {{ warnf "No SRI for highlight.js style %q in themes/hugo-academic/data/assets.toml: it loads without an integrity check." . }}
+          {{ warnf "No SRI for highlight.js style %q in themes/hugo-academic/data/assets.toml: without a copy in static/vendor, it loads from cdnjs without an integrity check." . }}
         {{ end }}
-        {{ printf "<link rel=\"stylesheet\" href=\"%s\" integrity=\"%s\" crossorigin=\"anonymous\" title=\"hl-light\">" (printf $css.highlight.url $css.highlight.version .) $sri | safeHTML }}
-        {{ printf "<link rel=\"stylesheet\" href=\"%s\" integrity=\"%s\" crossorigin=\"anonymous\" title=\"hl-dark\" disabled>" (printf $css.highlight.url $css.highlight.version .) $sri | safeHTML }}
+        {{ partial "functions/asset_tag" (dict "tag" "style" "url" (printf $css.highlight.url $css.highlight.version .) "sri" $sri "attrs" " title=\"hl-light\"") }}
+        {{ partial "functions/asset_tag" (dict "tag" "style" "url" (printf $css.highlight.url $css.highlight.version .) "sri" $sri "attrs" " title=\"hl-dark\" disabled") }}
       {{ else }}
         {{ $light_sri := index $styles_sri "github" | default "" }}
         {{ $dark_sri := index $styles_sri "dracula" | default "" }}
         {{ if eq ($scr.Get "light") true }}
-          {{ printf "<link rel=\"stylesheet\" href=\"%s\" integrity=\"%s\" crossorigin=\"anonymous\" title=\"hl-light\">" (printf $css.highlight.url $css.highlight.version "github") $light_sri | safeHTML }}
-          {{ printf "<link rel=\"stylesheet\" href=\"%s\" integrity=\"%s\" crossorigin=\"anonymous\" title=\"hl-dark\" disabled>" (printf $css.highlight.url $css.highlight.version "dracula") $dark_sri | safeHTML }}
+          {{ partial "functions/asset_tag" (dict "tag" "style" "url" (printf $css.highlight.url $css.highlight.version "github") "sri" $light_sri "attrs" " title=\"hl-light\"") }}
+          {{ partial "functions/asset_tag" (dict "tag" "style" "url" (printf $css.highlight.url $css.highlight.version "dracula") "sri" $dark_sri "attrs" " title=\"hl-dark\" disabled") }}
         {{ else }}
-          {{ printf "<link rel=\"stylesheet\" href=\"%s\" integrity=\"%s\" crossorigin=\"anonymous\" title=\"hl-light\" disabled>" (printf $css.highlight.url $css.highlight.version "github") $light_sri | safeHTML }}
-          {{ printf "<link rel=\"stylesheet\" href=\"%s\" integrity=\"%s\" crossorigin=\"anonymous\" title=\"hl-dark\">" (printf $css.highlight.url $css.highlight.version "dracula") $dark_sri | safeHTML }}
+          {{ partial "functions/asset_tag" (dict "tag" "style" "url" (printf $css.highlight.url $css.highlight.version "github") "sri" $light_sri "attrs" " title=\"hl-light\" disabled") }}
+          {{ partial "functions/asset_tag" (dict "tag" "style" "url" (printf $css.highlight.url $css.highlight.version "dracula") "sri" $dark_sri "attrs" " title=\"hl-dark\"") }}
         {{ end }}
       {{ end }}
     {{ end }}
 
     {{ if or (eq site.Params.map.engine 2) (eq site.Params.map.engine 3) }}
-    {{ printf "<link rel=\"stylesheet\" href=\"%s\" integrity=\"%s\" crossorigin=\"anonymous\">" (printf $css.leaflet.url $css.leaflet.version) $css.leaflet.sri | safeHTML }}
+    {{ partial "functions/asset_tag" (dict "tag" "style" "url" (printf $css.leaflet.url $css.leaflet.version) "sri" $css.leaflet.sri) }}
     {{ end }}
 
     {{ if eq site.Params.search.engine 2 }}
-      {{ printf "<link rel=\"stylesheet\" href=\"%s\" integrity=\"%s\" crossorigin=\"anonymous\">" (printf $css.instantsearch.url $css.instantsearch.version) $css.instantsearch.sri | safeHTML }}
-      {{ printf "<link rel=\"stylesheet\" href=\"%s\" integrity=\"%s\" crossorigin=\"anonymous\">" (printf $css.instantsearchTheme.url $css.instantsearchTheme.version) $css.instantsearchTheme.sri | safeHTML }}
+      {{ partial "functions/asset_tag" (dict "tag" "style" "url" (printf $css.instantsearch.url $css.instantsearch.version) "sri" $css.instantsearch.sri) }}
+      {{ partial "functions/asset_tag" (dict "tag" "style" "url" (printf $css.instantsearchTheme.url $css.instantsearchTheme.version) "sri" $css.instantsearchTheme.sri) }}
     {{ end }}
 
     {{/* Load async scripts. */}}
@@ -139,16 +150,27 @@
       {{end}}
 
       {{ if $load }}
-        {{ printf "<script src=\"%s\" integrity=\"%s\" crossorigin=\"anonymous\" async></script>" (printf $v.url $v.version) $v.sri | safeHTML }}
+        {{ partial "functions/asset_tag" (dict "tag" "script" "url" (printf $v.url $v.version) "sri" $v.sri "attrs" " async") }}
       {{end}}
     {{end}}
 
   {{ end }}
 
+  {{/* The fonts of the font set are served from this site: static/css/fonts.css holds
+       the @font-face rules that Google Fonts gives for these families, pointing at
+       copies of the font files in static/fonts, so that no visitor's browser is sent
+       to a third party for them. scripts/fetch_fonts.py wrote both and must be run
+       again if the font set changes. The address carries a checksum of the file,
+       because GitHub Pages lets browsers reuse a stylesheet for ten minutes. If the
+       file is removed, the fonts come from Google Fonts as before. */}}
+  {{ if fileExists "static/css/fonts.css" }}
+  <link rel="stylesheet" href="{{ "css/fonts.css" | relURL }}?v={{ substr (readFile "static/css/fonts.css" | md5) 0 10 }}">
+  {{ else }}
   {{/* We cannot use SRI with Google Fonts because the CSS is dynamically generated according to the user agent. */}}
   {{/* Hugo's htmlEscape cannot escape "|" in Google Font URIs so we implement our own escape functionality. */}}
   {{ with ($scr.Get "google_fonts") }}
   <link rel="stylesheet" {{ printf "href=\"https://fonts.googleapis.com/css?family=%s&display=swap\"" . | replaceRE "\\|" "%7C" | safeHTMLAttr }}>
+  {{ end }}
   {{ end }}
 
   {{ $css_comment := printf "/*!* Source Themes Academic v%s (https://sourcethemes.com/academic/) */\n" site.Data.academic.version }}
@@ -163,7 +185,10 @@
     {{- $style = $style | minify | fingerprint "md5" -}}
   {{- end -}}
   <style>{{ $css_comment | safeCSS }}</style>
-  <link rel="stylesheet" href="{{ $style.RelPermalink }}">
+  {{/* The checksum changes the address whenever the stylesheet changes, so that a
+       browser holding the previous copy (GitHub Pages allows ten minutes) does
+       not pair it with new markup. The file keeps its name. */}}
+  <link rel="stylesheet" href="{{ $style.RelPermalink }}?v={{ substr (md5 $style.Content) 0 10 }}">
 
   {{ partial "marketing/google_analytics" . }}
   {{ partial "marketing/google_tag_manager" . }}
@@ -181,8 +206,12 @@
 
   <link rel="canonical" href="{{ .Permalink }}">
   {{/* The "s" tag only selects the posts listed on the blog page, so its term page
-       duplicates that list under a meaningless name. */}}
-  {{ if and (eq .Kind "taxonomy") (eq .Data.Term "s") }}
+       duplicates that list under a meaningless name. The publication types are a
+       taxonomy only so that /publication/ can filter by them: no page links to
+       their term pages, which repeat parts of that list. The authors section holds
+       only the profile that the home page shows, without the home page's layout,
+       and no page links to /authors/ or /authors/admin/. */}}
+  {{ if or (and (eq .Kind "taxonomy") (eq .Data.Term "s")) (eq .Data.Plural "publication_types") (eq .Section "authors") }}
   <meta name="robots" content="noindex">
   {{ end }}
 
@@ -223,12 +252,17 @@
   {{- end -}}
   <meta property="og:locale" content="{{ site.LanguageCode | default "en-us" }}">
   {{ if .IsPage }}
-    {{ if not .PublishDate.IsZero }}
-      <meta property="article:published_time" content="{{ .PublishDate.Format "2006-01-02T15:04:05-07:00" | safeHTML }}">
-    {{ else if not .Date.IsZero }}
-      <meta property="article:published_time" content="{{ .Date.Format "2006-01-02T15:04:05-07:00" | safeHTML }}">
+    {{/* The same dates as in jsonld/article.html: a publication's page takes the
+         date of the work, and the modified time is never earlier. */}}
+    {{ $published := .PublishDate }}
+    {{ if eq .Type "publication" }}{{ $published = .Date }}{{ end }}
+    {{ if $published.IsZero }}{{ $published = .Date }}{{ end }}
+    {{ if not $published.IsZero }}
+      <meta property="article:published_time" content="{{ $published.Format "2006-01-02T15:04:05-07:00" | safeHTML }}">
     {{ end }}
-    {{ if not .Lastmod.IsZero }}<meta property="article:modified_time" content="{{ .Lastmod.Format "2006-01-02T15:04:05-07:00" | safeHTML }}">{{ end }}
+    {{ $modified := .Lastmod }}
+    {{ if $modified.Before $published }}{{ $modified = $published }}{{ end }}
+    {{ if not $modified.IsZero }}<meta property="article:modified_time" content="{{ $modified.Format "2006-01-02T15:04:05-07:00" | safeHTML }}">{{ end }}
   {{ else }}
     {{ if not .Date.IsZero }}<meta property="og:updated_time" content="{{ .Date.Format "2006-01-02T15:04:05-07:00" | safeHTML }}">{{ end }}
   {{ end }}

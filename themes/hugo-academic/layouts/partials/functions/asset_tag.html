@@ -1,0 +1,38 @@
+{{- /* Writes the <script> or stylesheet <link> for a library listed in data/assets.toml.
+
+     Takes a dict: "url", the file's address as assets.toml gives it, with the version
+     filled in; "sri", the hash assets.toml records for it; "tag", "script" or "style";
+     and optionally "attrs", further attributes exactly as they should appear in the
+     tag, with a leading space (` async`, ` title="hl-dark" disabled`).
+
+     The site serves its own copy of each cdnjs file its pages load, in static/vendor/
+     at the path the file has on cdnjs after /ajax/libs/: the copy of
+     https://cdnjs.cloudflare.com/ajax/libs/jquery/3.4.1/jquery.min.js is
+     /vendor/jquery/3.4.1/jquery.min.js. Where that copy exists, the tag names it and
+     carries neither integrity nor crossorigin, which a file from the page's own origin
+     does not need. Where it does not (a highlight.js language newly added to
+     params.toml, say), the tag falls back to cdnjs with the SRI from assets.toml and
+     the build warns, so the page still works until the file is copied in. Any other
+     address, such as jsDelivr's, is used as it is, with its SRI. */ -}}
+{{- $cdn := "https://cdnjs.cloudflare.com/ajax/libs/" -}}
+{{- $url := .url -}}
+{{- $local := false -}}
+{{- if hasPrefix $url $cdn -}}
+  {{- $path := printf "/vendor/%s" (strings.TrimPrefix $cdn $url) -}}
+  {{- if fileExists (printf "static%s" $path) -}}
+    {{- $url = $path -}}
+    {{- $local = true -}}
+  {{- else -}}
+    {{- warnf "No copy of %s in static/vendor, so it loads from cdnjs." $url -}}
+  {{- end -}}
+{{- end -}}
+{{- $check := "" -}}
+{{- if not $local -}}
+  {{- $check = printf " integrity=\"%s\" crossorigin=\"anonymous\"" (.sri | default "") -}}
+{{- end -}}
+{{- $attrs := .attrs | default "" -}}
+{{- if eq .tag "script" -}}
+  {{- printf "<script src=\"%s\"%s%s></script>" $url $check $attrs | safeHTML -}}
+{{- else -}}
+  {{- printf "<link rel=\"stylesheet\" href=\"%s\"%s%s>" $url $check $attrs | safeHTML -}}
+{{- end -}}
