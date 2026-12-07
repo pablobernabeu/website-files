@@ -1243,8 +1243,7 @@
     // (custom.scss) and by the `show` class on small screens (the tap handlers
     // above). The buttons' aria-expanded follows what is displayed, so that a
     // screen reader does not announce a collapsed control beside an open menu.
-    // (navbar-dropdowns.js, which holds a version of this, is not part of the
-    // bundle.)
+    // This is the only code that sets aria-expanded on these two buttons.
     $(".js-font-size-toggle, .js-theme-toggle").each(function () {
       const toggle = this;
       const dropdown = toggle.closest(".dropdown");
@@ -1463,7 +1462,8 @@
 
   // Automatic main menu dropdowns on mouse over.
   $("body").on("mouseenter mouseleave", ".dropdown", function (e) {
-    // Exclude font-size and theme dropdowns (handled by navbar-dropdowns.js)
+    // Exclude the text-size and theme dropdowns, which CSS opens on desktop and
+    // the tap handlers above open on small screens.
     if ($(this).hasClass('theme-dropdown') || $(this).find('.font-size-menu').length > 0) {
       return;
     }
