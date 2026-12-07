@@ -1,0 +1,72 @@
+{{/* Turns the two parts of a publication's summary panel into tabs (the WAI-ARIA
+     tabs pattern: arrow keys, Home and End move between them). It runs inline,
+     straight after the panel, so the page is never painted with both texts and
+     then shortened, which would make everything below jump. The abstract opens
+     first, unless the address ends in a part's id (#plain-language-summary) or the
+     reader chose the other tab on an earlier page of the same visit. Each part's
+     id moves to its tab, so such a link scrolls to the tabs, not to the text
+     below them. The headings stay for screen readers' heading navigation. */}}
+<script>
+(function () {
+  var box = document.currentScript.previousElementSibling;
+  var parts = box && box.querySelectorAll('.pub-summary');
+  if (!parts || parts.length < 2) return;
+  var KEY = 'pub-summary-tab', tabs = [], list = document.createElement('div');
+  list.className = 'pub-summary-tabs';
+  list.setAttribute('role', 'tablist');
+  list.setAttribute('aria-label', 'Summary');
+  function show(k, remember) {
+    for (var i = 0; i < parts.length; i++) {
+      var on = i === k;
+      tabs[i].setAttribute('aria-selected', on ? 'true' : 'false');
+      tabs[i].tabIndex = on ? 0 : -1;
+      parts[i].hidden = !on;
+    }
+    if (remember) { try { sessionStorage.setItem(KEY, tabs[k].id); } catch (e) {} }
+  }
+  function find(id) {
+    for (var i = 0; i < tabs.length; i++) { if (id && tabs[i].id === id) return i; }
+    return -1;
+  }
+  Array.prototype.forEach.call(parts, function (part, i) {
+    var heading = part.querySelector('.pub-summary-heading');
+    var tab = document.createElement('button');
+    tab.type = 'button';
+    tab.className = 'pub-summary-tab';
+    tab.id = part.id;
+    part.id += '-panel';
+    tab.textContent = heading.textContent;
+    tab.setAttribute('role', 'tab');
+    tab.setAttribute('aria-controls', part.id);
+    tab.addEventListener('click', function () { show(i, true); });
+    part.setAttribute('role', 'tabpanel');
+    part.setAttribute('aria-labelledby', tab.id);
+    part.tabIndex = 0;
+    heading.classList.add('sr-only');
+    tabs.push(tab);
+    list.appendChild(tab);
+  });
+  list.addEventListener('keydown', function (e) {
+    if (e.altKey || e.ctrlKey || e.metaKey) return;
+    var i = tabs.indexOf(document.activeElement), n = tabs.length, j;
+    if (i < 0) return;
+    if (e.key === 'ArrowRight') j = (i + 1) % n;
+    else if (e.key === 'ArrowLeft') j = (i + n - 1) % n;
+    else if (e.key === 'Home') j = 0;
+    else if (e.key === 'End') j = n - 1;
+    else return;
+    e.preventDefault();
+    show(j, true);
+    tabs[j].focus();
+  });
+  box.insertBefore(list, parts[0]);
+  var saved = null;
+  try { saved = sessionStorage.getItem(KEY); } catch (e) {}
+  var k = find(location.hash.slice(1));
+  show(k >= 0 ? k : Math.max(find(saved), 0), false);
+  window.addEventListener('hashchange', function () {
+    var h = find(location.hash.slice(1));
+    if (h >= 0) show(h, false);
+  });
+})();
+</script>

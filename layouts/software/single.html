@@ -5,10 +5,8 @@
 
   <div class="article-container">
     {{/* The same panel as a post's abstract, so the two page types read alike. The
-         wrapper is the only styling hook, and the publication and presentation
-         layouts have no wrapper, so their abstracts are untouched. The paragraph
-         keeps .pub-abstract for the link colours custom.scss gives it in the dark
-         theme. */}}
+         paragraph keeps .pub-abstract for the link colours custom.scss gives it in
+         the dark theme. */}}
     {{ with .Params.abstract }}
     {{/* The panel in custom.scss carries the meaning the heading used to, so the
          heading is hidden rather than deleted. Seven of the twelve software pages
