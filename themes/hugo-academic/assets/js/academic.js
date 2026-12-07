@@ -2357,4 +2357,43 @@
       console.warn("enhancedNavigationHighlighting function not found");
     }
   });
+
+  // A home-page table that is wider than its column scrolls sideways, and a
+  // phone shows no scrollbar until it is touched. Each such table gets a class
+  // for each side beyond which more of it lies, and the stylesheet draws a
+  // shadow on that side (table-scroll-cue in custom.scss). A ResizeObserver on
+  // the table and its rows catches every change of width, including those of
+  // the text-size control, which leave the window's size alone.
+  document.addEventListener("DOMContentLoaded", function () {
+    const tables = document.querySelectorAll(".home-section table");
+    if (!tables.length) {
+      return;
+    }
+    function markScrollCues(table) {
+      const hidden = table.scrollWidth - table.clientWidth;
+      table.classList.toggle("scroll-cue-left", hidden > 1 && table.scrollLeft > 1);
+      table.classList.toggle("scroll-cue-right", hidden > 1 && table.scrollLeft < hidden - 1);
+    }
+    const observer = "ResizeObserver" in window
+      ? new ResizeObserver(function (entries) {
+          entries.forEach(function (entry) {
+            const table = entry.target.closest("table");
+            if (table) {
+              markScrollCues(table);
+            }
+          });
+        })
+      : null;
+    tables.forEach(function (table) {
+      markScrollCues(table);
+      table.addEventListener("scroll", function () { markScrollCues(table); }, { passive: true });
+      if (observer) {
+        observer.observe(table);
+        Array.prototype.forEach.call(table.children, function (part) { observer.observe(part); });
+      }
+    });
+    if (!observer) {
+      window.addEventListener("resize", function () { tables.forEach(markScrollCues); });
+    }
+  });
 })(jQuery);

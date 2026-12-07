@@ -8791,6 +8791,72 @@ div > div > div > table > thead > tr > th {
   margin-bottom: -1rem !important;
 }
 
+// Home-page tables scroll sideways when they are wider than the column (the
+// theme makes every table a block with overflow-x: auto), which happens below
+// 360px at the default text size and up to about 400px at the larger ones, and
+// a phone's overlay scrollbar shows nothing until the table is touched. A
+// script in academic.js gives such a table the class scroll-cue-left or
+// scroll-cue-right for each side beyond which more of it lies, and a shadow is
+// drawn on that side. It is attached to the box (scroll), so it stays at the
+// edge while the content moves, and a table that fits never gets the classes.
+// The striped rows would hide the shadow, so they are made translucent, in a
+// colour that gives the same stripe as before over each section's colour
+// (alpha 0.25 lets the shadow through at three quarters of its strength).
+// Hovered rows keep the theme's opaque colour.
+@function sta-overlay($target, $under, $a: 0.25) {
+  @return rgba(
+    (red($target) - red($under) * (1 - $a)) / $a,
+    (green($target) - green($under) * (1 - $a)) / $a,
+    (blue($target) - blue($under) * (1 - $a)) / $a,
+    $a
+  );
+}
+
+@mixin table-stripes-over($section, $stripe) {
+  > tbody > tr:nth-child(odd):not(:hover) > td,
+  > tbody > tr:nth-child(odd):not(:hover) > th {
+    background-color: sta-overlay($stripe, $section);
+  }
+}
+
+@mixin table-scroll-cue($edge) {
+  $left: linear-gradient(to right, $edge, rgba($edge, 0)) left center / 14px 100% no-repeat scroll;
+  $right: linear-gradient(to left, $edge, rgba($edge, 0)) right center / 14px 100% no-repeat scroll;
+
+  &.scroll-cue-left {
+    background: $left;
+  }
+
+  &.scroll-cue-right {
+    background: $right;
+  }
+
+  &.scroll-cue-left.scroll-cue-right {
+    background: $left, $right;
+  }
+}
+
+// #f9f9f9 and rgb(50, 52, 64) are the theme's stripes (_root.scss, _dark.scss).
+// The dark rules come last, since .dark .home-section table and
+// .home-section:nth-of-type(even) table are equally specific.
+.home-section table {
+  @include table-stripes-over($sta-home-section-odd, #f9f9f9);
+  @include table-scroll-cue(rgba(0, 0, 0, 0.18));
+}
+
+.home-section:nth-of-type(even) table {
+  @include table-stripes-over($sta-home-section-even, #f9f9f9);
+}
+
+.dark .home-section table {
+  @include table-stripes-over($sta-dark-home-section-odd, rgb(50, 52, 64));
+  @include table-scroll-cue(rgba(0, 0, 0, 0.55));
+}
+
+.dark .home-section:nth-of-type(even) table {
+  @include table-stripes-over($sta-dark-home-section-even, rgb(50, 52, 64));
+}
+
 // Increase bottom margin in teaching-supervision heading
 #teaching-supervision > div > div > div > h1 {
   margin-bottom: 1.5rem !important;
