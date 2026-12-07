@@ -8439,6 +8439,30 @@ body #publication > div > div > div.col-12 > div > div.media-body > div.btn-link
   min-width: 100px !important;
 }
 
+// Focus on the year and type filters. The theme marks a focused field with a
+// blue shadow (and on the light theme a blue border), and the shadow is 3.3:1
+// against the light page but 2.6:1 against the dark one, under the 3:1 that a
+// focus indicator needs. Both also show after a click. The filters take the
+// outline of the buttons instead (5.4:1 on the light theme, 12.3:1 on the dark
+// one), for keyboard focus only, and keep their border as it is at rest. Chrome
+// counts a <select> focused by a click as focused from the keyboard, so a click
+// marks the field with data-pointer-focus (layouts/section/publication.html)
+// until a key is pressed in it or it loses focus, and a marked field shows no
+// outline.
+.universal-wrapper .form-row.mb-4 .pub-filters:focus {
+  border-color: #ced4da;
+  box-shadow: none;
+}
+
+.universal-wrapper .form-row.mb-4 .pub-filters:focus-visible:not([data-pointer-focus]) {
+  outline: 2px solid #0e7490;
+  outline-offset: 2px;
+}
+
+body.dark .universal-wrapper .form-row.mb-4 .pub-filters:focus-visible:not([data-pointer-focus]) {
+  outline-color: #67e8f9;
+}
+
 .universal-wrapper .form-row.mb-4 > div:nth-child(2),
 .universal-wrapper .form-row.mb-4 > div:nth-child(3),
 .universal-wrapper .form-row.mb-4 > div:nth-child(4) {
