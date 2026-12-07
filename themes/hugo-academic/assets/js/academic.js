@@ -582,21 +582,46 @@
   // Publication container.
   let $grid_pubs = $("#container-publications");
 
-  // Initialise Isotope.
-  $grid_pubs.isotope({
-    itemSelector: ".isotope-item",
-    percentPosition: true,
-    masonry: {
-      // Use Bootstrap compatible grid layout.
-      columnWidth: ".grid-sizer",
-    },
-    filter: function () {
-      let $this = $(this);
-      let searchResults = searchRegex ? $this.text().match(searchRegex) : true;
-      let filterResults = filterValues ? $this.is(filterValues) : true;
-      return searchResults && filterResults;
-    },
-  });
+  // Whether a publication matches the search term and the filters.
+  function pubMatches(item) {
+    let $item = $(item);
+    let searchResults = searchRegex ? $item.text().match(searchRegex) : true;
+    let filterResults = filterValues ? $item.is(filterValues) : true;
+    return searchResults && filterResults;
+  }
+
+  // Initialise Isotope, if the method exists at all.
+  if (typeof $.fn.isotope === "function") {
+    $grid_pubs.isotope({
+      itemSelector: ".isotope-item",
+      percentPosition: true,
+      masonry: {
+        // Use Bootstrap compatible grid layout.
+        columnWidth: ".grid-sizer",
+      },
+      filter: function () {
+        return pubMatches(this);
+      },
+    });
+  }
+
+  // Isotope is running on the list only if the real plugin has stored its
+  // instance on the container. The method alone proves nothing, because
+  // site_js.html defines $.fn.isotope as a no-op when the library is missing.
+  const pubsUseIsotope = Boolean($grid_pubs.data("isotope"));
+
+  // Show the publications that match and hide the others. Without Isotope
+  // (if its download fails, say), the entries are hidden directly, so that the
+  // filters, the address and the Reset button behave just as they do with it.
+  function applyPubFilters() {
+    if (pubsUseIsotope) {
+      $grid_pubs.isotope();
+      return;
+    }
+    $grid_pubs.find(".isotope-item").each(function () {
+      this.hidden = !pubMatches(this);
+    });
+  }
 
   // Filter by search term.
   let $quickSearch = $(".filter-search").keyup(
@@ -609,7 +634,7 @@
       } else {
         searchRegex = null;
       }
-      $grid_pubs.isotope();
+      applyPubFilters();
     })
   );
 
@@ -652,7 +677,7 @@
     filterValues = concatValues(pubFilters);
 
     // Activate filters.
-    $grid_pubs.isotope();
+    applyPubFilters();
 
     // If filtering by publication type, update the URL hash to enable direct linking to results.
     if (filterGroup == "pubtype") {
@@ -682,7 +707,7 @@
     filterValues = concatValues(pubFilters);
 
     // Activate filters.
-    $grid_pubs.isotope();
+    applyPubFilters();
 
     // Set selected option.
     $(".pubtype-select").val(filterValue);

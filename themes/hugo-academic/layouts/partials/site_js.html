@@ -9,12 +9,14 @@
       {{/* Isotope and imagesLoaded lay out the filterable list of /publication/,
            the only page with #container-publications (the theme's portfolio
            widget, .projects-container, is not in use: a page that used it would
-           have to be added to this condition). academic.js calls .isotope() on
-           every page whether or not the container exists, so where the library
-           is absent the two methods are defined as no-ops: on every other page,
-           and on /publication/ itself if the download fails, where the list then
-           shows whole and only the filters do nothing. That line must stay, and
-           stay before the bundle, or academic.js stops at its first call. */}}
+           have to be added to this condition). Where the library is absent, the
+           two methods are defined as no-ops: on every other page, and on
+           /publication/ itself if the download fails. academic.js then filters
+           the list by hiding the entries itself, since it looks for the
+           instance that Isotope stores on the container, which a no-op never
+           creates. The theme's portfolio code still calls both methods without
+           a check, so the no-op line below stays, and stays before the
+           bundle. */}}
       {{ if and (eq .Kind "section") (eq .Section "publication") }}
       {{ printf "<script src=\"%s\" integrity=\"%s\" crossorigin=\"anonymous\"></script>" (printf $js.imagesLoaded.url $js.imagesLoaded.version) $js.imagesLoaded.sri | safeHTML }}
       {{ printf "<script src=\"%s\" integrity=\"%s\" crossorigin=\"anonymous\"></script>" (printf $js.isotope.url $js.isotope.version) $js.isotope.sri | safeHTML }}
