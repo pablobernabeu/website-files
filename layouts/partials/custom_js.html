@@ -73,6 +73,12 @@ document.addEventListener('DOMContentLoaded', function() {
 <script src="{{ "js/table-preview.js" | relURL }}?v={{ substr (readFile "static/js/table-preview.js" | md5) 0 10 }}" defer></script>
 {{ end }}
 
+<!-- Long code listings embedded from GitHub open as a preview of their first lines,
+     with a button that shows the rest. Only on pages that embed one. -->
+{{ if and .IsPage (in (string .Content) "emgithub.com/embed") }}
+<script src="{{ "js/listing-preview.js" | relURL }}?v={{ substr (readFile "static/js/listing-preview.js" | md5) 0 10 }}" defer></script>
+{{ end }}
+
 <!-- Copy buttons for code blocks on pages that do not load xaringanExtra's. -->
 {{ if .IsPage }}
 <script src="{{ "js/code-copy.js" | relURL }}" defer></script>
