@@ -204,8 +204,10 @@
    *   one, a bare title ending in "?" is read as before (see RE_PART_OF_TYPE).
    */
   function applyApaItalics(html, type) {
-    // Strip Portico preservation-service label inserted by CrossRef's APA formatter
-    html = html.replace(/\.?\s*Portico\.?/g, '');
+    // Strip the Portico preservation-service label that CrossRef's APA
+    // formatter puts before the DOI, keeping the full stop that the patterns
+    // below need, and leaving "Portico" in a title alone.
+    html = html.replace(/\.\s*Portico\.(?=\s*<a\s)/g, '.');
     // 1. Journal articles: ". Journal, Volume[(Issue)][, Pages]. <a href"
     var result = html.replace(
       /(\.\s+|\?['"\u2019\u201D]?\s+)((?:[^.?<>]|\?(?!['"\u2019\u201D]?\s))+?),\s*(\d{1,4})(?![\u2013\u2014-])(\([^)]+\))?((?:,\s*[\w\d\u2013-]+(?:[\u2013-]\d+)?)*)(\.\s*(?:https?:\/\/\S+\s*)?\s*<a\s+href)/gi,
@@ -1143,7 +1145,10 @@
     var html = '<option value="">All types</option>';
     var keys = Object.keys(types).sort();
     for (var i = 0; i < keys.length; i++) {
-      html += '<option value="' + keys[i] + '">' + prettifyType(keys[i]) + '</option>';
+      // The types come from CrossRef, through the stored metadata or the
+      // session's cache, so they are escaped like any other fetched text.
+      html += '<option value="' + escapeHtml(keys[i]).replace(/"/g, '&quot;') + '">' +
+              escapeHtml(prettifyType(keys[i])) + '</option>';
     }
     return html;
   }

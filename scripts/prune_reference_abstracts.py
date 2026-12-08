@@ -271,7 +271,7 @@ _PART_OF_TYPES = ('journal-article', 'proceedings-article', 'book-chapter')
 
 def apply_apa_italics(markup, ref_type=''):
     """applyApaItalics() in related-references.js."""
-    markup = re.sub(r'\.?\s*Portico\.?', '', markup)
+    markup = re.sub(r'\.\s*Portico\.(?=\s*<a\s)', '.', markup)
     result = _JOURNAL.sub(
         lambda m: (m.group(1) + '<em>' + m.group(2) + '</em>, <em>' + m.group(3)
                    + '</em>' + (m.group(4) or '') + (m.group(5) or '') + m.group(6)),

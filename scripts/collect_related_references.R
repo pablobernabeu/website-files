@@ -454,10 +454,11 @@ contains_non_latin_script <- function(text) {
 #' arrives holding "&Amp;". Decoding here lets citation_md_to_html() escape the
 #' text exactly once, which is what makes the browser show a plain "&".
 #' Escaping is occasionally layered more than once ("&amp;amp;"), hence the
-#' repeated passes. "&lt;" and "&gt;" are deliberately left encoded: the HTML
-#' writer does not escape angle brackets, so decoding them would inject markup.
-#' Their names are lower-cased, though, since the formatter title-cases them as
-#' well and "&Lt;" is a different entity, the much-less-than sign.
+#' repeated passes. "&lt;" and "&gt;" are deliberately left encoded, and the
+#' numeric references to the same signs ("&#60;", "&#x3e;") become them, since
+#' a deposit's markup must reach the page as text. Their names are lower-cased,
+#' since the formatter title-cases them as well and "&Lt;" is a different
+#' entity, the much-less-than sign.
 decode_html_entities <- function(text, max_passes = 5L) {
   if (is.null(text) || length(text) == 0) return(text)
 
@@ -476,7 +477,15 @@ decode_html_entities <- function(text, max_passes = 5L) {
         } else {
           suppressWarnings(as.integer(digits))
         }
-        if (is.na(code) || code <= 0) hit else intToUtf8(code)
+        if (is.na(code) || code <= 0) {
+          hit
+        } else if (code == 60L) {
+          "&lt;"
+        } else if (code == 62L) {
+          "&gt;"
+        } else {
+          intToUtf8(code)
+        }
       }, character(1), USE.NAMES = FALSE)
     })
     # "&amp;" is decoded last so that "&amp;lt;" yields the literal text "&lt;"
@@ -1044,8 +1053,11 @@ format_citation_for_hugo <- function(citation, doi, type = NULL) {
 
   citation <- trimws(citation)
 
-  # Remove Portico preservation-service label inserted by CrossRef's APA formatter
-  citation <- gsub("\\.?\\s*Portico\\.?", "", citation, ignore.case = FALSE, perl = FALSE)
+  # Remove the Portico preservation-service label that CrossRef's APA formatter
+  # puts last. Only there, so that "Portico" in a title is left alone, and the
+  # full stop before it stays.
+  citation <- gsub("\\.\\s*Portico\\.?(?=\\s*(?:https?://\\S+\\s*)?$)", ".", citation,
+                   perl = TRUE)
   citation <- trimws(citation)
 
   # Repair escaped tags, <scp> and <break/> wrappers and LaTeX accents before
@@ -1111,18 +1123,101 @@ format_citation_for_hugo <- function(citation, doi, type = NULL) {
 # standalone related-references.html in April 2026, and the parameter kept its
 # old name. It now always points to related-references.html.
 
-#' Convert a formatted citation to HTML for insertion into .html files.
-#' Handles <URL> -> <a> and & -> &amp;. The italics are already tags: an
-#' asterisk is the citation's own text and stays one.
+#' Keep only the markup a reference may carry: bare <em>, <strong>, <sub> and
+#' <sup>. The page inlines related-references.html as raw HTML, and the text
+#' comes from third-party deposits, so any other tag is turned into text.
+#' Wrappers whose content belongs in the reference are reduced to it first:
+#' small capitals and other styling from JATS or an older pandoc step, MathML,
+#' and links, which a reference holds only by mistake (an e-mail address that
+#' pandoc read in an affiliation). Ampersands are left as they are.
+#' @param html A reference's HTML without its DOI link, or a part of one.
+sanitise_citation_body <- function(html) {
+  if (length(html) != 1L || is.na(html) || !grepl("[<>]", html, perl = TRUE)) {
+    return(html)
+  }
+  given <- html
+  html <- gsub("\\s*<(?:break|br)\\b[^<>]*>\\s*", " ", html,
+               perl = TRUE, ignore.case = TRUE)
+  html <- gsub(paste0("</?(?:scp|sc|span|font|u|tt|a|ovl|mml:[A-Za-z][\\w.-]*|math|",
+                      "m(?:[inos]|text|row|sub|sup|subsup|frac|sqrt|root|style|",
+                      "space|over|under|underover|table|tr|td|fenced|padded))\\b[^<>]*>"),
+               "", html, perl = TRUE, ignore.case = TRUE)
+  # A dropped tag leaves the spaces either side of it together.
+  if (!identical(html, given)) html <- gsub(" {2,}", " ", html, perl = TRUE)
+  # Italics and bold under other names, in capitals or with attributes, become
+  # the bare tags kept below; otherwise they would show on the page as text.
+  html <- gsub("<(/?)(?:i|italic|em)\\b[^<>]*>", "<\\1em>", html,
+               perl = TRUE, ignore.case = TRUE)
+  html <- gsub("<(/?)(?:b|bold|strong)\\b[^<>]*>", "<\\1strong>", html,
+               perl = TRUE, ignore.case = TRUE)
+  html <- gsub("<(/?)(sub|sup)\\b[^<>]*>", "<\\1\\L\\2>", html,
+               perl = TRUE, ignore.case = TRUE)
+  hits <- gregexpr("</?(?:em|strong|sub|sup)>", html, perl = TRUE)
+  kept <- regmatches(html, hits)[[1L]]
+  between <- regmatches(html, hits, invert = TRUE)[[1L]]
+  between <- gsub(">", "&gt;", gsub("<", "&lt;", between, fixed = TRUE), fixed = TRUE)
+  out <- between[1L]
+  for (k in seq_along(kept)) out <- paste0(out, kept[k], between[k + 1L])
+  out
+}
+
+#' Sanitise a stored reference line (lint rule 15). The <p> and </p> around
+#' each reference and every DOI link in the form citation_md_to_html() writes
+#' are kept, and sanitise_citation_body() reads the text between them.
+sanitise_citation_line <- function(ln) {
+  guard <- paste0("</?p>|<a href=\"https://doi\\.org/[^\"<>`\\s]+\" class=\"uri\">",
+                  "[^<>]*</a>")
+  hits <- gregexpr(guard, ln, perl = TRUE)
+  kept <- regmatches(ln, hits)[[1L]]
+  between <- vapply(regmatches(ln, hits, invert = TRUE)[[1L]], sanitise_citation_body,
+                    character(1L), USE.NAMES = FALSE)
+  out <- between[1L]
+  for (k in seq_along(kept)) out <- paste0(out, kept[k], between[k + 1L])
+  out
+}
+
+#' Percent-encode the characters that could end a DOI link's href or open a
+#' tag: '"', '<', '>', '`' and white space. SICI DOIs hold angle brackets
+#' ("10.1002/(SICI)1097-4571(199806)49:8<693::AID-ASI4>3.0.CO;2-0").
+encode_doi_url <- function(url) {
+  hits <- gregexpr("[\"<>`\\s]", url, perl = TRUE)
+  regmatches(url, hits) <- lapply(regmatches(url, hits), function(chars) {
+    vapply(chars, function(ch) {
+      paste0("%", toupper(as.character(charToRaw(ch))), collapse = "")
+    }, character(1L), USE.NAMES = FALSE)
+  })
+  url
+}
+
+#' Undo encode_doi_url() on a DOI read back from a link, so that it compares
+#' equal to the DOI a search returns.
+decode_doi_url <- function(doi) {
+  hits <- gregexpr("%(?:22|3[CcEe]|60|0[9AaBbCcDd]|20)", doi, perl = TRUE)
+  regmatches(doi, hits) <- lapply(regmatches(doi, hits), function(codes) {
+    vapply(codes, function(code) rawToChar(as.raw(strtoi(substring(code, 2L), 16L))),
+           character(1L), USE.NAMES = FALSE)
+  })
+  doi
+}
+
+#' Convert a formatted citation to HTML for insertion into .html files: the
+#' final "<https://doi.org/...>" becomes a link, "&" becomes "&amp;", and the
+#' rest is sanitised (see sanitise_citation_body). The italics are already
+#' tags: an asterisk is the citation's own text and stays one.
 citation_md_to_html <- function(citation) {
   # Escape ampersands. The citation has already been through
   # decode_html_entities(), so every "&" here is a literal ampersand, except in
   # the "&lt;" and "&gt;" it leaves encoded. Escaping those too put "&lt;qu&gt;"
   # on the page in place of "<qu>".
-  html <- gsub("&(?!lt;|gt;)", "&amp;", citation, perl = TRUE)
-  # Convert <URL> to <a href="URL" class="uri">URL</a>
-  html <- gsub("<(https?://[^>]+)>", '<a href="\\1" class="uri">\\1</a>', html)
-  html
+  amp <- function(x) gsub("&(?!lt;|gt;)", "&amp;", x, perl = TRUE)
+  # The DOI link that format_citation_for_hugo() appends is split off, so that
+  # it is the only link the reference keeps. Greedy, so that it is the last.
+  parts <- regmatches(citation, regexec("^(.*)\\s<(https?://doi\\.org/.+)>\\s*$",
+                                        citation, perl = TRUE))[[1L]]
+  if (length(parts) == 0L) return(sanitise_citation_body(amp(citation)))
+  url <- gsub("&", "&amp;", encode_doi_url(parts[3L]), fixed = TRUE)
+  paste0(sanitise_citation_body(amp(parts[2L])), " ",
+         '<a href="', url, '" class="uri">', url, "</a>")
 }
 
 #' Extract the DOIs already listed in a bundle's related-references.html, plus
@@ -1142,7 +1237,7 @@ extract_existing_dois <- function(index_path) {
   dois <- gsub("^<https://doi\\.org/", "", dois)
   dois <- gsub(">$", "", dois)
   dois <- gsub('^href="https?://doi\\.org/', "", dois)
-  dois <- gsub('"$', "", dois)
+  dois <- decode_doi_url(gsub('"$', "", dois))
 
   # Also load any manually skipped DOIs from skip.csv in the related references
   # folder beside the file, under either spelling. Despite its name, refs_dir
@@ -2576,7 +2671,9 @@ for (lf in lint_files) {
   # 8. Repair double-escaped HTML entities in reference lines. CrossRef deposits
   #    container titles pre-escaped and its APA formatter title-cases the entity
   #    name, so "&" arrived as "&Amp;" and was escaped again on insertion,
-  #    leaving the page showing "&Amp;" instead of "&".
+  #    leaving the page showing "&Amp;" instead of "&". decode_html_entities()
+  #    returns "<" and ">" as "&lt;" and "&gt;", so a stored "&amp;#60;img"
+  #    becomes text, not a tag.
   fix_entities_line <- function(ln) {
     if (!is_citation_line(ln)) return(ln)
     out <- ln
@@ -2603,7 +2700,8 @@ for (lf in lint_files) {
   names(ref_types) <- tolower(names(ref_types))
   type_of <- function(ln) {
     doi <- if (grepl('href="https?://doi\\.org/', ln, perl = TRUE)) {
-      tolower(sub('^.*href="https?://doi\\.org/([^"]+)".*$', "\\1", ln, perl = TRUE))
+      tolower(decode_doi_url(sub('^.*href="https?://doi\\.org/([^"]+)".*$', "\\1", ln,
+                                 perl = TRUE)))
     } else ""
     hit <- match(doi, names(ref_types))
     if (is.na(hit)) "" else ref_types[[hit]]
@@ -2677,6 +2775,26 @@ for (lf in lint_files) {
     out
   }
   new_lines <- vapply(lines, fix_dashes_line, character(1L), USE.NAMES = FALSE)
+  if (any(new_lines != lines)) { changed_lint <- TRUE }
+  lines <- new_lines
+
+  # 15. Keep third-party markup inert: a reference line may hold only <p>, its
+  #     DOI link and bare em, strong, sub and sup, and any other tag becomes
+  #     text (see sanitise_citation_line). Run last, so that nothing a rule
+  #     above decodes reaches the page as markup. The <script> blocks are
+  #     passed over explicitly as well as by is_citation_line().
+  in_script <- FALSE
+  outside_script <- vapply(lines, function(ln) {
+    stripped <- trimws(ln)
+    if (grepl("^<script", stripped)) in_script <<- TRUE
+    inside <- in_script
+    if (grepl("</script>\\s*$", stripped)) in_script <<- FALSE
+    !inside
+  }, logical(1L), USE.NAMES = FALSE)
+  todo <- which(is_citation_line(lines) & outside_script)
+  new_lines <- lines
+  new_lines[todo] <- vapply(lines[todo], sanitise_citation_line, character(1L),
+                            USE.NAMES = FALSE)
   if (any(new_lines != lines)) { changed_lint <- TRUE }
   lines <- new_lines
 
