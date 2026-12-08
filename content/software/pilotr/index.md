@@ -11,7 +11,7 @@ authors:
 date: '2026-08-21'
 apa_captions: true
 slug: pilotr
-publication: 'Version 0.3.1 on the Comprehensive R Archive Network (CRAN) and Version 0.3.0 on PyPI [Computer software]'
+publication: 'Comprehensive R Archive Network (CRAN) and PyPI'
 doi: 10.32614/CRAN.package.pilotr
 doi_group: R
 citations:

@@ -11,7 +11,7 @@ authors:
 date: '2026-09-01'
 apa_captions: true
 slug: depictr
-publication: 'Version 0.3.0 [Computer software]. Comprehensive R Archive Network (CRAN) and PyPI'
+publication: 'Comprehensive R Archive Network (CRAN) and PyPI'
 doi: 10.32614/CRAN.package.depictr
 doi_group: R
 citations:

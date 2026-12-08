@@ -11,7 +11,7 @@ authors:
 date: '2026-06-07'
 apa_captions: true
 slug: lexsync
-publication: 'Version 0.1.0 on the Comprehensive R Archive Network (CRAN) and Version 0.1.1 on PyPI [Computer software]'
+publication: 'Comprehensive R Archive Network (CRAN) and PyPI'
 doi: 10.32614/CRAN.package.lexsync
 doi_group: R
 citations:

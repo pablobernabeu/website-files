@@ -11,7 +11,7 @@ authors:
 date: '2026-09-01'
 apa_captions: true
 slug: theoryforge
-publication: 'Version 0.6.0 [Computer software]. Comprehensive R Archive Network (CRAN) and PyPI'
+publication: 'Comprehensive R Archive Network (CRAN) and PyPI'
 doi: 10.32614/CRAN.package.theoryforge
 doi_group: R
 citations:
