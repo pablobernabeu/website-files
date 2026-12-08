@@ -39,6 +39,12 @@
 {{ if $st.Params.content.filters.exclude_future }}
   {{ $query = where $query "Date" "<" now }}
 {{ end }}
+{{/* A section to link to under the list, where the filters' own page is not the one
+     to show: the home Blog list filters by the hidden 's' tag, and /post/ lists the
+     same posts. */}}
+{{ with $st.Params.content.archive }}
+  {{ $archive_page = site.GetPage "Section" . }}
+{{ end }}
 
 {{ $count := len $query }}
 
@@ -102,8 +108,7 @@
     {{ if gt $count $items_count }}
     <div class="see-all">
       <a href="{{ $archive_page.RelPermalink }}">
-        {{ i18n $i18n | default "See all" }}
-        <i class="fas fa-angle-right"></i>
+        {{ if eq $items_type "post" }}All {{ $count }} posts{{ else }}{{ i18n $i18n | default "See all" }}{{ end }}<i class="fas fa-angle-right" aria-hidden="true"></i>
       </a>
     </div>
     {{ end }}

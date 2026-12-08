@@ -461,6 +461,22 @@ body:not(.dark) .software-archive .btn.js-cite-modal:hover {
   margin-bottom: 1rem !important;
 }
 
+// The link under the home Blog list, 'All 74 posts' (pages.html). The theme sets it in
+// capitals, which nothing else on the site uses. The light theme's accent, which it
+// takes from the link-with-icon rule further down, reaches only 3.3:1 on white, so
+// there it takes the teal of the fold controls, at 5.2:1.
+#blog .see-all {
+  text-transform: none;
+}
+
+#blog .see-all a > i {
+  margin-left: 0.3em;
+}
+
+body:not(.dark) #blog .see-all a {
+  color: var(--code-fold-expand);
+}
+
 // Make blog link full width with centred text
 #blog > div > div > div.col-12 > div > div.media-body > a {
   display: block !important;

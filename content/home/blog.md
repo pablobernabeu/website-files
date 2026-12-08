@@ -14,8 +14,13 @@ subtitle = "Short essays, tutorials, inquiries and functions for running experim
   # Page type to display. E.g. post, talk, or publication.
   page_type = "post"
   
-  # Choose how many pages you would like to display (0 = all pages)
-  count = 300
+  # Choose how many pages you would like to display (0 = all pages). The rest are
+  # listed at /post/, which the link under the list names with the total.
+  count = 20
+
+  # Where that link leads. Without it, the link would follow the tag filter below
+  # to /tags/s/, the page of the hidden 's' tag.
+  archive = "post"
   
   # Choose how many pages you would like to offset by
   offset = 0
