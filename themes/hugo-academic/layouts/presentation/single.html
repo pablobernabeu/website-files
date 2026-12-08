@@ -75,9 +75,15 @@
     <div class="d-md-none space-below"></div>
     {{ end }}
 
-    {{ if .Params.abstract }}
-      <h3 style='margin-top:0.5%;'>{{ i18n "abstract" }}</h3>
-      <p class="pub-abstract">{{ .Params.abstract | markdownify | emojify }}</p>
+    {{/* The same panel as on posts and software pages, with the heading hidden
+         for the same reason (see layouts/software/single.html). An abstract of
+         more than one paragraph comes out of markdownify already in <p>s. */}}
+    {{ with .Params.abstract }}
+    {{ $abstract := . | markdownify | emojify }}
+    <section class="article-abstract mt-3 mb-4" aria-labelledby="article-abstract-heading">
+      <h2 id="article-abstract-heading" class="sr-only">{{ i18n "abstract" }}</h2>
+      {{ if in (string $abstract) "<p>" }}<div class="pub-abstract">{{ $abstract }}</div>{{ else }}<p class="pub-abstract">{{ $abstract }}</p>{{ end }}
+    </section>
     {{ end }}
 
     <div class="article-style">

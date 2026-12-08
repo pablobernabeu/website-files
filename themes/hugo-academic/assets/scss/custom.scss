@@ -1353,8 +1353,7 @@ textarea {
 // this width.
 //
 // Publication pages use the same panel for the abstract and the plain-language
-// summary (below). Presentation pages keep their own heading and a bare
-// .pub-abstract paragraph, so nothing here reaches them.
+// summary (below), and presentation pages for their abstract.
 :root {
   --abstract-bg: #dceae7;
   --abstract-border: rgba(35, 122, 105, 0.25);
@@ -1377,13 +1376,20 @@ body.dark {
   // software page's is new, and a clipping panel would cut the focus ring off a
   // link at the padding edge. Nothing in an abstract needs clipping.
   overflow: visible !important;
+  // ...so a URL longer than the panel is wide breaks instead of running out.
+  overflow-wrap: break-word;
 }
 
 // Without this the paragraph's own bottom margin opens a gap inside the panel.
 // .pub-abstract declares that margin with !important, so taking it off needs one
-// too.
-.article-abstract p {
+// too. An abstract of several paragraphs comes in a div.pub-abstract.
+.article-abstract p,
+.article-abstract div.pub-abstract {
   margin-bottom: 0 !important;
+}
+
+.article-abstract div.pub-abstract p + p {
+  margin-top: 0.75rem;
 }
 
 // A publication's abstract and plain-language summary, in one panel that
