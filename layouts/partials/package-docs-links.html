@@ -1,8 +1,9 @@
-{{- /* A row of buttons at the foot of a package page or its companion post,
-       pointing at the package's own documentation sites. Driven by the
-       package_docs list in front matter, so the ten pages that need it do not
-       each carry a copy of the markup, and so a post's .Rmd and its knitted
-       .html cannot drift apart in the body.
+{{- /* A row of buttons at the foot of a package's companion post, pointing at
+       the package's own documentation sites. Driven by the package_docs list in
+       front matter, so the five posts that need it do not each carry a copy of
+       the markup, and so a post's .Rmd and its knitted .html cannot drift apart
+       in the body. The package pages themselves carry these links in their
+       header rows, so they have no such row.
 
        The anchors carry the same Bootstrap classes as the buttons that
        page_links.html renders at the head of a page, and the wrapper carries

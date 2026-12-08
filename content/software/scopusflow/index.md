@@ -41,35 +41,37 @@ links:
     url: https://pablobernabeu.github.io/scopusflow/
     group: R
     short: Documentation
+    list: false
   - name: Python documentation
     url: https://pablobernabeu.github.io/scopusflow-py/
     group: Python
     short: Documentation
+    list: false
   - name: R app guide
     url: https://pablobernabeu.github.io/scopusflow/articles/using-the-app.html
     group: R
     short: App guide
+    list: false
   - name: Python app guide
     url: https://pablobernabeu.github.io/scopusflow-py/guides/the-app/
     group: Python
     short: App guide
+    list: false
   - name: CRAN
     url: https://CRAN.R-project.org/package=scopusflow
     group: R
+    list: false
   - name: PyPI
     url: https://pypi.org/project/scopusflow/
     group: Python
+    list: false
   - name: Python code
     url: https://github.com/pablobernabeu/scopusflow-py
     group: Python
     short: Code
+    list: false
   - name: Blog post
     url: /2026/scopusflow-a-literature-search-you-can-rerun/
-package_docs:
-  - name: R documentation
-    url: https://pablobernabeu.github.io/scopusflow/
-  - name: Python documentation
-    url: https://pablobernabeu.github.io/scopusflow-py/
 image:
   caption: ''
   focal_point: 'Center'

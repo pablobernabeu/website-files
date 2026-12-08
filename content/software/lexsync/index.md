@@ -42,31 +42,32 @@ links:
     url: https://pablobernabeu.github.io/lexsync/r/
     group: R
     short: Documentation
+    list: false
   - name: Python documentation
     url: https://pablobernabeu.github.io/lexsync/python/
     group: Python
     short: Documentation
+    list: false
   - name: R app guide
     url: https://pablobernabeu.github.io/lexsync/r/articles/the-app.html
     group: R
     short: App guide
+    list: false
   - name: Python app guide
     url: https://pablobernabeu.github.io/lexsync/python/the-app/
     group: Python
     short: App guide
+    list: false
   - name: CRAN
     url: https://CRAN.R-project.org/package=lexsync
     group: R
+    list: false
   - name: PyPI
     url: https://pypi.org/project/lexsync/
     group: Python
+    list: false
   - name: Blog post
     url: /2026/lexsync-from-corpus-to-eeg-ready-experiment/
-package_docs:
-  - name: R documentation
-    url: https://pablobernabeu.github.io/lexsync/r/
-  - name: Python documentation
-    url: https://pablobernabeu.github.io/lexsync/python/
 image:
   caption: ''
   focal_point: 'Center'

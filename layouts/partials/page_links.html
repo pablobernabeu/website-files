@@ -7,7 +7,8 @@
      An entry joins a row through `group` (under `citations` or `links`),
      `code_group` (url_code) or `doi_group` (doi), and takes its label in the row
      from `short`, as the row names the language. Screen readers hear the language
-     before each label. List rows keep one run of buttons with their full labels. */}}
+     before each label. List rows keep one run of buttons with their full labels,
+     without the entries marked `list: false`, which are left to the page itself. */}}
 {{ $groups := slice }}
 {{ if not $is_list }}
   {{ range $page.Params.citations }}
@@ -181,7 +182,7 @@
 {{ end }}
 {{/* Links open in the same tab: readers can choose to open them in a new one. */}}
 {{ range $page.Params.links }}
-  {{ if not (and $grouping .group) }}
+  {{ if not (or (and $grouping .group) (and $is_list (eq .list false))) }}
   {{ $pack := or .icon_pack "fas" }}
   {{ $pack_prefix := $pack }}
   {{ if in (slice "fab" "fas" "far" "fal") $pack }}

@@ -41,31 +41,32 @@ links:
     url: https://pablobernabeu.github.io/depictr/
     group: R
     short: Documentation
+    list: false
   - name: Python documentation
     url: https://pablobernabeu.github.io/depictr-py/
     group: Python
     short: Documentation
+    list: false
   - name: Python app guide
     url: https://pablobernabeu.github.io/depictr-py/app/
     group: Python
     short: App guide
+    list: false
   - name: CRAN
     url: https://CRAN.R-project.org/package=depictr
     group: R
+    list: false
   - name: PyPI
     url: https://pypi.org/project/depictr/
     group: Python
+    list: false
   - name: Python code
     url: https://github.com/pablobernabeu/depictr-py
     group: Python
     short: Code
+    list: false
   - name: Blog post
     url: /2026/depictr-one-visual-language-from-first-look-to-final-figure/
-package_docs:
-  - name: R documentation
-    url: https://pablobernabeu.github.io/depictr/
-  - name: Python documentation
-    url: https://pablobernabeu.github.io/depictr-py/
 image:
   caption: ''
   focal_point: 'Center'

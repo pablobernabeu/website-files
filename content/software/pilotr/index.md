@@ -40,27 +40,24 @@ links:
     url: https://pablobernabeu.github.io/pilotr/r/
     group: R
     short: Documentation
+    list: false
   - name: Python documentation
     url: https://pablobernabeu.github.io/pilotr/python/
     group: Python
     short: Documentation
+    list: false
   - name: Browser app
     url: https://pablobernabeu.github.io/pilotr/app/
   - name: CRAN
     url: https://CRAN.R-project.org/package=pilotr
     group: R
+    list: false
   - name: PyPI
     url: https://pypi.org/project/pilotr/
     group: Python
+    list: false
   - name: Blog post
     url: /2026/pilotr-pilot-the-study-before-running-it/
-package_docs:
-  - name: R documentation
-    url: https://pablobernabeu.github.io/pilotr/r/
-  - name: Python documentation
-    url: https://pablobernabeu.github.io/pilotr/python/
-  - name: Browser app
-    url: https://pablobernabeu.github.io/pilotr/app/
 image:
   caption: ''
   focal_point: 'Center'

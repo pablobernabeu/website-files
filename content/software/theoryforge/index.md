@@ -40,27 +40,24 @@ links:
     url: https://pablobernabeu.github.io/theoryforge/r/
     group: R
     short: Documentation
+    list: false
   - name: Python documentation
     url: https://pablobernabeu.github.io/theoryforge/python/
     group: Python
     short: Documentation
+    list: false
   - name: Browser apps
     url: https://pablobernabeu.github.io/theoryforge/
   - name: CRAN
     url: https://CRAN.R-project.org/package=theoryforge
     group: R
+    list: false
   - name: PyPI
     url: https://pypi.org/project/theoryforge/
     group: Python
+    list: false
   - name: Blog post
     url: /2026/theoryforge-a-theory-you-can-check/
-package_docs:
-  - name: R documentation
-    url: https://pablobernabeu.github.io/theoryforge/r/
-  - name: Python documentation
-    url: https://pablobernabeu.github.io/theoryforge/python/
-  - name: Browser apps
-    url: https://pablobernabeu.github.io/theoryforge/
 image:
   caption: ''
   focal_point: 'Center'
