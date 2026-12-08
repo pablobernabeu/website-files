@@ -105,33 +105,54 @@ I continue to refine these principles with advice from more experienced colleagu
 
 Below are some courses that I would like to teach. They combine interdisciplinary perspectives with methodological training and cover the psychology and neurobiology of language, research methods, electroencephalography, reproducibility, data visualisation and statistics.
 
-### 1. Introduction to the Psychology and Neurobiology of Language
+<details class="fold course-fold">
+<summary><h3>1. Introduction to the Psychology and Neurobiology of Language</h3></summary>
 
 This course introduces students to the relationship between language, cognition and neurobiology, focusing on how language is processed and represented in the mind and brain. Topics include the history and evolution of language and the mechanisms of comprehension and production, as well as the cognitive processes involved in bilingualism and multilingualism. The course also examines how language interacts with other cognitive functions, such as executive control and sensorimotor simulation, and closes with a discussion of linguistic relativity.
 
-### 2. Research Methods in the Psychology and Neurobiology of Language
+</details>
+
+<details class="fold course-fold">
+<summary><h3>2. Research Methods in the Psychology and Neurobiology of Language</h3></summary>
 
 This course addresses the methodological challenges of studying language and cognition, and prepares students to design and conduct crosslinguistic research. Students will consider how to overcome the biases of WEIRD (Western, Educated, Industrialised, Rich and Democratic) samples and how to identify meaningful patterns across languages. Theoretical frameworks, such as modularity versus holism, are combined with practical training in established experimental paradigms. Particular attention is given to psychophysical and neuroimaging techniques, including electroencephalography, magnetoencephalography, functional magnetic resonance imaging, eye-tracking and pupillometry.
 
-### 3. Electroencephalography
+</details>
+
+<details class="fold course-fold">
+<summary><h3>3. Electroencephalography</h3></summary>
 
 This course covers the theory and application of electroencephalography (EEG) in the study of cognitive processes, with a focus on language and decision-making. Students will learn about the history of EEG research and gain a practical understanding of how EEG is used in psychology and linguistics. Key topics include event-related potentials, time-frequency analysis and experimental design. Through lectures and laboratory sessions, they will acquire the theoretical and technical skills needed to design and conduct EEG studies. They will also practise searching for solutions reliably and responsibly, drawing on community forums, manufacturers' support services and artificial intelligence applications.
 
-### 4. Increasing Reproducibility Throughout the Workflow of a Study
+</details>
+
+<details class="fold course-fold">
+<summary><h3>4. Increasing Reproducibility Throughout the Workflow of a Study</h3></summary>
 
 This course shows students how to build reproducible practices into each stage of a study. Drawing on open science principles, students will examine the role of psychology in the replication crisis and become familiar with frameworks such as FAIR, which aims to make data more Findable, Accessible, Interoperable and Reusable. Practical sessions will use tools such as the Open Science Framework and R Markdown, and provide training in reproducible experimental design, data analysis and manuscript preparation. Students will also practise searching for solutions reliably and responsibly, drawing on community forums and artificial intelligence applications. By the end of the course, students will be able to produce transparent and replicable research.
 
-### 5. Data Visualisation
+</details>
+
+<details class="fold course-fold">
+<summary><h3>5. Data Visualisation</h3></summary>
 
 Data visualisation is central to interpreting and communicating research, and this course teaches it using R. Students will learn to create a range of visualisations, from static plots to interactive web applications, with an emphasis on clarity and accessibility. The course covers good practice in summarising data, combining plots and integrating tables into reports, and its practical sessions introduce more advanced techniques for presenting complex data. Students will also practise searching for solutions reliably and responsibly, drawing on community forums and artificial intelligence applications.
 
-### 6. Introduction to Statistical Analysis
+</details>
+
+<details class="fold course-fold">
+<summary><h3>6. Introduction to Statistical Analysis</h3></summary>
 
 This course introduces statistical reasoning and methods, with an emphasis on transparent and defensible research practices. Using R, students will learn about descriptive statistics, probability, hypothesis testing, correlation and basic linear models. Students will learn to consider statistics from the early stages of research design, so that their methods suit their research questions and the structure of their data. Through lectures and practical exercises, students will learn to justify their analytical choices and to interpret statistical results with care.
 
-### 7. Advanced Statistical Modelling
+</details>
+
+<details class="fold course-fold">
+<summary><h3>7. Advanced Statistical Modelling</h3></summary>
 
 Building on introductory statistics, this course teaches more advanced analyses in R. It covers generalised linear models, multilevel (mixed-effects) models and the analysis of non-normal and hierarchical data. It also covers model selection and comparison, as well as dimensionality reduction techniques such as principal component analysis and factor analysis. Students will treat statistical design and analysis as part of the whole research workflow, making principled decisions that suit their data and hypotheses. Further topics include overfitting, multicollinearity and multiple comparisons, with a focus on the transparent reporting and justification of analyses. Practical sessions involve real data and complex experimental designs.
+
+</details>
 
 In all these courses, I link theory to practice and treat reproducibility as part of sound methodology. The design of the courses draws on my experience in linguistics, psychology, statistics and research methods.
 

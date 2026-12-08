@@ -116,6 +116,10 @@ document.addEventListener('click', function(event) {
   player.setAttribute('allow', 'autoplay; encrypted-media; picture-in-picture; fullscreen');
   player.setAttribute('allowfullscreen', '');
   player.setAttribute('referrerpolicy', 'strict-origin-when-cross-origin');
+  const entry = link.closest('.multimedia-entry');
+  if (entry) {
+    entry.classList.add('is-playing');
+  }
   link.replaceWith(player);
   player.focus();
 });
@@ -154,7 +158,7 @@ Hao, Q., Xu, F., Li, Y., & Evans, J. (2026). Artificial intelligence tools expan
 
 </div>
 
-<div style = "position: relative; margin-top: 10px; padding-top: 56.25%;">
+<div class="multimedia-video">
 <a class="video-placeholder" href="https://www.youtube.com/watch?v=kvkKu_a7fZI" aria-label="Play video: Unlock the Lab: Your guide to reading science like a scientist" style="position:absolute; top:0; left:2.5%; width:95%; height:95%;"><img src="/img/videos/kvkKu_a7fZI.webp" width="960" height="540" alt="" loading="lazy" decoding="async"></a>
 </div>
 
@@ -192,7 +196,7 @@ Wentura, D., Shi, E., & Degner, J. (2024). Examining modal and amodal language p
 
 </div>
 
-<div style = "position: relative; margin-top: 10px; padding-top: 56.25%;">
+<div class="multimedia-video">
 <a class="video-placeholder" href="https://www.youtube.com/watch?v=for6EvX5wDE" aria-label="Play video: Modality switch effects: The brain friction of switching senses" style="position:absolute; top:0; left:0; width:95%; height:95%;"><img src="/img/videos/for6EvX5wDE.webp" width="960" height="540" alt="" loading="lazy" decoding="async"></a>
 </div>
 
@@ -236,7 +240,7 @@ Rubin, M. (2021). When to adjust alpha during multiple testing: A consideration 
 
 </div>
 
-<div style = "position: relative; margin-top: 10px; padding-top: 56.25%;">
+<div class="multimedia-video">
 <a class="video-placeholder" href="https://www.youtube.com/watch?v=v5OF4qziTaE" aria-label="Play video: The dead salmon problem: Multiple tests, minimality and data driven alternatives" style="position:absolute; top:0; left:0; width:95%; height:95%;"><img src="/img/videos/v5OF4qziTaE.webp" width="960" height="540" alt="" loading="lazy" decoding="async"></a>
 </div>
 
@@ -289,7 +293,7 @@ Warstadt, A., Mueller, A., Choshen, L., Wilcox, E., Zhuang, C., Ciro, J., Mosque
 
 </div>
 
-<div style = "position: relative; margin-top: 1.4rem; padding-top: 56.25%;">
+<div class="multimedia-video">
 <a class="video-placeholder" href="https://www.youtube.com/watch?v=7lOVAkCk-sc" aria-label="Play video: The digital parrot or the universal machine? Debating the mind in the model" style="position:absolute; top:0; left:0; width:95%; height:95%;"><img src="/img/videos/7lOVAkCk-sc.webp" width="960" height="540" alt="" loading="lazy" decoding="async"></a>
 </div>
 
@@ -309,7 +313,7 @@ View [sources and related content](/2025/speech-transcription-python).
 
 </div>
 
-<div style = "position: relative; margin-top: 10px; padding-top: 56.25%;">
+<div class="multimedia-video">
 <a class="video-placeholder" href="https://www.youtube.com/watch?v=pPBhUgQBlBU" aria-label="Play video: Beyond the cloud: Reclaiming data sovereignty in speech transcription" style="position:absolute; top:0; left:0; width:95%; height:95%;"><img src="/img/videos/pPBhUgQBlBU.webp" width="960" height="540" alt="" loading="lazy" decoding="async"></a>
 </div>
 
@@ -339,7 +343,7 @@ View [sources and related content](/presentation/making-research-materials-finda
 
 </div>
 
-<div style = "position: relative; margin-top: 10px; padding-top: 56.25%;">
+<div class="multimedia-video">
 <a class="video-placeholder" href="https://www.youtube.com/watch?v=NG9G1gQdOEo" aria-label="Play video: The modular mini-grammar: Building testable and reproducible artificial languages using FAIR principles" style="position:absolute; top:0; left:0; width:95%; height:95%;"><img src="/img/videos/NG9G1gQdOEo.webp" width="960" height="540" alt="" loading="lazy" decoding="async"></a>
 </div>
 
@@ -361,7 +365,7 @@ View [sources and related content](/publication/third-language-longitudinal-data
 
 </div>
 
-<div style = "position: relative; margin-top: 10px; padding-top: 56.25%;">
+<div class="multimedia-video">
 <a class="video-placeholder" href="https://www.youtube.com/watch?v=tcBCMajt16Y" aria-label="Play video: Third language learning and morphosyntactic transfer" style="position:absolute; top:0; left:0; width:95%; height:95%;"><img src="/img/videos/tcBCMajt16Y.webp" width="640" height="360" alt="" loading="lazy" decoding="async"></a>
 </div>
 
@@ -387,7 +391,7 @@ View [sources and related content](/publication/pablo-bernabeu-2022-phd-thesis).
 
 </div>
 
-<div style = "position: relative; margin-top: 10px; padding-top: 56.25%;">
+<div class="multimedia-video">
 <a class="video-placeholder" href="https://www.youtube.com/watch?v=ftFoNsEbJcM" aria-label="Play video: Behind the curtains: Methods used to investigate conceptual processing" style="position:absolute; top:0; left:0; width:95%; height:95%;"><img src="/img/videos/ftFoNsEbJcM.webp" width="960" height="540" alt="" loading="lazy" decoding="async"></a>
 </div>
 
@@ -421,7 +425,7 @@ View [sources and related content](/publication/pablo-bernabeu-2022-phd-thesis).
 
 </div>
 
-<div style = "position: relative; margin-top: 10px; padding-top: 56.25%;">
+<div class="multimedia-video">
 <a class="video-placeholder" href="https://www.youtube.com/watch?v=Uii-4ybSmKM" aria-label="Play video: The architecture of meaning: Inside the words we use" style="position:absolute; top:0; left:0; width:95%; height:95%;"><img src="/img/videos/Uii-4ybSmKM.webp" width="960" height="540" alt="" loading="lazy" decoding="async"></a>
 </div>
 
@@ -433,7 +437,7 @@ View [sources and related content](/publication/pablo-bernabeu-2022-phd-thesis).
 
 This live demonstration guides you through the process of segmenting event-related potentials (ERPs) in BrainVision Analyzer. The events of interest are represented by several markers, requiring some thought to time-lock each segmentation to the event onset.
 
-<div style = "position: relative; margin-top: 10px; padding-top: 56.25%;">
+<div class="multimedia-video">
 <a class="video-placeholder" href="https://www.youtube.com/watch?v=QXOpa-uOBVc" aria-label="Play video: Segmentation of ERPs involving several markers and time adjustments in BrainVision Analyzer" style="position:absolute; top:0; left:0; width:95%; height:95%;"><img src="/img/videos/QXOpa-uOBVc.webp" width="960" height="540" alt="" loading="lazy" decoding="async"></a>
 </div>
 
@@ -445,7 +449,7 @@ This live demonstration guides you through the process of segmenting event-relat
 
 This tutorial walks through the key steps: creating grand averages across participants, computing difference waves between experimental conditions, selecting appropriate map types, and defining time windows for visualisation.
 
-<div style = "position: relative; margin-top: 10px; padding-top: 56.25%;">
+<div class="multimedia-video">
 <a class="video-placeholder" href="https://www.youtube.com/watch?v=FI9FO7oJj_o" aria-label="Play video: Visualising EEG effects with topographic mapping in BrainVision Analyzer" style="position:absolute; top:0; left:0; width:95%; height:95%;"><img src="/img/videos/FI9FO7oJj_o.webp" width="960" height="540" alt="" loading="lazy" decoding="async"></a>
 </div>
 
@@ -455,7 +459,7 @@ This tutorial walks through the key steps: creating grand averages across partic
 
 ### <span style='color:grey; font-size:70%;'>2025 ·</span>&nbsp; Naming results files exported from Gorilla Experiment Builder
 
-<div style = "position: relative; margin-top: 10px; padding-top: 56.25%;">
+<div class="multimedia-video">
 <a class="video-placeholder" href="https://www.youtube.com/watch?v=nVidNO8xcxE" aria-label="Play video: Naming results files exported from Gorilla Experiment Builder" style="position:absolute; top:0; left:0; width:95%; height:95%;"><img src="/img/videos/nVidNO8xcxE.webp" width="960" height="540" alt="" loading="lazy" decoding="async"></a>
 </div>
 
@@ -465,7 +469,7 @@ This tutorial walks through the key steps: creating grand averages across partic
 
 ### <span style='color:grey; font-size:70%;'>2024 ·</span>&nbsp; [Reducing the impedance in electroencephalography using a blunt needle, electrolyte gel and wiggling](/2024/lowering-impedance-in-electroencephalography-using-a-blunt-needle-electrolyte-gel-and-wiggling)
 
-<div style = "position: relative; margin-top: 10px; padding-top: 56.25%;">
+<div class="multimedia-video">
 <a class="video-placeholder" href="https://www.youtube.com/watch?v=4KLtp-WnOOo" aria-label="Play video: Reducing the impedance in electroencephalography using a blunt needle, electrolyte gel and wiggling" style="position:absolute; top:0; left:0; width:95%; height:95%;"><img src="/img/videos/4KLtp-WnOOo.webp" width="960" height="540" alt="" loading="lazy" decoding="async"></a>
 </div>
 
@@ -475,7 +479,7 @@ This tutorial walks through the key steps: creating grand averages across partic
 
 ### <span style='color:grey; font-size:70%;'>2024 ·</span>&nbsp; [Briefing participants to prevent muscle artifacts in electroencephalography sessions](/2024/preventing-muscle-artifacts-in-electroencephalography-sessions)
 
-<div style = "position: relative; margin-top: 10px; padding-top: 56.25%;">
+<div class="multimedia-video">
 <a class="video-placeholder" href="https://www.youtube.com/watch?v=9Mbv6bUZlqY" aria-label="Play video: Briefing participants to prevent muscle artifacts in electroencephalography sessions" style="position:absolute; top:0; left:0; width:95%; height:95%;"><img src="/img/videos/9Mbv6bUZlqY.webp" width="960" height="540" alt="" loading="lazy" decoding="async"></a>
 </div>
 
@@ -485,7 +489,7 @@ This tutorial walks through the key steps: creating grand averages across partic
 
 ### <span style='color:grey; font-size:70%;'>2021 ·</span>&nbsp; [Linguistic and embodied systems in conceptual processing: Variation across individuals and items](/presentation/linguistic-and-embodied-systems-in-conceptual-processing-variation-across-individuals-and-items)
 
-<div style = "position: relative; margin-top: 10px; padding-top: 56.25%;">
+<div class="multimedia-video">
 <a class="video-placeholder video-placeholder-external" href="https://www.youtube.com/watch?v=y2bopgYWYvE" aria-label="Watch on YouTube: Linguistic and embodied systems in conceptual processing: Variation across individuals and items" style="position:absolute; top:0; left:0; width:95%; height:95%;"><img src="/img/videos/y2bopgYWYvE.webp" width="960" height="540" alt="" loading="lazy" decoding="async"></a>
 </div>
 
@@ -495,7 +499,7 @@ This tutorial walks through the key steps: creating grand averages across partic
 
 ### <span style='color:grey; font-size:70%;'>2020 ·</span>&nbsp; [Reproducibilidad en torno a una aplicación web](/presentation/2020-10-08-reproducibilidad-en-torno-a-una-aplicacion-web)
 
-<div style = "position: relative; margin-top: 10px; padding-top: 56.25%;">
+<div class="multimedia-video">
 <a class="video-placeholder" href="https://www.youtube.com/watch?v=1njLOAWqLPM" aria-label="Play video: Reproducibilidad en torno a una aplicación web" style="position:absolute; top:0; left:0; width:95%; height:95%;"><img src="/img/videos/1njLOAWqLPM.webp" width="960" height="540" alt="" loading="lazy" decoding="async"></a>
 </div>
 
@@ -505,7 +509,7 @@ This tutorial walks through the key steps: creating grand averages across partic
 
 ### <span style='color:grey; font-size:70%;'>2020 ·</span>&nbsp; Workshop on <i class="fa-brands fa-r-project" role="img" aria-label="R"></i>&nbsp;Markdown, dashboards and Binder (see [programme and materials](https://github.com/pablobernabeu/CarpentryCon-2020-workshop-Open-Data-Reproducibility))
 
-<div style = "position: relative; margin-top: 10px; padding-top: 56.25%;">
+<div class="multimedia-video">
 <a class="video-placeholder" href="https://www.youtube.com/watch?v=wZsPD7CgJC0" aria-label="Play video: Workshop on R Markdown, dashboards and Binder" style="position:absolute; top:0; left:0; width:95%; height:95%;"><img src="/img/videos/wZsPD7CgJC0.webp" width="960" height="540" alt="" loading="lazy" decoding="async"></a>
 </div>
 
@@ -515,7 +519,7 @@ This tutorial walks through the key steps: creating grand averages across partic
 
 ### <span style='color:grey; font-size:70%;'>2020 ·</span>&nbsp; Personal profile and experience at Lancaster University Department of Psychology
 
-<div style = "position: relative; margin-top: 10px; padding-top: 56.25%;">
+<div class="multimedia-video">
 <a class="video-placeholder" href="https://www.youtube.com/watch?v=ZEoan5tWqFg" aria-label="Play video: Personal profile and experience at Lancaster University Department of Psychology" style="position:absolute; top:0; left:0; width:95%; height:95%;"><img src="/img/videos/ZEoan5tWqFg.webp" width="640" height="360" alt="" loading="lazy" decoding="async"></a>
 </div>
 
@@ -525,7 +529,7 @@ This tutorial walks through the key steps: creating grand averages across partic
 
 ### <span style='color:grey; font-size:70%;'>2020 ·</span>&nbsp; Embedding open research and reproducibility in the UG and PGT curricula
 
-<div style = "position: relative; margin-top: 10px; padding-top: 56.25%;">
+<div class="multimedia-video">
 <a class="video-placeholder" href="https://www.youtube.com/watch?v=vzkDBZ1qWfY" aria-label="Play video: Embedding open research and reproducibility in the UG and PGT curricula" style="position:absolute; top:0; left:0; width:95%; height:95%;"><img src="/img/videos/vzkDBZ1qWfY.webp" width="960" height="540" alt="" loading="lazy" decoding="async"></a>
 </div>
 
@@ -535,7 +539,7 @@ This tutorial walks through the key steps: creating grand averages across partic
 
 ### <span style='color:grey; font-size:70%;'>2019 ·</span>&nbsp; Part of application for [Gorilla Grant](#funding-awards)
 
-<div style = "position: relative; margin-top: 10px; padding-top: 56.25%;">
+<div class="multimedia-video">
 <a class="video-placeholder" href="https://www.youtube.com/watch?v=DTHFuC0Lw0Y" aria-label="Play video: Part of application for Gorilla Grant" style="position:absolute; top:0; left:0; width:95%; height:95%;"><img src="/img/videos/DTHFuC0Lw0Y.webp" width="960" height="540" alt="" loading="lazy" decoding="async"></a>
 </div>
 
@@ -545,7 +549,7 @@ This tutorial walks through the key steps: creating grand averages across partic
 
 ### <span style='color:grey; font-size:70%;'>2019 ·</span>&nbsp; Part of application for [Software Sustainability Institute Fellowship](#funding-awards)
 
-<div style = "position: relative; margin-top: 10px; padding-top: 56.25%;">
+<div class="multimedia-video">
 <a class="video-placeholder" href="https://www.youtube.com/watch?v=F-MQ8BYwLn4" aria-label="Play video: Part of application for Software Sustainability Institute Fellowship" style="position:absolute; top:0; left:0; width:95%; height:95%;"><img src="/img/videos/F-MQ8BYwLn4.webp" width="480" height="270" alt="" loading="lazy" decoding="async"></a>
 </div>
 

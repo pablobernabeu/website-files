@@ -4167,6 +4167,17 @@ details.fold[open] > summary > h3::after {
   transform: rotate(-135deg);
 }
 
+// The teaching section's seven course descriptions (teaching-supervision.md), each
+// folded behind its title, with a little room between the titles and before the
+// paragraph that follows the last of them.
+#teaching-supervision details.course-fold {
+  margin-bottom: 0.4rem;
+}
+
+#teaching-supervision details.course-fold:last-of-type {
+  margin-bottom: 1rem;
+}
+
 details.fold .fold-count {
   font-weight: 400;
   color: var(--text-secondary);
@@ -5215,6 +5226,7 @@ article #top > div.pub > div.article-container.pt-3 > div.btn-links.mb-3 {
 // Ensure consistent font size for all home page section paragraphs
 #multimedia > div > div > div > div > p:nth-child(2),
 #teaching-supervision > div > div > div > p,
+#teaching-supervision > div > div > div > details > p,
 #bio > div > div > div.col-12.col-lg-8 > p,
 #bio > div > div > div.col-12.col-lg-8 > div.row > div > ul > li > div > p,
 #bio > div > div > div.col-12.col-lg-8 > div.row > div > details > ul > li > div > p,
@@ -5384,7 +5396,8 @@ div > div > div > table > tbody > tr > td,
 // The keyboard's "Expand summary" button (academic.js) stays visually hidden, through
 // Bootstrap's .sr-only-focusable, until it has focus, and then looks like the cue
 // that hovering the summary shows.
-.home-abstract-expand:focus {
+.home-abstract-expand:focus,
+.multimedia-summary-expand:focus {
   display: block;
   margin: 0.25rem auto 0.75rem;
   padding: 0 8px;
@@ -5395,7 +5408,8 @@ div > div > div > table > tbody > tr > td,
   border-radius: 3px;
 }
 
-body.dark .home-abstract-expand:focus {
+body.dark .home-abstract-expand:focus,
+body.dark .multimedia-summary-expand:focus {
   background-color: #ddd;
   color: #333;
   border-color: #ccc;
@@ -7532,6 +7546,12 @@ body.dark .article-style a.podcast-placeholder:focus-visible {
   }
 }
 
+// Focus is moved here when the keyboard button expands a summary, so that reading
+// starts at its beginning; the summary is not a control, so it draws no ring.
+.multimedia-summary:focus {
+  outline: none;
+}
+
 // When expanded, remove constraints and hide fade/button
 .multimedia-summary.is-expanded {
   max-height: none !important;
@@ -8549,6 +8569,40 @@ table caption {
 
 body.dark #multimedia .video-placeholder:focus-visible {
   outline-color: #67e8f9;
+}
+
+// The box each video sits in (multimedia.md), 16:9 by its top padding. From 768px
+// the video sits beside its entry's title and summary, 280px wide, top-aligned
+// with the title, which keeps each entry about as tall as its text. Once a video
+// is pressed its entry is .is-playing and returns to one column, so the player
+// plays at full width under the text.
+#multimedia .multimedia-video {
+  position: relative;
+  margin-top: 10px;
+  padding-top: 56.25%;
+}
+
+@media (min-width: 768px) {
+  #multimedia .multimedia-entry:has(> .multimedia-video):not(.is-playing) {
+    position: relative;
+    min-height: calc(1.35rem + 157.5px + 1rem);
+    padding-right: calc(1.2rem + 280px + 1.5rem);
+  }
+
+  #multimedia .multimedia-entry:not(.is-playing) > .multimedia-video {
+    position: absolute;
+    top: 1.35rem;
+    right: 1.2rem;
+    width: 280px;
+    height: 157.5px;
+    margin: 0;
+    padding: 0;
+  }
+
+  #multimedia .multimedia-entry:not(.is-playing) > .multimedia-video > a {
+    width: 100% !important;
+    height: 100% !important;
+  }
 }
 
 @media (max-width: 575px) {

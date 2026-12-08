@@ -2384,9 +2384,55 @@
 
       // Mark as expanded
       $summary.addClass("is-expanded");
-
-      console.log("Multimedia summary expanded! Height:", fullHeight + "px");
     });
+
+    // A collapsed podcast summary shows its first lines only, yet the links in the
+    // rest of it would still take Tab presses, landing out of sight. While it is
+    // collapsed they leave the tab order, and a button after it, hidden until it
+    // has keyboard focus as on the home page's other summaries, expands it and
+    // moves focus to its start. Whatever expands or collapses a summary (a click,
+    // the button or the 'Expand all' button above the list) only switches
+    // .is-expanded, and the observer keeps the links and the button in step.
+    const multimediaSummaries = document.querySelectorAll(".multimedia-summary");
+
+    function syncMultimediaSummary(summary) {
+      const collapsed = !summary.classList.contains("is-expanded") &&
+        summary.scrollHeight > summary.clientHeight + 2;
+      summary.querySelectorAll("a[href]").forEach(function (link) {
+        if (collapsed) {
+          link.setAttribute("tabindex", "-1");
+        } else {
+          link.removeAttribute("tabindex");
+        }
+      });
+      const next = summary.nextElementSibling;
+      const button = next && next.classList.contains("multimedia-summary-expand") ? next : null;
+      if (collapsed && !button) {
+        const expand = document.createElement("button");
+        expand.type = "button";
+        expand.className = "multimedia-summary-expand sr-only sr-only-focusable";
+        expand.textContent = "Expand summary";
+        summary.after(expand);
+      } else if (!collapsed && button) {
+        button.remove();
+      }
+    }
+
+    if (multimediaSummaries.length) {
+      multimediaSummaries.forEach(syncMultimediaSummary);
+      const summaryObserver = new MutationObserver(function (mutations) {
+        mutations.forEach(function (m) { syncMultimediaSummary(m.target); });
+      });
+      multimediaSummaries.forEach(function (summary) {
+        summaryObserver.observe(summary, { attributes: true, attributeFilter: ["class"] });
+      });
+      $(document).on("click", ".multimedia-summary-expand", function () {
+        const summary = this.previousElementSibling;
+        $(summary).trigger("click");
+        summary.setAttribute("tabindex", "-1");
+        summary.focus();
+      });
+    }
 
     console.log("Collapsible functionality ready");
   });
