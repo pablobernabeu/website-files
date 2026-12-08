@@ -4111,21 +4111,77 @@ article .featured-image {
   margin-top: 0.5rem !important;
 }
 
-#bio > div > div > div.col-12.col-lg-8 > div.row > div:nth-child(2) > h3:nth-child(3) {
-  margin-top: 0.5rem !important;
-}
-
-#bio > div > div > div.col-12.col-lg-8 > div.row > div > ul > li > div > p.course {
+#bio > div > div > div.col-12.col-lg-8 > div.row > div > ul > li > div > p.course,
+#bio > div > div > div.col-12.col-lg-8 > div.row > div > details > ul > li > div > p.course {
   font-size: 1.1rem !important;
 }
 
-#bio > div > div > div.col-12.col-lg-8 > div.row > div > ul > li > div > p {
+#bio > div > div > div.col-12.col-lg-8 > div.row > div > ul > li > div > p,
+#bio > div > div > div.col-12.col-lg-8 > div.row > div > details > ul > li > div > p {
   color: #00032F !important;
   font-size: 1.1rem !important;
 }
 
-body.dark #bio > div > div > div.col-12.col-lg-8 > div.row > div > ul > li > div > p {
+body.dark #bio > div > div > div.col-12.col-lg-8 > div.row > div > ul > li > div > p,
+body.dark #bio > div > div > div.col-12.col-lg-8 > div.row > div > details > ul > li > div > p {
   color: #e2e8f0 !important;
+}
+
+// A block folded behind its heading: the bio's Further Courses (about.html). Every
+// summary on the site is centred, full-width and unmarked, with margins that
+// publication-type-badges.css sets with !important and loads after this file, so
+// these rules name the class and the open state to outrank it. The heading keeps the
+// size and place of the headings beside it, and a chevron after it, drawn like the
+// one of the Contents fold, points down while the block is closed and up while open.
+// The heading is an inline box, to keep the chevron beside the text, so its margins
+// no longer collapse with those around it; they are taken off, which leaves the
+// gaps above and below as they were. The summary's 4px below keeps the focus ring
+// whole where the section clips its overflow, as it does on phones.
+details.fold > summary,
+details.fold[open] > summary {
+  margin: 0 0 4px !important;
+  text-align: left !important;
+}
+
+details.fold > summary > h3 {
+  display: inline-block;
+  margin-top: 0 !important;
+  margin-bottom: 0 !important;
+  vertical-align: top;
+}
+
+details.fold > summary > h3::after {
+  content: "";
+  display: inline-block;
+  width: 0.4em;
+  height: 0.4em;
+  margin: 0 0 0.18em 0.55em;
+  border-right: 0.12em solid currentColor;
+  border-bottom: 0.12em solid currentColor;
+  transform: rotate(45deg);
+  vertical-align: middle;
+}
+
+details.fold[open] > summary > h3::after {
+  margin-bottom: -0.05em;
+  transform: rotate(-135deg);
+}
+
+details.fold .fold-count {
+  font-weight: 400;
+  color: var(--text-secondary);
+}
+
+details.fold > summary:focus-visible {
+  outline: 2px solid var(--code-fold-expand);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+@media print {
+  details.fold > summary > h3::after {
+    display: none;
+  }
 }
 
 // Direct bio paragraphs should match the same font size and color
@@ -5161,6 +5217,7 @@ article #top > div.pub > div.article-container.pt-3 > div.btn-links.mb-3 {
 #teaching-supervision > div > div > div > p,
 #bio > div > div > div.col-12.col-lg-8 > p,
 #bio > div > div > div.col-12.col-lg-8 > div.row > div > ul > li > div > p,
+#bio > div > div > div.col-12.col-lg-8 > div.row > div > details > ul > li > div > p,
 div > div > div > table > tbody > tr > td,
 :is(#publication, #software, #blog) > div > div > div.col-12 > div > div.media-body > div.article-style,
 :is(#publication, #software, #blog) > div > div > div.col-12 > div > div.media-body > div.stream-meta.article-metadata > div,
@@ -6352,7 +6409,8 @@ html body .article-tags a.ancillary-tag:focus:visited {
 }
 
 // Icons on the body of the bio section
-#bio > div > div > div.col-12 > div > div > ul > li > i {
+#bio > div > div > div.col-12 > div > div > ul > li > i,
+#bio > div > div > div.col-12 > div > div > details > ul > li > i {
   color: var(--border-color);
   background-color: transparent;
   background-image: none;

@@ -2142,11 +2142,12 @@
     anchor.before(wrapper);
   });
 
-  // Printing. Folded code chunks print open, and the page prints in the light theme,
-  // because the dark theme's pale text would be close to invisible on paper, where
-  // browsers leave out backgrounds by default. renderThemeVariation(_, true) switches
-  // without the fade and without storing a choice, and the pre-paint script in
-  // custom_head.html also marks <html> as dark, so that is undone and put back too.
+  // Printing. Folded code chunks and other folds (details.fold) print open, and the
+  // page prints in the light theme, because the dark theme's pale text would be close
+  // to invisible on paper, where browsers leave out backgrounds by default.
+  // renderThemeVariation(_, true) switches without the fade and without storing a
+  // choice, and the pre-paint script in custom_head.html also marks <html> as dark,
+  // so that is undone and put back too.
   // Links fade their colour over 0.6s, and a print taken at the switch caught them
   // still pale, so .is-printing suspends every transition until the page is back.
   let restoreAfterPrint = null;
@@ -2154,8 +2155,8 @@
   window.addEventListener("beforeprint", function () {
     if (restoreAfterPrint) return;
     const folded = Array.prototype.filter.call(
-      document.querySelectorAll(".article-style details:not([open])"),
-      function (d) { return d.querySelector(":scope > pre"); }
+      document.querySelectorAll(".article-style details:not([open]), details.fold:not([open])"),
+      function (d) { return d.classList.contains("fold") || d.querySelector(":scope > pre"); }
     );
     folded.forEach(function (d) { d.open = true; });
 

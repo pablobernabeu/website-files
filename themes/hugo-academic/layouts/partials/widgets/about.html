@@ -166,9 +166,14 @@
           {{ end }}
         </ul>
 
-        <h3 style="padding-left:13px;">{{ i18n "furthercourses" | markdownify }}</h3>
+        {{/* Folded, as the longest list of the bio and the least asked for. The heading
+             stays a heading inside the summary, so the section's outline keeps it.
+             The fold's look is .fold in custom.scss; academic.js opens it to print. */}}
+        {{ with .furthercourses }}
+        <details class="fold further-courses">
+        <summary><h3 style="padding-left:13px;">{{ i18n "furthercourses" | markdownify }} <span class="fold-count">({{ len . }})</span></h3></summary>
         <ul class="ul-edu fa-ul">
-          {{ range .furthercourses }}
+          {{ range . }}
           <li>
             <i class="fa-li fas fa-book-open fa-sm" style="padding-left:17px;"></i>
             <div class="description" style="padding-left:14px;">
@@ -191,6 +196,8 @@
           </li>
           {{ end }}
         </ul>
+        </details>
+        {{ end }}
 
       </div>
       {{ end }}
