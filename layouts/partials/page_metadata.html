@@ -60,7 +60,8 @@
           {{ i18n "last_updated" }}
       {{ end }}
     {{ end }}
-    <span class="middot-divider"></span>
+    {{/* The divider follows the authors, so a talk without them has none. */}}
+    {{ if $page.Params.authors }}<span class="middot-divider"></span>{{ end }}
     {{ $date }}
   </span>
   {{ else if and (eq $page.Type "post") (not $is_list) }}

@@ -77,13 +77,30 @@
 
     {{/* The same panel as on posts and software pages, with the heading hidden
          for the same reason (see layouts/software/single.html). An abstract of
-         more than one paragraph comes out of markdownify already in <p>s. */}}
+         more than one paragraph comes out of markdownify already in <p>s. A talk
+         with a longer summary (abstract_long) shows the two as tabs, built as on a
+         publication page by summary-tabs.html. */}}
     {{ with .Params.abstract }}
     {{ $abstract := . | markdownify | emojify }}
+    {{ $abstract = cond (in (string $abstract) "<p>") $abstract (printf "<p>%s</p>" $abstract | safeHTML) }}
+    {{ with $.Params.abstract_long }}
+    <section class="article-abstract pub-summaries mt-3 mb-4">
+      <div class="pub-summary" id="talk-abstract">
+        <h2 class="pub-summary-heading">{{ i18n "abstract" }}</h2>
+        <div class="pub-abstract">{{ $abstract }}</div>
+      </div>
+      <div class="pub-summary" id="longer-summary">
+        <h2 class="pub-summary-heading">Longer summary</h2>
+        <div class="pub-abstract">{{ . | markdownify | emojify }}</div>
+      </div>
+    </section>
+    {{ partial "summary-tabs.html" $ }}
+    {{ else }}
     <section class="article-abstract mt-3 mb-4" aria-labelledby="article-abstract-heading">
       <h2 id="article-abstract-heading" class="sr-only">{{ i18n "abstract" }}</h2>
-      {{ if in (string $abstract) "<p>" }}<div class="pub-abstract">{{ $abstract }}</div>{{ else }}<p class="pub-abstract">{{ $abstract }}</p>{{ end }}
+      <div class="pub-abstract">{{ $abstract }}</div>
     </section>
+    {{ end }}
     {{ end }}
 
     <div class="article-style">
