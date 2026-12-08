@@ -38,7 +38,7 @@
          start Bootstrap tooltips and popovers, which this site does not run (see
          custom_js.html), so the tag is dropped here, where a re-knit cannot restore it. */}}
     <div class="article-style" data-code-folding="{{ if eq (lower (printf "%v" .Params.code_folding)) "hide" }}hide{{ else }}show{{ end }}"{{ if ge $sections 4 }} data-contents{{ end }}>
-      {{ .Content | replaceRE `<script src="[^"]*/kePrint/kePrint\.js"></script>\s*` "" | safeHTML }}
+      {{ partial "media-facades.html" (.Content | replaceRE `<script src="[^"]*/kePrint/kePrint\.js"></script>\s*` "") }}
     </div>
 
     {{/* A post knitted from R Markdown ends with a link to its source. blogdown writes

@@ -2279,6 +2279,42 @@
     }
   );
 
+  // A video or slide deck is a link showing a picture kept on this site until it
+  // is pressed: the home page's videos, and those media-facades.html writes on other
+  // pages. Pressing it, by click or with Enter, puts the player in its place, with
+  // the link's size and margins. A click meant to open a new tab or window is left to
+  // the browser, and the Lancaster talk, whose channel does not allow it to be
+  // embedded, stays a link. On the home page the video's entry then returns to one
+  // column (.is-playing), so the player plays at full width.
+  document.addEventListener("click", function (event) {
+    const link = event.target.closest("a.video-placeholder:not(.video-placeholder-external)");
+    if (!link || event.button !== 0 || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) {
+      return;
+    }
+    let src = link.getAttribute("data-embed");
+    if (!src) {
+      const id = new URL(link.href).searchParams.get("v");
+      if (!id) return;
+      src = "https://www.youtube-nocookie.com/embed/" + encodeURIComponent(id) + "?autoplay=1";
+    }
+    event.preventDefault();
+    const player = document.createElement("iframe");
+    player.src = src;
+    player.title = (link.getAttribute("aria-label") || "Play video: YouTube")
+      .replace(/^Play video: /, "Video: ")
+      .replace(/^View slides: /, "Slides: ");
+    player.style.cssText = link.style.cssText;
+    player.style.display = window.getComputedStyle(link).display;
+    if (!link.classList.contains("slides-placeholder")) player.style.border = "0";
+    player.setAttribute("allow", "autoplay; encrypted-media; picture-in-picture; fullscreen");
+    player.setAttribute("allowfullscreen", "");
+    player.setAttribute("referrerpolicy", "strict-origin-when-cross-origin");
+    const entry = link.closest(".multimedia-entry");
+    if (entry) entry.classList.add("is-playing");
+    link.replaceWith(player);
+    player.focus();
+  });
+
   // A podcast episode is a link until pressed (media-facades.html); pressing it,
   // by click or with Enter, puts Apple's player in its place. A click meant to
   // open a new tab or window is left to the browser.

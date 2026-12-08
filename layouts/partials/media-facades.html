@@ -1,8 +1,38 @@
-{{- /* Apple podcast players in a page's body become a link to the episode until
-       pressed, so that a page contacts Apple only when a reader asks for an
-       episode. academic.js then puts the player in the link's place; without
-       JavaScript the link opens the episode on Apple Podcasts. Takes .Content
-       and returns it. */ -}}
+{{- /* Embedded media in a page's body become a link showing a picture until
+       pressed, so that a page contacts YouTube, SlideShare or Apple only when a
+       reader asks for a video, a slide deck or a podcast episode. academic.js then
+       puts the player in the link's place; without JavaScript the link opens the
+       media on its own site. Takes .Content and returns it.
+
+       A YouTube video or SlideShare deck is rewritten only when its picture is kept
+       on this site, in static/img/videos/<video id>.webp or
+       static/img/slides/<embed key>.webp, so one without a picture keeps its
+       player. Two forms of YouTube embed are known: a player filling a 16:9 box
+       written around it (its style is carried over), and one sized by its own
+       width and aspect ratio. A deck's link opens SlideShare's embed page, which
+       works on its own; most pages also link to the deck's page beside it. */ -}}
 {{- $html := string . -}}
-{{- $html = replaceRE `<iframe title="Podcast episode: ([^"]+)"[^>]*src="https://embed\.podcasts\.apple\.com/([^"]+)"[^>]*>\s*</iframe>` `<a class="podcast-placeholder" href="https://podcasts.apple.com/${2}" data-title="${1}"><i class="fas fa-play" aria-hidden="true"></i><span class="podcast-placeholder-text"><span class="podcast-placeholder-title">${1}</span><span class="podcast-placeholder-host">Podcast episode on Apple Podcasts</span></span></a>` $html -}}
+{{- if in $html "<iframe" -}}
+  {{- if in $html "embed.podcasts.apple.com" -}}
+    {{- $html = replaceRE `<iframe title="Podcast episode: ([^"]+)"[^>]*src="https://embed\.podcasts\.apple\.com/([^"]+)"[^>]*>\s*</iframe>` `<a class="podcast-placeholder" href="https://podcasts.apple.com/${2}" data-title="${1}"><i class="fas fa-play" aria-hidden="true"></i><span class="podcast-placeholder-text"><span class="podcast-placeholder-title">${1}</span><span class="podcast-placeholder-host">Podcast episode on Apple Podcasts</span></span></a>` $html -}}
+  {{- end -}}
+  {{- if in $html "youtube" -}}
+    {{- range readDir "static/img/videos" -}}
+      {{- $id := strings.TrimSuffix ".webp" .Name -}}
+      {{- if in $html (printf "/embed/%s" $id) -}}
+        {{- $img := printf `<img src="/img/videos/%s.webp" width="960" height="540" alt="" loading="lazy" decoding="async">` $id -}}
+        {{- $html = replaceRE (printf `<iframe title="Video: ([^"]+)"\s+src\s*=\s*["']https://www\.youtube(?:-nocookie)?\.com/embed/%s["'][^>]*?style\s*=\s*["'](position:\s*absolute;[^"']*)["']\s*>\s*</iframe>` $id) (printf `<a class="video-placeholder" href="https://www.youtube.com/watch?v=%s" aria-label="Play video: ${1}" style="${2}">%s</a>` $id $img) $html -}}
+        {{- $html = replaceRE (printf `<iframe title="Video: ([^"]+)" width="(\d+)" height="\d+" style="([^"]*)" src="https://www\.youtube(?:-nocookie)?\.com/embed/%s"[^>]*>\s*</iframe>` $id) (printf `<a class="video-placeholder video-placeholder-box" href="https://www.youtube.com/watch?v=%s" aria-label="Play video: ${1}" style="width:${2}px; ${3}">%s</a>` $id $img) $html -}}
+      {{- end -}}
+    {{- end -}}
+  {{- end -}}
+  {{- if in $html "slideshare.net/slideshow/embed_code" -}}
+    {{- range readDir "static/img/slides" -}}
+      {{- $key := strings.TrimSuffix ".webp" .Name -}}
+      {{- if in $html (printf "/key/%s" $key) -}}
+        {{- $html = replaceRE (printf `<iframe title="Slides: ([^"]+)" src="(https://(?:www\.)?slideshare\.net/slideshow/embed_code/key/%s(?:\?[^"]*)?)" width="(\d+)" height="(\d+)"[^>]*?style="([^"]*)"[^>]*>\s*</iframe>` $key) (printf `<a class="video-placeholder slides-placeholder" href="${2}" data-embed="${2}" aria-label="View slides: ${1}" style="width:${3}px; aspect-ratio:${3} / ${4}; ${5}"><img src="/img/slides/%s.webp" width="960" height="540" alt="" loading="lazy" decoding="async"></a>` $key) $html -}}
+      {{- end -}}
+    {{- end -}}
+  {{- end -}}
+{{- end -}}
 {{- return ($html | safeHTML) -}}

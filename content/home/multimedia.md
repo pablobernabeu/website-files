@@ -92,37 +92,6 @@ document.addEventListener('DOMContentLoaded', function() {
   // in the document makes the browser load it at once, so all the videos were
   // downloaded with the page despite loading="lazy".
 });
-
-// Each video below is a link to YouTube that shows a thumbnail kept on this
-// site, so the page does not contact YouTube until a video is played. Pressing
-// the link, by click or with Enter, puts the player in its place and starts
-// it. A click meant to open a new tab or window is left to the browser, and the
-// Lancaster talk, whose channel does not allow it to be embedded, stays a link.
-document.addEventListener('click', function(event) {
-  const link = event.target.closest('#multimedia a.video-placeholder:not(.video-placeholder-external)');
-  if (!link || event.button !== 0 || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) {
-    return;
-  }
-  const id = new URL(link.href).searchParams.get('v');
-  if (!id) {
-    return;
-  }
-  event.preventDefault();
-  const player = document.createElement('iframe');
-  player.src = 'https://www.youtube-nocookie.com/embed/' + encodeURIComponent(id) + '?autoplay=1';
-  player.title = (link.getAttribute('aria-label') || 'Play video: YouTube').replace(/^Play video: /, 'Video: ');
-  player.style.cssText = link.style.cssText;
-  player.style.border = '0';
-  player.setAttribute('allow', 'autoplay; encrypted-media; picture-in-picture; fullscreen');
-  player.setAttribute('allowfullscreen', '');
-  player.setAttribute('referrerpolicy', 'strict-origin-when-cross-origin');
-  const entry = link.closest('.multimedia-entry');
-  if (entry) {
-    entry.classList.add('is-playing');
-  }
-  link.replaceWith(player);
-  player.focus();
-});
 </script>
 
 

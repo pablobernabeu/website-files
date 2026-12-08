@@ -2819,7 +2819,7 @@ body.dark {
   [class*="logo"] img,
   [class*="icon"] img,
   .avatar img,
-  #multimedia .video-placeholder img {
+  .video-placeholder img {
     background-color: transparent !important;
     padding: 0 !important;
     border-radius: 0 !important;
@@ -8599,15 +8599,15 @@ table caption {
   color: inherit;
 }
 
-// Videos of the 'Videos and Podcasts' section. Each is a link to YouTube that
-// shows a thumbnail kept on this site, and the script in multimedia.md puts the
-// player in its place when it is pressed. The link has the box the player will
+// Videos of the 'Videos and Podcasts' section, and the videos and slide decks of
+// other pages (media-facades.html). Each is a link that shows a picture kept on
+// this site, and academic.js puts the player in its place when it is pressed. The link has the box the player will
 // have, so nothing moves when the image loads or the player replaces it. The
 // play button is drawn here, without an icon font: a dark disc with a white
 // ring and triangle, which turns the green of the section's button on hover and
 // focus. Its colours are kept in forced-colours mode, which would otherwise
 // paint the disc in the system background, where a white triangle can vanish.
-#multimedia .video-placeholder {
+.video-placeholder {
   display: block;
 
   // The site's link rules underline the links of this section and give them a
@@ -8653,8 +8653,62 @@ table caption {
   }
 }
 
-body.dark #multimedia .video-placeholder:focus-visible {
+body.dark .video-placeholder:focus-visible {
   outline-color: #67e8f9;
+}
+
+// A video sized by its own width and aspect ratio, and a slide deck, sit inline
+// where their players sat, and their pictures fill them without the margins of an
+// article's images. A deck shows its title slide on white, with a 'View slides'
+// label in place of the play button.
+.article-style .video-placeholder img {
+  margin: 0;
+}
+
+.video-placeholder.video-placeholder-box,
+.video-placeholder.slides-placeholder {
+  display: inline-block;
+  position: relative;
+  max-width: 100%;
+  vertical-align: top;
+}
+
+.video-placeholder.slides-placeholder,
+.video-placeholder.slides-placeholder:hover {
+  background-color: #fff !important;
+}
+
+.video-placeholder.slides-placeholder img {
+  object-fit: contain;
+}
+
+.video-placeholder.slides-placeholder::before {
+  content: none;
+}
+
+.video-placeholder.slides-placeholder::after {
+  content: 'View slides';
+  content: 'View slides' / '';
+  position: absolute;
+  left: 50%;
+  bottom: 16px;
+  transform: translateX(-50%);
+  padding: 6px 14px;
+  border-radius: 4px;
+  background-color: rgba(0, 0, 0, 0.78);
+  box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.9);
+  color: #fff;
+  font-size: 0.9rem;
+  line-height: 1.4;
+  white-space: nowrap;
+  pointer-events: none;
+  forced-color-adjust: none;
+  transition: background-color 0.15s ease;
+}
+
+.video-placeholder.slides-placeholder:hover::after,
+.video-placeholder.slides-placeholder:focus-visible::after {
+  background-color: #047857;
 }
 
 // The box each video sits in (multimedia.md), 16:9 by its top padding. From 768px
@@ -8692,7 +8746,7 @@ body.dark #multimedia .video-placeholder:focus-visible {
 }
 
 @media (max-width: 575px) {
-  #multimedia .video-placeholder::before {
+  .video-placeholder::before {
     width: 52px;
     height: 52px;
     margin: -26px 0 0 -26px;
