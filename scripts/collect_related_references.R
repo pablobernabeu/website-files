@@ -282,6 +282,11 @@ fold_citation_lines <- function(citation) {
   folded <- gsub(paste0("[[:space:]]+(</(?:", inline, ")>)"), "\\1", folded, perl = TRUE)
   folded <- gsub(paste0("(</(?:", inline, ")>)[[:space:]]+([-\u2010\u2011])"),
                  "\\1\\2", folded, perl = TRUE)
+  # A possessive the line break cut from the word it belongs to: the tag shows
+  # that "<scp>GPT</scp>\n \u2019s reliance" is "GPT\u2019s", which the text alone cannot
+  # (Dutch writes "\u2019s avonds" as a word of its own).
+  folded <- gsub(paste0("(</(?:", inline, ")>)[[:space:]]+(['\u2019]s(?![\\p{L}\\p{N}]))"),
+                 "\\1\\2", folded, perl = TRUE)
   # Only sub/sup, which sit tight against the text they qualify. Other inline
   # tags are separated by real words, and closing that gap would join them.
   folded <- gsub("(</(?:sub|sup)>)[[:space:]]+(<)", "\\1\\2", folded, perl = TRUE)
@@ -368,9 +373,7 @@ get_crossref_metadata <- function(doi, max_retries = 2) {
                                    simplifyVector = FALSE)
         msg <- data$message
         abstract_raw <- msg$`abstract` %||% ""
-        # Strip JATS/HTML tags from abstract
-        abstract_clean <- gsub("<[^>]+>", "", abstract_raw)
-        abstract_clean <- trimws(abstract_clean)
+        abstract_clean <- clean_abstract_markup(abstract_raw)
         # Check for retraction: CrossRef marks retractions via update-to relation
         updates <- msg$`update-to` %||% list()
         is_retracted <- any(sapply(updates, function(u) {
@@ -401,9 +404,10 @@ get_crossref_metadata <- function(doi, max_retries = 2) {
   }
 
   # --- Scopus fallback when CrossRef has no abstract ---
+  # The fallbacks carry markup too, raw or escaped, so they are cleaned alike.
   if (is.null(result$abstract)) {
-    scopus_abs <- get_scopus_abstract(doi)
-    if (!is.null(scopus_abs)) {
+    scopus_abs <- clean_abstract_markup(get_scopus_abstract(doi))
+    if (!is.null(scopus_abs) && nzchar(scopus_abs)) {
       result$abstract <- scopus_abs
     }
   }
@@ -428,7 +432,8 @@ get_crossref_metadata <- function(doi, max_retries = 2) {
         } else NULL
       } else NULL
     }, error = function(e) NULL)
-    if (!is.null(oa_abs) && nchar(trimws(oa_abs)) > 0) result$abstract <- trimws(oa_abs)
+    oa_abs <- clean_abstract_markup(oa_abs)
+    if (!is.null(oa_abs) && nzchar(oa_abs)) result$abstract <- oa_abs
   }
 
   result
@@ -451,6 +456,8 @@ contains_non_latin_script <- function(text) {
 #' Escaping is occasionally layered more than once ("&amp;amp;"), hence the
 #' repeated passes. "&lt;" and "&gt;" are deliberately left encoded: the HTML
 #' writer does not escape angle brackets, so decoding them would inject markup.
+#' Their names are lower-cased, though, since the formatter title-cases them as
+#' well and "&Lt;" is a different entity, the much-less-than sign.
 decode_html_entities <- function(text, max_passes = 5L) {
   if (is.null(text) || length(text) == 0) return(text)
 
@@ -485,11 +492,542 @@ decode_html_entities <- function(text, max_passes = 5L) {
     if (identical(decoded, text)) break
     text <- decoded
   }
+  text <- gsub("&lt;", "&lt;", text, ignore.case = TRUE)
+  gsub("&gt;", "&gt;", text, ignore.case = TRUE)
+}
+
+#' Decode the simple LaTeX accents that some deposits carry, as in
+#' "Rodr\'{i}guez", "{\'E}cole" or "\v{C}ech". Only the braced forms are read,
+#' since a bare "\'e" is as likely to be an escaped apostrophe ("l\'enfant").
+#' The APA formatter capitalises the letter after a brace as if it began a
+#' word, so "Rodr\'{i}guez" arrives as "Rodr\'{I}Guez". An accented capital
+#' that follows a lower-case letter is therefore lowered, together with the
+#' capital the formatter gave the letter after it.
+decode_latex_accents <- function(text) {
+  if (length(text) != 1L || is.na(text) || !grepl("\\", text, fixed = TRUE)) {
+    return(text)
+  }
+  # Each accent's base letters, and their accented forms in the same order.
+  # Defined here, not at the top level, because repair_truncated_citations.R
+  # imports this file's functions and nothing else.
+  accents <- list(
+    "'"  = c("AEIOUYaeiouyCcNnSsZz", "\u00C1\u00C9\u00CD\u00D3\u00DA\u00DD\u00E1\u00E9\u00ED\u00F3\u00FA\u00FD\u0106\u0107\u0143\u0144\u015A\u015B\u0179\u017A"),
+    "`"  = c("AEIOUaeiou", "\u00C0\u00C8\u00CC\u00D2\u00D9\u00E0\u00E8\u00EC\u00F2\u00F9"),
+    "^"  = c("AEIOUaeiou", "\u00C2\u00CA\u00CE\u00D4\u00DB\u00E2\u00EA\u00EE\u00F4\u00FB"),
+    "\"" = c("AEIOUaeiouy", "\u00C4\u00CB\u00CF\u00D6\u00DC\u00E4\u00EB\u00EF\u00F6\u00FC\u00FF"),
+    "~"  = c("ANOano", "\u00C3\u00D1\u00D5\u00E3\u00F1\u00F5"),
+    "c"  = c("CcSs", "\u00C7\u00E7\u015E\u015F"),
+    "v"  = c("CcSsZzEeRrNn", "\u010C\u010D\u0160\u0161\u017D\u017E\u011A\u011B\u0158\u0159\u0147\u0148")
+  )
+  pattern <- paste0(
+    # {\'e}, {\'{e}}, {\'\i}, {\c c}
+    "\\{\\\\(?:[`'^\"~]|[cv](?=[\\s{]))\\s*(?:\\{(?:\\\\i|[A-Za-z])\\}|\\\\i|[A-Za-z])\\}",
+    # \'{e}, \'{\i}, \c{c}
+    "|\\\\[`'^\"~cv]\\{(?:\\\\i|[A-Za-z])\\}"
+  )
+  hits <- gregexpr(pattern, text, perl = TRUE)
+  if (hits[[1L]][1L] == -1L) return(text)
+  regmatches(text, hits) <- lapply(regmatches(text, hits), function(found) {
+    vapply(found, function(hit) {
+      core <- gsub("[{}[:space:]]", "", hit, perl = TRUE)
+      accent <- substr(core, 2L, 2L)
+      letter <- sub("^\\\\i$", "i", substring(core, 3L))
+      at <- regexpr(letter, accents[[accent]][1L], fixed = TRUE)
+      if (at < 0L) return(hit)
+      # Marked, so that the case repair below touches decoded letters only.
+      paste0("\u0001", substr(accents[[accent]][2L], at, at), "\u0002")
+    }, character(1L), USE.NAMES = FALSE)
+  })
+  text <- gsub("(\\p{Ll})\u0001(\\p{Lu})\u0002(\\p{Lu}(?=\\p{Ll}))?",
+               "\\1\\L\\2\\3", text, perl = TRUE)
+  gsub("[\u0001\u0002]", "", text)
+}
+
+#' Decode the LaTeX that some deposits carry as text, outside TeX maths. Beyond
+#' the braced accents (decode_latex_accents), this reads control words for
+#' letters and symbols ("composé\slash imparfait", "Bj{\o}rn"), "\&" and "\%",
+#' a discretionary hyphen between letters ("Focali\-zam-se"), font commands
+#' with a plain argument, and Greek names that an earlier converter split into
+#' an accent and its argument ("\r{ho}" for \rho). $...$, $$...$$, \(...\) and
+#' \[...\] are passed over, and so is any command not listed here, since
+#' "\citet{...}" has no faithful text form.
+#' @param amp What "\&" becomes: "&" in a citation before citation_md_to_html()
+#'   escapes it and in an abstract, "&amp;" in a line already written as HTML.
+#' @param plain TRUE for an abstract, whose font commands keep only their text.
+decode_latex_text <- function(text, amp = "&", plain = FALSE) {
+  if (length(text) != 1L || is.na(text) || !grepl("\\", text, fixed = TRUE)) {
+    return(text)
+  }
+  # Defined here, not at the top level, because repair_truncated_citations.R
+  # imports this file's functions and nothing else.
+  greek <- c(
+    alpha = "\u03B1", beta = "\u03B2", gamma = "\u03B3", delta = "\u03B4",
+    epsilon = "\u03B5", zeta = "\u03B6", eta = "\u03B7", theta = "\u03B8",
+    iota = "\u03B9", kappa = "\u03BA", lambda = "\u03BB", mu = "\u03BC",
+    nu = "\u03BD", xi = "\u03BE", pi = "\u03C0", rho = "\u03C1",
+    sigma = "\u03C3", tau = "\u03C4", upsilon = "\u03C5", phi = "\u03C6",
+    chi = "\u03C7", psi = "\u03C8", omega = "\u03C9",
+    Gamma = "\u0393", Delta = "\u0394", Theta = "\u0398", Lambda = "\u039B",
+    Xi = "\u039E", Pi = "\u03A0", Sigma = "\u03A3", Upsilon = "\u03A5",
+    Phi = "\u03A6", Psi = "\u03A8", Omega = "\u03A9"
+  )
+  words <- c(
+    slash = "/", textendash = "\u2013", textemdash = "\u2014",
+    textquoteleft = "\u2018", textquoteright = "\u2019",
+    textquotedblleft = "\u201C", textquotedblright = "\u201D",
+    textellipsis = "\u2026", ss = "\u00DF", o = "\u00F8", O = "\u00D8",
+    aa = "\u00E5", AA = "\u00C5", ae = "\u00E6", AE = "\u00C6",
+    oe = "\u0153", OE = "\u0152", l = "\u0142", L = "\u0141", i = "\u0131",
+    newline = " ", noindent = "", greek
+  )
+  em <- if (plain) c("", "") else c("<em>", "</em>")
+  strong <- if (plain) c("", "") else c("<strong>", "</strong>")
+  fonts <- list(emph = em, textit = em, textsl = em, textbf = strong,
+                textsc = c("", ""), textrm = c("", ""), textup = c("", ""),
+                textnormal = c("", ""))
+  lookup <- function(s, pattern, value) {
+    hits <- gregexpr(pattern, s, perl = TRUE)
+    if (hits[[1L]][1L] == -1L) return(s)
+    regmatches(s, hits) <- lapply(regmatches(s, hits), function(found) {
+      vapply(found, value, character(1L), USE.NAMES = FALSE)
+    })
+    s
+  }
+  decode_part <- function(s) {
+    if (!grepl("\\", s, fixed = TRUE)) return(s)
+    s <- decode_latex_accents(s)
+    # "\r{ho}", "\k{appa}": a Greek name read as an accent and its argument.
+    # \t is passed over, since "\t{au}" is a tie as readily as a broken \tau.
+    s <- lookup(s, "\\\\[A-Za-su-z]\\{[A-Za-z]+\\}", function(h) {
+      name <- gsub("[\\\\{}]", "", h)
+      if (name %in% names(greek)) greek[[name]] else h
+    })
+    # {\o}, {\ss}
+    s <- lookup(s, "\\{\\\\[A-Za-z]+\\}", function(h) {
+      name <- gsub("[\\\\{}]", "", h)
+      if (name %in% names(words)) words[[name]] else h
+    })
+    # \o, \slash{}, and \ss followed by the spaces TeX swallows after it.
+    s <- lookup(s, "\\\\[A-Za-z]+(?:\\{\\}|[ \\t]+)?", function(h) {
+      name <- sub("^\\\\([A-Za-z]+).*$", "\\1", h, perl = TRUE)
+      if (name %in% names(words)) words[[name]] else h
+    })
+    # \emph{...} and the like, when the argument holds no command or brace.
+    s <- lookup(s, "\\\\[a-z]+\\{[^{}\\\\$]*\\}", function(h) {
+      name <- sub("^\\\\([a-z]+)\\{.*$", "\\1", h, perl = TRUE)
+      if (!name %in% names(fonts)) return(h)
+      inner <- sub("^[^{]*\\{(.*)\\}$", "\\1", h, perl = TRUE)
+      paste0(fonts[[name]][1L], inner, fonts[[name]][2L])
+    })
+    s <- gsub("\\&", amp, s, fixed = TRUE)
+    s <- gsub("\\%", "%", s, fixed = TRUE)
+    gsub("(?<=\\p{L})\\\\-(?=\\p{L})", "", s, perl = TRUE)
+  }
+  math <- paste0("\\$\\$[\\s\\S]*?\\$\\$|\\$[^$]+\\$|",
+                 "\\\\\\([\\s\\S]*?\\\\\\)|\\\\\\[[\\s\\S]*?\\\\\\]")
+  spans <- gregexpr(math, text, perl = TRUE)
+  kept <- regmatches(text, spans)[[1L]]
+  between <- vapply(regmatches(text, spans, invert = TRUE)[[1L]], decode_part,
+                    character(1L), USE.NAMES = FALSE)
+  out <- between[1L]
+  for (k in seq_along(kept)) out <- paste0(out, kept[k], between[k + 1L])
+  out
+}
+
+#' Repair quote marks that a deposit got wrong, leaving real quotations alone.
+#' Crossref passes them through as deposited: "in‘t Veld", "it‘s", "it´s",
+#' "`A Fair Game?’", "‘‘Hold up half the sky’’", "”My AI is Lying to Me”".
+#' An opening ‘ at the start of a word is never changed, since it may open a
+#' gloss (‘to feel’) or stand for an ayn (‘Arabiyyat), and ’ is never changed
+#' at all. Called from normalise_crossref_markup(), so URLs are never read.
+fix_quote_marks <- function(text) {
+  if (length(text) != 1L || is.na(text) ||
+      !grepl("[\u2018\u201d`\u00b4]", text, perl = TRUE)) {
+    return(text)
+  }
+  # In this order: the particle rule must see "in‘t" before the contraction
+  # rule turns it into "in’t".
+  rules <- list(
+    # A Dutch particle run into 't: "in‘t Veld" -> "in ’t Veld"
+    c("(?<![\\p{L}\\p{N}])((?i:in|van|op|aan|uit|voor|over|onder|bij|tot))[\u2018`]t(?= \\p{Lu})",
+      "\\1 \u2019t"),
+    # 't and 's- opening a name: "‘t Hart" -> "’t Hart", "‘s-Hertogenbosch"
+    c("(?<![\\p{L}\\p{N}])[\u2018`](t(?= \\p{Lu})|s-(?=\\p{Lu}))", "\u2019\\1"),
+    # 's after a letter or digit, and n't: "it‘s", "can‘t", "it´s"
+    c("(?<=[\\p{L}\\p{N}])[\u2018\u00b4](?=s(?![\\p{L}\\p{N}]))|(?<=n)[\u2018\u00b4](?=t(?![\\p{L}\\p{N}]))",
+      "\u2019"),
+    # 'd 'll 're 've 'm, after an English pronoun only, so that "Sa‘d" keeps
+    # its ayn
+    c("(?<![\\p{L}\\p{N}])((?i:I|you|we|they|he|she|it|who|that|there|what))[\u2018\u00b4]((?i:d|ll|re|ve|m))(?![\\p{L}\\p{N}])",
+      "\\1\u2019\\2"),
+    # ‘ or ´ closing a word: "teachers‘ views", "educators´ effectiveness"
+    c("(?<=\\p{L})[\u2018\u00b4](?=[\\s,.;:!?)\\]]|$)", "\u2019"),
+    # TeX ``...'' -> “...”
+    c("(?<![\\p{L}\\p{N}`\\\\])``([\\p{L}\\p{N}][^`\u2018\u2019\u201c\u201d']*?)(?:''|\u2019\u2019|\u201d)(?![\\p{L}\\p{N}])",
+      "\u201c\\1\u201d"),
+    # `...' -> ‘...’, allowing apostrophes between letters inside
+    c("(?<![\\p{L}\\p{N}`\\\\])`([\\p{L}\\p{N}](?:[^`\u2018\u2019'\u00b4\u201c\u201d]|(?<=\\p{L})['\u2019](?=\\p{L}))*?)['\u2019\u00b4](?![\\p{L}\\p{N}])",
+      "\u2018\\1\u2019"),
+    # ‘‘...’’ -> “...”
+    c("\u2018\u2018([^\u2018\u2019\u201c\u201d]+?)\u2019\u2019", "\u201c\\1\u201d")
+  )
+  for (r in rules) text <- gsub(r[1L], r[2L], text, perl = TRUE)
+  # A reversed opening double quote: ”My AI is Lying to Me” -> “My ...”.
+  # Swedish and Finnish set ”...” on purpose, so text with their letters is
+  # left as it is.
+  if (!grepl("[\u00e5\u00e4\u00f6\u00c5\u00c4\u00d6]", text, perl = TRUE)) {
+    text <- gsub(paste0("(?<![^\\s(\\[\u2013\u2014-])\u201d(?=[\\p{L}\\p{N}])",
+                        "([^\u201c\u201d\u201e]*?)\u201d(?![\\p{L}\\p{N}])"),
+                 "\u201c\\1\u201d", text, perl = TRUE)
+  }
   text
 }
 
+#' Repair the inline markup that CrossRef passes through as text. The collector
+#' applies this to each new citation after decode_html_entities(), where the
+#' markup reads "&lt;i&gt;" beside a bare "&", and lint rule 12 to each line of
+#' related-references.html, where the writer has escaped it once more
+#' ("&amp;lt;i&amp;gt;") or, in older lines, not ("&lt;i&gt;").
+#'
+#' - Escaped <i>, <em>, <b>, <strong>, <sub> and <sup> become the tags the
+#'   pipeline uses, a pair at a time, and a stray half of a pair is dropped so
+#'   that nothing is left open. Nothing else that looks like an escaped tag is
+#'   decoded: "&lt;qu&gt;" in one title is a grapheme, not markup.
+#' - <scp> wrappers, escaped or not, are dropped and their text kept, and a
+#'   <break/> becomes a space. An older collector left some wrappers glued to
+#'   the words either side ("in<scp>gender‐dominant</scp>public"), so a space
+#'   goes back where the wrapped text is lower case at a glued edge.
+#' - LaTeX is decoded (see decode_latex_text), and a single letter set as TeX
+#'   maths ("$p$") is italicised.
+#' - Misused quote marks are repaired (see fix_quote_marks).
+#'
+#' The APA formatter adds no full stop after a title that ends in an escaped
+#' tag, so the title runs into the container ("... plant &lt;i&gt;Arenaria
+#' oreophila&lt;/i&gt; Chinese Journal of Plant Ecology, 49(12)") and the
+#' container's italics then take in the title as well. A closing tag followed
+#' by a capital, with no sentence break after it, ended the title, so the full
+#' stop is put back there. URLs are passed over untouched.
+#' @param amp What a LaTeX "\&" becomes: "&" for a citation the collector holds,
+#'   "&amp;" for a line of related-references.html.
+normalise_crossref_markup <- function(text, amp = "&") {
+  if (length(text) != 1L || is.na(text)) return(text)
+  # The escape can be layered, and its name title-cased ("&Lt;I&gt;"). A letter
+  # must follow "&lt;" directly, which keeps "p &lt; .05" out of reach.
+  lt <- "&(?:amp;)*lt;"
+  gt <- "&(?:amp;)*gt;"
+  if (!grepl(paste0("(?i)", lt, "/?[a-z]|</?(?:scp|break|br)\\b|\\\\|\\$[a-z]\\$|",
+                    "[\u2018\u201D`\u00B4]"),
+             text, perl = TRUE)) {
+    return(text)
+  }
+  tags <- c(i = "em", em = "em", b = "strong", strong = "strong",
+            sub = "sub", sup = "sup")
+  # Anything after the tag name must read as an attribute, so that a
+  # comparison such as "a &lt;b and c&gt; d" is not taken for a <b>.
+  attrs <- "(?:\\s+[A-Za-z][\\w:-]*=[^&<>]*)?"
+  # Case is matched only inside these groups, since \p{Lu} below must not be
+  # made caseless.
+  opening <- function(name) paste0("(?i:", lt, name, attrs, gt, ")")
+  closing <- function(name) paste0("(?i:", lt, "/", name, "\\s*", gt, ")")
+
+  any_tag <- paste0("(?:", paste(c(names(tags), "scp"), collapse = "|"), ")")
+  text <- gsub(paste0("(", closing(any_tag), ")(?=\\s+[\\p{Lu}\\d][^.?!]*\\.?\\s*$)"),
+               "\\1.", text, perl = TRUE)
+
+  repair <- function(s) {
+    given <- s
+    # A possessive set off from the tag before it ("GPT</scp> ’s"), as
+    # fold_citation_lines() repairs for raw tags.
+    s <- gsub(paste0("(", closing(any_tag), "|(?i:</", any_tag, ">))\\s+",
+                     "(?=['\u2019]s(?![\\p{L}\\p{N}]))"), "\\1", s, perl = TRUE)
+    for (name in names(tags)) {
+      s <- gsub(paste0(opening(name), "\\s*(.*?)\\s*", closing(name)),
+                paste0("<", tags[[name]], ">\\1</", tags[[name]], ">"), s, perl = TRUE)
+    }
+    # A wrapper glued to text that continues a word ("<scp>B</scp>roca",
+    # "mi<scp>RNA</scp>s", "<scp>COVID</scp>‐19") has a capital on its inner
+    # side or punctuation outside, so a space goes in only where two or more
+    # lower-case letters meet a letter outside, and never before a plural
+    # ending. A one-letter descriptor ("<scp>l</scp>-lysine") stays glued.
+    scp_open <- paste0("(?i:<|", lt, ")(?i:scp)", attrs, "(?i:>|", gt, ")")
+    scp_close <- paste0("(?i:<|", lt, ")/(?i:scp)\\s*(?i:>|", gt, ")")
+    s <- gsub(paste0("(?<=\\p{L})(", scp_open, ")(?=\\p{Ll}\\p{L})"), " \\1", s, perl = TRUE)
+    s <- gsub(paste0("(?<=\\p{L}\\p{Ll})(", scp_close, ")(?=\\p{L})(?!e?s(?!\\p{L}))"),
+              "\\1 ", s, perl = TRUE)
+    s <- gsub(paste0("(?i:", lt, "/?", any_tag, attrs, "\\s*/?", gt, ")"), "",
+              s, perl = TRUE)
+    s <- gsub(paste0("(?i:<|", lt, ")/?(?i:scp)", attrs, "(?i:>|", gt, ")"), "",
+              s, perl = TRUE)
+    s <- gsub(paste0("\\s*(?i:<|", lt, ")(?i:break|br)", attrs, "\\s*/?(?i:>|", gt, ")\\s*"),
+              " ", s, perl = TRUE)
+    s <- decode_latex_text(s, amp = amp)
+    s <- gsub("(?<!\\$)\\$([A-Za-z])\\$(?!\\$)", "<em>\\1</em>", s, perl = TRUE)
+    s <- fix_quote_marks(s)
+    # A dropped tag leaves the spaces either side of it together.
+    if (identical(s, given)) s else gsub(" {2,}", " ", s)
+  }
+  urls <- gregexpr("https?://[^\\s<>\"]+|<a\\s[^>]*>", text, perl = TRUE)
+  kept <- regmatches(text, urls)[[1L]]
+  between <- vapply(regmatches(text, urls, invert = TRUE)[[1L]], repair,
+                    character(1L), USE.NAMES = FALSE)
+  out <- between[1L]
+  for (k in seq_along(kept)) out <- paste0(out, kept[k], between[k + 1L])
+  out
+}
+
+#' Italicise the container and volume of an APA 7 reference: ". Journal Name,
+#' Volume(Issue), Pages" at the end of the text, falling back to ". Container,
+#' N-M" for proceedings and chapters and to ". Journal Name" for articles
+#' online ahead of print. The volume must not be followed by a dash, which
+#' would make it the first page of a range. Used by format_citation_for_hugo()
+#' on new citations, and by lint rules 12 and 14 on stored lines.
+#'
+#' Italics already inside the container are taken out before it is wrapped,
+#' since an <em> inside another sets nothing apart and leaves rule 6 counting
+#' tags that close the wrong span. A deposit that italicises its own journal
+#' name brings them, as does a title that has run into its container.
+#'
+#' CrossRef's formatter adds no full stop after a title that ends in "?"
+#' ("Is it? Journal, 3(1)"), so a "?" and a space end the title as ". " does.
+#' A "?" that no space follows stays in the container ("What Is a Cadence?,
+#' 287-338"). With neither volume nor pages, the text after the "?" may be the
+#' work's own publisher or repository ("Why Do Actors Train? Bloomsbury"), so
+#' that split is made only for `type`s that sit inside a container. "!" is not
+#' read as an end, because one container in the collection has it ("Tuning
+#' up! The Innovative Potential of Musikvermittlung").
+#'
+#' A title the formatter has already italicised, followed by one roman
+#' segment, is a book, dataset or report whose publisher follows it
+#' ("<em>Gesture</em>. Zenodo"), and APA leaves the publisher roman, so the
+#' last fallback does not take that segment.
+#' @param type The work's CrossRef type, when known.
+add_apa_italics <- function(citation, open = "<em>", close = "</em>", type = NULL) {
+  em <- function(x) paste0(open, gsub("</?em>", "", x), close)
+  stop_q <- "(\\.\\s+|\\?['\"\u2019\u201d]?\\s+)"
+  container_q <- "((?:[^.?]|\\?(?!['\"\u2019\u201d]?\\s))+?)"
+  part_of <- length(type) == 1L && !is.na(type) &&
+    tolower(type) %in% c("journal-article", "proceedings-article", "book-chapter")
+  bare <- if (part_of) paste0(stop_q, container_q) else "(\\.\\s+)([^.]+?)"
+  patterns <- c(
+    journal = paste0(stop_q, container_q, ",\\s*(\\d{1,4})(?![\u2013\u2014-])",
+                     "(\\([^)]+\\))?((?:,\\s*[\\w\\d\u2013-]+(?:[\u2013-]\\d+)?)*)$"),
+    # An issue with no volume ("Rusin, (70), 214-231") stays roman.
+    issue   = paste0(stop_q, container_q, ",\\s*(\\(\\d[^)]*\\))",
+                     "((?:,\\s*[\\w\\d\u2013-]+(?:[\u2013-]\\d+)?)*)$"),
+    pages   = paste0(stop_q, container_q, ",\\s*(\\d+[\u2013\u2014-]\\d+)\\s*$"),
+    title   = paste0(bare, "$")
+  )
+  italic_title <- paste0("\\(\\d{4}[a-z]?(?:,[^)]*)?\\)\\.\\s+<em>[^<]*",
+                         "(?:</em>(?:\\s*\\([^)]*\\))?\\.|[?!]</em>)\\s+[^.<]+$")
+  for (kind in names(patterns)) {
+    if (kind == "title" && grepl(italic_title, citation, perl = TRUE)) break
+    at <- regexec(patterns[[kind]], citation, perl = TRUE)
+    if (at[[1L]][1L] == -1L) next
+    # g[1] is the whole match, and the groups follow it.
+    g <- regmatches(citation, at)[[1L]]
+    tail <- switch(kind,
+      journal = paste0(", ", em(g[4L]), g[5L], g[6L]),
+      issue   = paste0(", ", g[4L], g[5L]),
+      pages   = paste0(", ", g[4L]),
+      title   = ""
+    )
+    return(paste0(substr(citation, 1L, at[[1L]][1L] - 1L), g[2L], em(g[3L]), tail))
+  }
+  citation
+}
+
+#' Take off the container and volume italics that add_apa_italics() writes, so
+#' that lint rules 12 and 14 can italicise a line afresh once its title has
+#' changed.
+#' The container may hold escaped markup but no tag, hence [^<]*.
+#' @param body A reference's text before its DOI link, without the full stop
+#'   that ends it.
+strip_apa_italics <- function(body) {
+  patterns <- c(
+    "<em>([^<]*)</em>(,\\s*)<em>(\\d{1,4})</em>((?:\\([^)]*\\))?(?:,[^,<]*)*)$",
+    "<em>([^<]*)</em>(,\\s*\\d+[\u2013\u2014-]\\d+\\s*)$",
+    "<em>([^<]*)</em>$"
+  )
+  replacements <- c("\\1\\2\\3\\4", "\\1\\2", "\\1")
+  for (k in seq_along(patterns)) {
+    if (grepl(patterns[k], body, perl = TRUE)) {
+      return(sub(patterns[k], replacements[k], body, perl = TRUE))
+    }
+  }
+  body
+}
+
+#' Reduce an abstract to the plain text the reader shows, whichever service it
+#' came from. A tag that ends a block (a paragraph, a heading, a <break/>)
+#' becomes a space, so that a heading never runs into the sentence after it.
+#' An inline tag goes without one, because the deposit spaces the words it
+#' wraps itself, on lines of their own:
+#'
+#'   cognition verbs of Estonian (
+#'                   <jats:italic>teadma</jats:italic>
+#'                   ‘to know’,
+#'
+#' An earlier collector took that whitespace out with the tags and stored
+#' "(teadma‘to know’,"; folding it to single spaces stores "(teadma ‘to know’,".
+#'
+#' Whether the literal backslash-n sequences in an abstract are line breaks
+#' escaped by a deposit ("velocità&#13;\ne accuratezza", "from one\nor
+#' several"), as opposed to TeX ("\nabla", "\nu"). A "&#13;" before one settles
+#' it. Otherwise it takes two or more, no "$", no other backslash, and no TeX
+#' command that starts with n.
+escaped_newlines <- function(text) {
+  if (!grepl("\\n", text, fixed = TRUE)) return(FALSE)
+  if (grepl("&#13;\\n", text, fixed = TRUE)) return(TRUE)
+  !grepl("\\$|\\\\(?!n)", text, perl = TRUE) &&
+    !grepl("\\\\n(?:abla|u|e|eq|ot|i|eg|exists|mid|leq|geq|parallel)(?![A-Za-z])",
+           text, perl = TRUE) &&
+    lengths(regmatches(text, gregexpr("\\n", text, fixed = TRUE))) >= 2L
+}
+
+#' Some deposits instead set every italic word flush against its neighbours
+#' ("the verbs<jats:italic>aamadan</jats:italic>‘come’"). An abstract with at
+#' least two such tags and none spaced is of that kind, and its tags are
+#' spaced before they go. One flush tag alone may italicise part of a word
+#' ("un<jats:italic>like</jats:italic>ly"), so it is left.
+#'
+#' Raw tags are removed only by name, from the JATS, MathML and HTML elements
+#' that deposits use, so that tag-shaped prose survives: "(<rs>, <sj>)" in one
+#' abstract is a list of graphemes. Escaped tags are removed only from a
+#' shorter list. The reader decodes entities after it strips tags, so an
+#' escaped "&lt;i&gt;" reached the page as "<i>", while "p &lt; .05" must still
+#' reach it as "p < .05". Other entities are left for the reader to decode.
+#'
+#' A formula deposited twice in <jats:alternatives>, as TeX and as MathML,
+#' reached the reader as both ("$$\lambda$$ λ"); only the MathML's text is
+#' kept. A formula deposited as TeX alone keeps its TeX. A literal "\n" left by
+#' a deposit's own escaping becomes a space, only where the abstract holds no
+#' TeX that "\nu" or "\nabla" could belong to.
+#'
+#' static/js/related-references.js cleans abstracts it fetches itself in the
+#' same way, in cleanAbstract().
+clean_abstract_markup <- function(text) {
+  if (is.null(text) || length(text) != 1L || is.na(text)) return(text)
+  lt <- "&(?:amp;)*lt;"
+  gt <- "&(?:amp;)*gt;"
+  block <- paste0("(?:jats:)?(?:p|sec|title|label|caption|list|list-item|",
+                  "disp-quote|break|br|div|h[1-6]|table|tr|td|th|ul|ol|li|",
+                  "blockquote|abstract)")
+  known <- paste0("(?:(?:jats|mml):[A-Za-z][\\w.-]*|p|br|break|div|span|h[1-6]|",
+                  "i|em|b|strong|sub|sup|u|sc|scp|small|font|a|italic|bold|",
+                  "underline|monospace|tex|tex-math|inline-formula|alternatives|",
+                  "title|sec|label|caption|list|list-item|disp-quote|table|",
+                  "thead|tbody|tr|td|th|ul|ol|li|blockquote|uri|ext-link|xref|",
+                  "inf|abstract|math|mi|mo|mn|ms|mtext|mrow|msub|msup|msubsup|",
+                  "mfrac|msqrt|mroot|mover|munder|munderover|mstyle|mspace|",
+                  "mtable|mtr|mtd|semantics|annotation)")
+  inline <- "(?:i|em|b|strong|sub|sup|scp|sc|u|span)"
+  # A name straight after "<" and nothing but attributes after it, so that
+  # "p < .05" or "a<b and c>d" in a plain-text abstract stays text.
+  raw_end <- "(?:\\s+[A-Za-z][\\w:.-]*\\s*=[^<>]*)?\\s*/?>"
+  esc_end <- paste0("(?:\\s+[A-Za-z][\\w:.-]*=[^&<>]*)?\\s*/?", gt)
+
+  alts <- gregexpr("(?is)<(?:jats:)?alternatives\\b[^>]*>.*?</(?:jats:)?alternatives\\s*>",
+                   text, perl = TRUE)
+  if (alts[[1L]][1L] != -1L) {
+    regmatches(text, alts) <- lapply(regmatches(text, alts), function(found) {
+      vapply(found, function(a) {
+        at <- regexpr("(?is)<(?:mml:)?math\\b.*?</(?:mml:)?math\\s*>", a, perl = TRUE)
+        if (at == -1L) return(a)
+        # The MathML's own indentation goes, so N_T reads "NT", while
+        # relations are spaced: "r = .71".
+        math <- gsub(">\\s+<", "><", regmatches(a, at), perl = TRUE)
+        math <- gsub(paste0("(?i)<(?:mml:)?mo\\b[^>]*>\\s*",
+                            "([=\u00D7\u00B1\u2248\u2260\u2264\u2265<>]|&lt;|&gt;)",
+                            "\\s*</(?:mml:)?mo\\s*>"), " \\1 ", math, perl = TRUE)
+        math <- gsub("<[^>]+>", "", math, perl = TRUE)
+        trimws(gsub("\\s+", " ", math, perl = TRUE))
+      }, character(1L), USE.NAMES = FALSE)
+    })
+  }
+
+  fmt <- "jats:(?:italic|bold|sc|underline|monospace)"
+  if (sum(gregexpr(paste0("(?i)<", fmt, "\\b"), text, perl = TRUE)[[1L]] > 0L) >= 2L &&
+      !grepl(paste0("(?i)\\s<", fmt, "\\b|</", fmt, ">\\s"), text, perl = TRUE)) {
+    text <- gsub(paste0("(?<=[\\p{L}\\p{N},.;:!?\u2019\u201D)])((?i:<", fmt, ")\\b[^>]*>)",
+                        "(?=[\\p{L}\\p{N}])"), " \\1", text, perl = TRUE)
+    text <- gsub(paste0("(?<=[\\p{L}\\p{N}.,;:!?])((?i:</", fmt, ">))",
+                        "(?=[\\p{L}\\p{N}\u2018\u201C(])"), "\\1 ", text, perl = TRUE)
+  }
+
+  if (escaped_newlines(text)) {
+    text <- gsub("(?:&#13;)?\\\\n", " ", text, perl = TRUE)
+  }
+
+  text <- gsub(paste0("</?", block, raw_end), " ", text,
+               perl = TRUE, ignore.case = TRUE)
+  text <- gsub(paste0("</?", known, raw_end), "", text,
+               perl = TRUE, ignore.case = TRUE)
+  text <- gsub(paste0("(?i:", lt, "/?", block, esc_end, ")"), " ", text, perl = TRUE)
+  text <- gsub(paste0("(?i:", lt, "/?", inline, esc_end, ")"), "", text, perl = TRUE)
+  text <- decode_latex_text(text, plain = TRUE)
+  text <- gsub("(?<!\\$)\\$([A-Za-z])\\$(?!\\$)", "\\1", text, perl = TRUE)
+  text <- gsub("[[:space:]]+", " ", text, perl = TRUE)
+  text <- gsub("([(\\[]) ", "\\1", text, perl = TRUE)
+  text <- gsub(" ([,;)\\]])", "\\1", text, perl = TRUE)
+  trimws(text)
+}
+
+#' Remove the empty author slots that CrossRef's APA formatter leaves where a
+#' work deposits an organisation under "name" instead of family and given
+#' names: an affiliation filed as an author ("Tomsk State University") or a
+#' study group ("for the Alzheimer's Disease Neuroimaging Initiative"). The
+#' formatter prints such an entry as nothing, so the list opens with ", " or
+#' closes with ", & ." ("Antović, M., & . (2025)"). The slot is dropped and the
+#' "&" moves to the last real author. The bare "&" of a new citation and the
+#' "&amp;" of a stored line are read alike, and only the text before the first
+#' parenthesised date. A list whose last author cannot be told apart is
+#' returned unchanged: a stray "& ." is visible and fixable, a name silently
+#' joined to its neighbour is not.
+repair_empty_author_slots <- function(text) {
+  if (!is.character(text) || length(text) != 1L || is.na(text)) return(text)
+  parts <- regmatches(text, regexec(
+    "^(.*?)(\\s*\\((?:\\d{4}|[Nn]\\.[Dd]\\.)[^)]*\\).*)$", text, perl = TRUE))[[1L]]
+  if (length(parts) == 0L) return(text)
+  field <- parts[2L]
+  rest  <- parts[3L]
+  amp <- "&(?:amp;)*"
+
+  # An empty first slot: ", Rezanova, Z. I., ..." or ", & Rahmani Doqaruni, V."
+  field <- sub(paste0("^\\s*,\\s*(?:", amp, "\\s+)?"), "", field, perl = TRUE)
+
+  # Nothing but empty slots: no author is left, which the callers reject.
+  if (grepl(paste0("^\\s*(?:", amp, ")?\\s*\\.?\\s*$"), field, perl = TRUE)) {
+    return(sub("^\\s+", "", rest, perl = TRUE))
+  }
+
+  # An empty last slot: "..., Xiang, J.-Y., & ." (or "&." once
+  # fold_citation_lines() has closed the space before the full stop).
+  tail_re <- paste0("^(.*?),\\s*(", amp, ")\\s*\\.\\s*$")
+  if (grepl(tail_re, field, perl = TRUE)) {
+    core <- sub(tail_re, "\\1", field, perl = TRUE)
+    sym  <- sub(tail_re, "\\2", field, perl = TRUE)
+    if (grepl(amp, core, perl = TRUE)) return(text)
+    if (grepl("\\.\\.\\.|\u2026|\\bet al\\.", core, perl = TRUE)) {
+      # APA 7 sets no "&" after an ellipsis or "et al."
+      field <- core
+    } else if (grepl("^(.*\\.),\\s+([^,]+,\\s+[^,]+)$", core, perl = TRUE)) {
+      field <- sub("^(.*\\.),\\s+([^,]+,\\s+[^,]+)$",
+                   paste0("\\1, ", sym, " \\2"), core, perl = TRUE)
+    } else if (grepl("^[^,]+,\\s+[^,]+$", core, perl = TRUE)) {
+      field <- core
+    } else {
+      return(text)
+    }
+    # The full stop before the date belonged to the empty slot.
+    if (!grepl("\\.$", field, perl = TRUE)) field <- paste0(field, ".")
+  }
+  paste0(field, rest)
+}
+
 #' Format a citation for embedding in Hugo markdown with DOI angle-bracket link.
-format_citation_for_hugo <- function(citation, doi) {
+#' @param type The work's CrossRef type, when known, which add_apa_italics()
+#'   reads to tell a container from a publisher after a title ending in "?".
+format_citation_for_hugo <- function(citation, doi, type = NULL) {
   if (is.null(citation)) return(NULL)
 
   # Every citation reaching here should already be folded, but a citation can
@@ -510,8 +1048,9 @@ format_citation_for_hugo <- function(citation, doi) {
   citation <- gsub("\\.?\\s*Portico\\.?", "", citation, ignore.case = FALSE, perl = FALSE)
   citation <- trimws(citation)
 
-  # Strip <scp>...</scp> small-caps tags inserted by CrossRef (keep inner text)
-  citation <- gsub("</?scp>", "", citation, ignore.case = TRUE)
+  # Repair escaped tags, <scp> and <break/> wrappers and LaTeX accents before
+  # anything below reads the title or the container.
+  citation <- normalise_crossref_markup(citation)
 
   # Normalise CrossRef's <i>/<b> title markup to the <em>/<strong> the rest of
   # the pipeline uses. Lint rule 6 balances <em> and counts nothing else, so an
@@ -524,41 +1063,17 @@ format_citation_for_hugo <- function(citation, doi) {
   # Strip month/day from parenthetical dates, keeping year only: (2023, March 15) -> (2023)
   citation <- gsub("\\((\\d{4})[a-z]?),\\s*[A-Za-z]+\\.?\\s*\\d{0,2}\\)", "(\\1)", citation)
 
+  # Before the author checks below, so that a list made only of empty slots is
+  # left with no author and rejected.
+  citation <- repair_empty_author_slots(citation)
+
   citation <- sub("\\.$", "", citation)
 
-  # Add APA 7 italics: wrap journal name and volume in *...* so that
-  # citation_md_to_html() converts them to <em> tags.
-  # Pattern: ". Journal Name, Volume[(Issue)][, Pages]" at the end of the body.
-  # Volume must NOT be immediately followed by an en/em-dash, which would
-  # indicate a page range (e.g. "89\u201390") rather than a volume number.
-  citation <- sub(
-    "(\\.\\s+)([^.]+?),\\s*(\\d{1,4})(?![\u2013\u2014-])(\\([^)]+\\))?((?:,\\s*[\\w\\d\u2013-]+(?:[\u2013-]\\d+)?)*)$",
-    "\\1*\\2*, *\\3*\\4\\5",
-    citation,
-    perl = TRUE
-  )
-  # Fallback for conference proceedings and book chapters:
-  # ". Container Title, N\u2013M" -- no separate volume/issue number.
-  # Only apply when the journal pattern above left no italics (no "*" added).
-  if (!grepl("\\*", citation, perl = TRUE)) {
-    citation <- sub(
-      "(\\.\\s+)([^.]+?),\\s*(\\d+[\u2013\u2014-]\\d+)\\s*$",
-      "\\1*\\2*, \\3",
-      citation,
-      perl = TRUE
-    )
-  }
-  # Fallback for ahead-of-print / online-first:
-  # ". Journal Name" at end of body, no comma/volume/pages.
-  # Only apply when neither previous pattern added italics.
-  if (!grepl("\\*", citation, perl = TRUE)) {
-    citation <- sub(
-      "(\\.\\s+)([^.]+?)$",
-      "\\1*\\2*",
-      citation,
-      perl = TRUE
-    )
-  }
+  # Add APA 7 italics to the container and volume. They are written as tags,
+  # not as Markdown asterisks for citation_md_to_html() to convert, because a
+  # title can hold an asterisk of its own: "What the F*** Is so Funny?" came
+  # out as "What the F</em>*<em> Is so Funny?".
+  citation <- add_apa_italics(citation, "<em>", "</em>", type)
   # Reject ahead-of-print placeholders: volume 0 or page 0 signals no real metadata yet
   if (grepl(",\\s*0\\s*(\\(|,|\\.|$)", citation, perl = TRUE)) {
     return(NULL)
@@ -579,8 +1094,9 @@ format_citation_for_hugo <- function(citation, doi) {
   if (!has_personal_author && !has_institutional_author) {
     return(NULL)
   }
-  # Reject suspiciously short citations (valid APA journal articles are rarely < 60 chars)
-  if (nchar(citation) < 60) {
+  # Reject suspiciously short citations (valid APA journal articles are rarely
+  # < 60 chars). Measured without tags, which now carry the italics.
+  if (nchar(gsub("<[^>]+>", "", citation)) < 60) {
     return(NULL)
   }
   paste0(citation, ". <", doi_url, ">")
@@ -595,14 +1111,15 @@ format_citation_for_hugo <- function(citation, doi) {
 # standalone related-references.html in April 2026, and the parameter kept its
 # old name. It now always points to related-references.html.
 
-#' Convert a markdown-formatted citation to HTML for insertion into .html files.
-#' Handles *italic* -> <em>, <URL> -> <a>, and & -> &amp;.
+#' Convert a formatted citation to HTML for insertion into .html files.
+#' Handles <URL> -> <a> and & -> &amp;. The italics are already tags: an
+#' asterisk is the citation's own text and stays one.
 citation_md_to_html <- function(citation) {
   # Escape ampersands. The citation has already been through
-  # decode_html_entities(), so every "&" here is a literal ampersand.
-  html <- gsub("&", "&amp;", citation, fixed = TRUE)
-  # Convert *text* to <em>text</em>
-  html <- gsub("\\*([^*]+)\\*", "<em>\\1</em>", html)
+  # decode_html_entities(), so every "&" here is a literal ampersand, except in
+  # the "&lt;" and "&gt;" it leaves encoded. Escaping those too put "&lt;qu&gt;"
+  # on the page in place of "<qu>".
+  html <- gsub("&(?!lt;|gt;)", "&amp;", citation, perl = TRUE)
   # Convert <URL> to <a href="URL" class="uri">URL</a>
   html <- gsub("<(https?://[^>]+)>", '<a href="\\1" class="uri">\\1</a>', html)
   html
@@ -1289,7 +1806,7 @@ for (pub_dir in pub_dirs) {
       discarded_dois <- c(discarded_dois, doi)
       next
     }
-    fmt <- format_citation_for_hugo(cit, doi)
+    fmt <- format_citation_for_hugo(cit, doi, meta[["type"]])
     if (!is.null(fmt)) {
       new_citations <- c(new_citations, fmt)
       citation_dois <- c(citation_dois, doi)
@@ -1696,6 +2213,116 @@ fix_author_case_in_line <- function(ln) {
                        collapse = " "), suffix)
 }
 
+#' Older collectors stored CrossRef's and DataCite's <i> as it came. The reader
+#' treats <i> and <em> alike, skipping any line that holds either, so a pair is
+#' only renamed. A stray half, which the browser ignores, is dropped.
+rename_raw_italics <- function(x) {
+  x <- gsub("<i>(.*?)</i>", "<em>\\1</em>", x, ignore.case = TRUE, perl = TRUE)
+  gsub("</?i>", "", x, ignore.case = TRUE, perl = TRUE)
+}
+
+#' Repair the CrossRef markup in one reference line (lint rule 12). Only the
+#' text before the DOI link is read, and the link is kept as it is.
+#'
+#' A line that gains italics loses the reader's, because applyApaItalics() in
+#' static/js/related-references.js passes over any line that already has an
+#' <em> or <i>, so its container and volume are italicised here. Container
+#' italics already on the line come off first: a title that ran into its
+#' container sits inside them, and its new <em> would nest. <i> counts as
+#' italics on both sides, so renaming it never re-italicises a line: on the
+#' DataCite lines that hold it, the last fallback would take a publisher
+#' ("Zenodo") or an issue title for the container. Such a line only gains
+#' container italics where its tail is plainly "Container, 12..." and the
+#' reader never italicised it, because the <i> was elsewhere in the title.
+#' @param type The reference's CrossRef type, passed on to add_apa_italics().
+fix_markup_in_line <- function(ln, type = NULL) {
+  parts <- regmatches(ln, regexec(
+    "^(\\s*<p[^>]*>)(.*?)((?:\\s*<a\\s[^>]*>[^<]*</a>)?\\s*(?:</p>)?\\s*)$",
+    ln, perl = TRUE))[[1L]]
+  if (length(parts) == 0L) return(ln)
+  body <- parts[3L]
+  had_i <- grepl("</?i>", body, ignore.case = TRUE, perl = TRUE)
+  fixed <- rename_raw_italics(normalise_crossref_markup(body, amp = "&amp;"))
+  if (identical(fixed, body)) return(ln)
+  count_it <- function(x) {
+    lengths(regmatches(x, gregexpr("<(?:em|i)>", x, perl = TRUE, ignore.case = TRUE)))
+  }
+  stop_mark <- regmatches(body, regexpr("\\.?\\s*$", body, perl = TRUE))
+  if (count_it(fixed) > count_it(body)) {
+    core <- rename_raw_italics(substr(body, 1L, nchar(body) - nchar(stop_mark)))
+    fixed <- normalise_crossref_markup(strip_apa_italics(core), amp = "&amp;")
+    fixed <- paste0(add_apa_italics(fixed, type = type), stop_mark)
+  } else if (had_i) {
+    core <- substr(fixed, 1L, nchar(fixed) - nchar(stop_mark))
+    # The tail is taken with sub() first: one pattern for the whole check
+    # backtracks badly on long lines.
+    tail <- sub("^.*\\.\\s+", "", core, perl = TRUE)
+    if (!identical(tail, core) && grepl("^[^<>]+,\\s*\\d[^<>]*$", tail, perl = TRUE)) {
+      ital <- add_apa_italics(core, type = type)
+      if (grepl("</em>,\\s*(?:<em>)?\\d", ital, perl = TRUE)) fixed <- paste0(ital, stop_mark)
+    }
+  }
+  paste0(parts[2L], fixed, parts[4L])
+}
+
+#' Remove the empty author slots in one reference line (lint rule 13); see
+#' repair_empty_author_slots().
+fix_author_slots_in_line <- function(ln) {
+  parts <- regmatches(ln, regexec("^(\\s*<p[^>]*>)(.*)$", ln, perl = TRUE))[[1L]]
+  if (length(parts) == 0L) return(ln)
+  paste0(parts[2L], repair_empty_author_slots(parts[3L]))
+}
+
+#' Correct the container italics that older runs wrote over too much (lint
+#' rule 14): a title ending in "?", which has no full stop after it ("<em>Is
+#' it? Journal</em>, <em>3</em>"), and an issue with no volume ("<em>Rusin,
+#' (70)</em>, 214-231"). The line is italicised afresh, and the result is kept
+#' only when the text is unchanged and each tag that moved is a container's
+#' opening tag moving right past text that ends in "?" or its closing tag
+#' moving left past ", (70)". A line whose italics differ in any other way is
+#' left as it is.
+#' @param type The reference's CrossRef type: without a volume or pages, the
+#'   text after a "?" is a container only for a work that sits in one.
+fix_container_italics_in_line <- function(ln, type = NULL) {
+  if (!grepl("\\?['\"\u2019\u201d]?\\s[^<]*</em>|,\\s*\\(\\d[^)]*\\)</em>", ln, perl = TRUE)) {
+    return(ln)
+  }
+  parts <- regmatches(ln, regexec(
+    "^(\\s*<p[^>]*>)(.*?)((?:\\s*<a\\s[^>]*>[^<]*</a>)?\\s*(?:</p>)?\\s*)$",
+    ln, perl = TRUE))[[1L]]
+  if (length(parts) == 0L) return(ln)
+  body <- parts[3L]
+  stop_mark <- regmatches(body, regexpr("\\.?\\s*$", body, perl = TRUE))
+  core <- substr(body, 1L, nchar(body) - nchar(stop_mark))
+  plain <- strip_apa_italics(core)
+  if (identical(plain, core)) return(ln)
+  redone <- add_apa_italics(plain, type = type)
+  if (identical(redone, core)) return(ln)
+  # Each <em> and </em> with its position in the text without them.
+  tags_at <- function(x) {
+    hits <- gregexpr("</?em>", x, perl = TRUE)[[1L]]
+    if (hits[1L] == -1L) return(list(tag = character(0), at = integer(0)))
+    tag <- regmatches(x, list(hits))[[1L]]
+    list(tag = tag, at = as.integer(hits) - c(0L, cumsum(nchar(tag))[-length(tag)]))
+  }
+  text <- gsub("</?em>", "", core, perl = TRUE)
+  if (!identical(gsub("</?em>", "", redone, perl = TRUE), text)) return(ln)
+  was <- tags_at(core)
+  now <- tags_at(redone)
+  if (!identical(was$tag, now$tag)) return(ln)
+  for (k in which(was$at != now$at)) {
+    if (was$tag[k] == "<em>") {
+      past <- substr(text, was$at[k], now$at[k] - 1L)
+      ok <- now$at[k] > was$at[k] && grepl("\\?['\"\u2019\u201d]?\\s+$", past, perl = TRUE)
+    } else {
+      past <- substr(text, now$at[k], was$at[k] - 1L)
+      ok <- now$at[k] < was$at[k] && grepl("^,\\s*\\(\\d[^)]*\\)$", past, perl = TRUE)
+    }
+    if (!ok) return(ln)
+  }
+  paste0(parts[2L], redone, stop_mark, parts[4L])
+}
+
 # ===========================================================================
 #  LINT EXISTING REFERENCES
 #  Re-scan every related-references.html in both sections for known bad
@@ -1808,6 +2435,24 @@ for (lf in lint_files) {
   )
   if (any(new_lines != lines)) { changed_lint <- TRUE }
   lines <- new_lines
+
+  # 13. Remove the empty author slots CrossRef leaves for organisation-only
+  #     authors ("<p>, Rezanova, Z. I., ..., &amp; . (2024)"); see
+  #     repair_empty_author_slots(). Numbered after the rules already in place,
+  #     but run before rule 3: a line made only of empty slots becomes
+  #     "<p>(2024)...", which rule 3 must remove in the same run, or a second
+  #     run would change the file again.
+  slot_hint <- "^\\s*<p[^>]*>\\s*,|,\\s*&(?:amp;)*\\s*\\.\\s*\\("
+  todo <- which(is_citation_line(lines) & grepl(slot_hint, lines, perl = TRUE))
+  new_lines <- lines
+  new_lines[todo] <- vapply(lines[todo], fix_author_slots_in_line, character(1L),
+                            USE.NAMES = FALSE)
+  if (any(new_lines != lines)) {
+    changed_lint <- TRUE
+    lines <- new_lines
+    # Rules 2-4 read this alongside `lines`.
+    inner <- sub("^<p[^>]*>\\s*", "", lines)
+  }
 
   # 2. Remove ahead-of-print placeholders: lines where volume/issue is "0(0)".
   keep <- !(is_citation_line(lines) & grepl(",\\s*0\\s*\\(0\\)", lines, perl = TRUE))
@@ -1952,20 +2597,57 @@ for (lf in lint_files) {
   if (any(new_lines != lines)) { changed_lint <- TRUE }
   lines <- new_lines
 
-  # 9. Convert Title Cased titles to APA 7 sentence case, leaving any title
-  #    containing a word the corpus cannot classify exactly as deposited.
+  # Each reference's CrossRef type, which rules 12, 14 and 9 read.
   ref_types <- vapply(read_ref_metadata(lf),
                       function(m) as.character(m$type %||% "")[1], character(1L))
   names(ref_types) <- tolower(names(ref_types))
-  new_lines <- vapply(lines, function(ln) {
-    if (!is_citation_line(ln)) return(ln)
+  type_of <- function(ln) {
     doi <- if (grepl('href="https?://doi\\.org/', ln, perl = TRUE)) {
       tolower(sub('^.*href="https?://doi\\.org/([^"]+)".*$', "\\1", ln, perl = TRUE))
     } else ""
     hit <- match(doi, names(ref_types))
+    if (is.na(hit)) "" else ref_types[[hit]]
+  }
+
+  # 12. Repair the inline markup that CrossRef passes through as text: escaped
+  #     italics ("&lt;i&gt;", "&Lt;I&gt;"), <scp> and <break/> wrappers, LaTeX
+  #     and misused quote marks, and rename the raw <i> older collectors kept.
+  #     normalise_crossref_markup() does the work, and the collector runs it
+  #     on every new citation too; fix_markup_in_line() writes the italics a
+  #     line needs once its title has an <em>. Numbered after the rules
+  #     already in place, but run before rule 9, which judges a title by its
+  #     capitals and must see the repaired title, or a second run would change
+  #     the line again. <script> blocks are never read.
+  markup_hint <- paste0("(?i)&(?:amp;)*lt;/?[a-z]|</?(?:scp|break|br|i)\\b|\\\\|",
+                        "\\$[a-z]\\$|[\u2018\u201d`\u00b4]")
+  todo <- which(is_citation_line(lines) & grepl(markup_hint, lines, perl = TRUE))
+  new_lines <- lines
+  new_lines[todo] <- vapply(lines[todo], function(ln) fix_markup_in_line(ln, type_of(ln)),
+                            character(1L), USE.NAMES = FALSE)
+  if (any(new_lines != lines)) { changed_lint <- TRUE }
+  lines <- new_lines
+
+  # 14. Take container italics off a title ending in "?" and off an issue with
+  #     no volume, which older runs italicised with the container; see
+  #     fix_container_italics_in_line(). Run before rule 9 for the same reason
+  #     as rule 12: only once the title is out of the italics can rule 9 read
+  #     it.
+  todo <- which(is_citation_line(lines) &
+                  grepl("\\?['\"\u2019\u201d]?\\s[^<]*</em>|,\\s*\\(\\d[^)]*\\)</em>",
+                        lines, perl = TRUE))
+  new_lines <- lines
+  new_lines[todo] <- vapply(lines[todo],
+                            function(ln) fix_container_italics_in_line(ln, type_of(ln)),
+                            character(1L), USE.NAMES = FALSE)
+  if (any(new_lines != lines)) { changed_lint <- TRUE }
+  lines <- new_lines
+
+  # 9. Convert Title Cased titles to APA 7 sentence case, leaving any title
+  #    containing a word the corpus cannot classify exactly as deposited.
+  new_lines <- vapply(lines, function(ln) {
+    if (!is_citation_line(ln)) return(ln)
     ln <- fix_title_case_in_line(ln, case_lexicon)
-    fix_container_case_in_line(ln, case_lexicon,
-                               if (is.na(hit)) "" else ref_types[[hit]])
+    fix_container_case_in_line(ln, case_lexicon, type_of(ln))
   }, character(1L), USE.NAMES = FALSE)
   if (any(new_lines != lines)) { changed_lint <- TRUE }
   lines <- new_lines

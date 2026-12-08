@@ -132,29 +132,144 @@ def decode_entities(text):
     return out
 
 
+# cleanAbstract() in related-references.js, which mirrors clean_abstract_markup()
+# in collect_related_references.R. re.A keeps \s, \w and case folding to ASCII,
+# as the JavaScript spells out its whitespace and runs without the u flag (the
+# long s, U+017F, must not match "s"). Only the flush-tag patterns need the u
+# flag there, for \p{L} and \p{N}, and [^\W_] stands in for those here.
+_BLOCK_TAG = (r'(?:jats:)?(?:p|sec|title|label|caption|list|list-item|'
+              r'disp-quote|break|br|div|h[1-6]|table|tr|td|th|ul|ol|li|blockquote|abstract)')
+_KNOWN_TAG = (r'(?:(?:jats|mml):[A-Za-z][\w.-]*|p|br|break|div|span|h[1-6]|'
+              r'i|em|b|strong|sub|sup|u|sc|scp|small|font|a|italic|bold|underline|monospace|'
+              r'tex|tex-math|inline-formula|alternatives|title|sec|label|caption|list|'
+              r'list-item|disp-quote|table|thead|tbody|tr|td|th|ul|ol|li|blockquote|uri|'
+              r'ext-link|xref|inf|abstract|math|mi|mo|mn|ms|mtext|mrow|msub|msup|msubsup|'
+              r'mfrac|msqrt|mroot|mover|munder|munderover|mstyle|mspace|mtable|mtr|mtd|'
+              r'semantics|annotation)')
+_INLINE_TAG = r'(?:i|em|b|strong|sub|sup|scp|sc|u|span)'
+_RAW_END = r'(?:\s+[A-Za-z][\w:.-]*\s*=[^<>]*)?\s*/?>'
+_ESC_END = r'(?:\s+[A-Za-z][\w:.-]*=[^&<>]*)?\s*/?&(?:amp;)*gt;'
+_RAW_BLOCK = re.compile('</?' + _BLOCK_TAG + _RAW_END, re.I | re.A)
+_RAW_TAG = re.compile('</?' + _KNOWN_TAG + _RAW_END, re.I | re.A)
+_ESC_BLOCK = re.compile('&(?:amp;)*lt;/?' + _BLOCK_TAG + _ESC_END, re.I | re.A)
+_ESC_INLINE = re.compile('&(?:amp;)*lt;/?' + _INLINE_TAG + _ESC_END, re.I | re.A)
+_ALTERNATIVES = re.compile(
+    r'<(?:jats:)?alternatives\b[^>]*>.*?</(?:jats:)?alternatives\s*>', re.I | re.S | re.A)
+_MATHML = re.compile(r'<(?:mml:)?math\b.*?</(?:mml:)?math\s*>', re.I | re.S | re.A)
+_MATH_INDENT = re.compile(r'>\s+<', re.A)
+_MATH_RELATION = re.compile(
+    r'<(?:mml:)?mo\b[^>]*>\s*([=\u00D7\u00B1\u2248\u2260\u2264\u2265<>]|&lt;|&gt;)'
+    r'\s*</(?:mml:)?mo\s*>', re.I | re.A)
+_ANY_TAG = re.compile(r'<[^>]+>')
+_FORMAT_TAG = r'jats:(?:italic|bold|sc|underline|monospace)'
+_FORMAT_OPEN = re.compile('<' + _FORMAT_TAG + r'\b', re.I | re.A)
+_FORMAT_SPACED = re.compile(r'\s<' + _FORMAT_TAG + r'\b|</' + _FORMAT_TAG + r'>\s',
+                            re.I | re.A)
+_FLUSH_OPEN = re.compile(
+    r'([^\W_]|[,.;:!?\u2019\u201D)])(<' + _FORMAT_TAG + r'\b[^>]*>)(?=[^\W_])', re.I)
+_FLUSH_CLOSE = re.compile(
+    r'([^\W_]|[.,;:!?])(</' + _FORMAT_TAG + r'>)(?=[^\W_]|[\u2018\u201C(])', re.I)
+_TEX_SIGN = re.compile(r'\$|\\(?!n)'
+                       r'|\\n(?:abla|u|e|eq|ot|i|eg|exists|mid|leq|geq|parallel)(?![A-Za-z])')
+_LITERAL_NEWLINE = re.compile(r'(?:&#13;)?\\n')
+_LATEX_ACCENT = re.compile(
+    r'''\{\\(?:[`'^"~]|[cv](?=[\s{]))\s*(?:\{(?:\\i|[A-Za-z])\}|\\i|[A-Za-z])\}'''
+    r'''|\\[`'^"~cv]\{(?:\\i|[A-Za-z])\}''', re.A)
+_LATEX_ACCENTS = {
+    "'": ('AEIOUYaeiouyCcNnSsZz',
+          '\u00C1\u00C9\u00CD\u00D3\u00DA\u00DD\u00E1\u00E9\u00ED\u00F3\u00FA\u00FD'
+          '\u0106\u0107\u0143\u0144\u015A\u015B\u0179\u017A'),
+    '`': ('AEIOUaeiou', '\u00C0\u00C8\u00CC\u00D2\u00D9\u00E0\u00E8\u00EC\u00F2\u00F9'),
+    '^': ('AEIOUaeiou', '\u00C2\u00CA\u00CE\u00D4\u00DB\u00E2\u00EA\u00EE\u00F4\u00FB'),
+    '"': ('AEIOUaeiouy', '\u00C4\u00CB\u00CF\u00D6\u00DC\u00E4\u00EB\u00EF\u00F6\u00FC\u00FF'),
+    '~': ('ANOano', '\u00C3\u00D1\u00D5\u00E3\u00F1\u00F5'),
+    'c': ('CcSs', '\u00C7\u00E7\u015E\u015F'),
+    'v': ('CcSsZzEeRrNn',
+          '\u010C\u010D\u0160\u0161\u017D\u017E\u011A\u011B\u0158\u0159\u0147\u0148'),
+}
+_TEX_LETTER = re.compile(r'(^|[^$])\$([A-Za-z])\$(?!\$)')
+_ASCII_SPACE = re.compile(r'[ \t\n\v\f\r]+')
+_LEAD_ABSTRACT = re.compile(
+    '^ ?(?:(?:Abstract|ABSTRACT|abstract)(?:[:.\u2013\u2014] ?|(?=[ \u00a0]+[^a-z \u00a0]|\\Z))'
+    '|(?:Abstract|abstract)(?=[A-Z\u00c0-\u00de\u2018\u201c])|ABSTRACT(?=[A-Z][a-z]|[AI] ))')
+# What String.prototype.trim() removes. str.strip() differs: it also removes
+# \x1c-\x1f and \x85, and it keeps U+FEFF.
+_JS_TRIM = (' \t\n\v\f\r\u00A0\u1680\u2028\u2029\u202F\u205F\u3000\uFEFF'
+            '\u2000\u2001\u2002\u2003\u2004\u2005\u2006\u2007\u2008\u2009\u200A')
+
+
+def _latex_accent(match):
+    hit = match.group(0)
+    core = re.sub(r'[{}\s]', '', hit)
+    letter = 'i' if core[2:] == '\\i' else core[2:]
+    table = _LATEX_ACCENTS.get(core[1])
+    at = table[0].find(letter) if table and len(letter) == 1 else -1
+    return table[1][at] if at >= 0 else hit
+
+
+def _alternatives_text(match):
+    """alternativesText() in related-references.js."""
+    math = _MATHML.search(match.group(0))
+    if not math:
+        return match.group(0)
+    text = _MATH_RELATION.sub(r' \1 ', _MATH_INDENT.sub('><', math.group(0)))
+    return _ASCII_SPACE.sub(' ', _ANY_TAG.sub('', text)).strip(' ')
+
+
 def clean_abstract(text):
-    """cleanAbstract() in related-references.js."""
-    clean = text if '<' not in text else re.sub(r'<[^>]+>', '', text)
+    """cleanAbstract() in related-references.js, without its shortcut for an
+    abstract that needs no cleaning, which changes nothing but the speed."""
+    clean = text
+    if '<' in clean:
+        clean = _ALTERNATIVES.sub(_alternatives_text, clean)
+        if len(_FORMAT_OPEN.findall(clean)) >= 2 and not _FORMAT_SPACED.search(clean):
+            clean = _FLUSH_CLOSE.sub(r'\1\2 ', _FLUSH_OPEN.sub(r'\1 \2', clean))
+    if '&#13;\\n' in clean or (clean.count('\\n') >= 2 and not _TEX_SIGN.search(clean)):
+        clean = _LITERAL_NEWLINE.sub(' ', clean)
+    if '<' in clean:
+        clean = _RAW_TAG.sub('', _RAW_BLOCK.sub(' ', clean))
+    if '&' in clean:
+        clean = _ESC_INLINE.sub('', _ESC_BLOCK.sub(' ', clean))
+    if '\\' in clean:
+        clean = _LATEX_ACCENT.sub(_latex_accent, clean)
+    if '$' in clean:
+        clean = _TEX_LETTER.sub(r'\1\2', clean)
     clean = decode_entities(clean)
-    clean = re.sub(r'^\s*Abstract[:\.]?\s*', '', clean, flags=re.I)
-    return clean.strip()
+    clean = _ASCII_SPACE.sub(' ', clean)
+    clean = re.sub(r'([(\[]) ', r'\1', clean)
+    clean = re.sub(r' ([,;)\]])', r'\1', clean)
+    clean = _LEAD_ABSTRACT.sub('', clean, count=1)
+    return clean.strip(_JS_TRIM)
 
 
 # applyApaItalics() in related-references.js. The reader rewrites citation
 # markup before reading the text it scores, so skipping this step scores
-# different text: parity against the browser drops from 98.75% to 87%.
+# different text: parity against the browser drops from 98.75% to 87%. A title
+# that ends in "?" ends there, as at ". ", but scoring cannot tell: the tags are
+# stripped before it reads the text, and only the Portico label changes that.
+_TITLE_END = r'''(\.\s+|\?['"\u2019\u201D]?\s+)'''
+_CONTAINER = r'''((?:[^.?<>]|\?(?!['"\u2019\u201D]?\s))+?)'''
 _JOURNAL = re.compile(
-    r'(\.\s+)([^.<>]+?),\s*(\d{1,4})(?![–—-])(\([^)]+\))?'
-    r'((?:,\s*[\w\d–-]+(?:[–-]\d+)?)*)'
+    _TITLE_END + _CONTAINER + r',\s*(\d{1,4})(?![\u2013\u2014-])(\([^)]+\))?'
+    r'((?:,\s*[\w\d\u2013-]+(?:[\u2013-]\d+)?)*)'
+    r'(\.\s*(?:https?://\S+\s*)?\s*<a\s+href)', re.I)
+# Step 1b: an issue with no volume ("Journal, (75), 247-262"), which stays roman.
+_ISSUE_ONLY = re.compile(
+    _TITLE_END + _CONTAINER + r',\s*(\(\d[^)]*\))'
+    r'((?:,\s*[\w\d\u2013-]+(?:[\u2013-]\d+)?)*)'
     r'(\.\s*(?:https?://\S+\s*)?\s*<a\s+href)', re.I)
 _PROCEEDINGS = re.compile(
-    r'(\.\s+)([^.<>]+?),\s*(\d+[–—-]\d+)'
+    _TITLE_END + _CONTAINER + r',\s*(\d+[\u2013\u2014-]\d+)'
     r'(\.\s*(?:https?://\S+\s*)?\s*<a\s+href)', re.I)
 _AHEAD_OF_PRINT = re.compile(
     r'(\.\s+)([^.<>]+?)(\.\s*(?:https?://\S+\s*)?\s*<a\s+href)', re.I)
+_AHEAD_OF_PRINT_PART = re.compile(
+    _TITLE_END + _CONTAINER + r'(\.\s*(?:https?://\S+\s*)?\s*<a\s+href)', re.I)
+# RE_PART_OF_TYPE in related-references.js.
+_PART_OF_TYPES = ('journal-article', 'proceedings-article', 'book-chapter')
 
 
-def apply_apa_italics(markup):
+def apply_apa_italics(markup, ref_type=''):
     """applyApaItalics() in related-references.js."""
     markup = re.sub(r'\.?\s*Portico\.?', '', markup)
     result = _JOURNAL.sub(
@@ -162,25 +277,33 @@ def apply_apa_italics(markup):
                    + '</em>' + (m.group(4) or '') + (m.group(5) or '') + m.group(6)),
         markup)
     if result == markup:
+        result = _ISSUE_ONLY.sub(
+            lambda m: (m.group(1) + '<em>' + m.group(2) + '</em>, ' + m.group(3)
+                       + m.group(4) + m.group(5)),
+            result)
+    if result == markup:
         result = _PROCEEDINGS.sub(
             lambda m: m.group(1) + '<em>' + m.group(2) + '</em>, ' + m.group(3) + m.group(4),
             result)
     if result == markup:
-        result = _AHEAD_OF_PRINT.sub(
+        bare = _AHEAD_OF_PRINT_PART if ref_type in _PART_OF_TYPES else _AHEAD_OF_PRINT
+        result = bare.sub(
             lambda m: m.group(1) + '<em>' + m.group(2) + '</em>' + m.group(3),
             result)
     return result
 
 
-def paragraph_text(paragraph_markup):
+def paragraph_text(paragraph_markup, ref_type=''):
     """The citation text the reader scores, matching enhanceSection().
 
     The reader italicises a paragraph only when it carries no <em> or <i>, then
-    reads textContent, which decodes every HTML entity.
+    reads textContent, which decodes every HTML entity. ref_type is the
+    reference's CrossRef type, which the italics read after a title ending in
+    "?".
     """
     inner = re.sub(r'^<p[^>]*>|</p>$', '', paragraph_markup.strip())
     if not re.search(r'<(em|i)[ >]', inner):
-        inner = apply_apa_italics(inner)
+        inner = apply_apa_italics(inner, ref_type)
     return html_module.unescape(re.sub(r'<[^>]+>', '', inner)).replace(' ', ' ')
 
 
@@ -310,12 +433,14 @@ def load_page(refs_path):
     matched = 0
     for paragraph in re.findall(r'<p[ >][^\n]*?</p>', body):
         matched += 1
-        text = paragraph_text(paragraph)
+        doi_match = re.search(r'doi\.org/([^"<\s]+)', paragraph)
+        doi = doi_match.group(1) if doi_match else None
+        entry = metadata_entry(metadata, doi)
+        ref_type = (entry.get('type') or '') if isinstance(entry, dict) else ''
+        text = paragraph_text(paragraph, ref_type)
         if not text.strip():
             continue
-        doi_match = re.search(r'doi\.org/([^"<\s]+)', paragraph)
-        references.append({'doi': doi_match.group(1) if doi_match else None,
-                           'text': text})
+        references.append({'doi': doi, 'text': text})
     # Report rather than repair: a page with unclosed paragraphs needs
     # scripts/repair_truncated_citations.R, and pruning it in the meantime
     # would rank against text this function cannot read.
