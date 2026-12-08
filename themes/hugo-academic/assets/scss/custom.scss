@@ -6431,13 +6431,34 @@ div.emgithub-file {
   max-width: 100% !important;
 }
 
-// Preserve emgithub's a11y-dark palette in dark mode too: the body.dark `code, pre`
-// override forces slate #1e293b, so the same embed looked different light vs dark.
+// emgithub's code is styled for a11y-dark's #2b2b2b background, which the site's own
+// code rules take away: '.article-style pre > code' makes the code transparent, which
+// left the code's near-white text on the light theme's #f8f8f8 pre, and the body.dark
+// override turns it slate. The background is restored in both themes. Print drops
+// backgrounds, so there the code is set in dark text on white, like other code.
+div.emgithub-file pre,
+div.emgithub-file pre code,
 body.dark div.emgithub-file pre,
 body.dark div.emgithub-file pre code {
-  background-color: #2b2b2b !important; // a11y-dark background (as shown in light mode)
+  background-color: #2b2b2b !important;
   color: #f8f8f2 !important;
   border-color: transparent !important;
+}
+
+@media print {
+  div.emgithub-file pre,
+  div.emgithub-file pre code,
+  div.emgithub-file pre code span,
+  body.dark div.emgithub-file pre,
+  body.dark div.emgithub-file pre code,
+  body.dark div.emgithub-file pre code span {
+    background-color: transparent !important;
+    color: #1f2937 !important;
+  }
+
+  div.emgithub-file td.hljs-ln-numbers {
+    color: #6b7280 !important;
+  }
 }
 
 // remove love icon from emgithub chunk footnote
@@ -9238,7 +9259,11 @@ body.dark .modal .btn:focus-visible {
 
 // Article outputs should read as results, rather than as a narrow, scrolling
 // line of source code. Source chunks keep horizontal scrolling; unclassified
-// knitr outputs wrap at the article width and retain their line breaks.
+// knitr outputs wrap at the article width and retain their line breaks. Code
+// embedded from GitHub (emgithub) also comes in an unclassified pre, but it is
+// source code, so it keeps its lines unwrapped and its colours. The exclusions sit
+// on the last part of each selector, because libsass silently drops a :not() with
+// a descendant inside it when a combinator follows.
 .article-style pre {
   position: relative;
   margin: 1.25rem 0 2.25rem;
@@ -9259,7 +9284,7 @@ body.dark .modal .btn:focus-visible {
   overflow-x: hidden;
 }
 
-.article-style pre:not([class]) > code {
+.article-style pre:not([class]) > code:not(.emgithub-file code) {
   white-space: pre-wrap !important;
   overflow-wrap: anywhere;
   word-break: normal;
@@ -9278,7 +9303,7 @@ body.dark .modal .btn:focus-visible {
 // Rather than recolour a wrong guess, the guess is discarded: every token inside
 // an unclassified block gives its colour, weight and slant back to the block,
 // which leaves the output as plain text at the 11.9:1 the code itself uses.
-.article-style pre:not([class]) > code span[class*="hljs-"] {
+.article-style pre:not([class]) > code span[class*="hljs-"]:not(.emgithub-file span) {
   color: inherit;
   font-weight: inherit;
   font-style: inherit;
