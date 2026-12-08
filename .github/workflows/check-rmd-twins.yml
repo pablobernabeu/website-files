@@ -1,0 +1,60 @@
+name: Rmd twin check
+
+# Hugo builds each R Markdown post from its committed .html, so an .Rmd and the
+# .html knitted from it must agree. The script fails on a stale pair (the
+# deploy's git-ancestry test) and on front matter that differs between the two;
+# see .github/scripts/check_rmd_twins.py. The deploy does not wait for this
+# check.
+#
+# The auto-collected related-references.html files have no .Rmd and are left
+# out of both triggers. The collect-related-references workflow opens its pull
+# requests with GITHUB_TOKEN, on which GitHub runs no workflow without manual
+# approval, so a run would only sit at 'action required'.
+
+on:
+  push:
+    paths:
+      - "content/**/*.Rmd"
+      - "content/**/*.html"
+      - "!content/**/related-references.html"
+      - ".github/scripts/check_rmd_twins.py"
+      - ".github/workflows/check-rmd-twins.yml"
+  pull_request:
+    paths:
+      - "content/**/*.Rmd"
+      - "content/**/*.html"
+      - "!content/**/related-references.html"
+      - ".github/scripts/check_rmd_twins.py"
+      - ".github/workflows/check-rmd-twins.yml"
+  workflow_dispatch:
+
+# Reads the checked-out tree and its history, and reports through annotations
+# and the job log only.
+permissions:
+  contents: read
+
+jobs:
+  rmd-twins:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          # The staleness test compares the commits that last touched each file,
+          # so it needs the whole commit graph, as the deploy does. Blobs are
+          # filtered out because only the graph of past commits is read.
+          fetch-depth: 0
+          filter: "blob:none"
+          persist-credentials: false
+
+      - name: Set up Python
+        uses: actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97 # v7.0.0
+        with:
+          python-version: "3.12"
+
+      - name: Install PyYAML
+        run: python -m pip install --disable-pip-version-check PyYAML==6.0.3
+
+      - name: Check that each .Rmd agrees with its .html
+        run: python .github/scripts/check_rmd_twins.py
