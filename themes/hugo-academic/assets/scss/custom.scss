@@ -983,8 +983,7 @@ body.dark #disqus_thread .btn-outline-primary:not(:hover):not(:active) {
 // The citation modal keeps its white panel on the dark theme (only the code block
 // turns dark), so its Copy / Download links keep the light theme's brand blue at
 // rest (4.9:1), and on hover a dark teal (5.6:1 on the pale green hover fill) in
-// place of the dark theme's light aqua. The close button keeps its dark fill on
-// hover rather than the pale green that every button takes.
+// place of the dark theme's light aqua.
 body.dark .modal-footer .btn-outline-primary:not(:hover):not(:active) {
   color: #2962ff !important;
   border-color: #2962ff !important;
@@ -995,8 +994,47 @@ body.dark .modal-content a:hover i {
   color: #00695C !important;
 }
 
-body.dark .modal button.close:hover {
-  background-color: #282a36 !important;
+// The close button is a round target in the panel's corner, grey on white in both
+// themes, with a faint grey fill on hover. The theme's dark stylesheet gave it a
+// dark square, and the site-wide button:hover a mint one, both flush in the
+// rounded corner of the panel.
+#modal .modal-header .close {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.25rem;
+  height: 2.25rem;
+  margin: -0.4rem -0.6rem 0 auto;
+  padding: 0;
+  border-radius: 50%;
+  background: transparent !important;
+  color: #313131;
+  opacity: 0.6;
+  text-shadow: none;
+  font-size: 1.6rem;
+  line-height: 1;
+}
+
+#modal .modal-header .close:hover,
+#modal .modal-header .close:focus-visible {
+  background: rgba(0, 0, 0, 0.07) !important;
+  color: #000;
+  opacity: 1;
+}
+
+#modal .modal-header .close:focus {
+  outline: none;
+}
+
+#modal .modal-header .close:focus-visible {
+  outline: 2px solid #237a69;
+  outline-offset: 1px;
+}
+
+// A pressed button keeps focus, and Bootstrap draws a blue glow round a focused
+// one; it is kept for the keyboard only.
+#modal .modal-footer .btn:focus:not(:focus-visible) {
+  box-shadow: none;
 }
 
 // Its title would otherwise take the dark theme's pale heading colour, which
@@ -1399,10 +1437,12 @@ body.dark {
 // one gives 6.1:1 there, and the dark theme's own grey 5.5:1 on the dark panel.
 :root {
   --summary-muted: #4b5563;
+  --summary-tab-hover: rgba(35, 122, 105, 0.1);
 }
 
 body.dark {
   --summary-muted: #94a3b8;
+  --summary-tab-hover: rgba(55, 158, 138, 0.18);
 }
 
 // The !important answers the site's blanket 'h2, h3' margin rule.
@@ -1432,12 +1472,18 @@ body.dark {
 }
 
 // The row never wraps: at large text sizes a wrapped pair stops reading as tabs,
-// so the longer label wraps inside its own button instead.
+// so the longer label wraps inside its own button instead. Each tab has room on
+// both sides, so that its hover tint is a tab-shaped block and not a band tight
+// round the words, and the row reaches as far into the panel's padding as that
+// room, which keeps each label in line with the text below it. The tint is the
+// panel's own teal: the site-wide button:hover fill, a mint green, would clash
+// with the panel, so it is replaced (it is !important, hence these). The
+// selected tab takes no tint, as pressing it does nothing.
 .pub-summary-tabs {
   display: flex;
-  column-gap: 1rem;
+  column-gap: 0.25rem;
   border-bottom: 1px solid var(--abstract-border);
-  margin: -0.25rem 0 0.9rem;
+  margin: -0.35rem -0.6rem 0.9rem;
 }
 
 .pub-summary-tab {
@@ -1445,23 +1491,39 @@ body.dark {
   background: none;
   border: 0;
   border-bottom: 2px solid transparent;
-  border-radius: 0;
+  border-radius: 0.375rem 0.375rem 0 0;
   margin-bottom: -1px;
-  padding: 0.1rem 0 0.45rem;
+  padding: 0.3rem 0.6rem 0.45rem;
   color: var(--summary-muted);
   font: inherit;
   font-weight: 600;
   text-align: left;
   cursor: pointer;
+  transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
 }
 
-.pub-summary-tab:hover,
-.pub-summary-tab[aria-selected="true"] {
+// Only where a pointer can hover: a touch screen keeps :hover on the tab last
+// tapped, which would leave the abstract's tab tinted after a return to it.
+@media (hover: hover) {
+  .pub-summary-tab:hover {
+    color: var(--text-primary);
+    background-color: var(--summary-tab-hover) !important;
+    border-bottom-color: var(--abstract-border);
+  }
+}
+
+@media (hover: none) {
+  .pub-summary-tab:hover {
+    background-color: transparent !important;
+  }
+}
+
+.pub-summary-tab[aria-selected="true"],
+.pub-summary-tab[aria-selected="true"]:hover {
   color: var(--text-primary);
-}
-
-.pub-summary-tab[aria-selected="true"] {
+  background-color: transparent !important;
   border-bottom-color: var(--code-fold-expand);
+  cursor: default;
 }
 
 .pub-summary-tab:focus {
@@ -1470,8 +1532,13 @@ body.dark {
 
 .pub-summary-tab:focus-visible {
   outline: 2px solid var(--code-fold-expand);
-  outline-offset: 2px;
-  border-radius: 2px;
+  outline-offset: -2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pub-summary-tab {
+    transition: none;
+  }
 }
 
 // High-contrast modes force every border to one colour, the unselected tab's
@@ -4618,6 +4685,12 @@ body.dark .taxonomy-index-count {
   color: #a3a3a3;
 }
 
+// A page of nothing but links, so they go without the site's underline until
+// hovered: 298 underlines made a striped block, heavy in the dark theme.
+#top div.universal-wrapper.taxonomy-index .taxonomy-index-group a {
+  text-decoration-color: transparent;
+}
+
 // A publication's Citation dialog: its APA reference, with a hanging indent as in a
 // reference list, above its BibTeX, each under a small label. The panel stays white
 // on the dark theme, so the text and the DOI link keep the light theme's colours.
@@ -4639,8 +4712,11 @@ body.dark .taxonomy-index-count {
   color: #313131;
 }
 
-body.dark #modal .cite-apa-text a:not(:hover) {
-  color: #2962ff !important;
+// The DOI link, which on the dark theme keeps the light theme's look, as the panel
+// stays white (the dark theme redefines --gradient-light, hence the colours here).
+body.dark #modal .cite-apa-text a {
+  color: #00032f !important;
+  background-image: linear-gradient(180deg, #ffffe2, #ffffeb, #fffff5, #fffff5, #fffff5, #fffff5, #baf1b7) !important;
 }
 
 body.dark .modal-footer .btn-outline-primary:not(:hover):not(:active) i {
@@ -6606,9 +6682,13 @@ a > i:hover, #profile > div > div > span > span > a:hover, #navbar-main > div > 
   background-image: none !important;
 }
 
-// Buttons, full text buttons, dashboard/application button
-button:hover, #top > div.pub > div > a > button:hover, #top > div.pub > div > div.article-style > a > button:hover, #top > article > div > div.article-style > a > button:hover {
-  background-color: var(--bg-button-hover) !important;
+// Buttons, full text buttons, dashboard/application button. Only where a pointer
+// can hover: a touch screen keeps :hover on the button last tapped, which left
+// 'Show all code', a Copy button or a table's 'Show ...' tinted after use.
+@media (hover: hover) {
+  button:hover, #top > div.pub > div > a > button:hover, #top > div.pub > div > div.article-style > a > button:hover, #top > article > div > div.article-style > a > button:hover {
+    background-color: var(--bg-button-hover) !important;
+  }
 }
 
 // Keyboard buttons
@@ -6937,6 +7017,7 @@ textarea {
     align-items: center;
     margin: 0 !important;
     padding: 0.5rem 0.9rem;
+    border-radius: calc(0.5rem - 1px);
     text-align: left !important;
     font-size: 0.95rem;
     font-weight: 600;
@@ -6960,9 +7041,15 @@ textarea {
     transform: rotate(45deg);
   }
 
+  .article-style details.session-info[open] > summary,
+  .article-style details.references-fold[open] > summary {
+    border-radius: calc(0.5rem - 1px) calc(0.5rem - 1px) 0 0;
+  }
+
   .article-style details.session-info > summary:hover,
   .article-style details.references-fold > summary:hover {
     color: var(--text-primary);
+    background-color: var(--fold-summary-hover);
   }
 
   .article-style details.session-info > summary:focus-visible,
@@ -7278,11 +7365,30 @@ section.home-section .table-preview-toggle {
   cursor: pointer;
 }
 
-.article-style .table-preview-toggle:hover,
+// The tint is the button's own teal, which has to be !important to outrank the
+// site-wide button:hover fill, a mint green.
 .article-style .table-preview-toggle:focus-visible,
-section.home-section .table-preview-toggle:hover,
 section.home-section .table-preview-toggle:focus-visible {
-  background: rgba(55, 158, 138, 0.12);
+  background: rgba(55, 158, 138, 0.12) !important;
+  outline: 2px solid currentColor;
+  outline-offset: 2px;
+}
+
+.article-style .table-preview-toggle:focus:not(:focus-visible),
+section.home-section .table-preview-toggle:focus:not(:focus-visible) {
+  outline: none;
+}
+
+@media (hover: hover) {
+  .article-style .table-preview-toggle:hover,
+  section.home-section .table-preview-toggle:hover {
+    background: rgba(55, 158, 138, 0.12) !important;
+  }
+
+  body.dark .article-style .table-preview-toggle:hover,
+  body.dark section.home-section .table-preview-toggle:hover {
+    background: rgba(55, 158, 138, 0.2) !important;
+  }
 }
 
 // A code listing embedded from GitHub of more than 80 lines opens as a preview of its
@@ -10064,11 +10170,23 @@ body.dark {
 :root {
   --article-toc-border: #d5dae0;
   --heading-anchor-hover: #237A69;
+  --fold-summary-hover: rgba(15, 23, 42, 0.035);
 }
 
 body.dark {
   --article-toc-border: #3b4658;
   --heading-anchor-hover: #5fe0d0;
+  --fold-summary-hover: rgba(255, 255, 255, 0.04);
+}
+
+// The faint fill that the boxes' summaries (Contents, session information, a long
+// reference list) take on hover, only where a pointer can hover: a touch screen
+// would keep it on the row last tapped.
+@media (hover: none) {
+  :root,
+  body.dark {
+    --fold-summary-hover: transparent;
+  }
 }
 
 .article-style nav.article-toc {
@@ -10089,7 +10207,7 @@ body.dark {
   align-items: center;
   margin: 0 !important;
   padding: 0.5rem 0.9rem;
-  border-radius: 0.5rem;
+  border-radius: calc(0.5rem - 1px);
   text-align: left !important;
   font-weight: 600;
   color: var(--text-secondary);
@@ -10110,8 +10228,13 @@ body.dark {
   transform: rotate(45deg);
 }
 
+.article-style nav.article-toc > details[open] > summary {
+  border-radius: calc(0.5rem - 1px) calc(0.5rem - 1px) 0 0;
+}
+
 .article-style nav.article-toc > details > summary:hover {
   color: var(--text-primary);
+  background-color: var(--fold-summary-hover);
 }
 
 // The browser's own ring would lie over the box's border. This one is drawn just

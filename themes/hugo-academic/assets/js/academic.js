@@ -1405,6 +1405,9 @@
             let msg = "Error: ";
             $("#modal-error").html(msg + xhr.status + " " + xhr.statusText);
           } else {
+            // The file starts with a blank line, which opened the block with one.
+            const code = modal.find(".modal-body code")[0];
+            code.textContent = code.textContent.trim();
             $(".js-download-cite").attr("href", filename);
           }
         });
