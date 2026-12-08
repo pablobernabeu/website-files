@@ -10,17 +10,28 @@
           <span aria-hidden="true">&times;</span>
         </button>
       </div>
+      {{/* A publication's dialog shows its APA reference above the BibTeX, each with
+           its own Copy button; the others show the BibTeX alone (academic.js). */}}
       <div class="modal-body">
+        <div class="cite-apa-block" hidden>
+          <p class="cite-format-label">APA 7</p>
+          <div class="cite-apa-text"></div>
+          <p class="cite-format-label">BibTeX</p>
+        </div>
         <pre><code class="tex hljs"></code></pre>
       </div>
       <div class="modal-footer">
+        <a class="btn btn-outline-primary my-1 js-copy-apa" href="#" hidden>
+          <i class="fas fa-copy"></i> Copy APA
+        </a>
         <a class="btn btn-outline-primary my-1 js-copy-cite" href="#">
-          <i class="fas fa-copy"></i> {{ i18n "btn_copy" }}
+          <i class="fas fa-copy"></i> <span class="js-copy-cite-label">{{ i18n "btn_copy" }}</span>
         </a>
         <a class="btn btn-outline-primary my-1 js-download-cite" href="#">
           <i class="fas fa-download"></i> {{ i18n "btn_download" }}
         </a>
         <div id="modal-error"></div>
+        <p class="sr-only" id="modal-status" role="status" aria-live="polite"></p>
       </div>
     </div>
   </div>

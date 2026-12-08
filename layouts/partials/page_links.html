@@ -77,6 +77,7 @@
         data-filename="{{ .RelPermalink }}">
   {{ i18n "btn_cite" }}
 </button>
+{{- if eq $page.Type "publication" }}{{ partial "cite_apa.html" $page }}{{ end }}
 {{ end }}
 {{ end }}
 {{ $code_link := "" }}

@@ -1,0 +1,13 @@
+{{/* The APA reference of a publication, for its Citation dialog: the paragraph under
+     the page's 'Reference' heading, which Goldmark writes as <h3 id="reference"> and
+     pandoc, for a page knitted from R Markdown, as <div id="reference"> followed by
+     the heading. It goes into a <template> beside the Citation button, which the
+     dialog shows above the BibTeX (academic.js). Called from page_links.html for a
+     page's cite.bib; a page with a cite.bib and no such paragraph is reported while
+     building, and its dialog shows the BibTeX alone. */}}
+{{- $found := findRE `(?s)id="reference"[^>]*>(?:\s*<h3>)?Reference</h3>\s*<p>.*?</p>` (string .Content) 1 -}}
+{{- with $found -}}
+<template class="cite-apa">{{ index . 0 | replaceRE `(?s)^.*?(<p>.*</p>)$` "$1" | safeHTML }}</template>
+{{- else -}}
+{{- warnf "%s has a cite.bib but no paragraph under a 'Reference' heading for its Citation dialog" .File.Path -}}
+{{- end -}}

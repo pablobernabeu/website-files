@@ -4562,6 +4562,35 @@ body.dark .theme-menu .dropdown-item:hover {
   padding-top: 0 !important;
 }
 
+// A publication's Citation dialog: its APA reference, with a hanging indent as in a
+// reference list, above its BibTeX, each under a small label. The panel stays white
+// on the dark theme, so the text and the DOI link keep the light theme's colours.
+#modal .cite-format-label {
+  margin: 0.5rem 0 0.3rem;
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  color: #555;
+}
+
+#modal .cite-apa-text p {
+  margin: 0 0 0.6rem;
+  padding-left: 2em;
+  text-indent: -2em;
+  font-size: 0.95rem;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+  color: #313131;
+}
+
+body.dark #modal .cite-apa-text a:not(:hover) {
+  color: #2962ff !important;
+}
+
+body.dark .modal-footer .btn-outline-primary:not(:hover):not(:active) i {
+  color: inherit !important;
+}
+
 // Navbar brand hover styling for both light and dark themes
 .navbar-brand:hover {
   color: #5f9ea0 !important; // Dark aquamarine

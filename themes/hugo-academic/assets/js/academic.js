@@ -1391,6 +1391,13 @@
       e.preventDefault();
       let filename = $(this).attr("data-filename");
       let modal = $("#modal");
+      const apa = this.nextElementSibling;
+      const hasApa = !!(apa && apa.matches("template.cite-apa"));
+      const apaText = modal.find(".cite-apa-text")[0];
+      apaText.innerHTML = hasApa ? apa.innerHTML : "";
+      modal.find(".cite-apa-block, .js-copy-apa").prop("hidden", !hasApa);
+      modal.find(".js-copy-cite-label").text(hasApa ? "Copy BibTeX" : "Copy");
+      $("#modal-status").text("");
       modal
         .find(".modal-body code")
         .load(filename, function (response, status, xhr) {
@@ -1451,22 +1458,46 @@
       }
     });
 
-    // Copy citation text on 'Copy' click.
+    // The dialog's Copy buttons put plain text on the clipboard: the BibTeX, or the
+    // APA reference with its DOI written out. The button says 'Copied!' for a moment,
+    // as in the related references, and a status line tells screen readers.
+    function copyCitationText(button, text, what) {
+      const done = () => {
+        const label = button.innerHTML;
+        button.innerHTML = '<i class="fas fa-check"></i> Copied!';
+        $("#modal-status").text(what + " copied to the clipboard");
+        setTimeout(() => {
+          button.innerHTML = label;
+        }, 1500);
+      };
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(done, () => {});
+        return;
+      }
+      const area = document.createElement("textarea");
+      area.value = text;
+      area.style.cssText = "position:fixed;opacity:0";
+      document.body.appendChild(area);
+      area.select();
+      try {
+        document.execCommand("copy");
+        done();
+      } catch (err) {
+        /* The text stays in the dialog to be selected by hand. */
+      }
+      area.remove();
+    }
+
     $(".js-copy-cite").click(function (e) {
       e.preventDefault();
-      // Get selection.
-      let range = document.createRange();
-      let code_node = document.querySelector("#modal .modal-body");
-      range.selectNode(code_node);
-      window.getSelection().addRange(range);
-      try {
-        // Execute the copy command.
-        document.execCommand("copy");
-      } catch (e) {
-        console.log("Error: citation copy failed.");
-      }
-      // Remove selection.
-      window.getSelection().removeRange(range);
+      const code = document.querySelector("#modal .modal-body code");
+      copyCitationText(this, code.textContent.trim(), "BibTeX");
+    });
+
+    $(".js-copy-apa").click(function (e) {
+      e.preventDefault();
+      const text = document.querySelector("#modal .cite-apa-text").textContent;
+      copyCitationText(this, text.replace(/\s+/g, " ").trim(), "APA reference");
     });
 
     // Initialise Google Maps if necessary.
