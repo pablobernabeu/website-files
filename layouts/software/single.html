@@ -21,7 +21,9 @@
     </section>
     {{ end }}
 
-    <div class="article-style">{{ partial "media-facades.html" .Content }}{{ partial "related-references.html" . }}</div>
+    {{/* Code folding and the Contents list work as on a post (see
+         layouts/post/single.html). */}}
+    <div class="article-style" data-code-folding="{{ if eq (lower (printf "%v" .Params.code_folding)) "hide" }}hide{{ else }}show{{ end }}"{{ if partial "contents-flag.html" .Content }} data-contents{{ end }}>{{ partial "media-facades.html" .Content }}{{ partial "related-references.html" . }}</div>
 
     {{ partial "page_footer" . }}
   </div>

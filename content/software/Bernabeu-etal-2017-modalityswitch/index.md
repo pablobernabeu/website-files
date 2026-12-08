@@ -1,5 +1,5 @@
 ---
-abstract: 'We tested whether conceptual processing is modality-specific by tracking the time course of the Conceptual Modality Switch effect. Forty-six participants verified the relation between property words and concept words. The conceptual modality of consecutive trials was manipulated in order to produce an Auditory-to-visual switch condition, a Haptic-to-visual switch condition, and a Visual-to-visual, no-switch condition. Event-Related Potentials (ERPs) were time-locked to the onset of the first word (property) in the target trials so as to measure the effect online and to avoid a within-trial confound. A switch effect was found, characterized by more negative ERP amplitudes for modality switches than no-switches. It proved significant in four typical time windows from 160 to 750 milliseconds post word onset, with greater strength in posterior brain regions, and after 350 milliseconds. These results suggest that conceptual processing may be modality-specific in certain tasks, but also that the early stage of processing is relatively amodal.'
+abstract: 'Shiny web application for exploring the event-related potentials (ERPs) from a conceptual modality switch experiment over the first 800 milliseconds of word processing, by group of participants, individual participant, brain area and electrode.'
 type: software
 software_kind: web-application
 aliases:
@@ -45,6 +45,7 @@ tags:
 - psycholinguistics
 - HTML
 - CSS
+code_folding: hide
 title: 'Modality switch effects emerge early and increase throughout conceptual processing'
 open_materials: true
 open_data: true
@@ -58,12 +59,7 @@ url_fulltext: 'https://doi.org/10.31234/osf.io/a5pcz'
 # url_video: '#'
 ---
 
-<div class="btn-links"><a class="btn btn-outline-primary" href="https://pablobernabeu.shinyapps.io/ERP-waveform-visualization_CMS-experiment/">Web application</a></div>
-
-<br>
-<br>
-
-The data come from a psychology experiment on word comprehension in which electroencephalographic (EEG) responses were measured. The plots show the event-related potentials (ERPs) over the first 800 milliseconds of word processing. The app (Bernabeu et al., 2017) is intended to help researchers and the public explore the data at four levels: groups of participants, individual participants, brain areas and electrodes.
+The data come from a psychology experiment on word comprehension in which electroencephalographic (EEG) responses were measured. The app (Bernabeu et al., 2017) is intended to help researchers and the public explore them.
 
 By creating this app, I tried to reach beyond the scope of open science at the time, which was often confined to files shared on data repositories. I made the case for using Shiny apps in science in a [blog post](/2017/the-case-for-data-dashboards-first-steps-in-r-shiny/) and in [slides](https://www.slideshare.net/PabloBernabeu/presenting-data-interactively-online-using-r-shiny-126064157).
 
@@ -86,7 +82,7 @@ graph TD
 
 I placed tabs at the top of the page to avoid cramming the sidebar with widgets. I adjusted the appearance of these tabs and used reactive conditions to change the inputs in the sidebar depending on the active tab. The excerpts below come from an earlier version of the app, and the current scripts on GitHub differ in a few details. For instance, the tabs are coloured differently, a single EEG montage appears below the tabs and the plots are downloaded through links.
 
-```
+```r
 mainPanel(
 
 	tags$style(HTML('
@@ -128,7 +124,7 @@ mainPanel(
 
 The data set was fairly large for an app hosted on a free plan. To lighten the processing, I split the data into several files and reduced their total size. I also moved a particularly heavy set of plots, those with confidence intervals, to PDF files linked from the app.
 
-```
+```r
 h5(a(strong('See plots with 95% Confidence Intervals'), href='https://osf.io/dvs2z/',
 			target='_blank'), style='text-decoration: underline;'),
 ```
@@ -138,7 +134,7 @@ The app links to the published paper, the raw data, and its own `server.R` and `
 Each tab lets users download the plot in high resolution, as shown below for the first tab.
 
 
-```
+```r
 # From server.R script
 
 spec_title = paste0('ERP waveforms for ', input$var.Group, ' Group, Electrode ', input$var.Electrodes.1, ' (negative values upward; time windows displayed)')
@@ -187,7 +183,7 @@ output$downloadPlot.1 <- downloadHandler(
   } )  # Closes output$plot_GroupAndElectrode <- renderPlot({, opened above this excerpt
 ```
 
-```
+```r
 # From ui.R script
 
 downloadButton('downloadPlot.1', 'Download HD plot')
@@ -199,13 +195,13 @@ In my first days with Shiny, I spent an eternity stuck on a single letter, 'μ',
 
 Embedding images was also tricky, as I could not get the usual `www` folder to work. Instead, I uploaded the images to a website and entered their URLs in `img(src)`, which avoided folder paths altogether.
 
-```
+```r
 img(src="https://preview.ibb.co/n7qiYR/EEG_montage.png", height=500, width=1000)
 ```
 
 Later, I added one more image in the same way: the _favicon_, the small icon shown on the browser tab.
 
-```
+```r
 tags$head(tags$link(rel="shortcut icon", href="https://image.ibb.co/fXUwzb/favic.png")),  # web favicon
 ```
 

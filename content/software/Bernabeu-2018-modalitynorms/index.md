@@ -19,8 +19,6 @@ links:
   url: 'https://pablobernabeu.shinyapps.io/Dutch-modality-exclusivity-norms/'
 - name: Reduced dashboard
   url: '/dashboards/Dutch-modality-exclusivity-norms'
-- name: GitHub repository
-  url: 'https://github.com/pablobernabeu/Dutch-modality-exclusivity-norms-Bernabeu-2018'
 - name: Posit Cloud
   url: 'https://posit.cloud/project/941860'
 #  projects:
@@ -48,6 +46,7 @@ tags:
 - HTML
 - CSS
 title: 'Dutch modality exclusivity norms'
+code_folding: hide
 open_materials: true
 open_data: true
 url_code: 'https://github.com/pablobernabeu/Dutch-modality-exclusivity-norms-Bernabeu-2018/blob/master/Shiny-app/index.Rmd'
@@ -61,12 +60,7 @@ url_data: 'https://github.com/pablobernabeu/Dutch-modality-exclusivity-norms-Ber
 ---
 
 
-<div class="btn-links"><a class="btn btn-outline-primary my-1 mr-1" href="https://pablobernabeu.shinyapps.io/Dutch-modality-exclusivity-norms">Complete web application <small class="ml-1"><em>Flexdashboard-Shiny</em></small></a> <a class="btn btn-outline-primary my-1 mr-1" href="/dashboards/Dutch-modality-exclusivity-norms">Reduced dashboard <small class="ml-1"><em>Flexdashboard</em></small></a></div>
-
-<br>
-<br>
-
-This web application (Bernabeu, 2018) presents linguistic data over several tabs. The code combines a Flexdashboard front-end, based on R Markdown and offering an excellent user interface, with a Shiny back-end that lets users download the data they select as CSV files and the plots as PNG images. The data, the analysis code and the application code are archived on Zenodo (Bernabeu, 2024).
+The complete app (Bernabeu, 2018) runs on Flexdashboard with Shiny, and the reduced dashboard on Flexdashboard alone. The data, the analysis code and the application code are archived on Zenodo (Bernabeu, 2024).
 
 ## How It Works
 
@@ -86,7 +80,7 @@ The notes below describe the main steps and difficulties in developing the app, 
 
 - A nice find was the reactable package, which uses JavaScript to add colours, bar charts and other features to tables.
 
-   ```
+   ```r
    Auditory = colDef(header = with_tooltip('Auditory Rating',
                                            'Mean rating of each word on the auditory modality across participants.'),
                      cell = function(value) {
@@ -110,7 +104,7 @@ The notes below describe the main steps and difficulties in developing the app, 
 
    and the settings of reactable.
    
-   ```
+   ```r
    renderReactable({
      reactable(selected_words(),
                defaultSorted = list(cat = 'desc', word = 'asc'),
@@ -121,7 +115,7 @@ The notes below describe the main steps and difficulties in developing the app, 
 
 - Flexdashboard is well suited to using different formats across tabs. The Info tab presents long text styled with HTML and CSS, along with the output of R Markdown code. The other tabs rely more on JavaScript features from R packages, with shiny and shinyWidgets providing modal dialogues (pop-ups), and reactable and plotly displaying information on hover (tooltips).
 
-   ````
+   ````markdown
    ```{r}
    
    # reactive for the word bar
@@ -204,7 +198,7 @@ The notes below describe the main steps and difficulties in developing the app, 
   
    The only JavaScript I wrote myself, outside the R packages, enabled tooltips in places the packages could not reach, such as the sidebar. This function is defined in the head area at the top of the script.
    
-   ```
+   ```html
    <!-- Javascript function to enable a hovering tooltip -->
    <script>
    $(document).ready(function(){
@@ -215,7 +209,7 @@ The notes below describe the main steps and difficulties in developing the app, 
    
 - In the sidebar, I added a reactive mean for each variable to accompany the range selector.
    
-   ```
+   ```r
    reactive(cat(paste0('Mean = ', 
      sprintf("%.2f", round(mean(selected_words()$Exclusivity),2)))))
    ```
@@ -226,7 +220,7 @@ A reduced, [*static* version](https://rpubs.com/pcbernabeu/Dutch-modality-exclus
 
 To create the Flexdashboard-only version from the Flexdashboard-Shiny version, I deleted `runtime: shiny` from the YAML header and disabled the Shiny reactive inputs and objects, as shown below.
 
-````
+````markdown
 ```{r}
 # Number of words selected on sidebar
 # reactive(cat(paste0('Words selected below: ', nrow(selected_props()))))

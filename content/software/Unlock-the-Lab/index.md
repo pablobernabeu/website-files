@@ -43,7 +43,7 @@ apa_captions: true
 ---
 
 
-[**Unlock the Lab**](https://unlock-the-lab.web.app) is an educational web application that develops science literacy by guiding participants through the evaluation of research quality against evidence-based criteria. Participants work through 48 fictional research scenarios, rating the quality of each study and predicting how their peers will rate it. Anchoring the task to peer ratings encourages reflection and helps participants calibrate their judgements against those of a wider community.
+In [**Unlock the Lab**](https://unlock-the-lab.web.app), anchoring the task to peer ratings encourages reflection and helps participants calibrate their judgements against those of a wider community.
 
 The application is suitable for university workshops, open science training events and self-directed learning. It requires no login or prior knowledge, and it runs in the browser on any device.
 
@@ -167,5 +167,3 @@ Makel, M. C., Hodges, J., Cook, B. G., & Plucker, J. A. (2021). Both questionabl
 
 Xie, Y., Wang, K., & Kong, Y. (2021). Prevalence of research misconduct and questionable research practices: A systematic review and meta-analysis. *Science and Engineering Ethics, 27*(4), Article 41. https://doi.org/10.1007/s11948-021-00314-9
 
-
-<div class="btn-links mt-3"><a class="btn btn-outline-primary" href="https://unlock-the-lab.web.app/" target="_blank" rel="noopener">Access web application</a></div>

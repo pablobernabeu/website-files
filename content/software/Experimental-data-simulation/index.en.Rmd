@@ -59,9 +59,7 @@ url_code: 'https://github.com/pablobernabeu/Experimental-data-simulation/blob/ma
 ---
 
 
-<div style = 'font-size: 25px; color: #614064; padding-top: 15px; padding-bottom: 10px;'><i class="fas fa-chalkboard-teacher fa-xs" aria-hidden="true"></i>&nbsp;<i class="fas fa-university fa-xs" aria-hidden="true"></i>&nbsp;Purposes </div>
-
-This open-source, R-based web application is suitable for teaching and research in the experimental and quantitative sciences. It creates varied data sets with specified structures, such as between-group and within-participant variables that can be categorical or continuous. The parameters are set in the tabs (sections) of the top menu, and the data set can be downloaded from the last tab. The application saves time and offers flexible control over the parameters.
+The application saves time and offers flexible control over the parameters.
 
 ## How It Works
 
@@ -102,48 +100,13 @@ Figure 1 shows the *Dependent* tab, where the parameters of the dependent variab
 <figcaption>Figure 1: The <em>Dependent</em> Tab in Version 0.2 of the App. A <a href="https://github.com/pablobernabeu/Experimental-data-simulation/raw/master/Screenshot.png">larger version</a> is available on GitHub.</figcaption>
 </figure>
 
-## How to Cite
-
-To cite this application, please use the Bernabeu and Lynott (2024) entry in the [References](#references) list below.
-
 ## Code
 
 This web application was developed in [R](https://www.r-project.org/about.html) (R Core Team, 2020). The code is [available on GitHub](https://github.com/pablobernabeu/Experimental-data-simulation/blob/master/index.Rmd), where contributions are welcome. A copy is archived on Zenodo (Bernabeu & Lynott, 2024). The initial code drew on Section 5.7 (['Simulating Data for Multi-Factor Designs'](https://www.crumplab.com/programmingforpsych/simulating-and-analyzing-data-in-r.html#simulating-data-for-multi-factor-designs){target='_blank'}) of Crump (2017). The R packages used include dplyr (Wickham et al., 2020), DT (Xie et al., 2020), flexdashboard (Iannone et al., 2020), shiny (Chang et al., 2020) and stringr (Wickham, 2019).
 
 ## Options for Development and Local Use of the App
 
-The app can be developed or run locally in two ways.
-
-### Option A) Using Local R/RStudio or [Posit Cloud Project](https://posit.cloud/project/1739958) or [Binder RStudio Environment](https://mybinder.org/v2/gh/pablobernabeu/Experimental-data-simulation/master?urlpath=rstudio)
-
-This option involves four steps.
-
-1. [Only needed in local R/RStudio] Install the package versions used in the [latest release of this application](https://github.com/pablobernabeu/Experimental-data-simulation/releases) by running:
-
-    ```
-    install.packages('devtools')
-    library(devtools)
-    install_version('dplyr', '1.0.2', 'https://cloud.r-project.org')
-    install_version('DT', '0.15', 'https://cloud.r-project.org')
-    install_version('flexdashboard', '0.5.2', 'https://cloud.r-project.org')
-    install_version('htmltools', '0.5.0', 'https://cloud.r-project.org')
-    install_version('knitr', '1.30', 'https://cloud.r-project.org')
-    install_version('ngram', '3.0.4', 'https://cloud.r-project.org')
-    install_version('purrr', '0.3.4', 'https://cloud.r-project.org')
-    install_version('shiny', '1.5.0', 'https://cloud.r-project.org')
-    install_version('stringr', '1.4.0', 'https://cloud.r-project.org')
-    install_version('tidyr', '1.1.2', 'https://cloud.r-project.org')
-    ```
-
-2. Open the [index.Rmd](https://github.com/pablobernabeu/Experimental-data-simulation/blob/master/index.Rmd) script.
-
-3. Run the application by clicking <kbd>▶️ Run Document</kbd> at the top left or by running `rmarkdown::run('index.Rmd')` in the console.
-
-4. Click <kbd>Open in Browser</kbd> at the top left.
-
-### Option B) Using Dockerfile
-
-The [README of the GitHub repository](https://github.com/pablobernabeu/Experimental-data-simulation#option-b-using-dockerfile-vsochs-pull-request) explains how to build and run the app with the Dockerfile.
+The app can be developed or run locally in R or RStudio, in a [Posit Cloud project](https://posit.cloud/project/1739958), in a [Binder RStudio environment](https://mybinder.org/v2/gh/pablobernabeu/Experimental-data-simulation/master?urlpath=rstudio) or with its Dockerfile. The [README of the GitHub repository](https://github.com/pablobernabeu/Experimental-data-simulation#options-for-development-and-local-use-of-the-app) explains each option.
 
 ## Acknowledgements
 

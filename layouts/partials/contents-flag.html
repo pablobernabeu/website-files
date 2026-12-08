@@ -1,0 +1,15 @@
+{{/* Whether a page opens with the folded list of its sections that
+     static/js/section-links.js builds: true when the list would have four entries
+     or more at its top level (the h2s, and any h3 before the first h2), or ten in
+     all. Counting entries rather than h2s alone also catches long pages divided
+     mainly by h3s, and the second figure is high enough to leave out the shorter
+     package posts, with seven or eight headings. The caller writes data-contents,
+     for which custom.scss holds the room the list's folded line takes, so that the
+     text does not move down when the list arrives. This counts every h2 and h3 in
+     the content; the script counts again without the headings it leaves out, and
+     gives the room back if the rule is no longer met. */}}
+{{- $content := string . -}}
+{{- $h2 := len (findRE `<h2[\s>]` $content) -}}
+{{- $top := add $h2 (len (findRE `<h3[\s>]` (index (split $content "<h2") 0))) -}}
+{{- $all := add $h2 (len (findRE `<h3[\s>]` $content)) -}}
+{{- return (or (ge $top 4) (ge $all 10)) -}}

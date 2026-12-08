@@ -1986,9 +1986,9 @@
     }
   });
 
-  // Fold code chunks. Chunks start open, unless the post opts into starting them
-  // closed with `code_folding: hide` in its front matter, which layouts/post/single.html
-  // exposes as data-code-folding="hide" on the post body.
+  // Fold code chunks. Chunks start open, unless the post or software page opts into
+  // starting them closed with `code_folding: hide` in its front matter, which its
+  // layout exposes as data-code-folding="hide" on the body.
 
   const codeChunks = [];
 
@@ -2096,9 +2096,10 @@
   // fires "toggle" however it opens or closes, whether from its own summary, from
   // this button, from the print handler below or from a script in the post itself,
   // so the label is worked out afresh on every toggle rather than tracked. A chunk
-  // here is a <details> made above that still holds its <pre>. layouts/post/single.html
-  // writes data-code-folding on every post body and on nothing else, which keeps the
-  // button to posts. The wrapper takes no height (custom.scss), so nothing moves.
+  // here is a <details> made above that still holds its <pre>. The post and software
+  // layouts write data-code-folding on every body and nothing else does, which keeps
+  // the button to those pages. The wrapper takes no height (custom.scss), so nothing
+  // moves.
   //
   // Some posts hold a long listing in a fixed-height box that scrolls on its own, and
   // a first chunk inside one would take the button with it, as though it belonged to

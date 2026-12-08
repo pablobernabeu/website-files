@@ -60,10 +60,7 @@ url_code: 'https://github.com/pablobernabeu/Experimental-data-simulation/blob/ma
 
 
 
-<div style="font-size: 25px; color: #614064; padding-top: 15px; padding-bottom: 10px;">
-<i class="fas fa-chalkboard-teacher fa-xs" aria-hidden="true"></i> <i class="fas fa-university fa-xs" aria-hidden="true"></i> Purposes
-</div>
-<p>This open-source, R-based web application is suitable for teaching and research in the experimental and quantitative sciences. It creates varied data sets with specified structures, such as between-group and within-participant variables that can be categorical or continuous. The parameters are set in the tabs (sections) of the top menu, and the data set can be downloaded from the last tab. The application saves time and offers flexible control over the parameters.</p>
+<p>The application saves time and offers flexible control over the parameters.</p>
 <div id="how-it-works" class="section level2">
 <h2>How It Works</h2>
 <p>The diagram below outlines the path from setting the parameters to downloading the simulated data set.</p>
@@ -99,43 +96,13 @@ Figure 1: The <em>Dependent</em> Tab in Version 0.2 of the App. A <a href="https
 </figcaption>
 </figure>
 </div>
-<div id="how-to-cite" class="section level2">
-<h2>How to Cite</h2>
-<p>To cite this application, please use the Bernabeu and Lynott (2024) entry in the <a href="#references">References</a> list below.</p>
-</div>
 <div id="code" class="section level2">
 <h2>Code</h2>
 <p>This web application was developed in <a href="https://www.r-project.org/about.html">R</a> (R Core Team, 2020). The code is <a href="https://github.com/pablobernabeu/Experimental-data-simulation/blob/master/index.Rmd">available on GitHub</a>, where contributions are welcome. A copy is archived on Zenodo (Bernabeu &amp; Lynott, 2024). The initial code drew on Section 5.7 (<a href="https://www.crumplab.com/programmingforpsych/simulating-and-analyzing-data-in-r.html#simulating-data-for-multi-factor-designs" target="_blank">‘Simulating Data for Multi-Factor Designs’</a>) of Crump (2017). The R packages used include dplyr (Wickham et al., 2020), DT (Xie et al., 2020), flexdashboard (Iannone et al., 2020), shiny (Chang et al., 2020) and stringr (Wickham, 2019).</p>
 </div>
 <div id="options-for-development-and-local-use-of-the-app" class="section level2">
 <h2>Options for Development and Local Use of the App</h2>
-<p>The app can be developed or run locally in two ways.</p>
-<div id="option-a-using-local-rrstudio-or-posit-cloud-project-or-binder-rstudio-environment" class="section level3">
-<h3>Option A) Using Local R/RStudio or <a href="https://posit.cloud/project/1739958">Posit Cloud Project</a> or <a href="https://mybinder.org/v2/gh/pablobernabeu/Experimental-data-simulation/master?urlpath=rstudio">Binder RStudio Environment</a></h3>
-<p>This option involves four steps.</p>
-<ol style="list-style-type: decimal">
-<li><p>[Only needed in local R/RStudio] Install the package versions used in the <a href="https://github.com/pablobernabeu/Experimental-data-simulation/releases">latest release of this application</a> by running:</p>
-<pre><code>install.packages(&#39;devtools&#39;)
-library(devtools)
-install_version(&#39;dplyr&#39;, &#39;1.0.2&#39;, &#39;https://cloud.r-project.org&#39;)
-install_version(&#39;DT&#39;, &#39;0.15&#39;, &#39;https://cloud.r-project.org&#39;)
-install_version(&#39;flexdashboard&#39;, &#39;0.5.2&#39;, &#39;https://cloud.r-project.org&#39;)
-install_version(&#39;htmltools&#39;, &#39;0.5.0&#39;, &#39;https://cloud.r-project.org&#39;)
-install_version(&#39;knitr&#39;, &#39;1.30&#39;, &#39;https://cloud.r-project.org&#39;)
-install_version(&#39;ngram&#39;, &#39;3.0.4&#39;, &#39;https://cloud.r-project.org&#39;)
-install_version(&#39;purrr&#39;, &#39;0.3.4&#39;, &#39;https://cloud.r-project.org&#39;)
-install_version(&#39;shiny&#39;, &#39;1.5.0&#39;, &#39;https://cloud.r-project.org&#39;)
-install_version(&#39;stringr&#39;, &#39;1.4.0&#39;, &#39;https://cloud.r-project.org&#39;)
-install_version(&#39;tidyr&#39;, &#39;1.1.2&#39;, &#39;https://cloud.r-project.org&#39;)</code></pre></li>
-<li><p>Open the <a href="https://github.com/pablobernabeu/Experimental-data-simulation/blob/master/index.Rmd">index.Rmd</a> script.</p></li>
-<li><p>Run the application by clicking <kbd>▶️ Run Document</kbd> at the top left or by running <code>rmarkdown::run('index.Rmd')</code> in the console.</p></li>
-<li><p>Click <kbd>Open in Browser</kbd> at the top left.</p></li>
-</ol>
-</div>
-<div id="option-b-using-dockerfile" class="section level3">
-<h3>Option B) Using Dockerfile</h3>
-<p>The <a href="https://github.com/pablobernabeu/Experimental-data-simulation#option-b-using-dockerfile-vsochs-pull-request">README of the GitHub repository</a> explains how to build and run the app with the Dockerfile.</p>
-</div>
+<p>The app can be developed or run locally in R or RStudio, in a <a href="https://posit.cloud/project/1739958">Posit Cloud project</a>, in a <a href="https://mybinder.org/v2/gh/pablobernabeu/Experimental-data-simulation/master?urlpath=rstudio">Binder RStudio environment</a> or with its Dockerfile. The <a href="https://github.com/pablobernabeu/Experimental-data-simulation#options-for-development-and-local-use-of-the-app">README of the GitHub repository</a> explains each option.</p>
 </div>
 <div id="acknowledgements" class="section level2">
 <h2>Acknowledgements</h2>

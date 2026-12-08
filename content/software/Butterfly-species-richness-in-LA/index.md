@@ -55,12 +55,7 @@ url_data: 'https://github.com/jcoliver/bioscan'
 ---
 
 
-<div class="btn-links"><a class="btn btn-outline-primary" href="/dashboards/Butterfly-species-richness-in-LA">Dashboard</a></div>
-
-<br>
-<br>
-
-This dashboard presents open data (<a href='https://github.com/jcoliver/bioscan/blob/master/data/iNaturalist-clean-reduced.csv'>iNaturalist</a> and <a href='https://github.com/jcoliver/bioscan/blob/master/data/BioScanDataComplete.csv'>BioSCAN</a>) from [Prudic et al. (2018)](https://doi.org/10.3390/insects9040186). The authors compared three ways of recording butterfly species richness in Los Angeles: Pollard walks by trained volunteers, Malaise traps with expert identification (both recorded in the BioSCAN data) and crowd-sourced iNaturalist observations.
+The <a href='https://github.com/jcoliver/bioscan/blob/master/data/iNaturalist-clean-reduced.csv'>iNaturalist</a> and <a href='https://github.com/jcoliver/bioscan/blob/master/data/BioScanDataComplete.csv'>BioSCAN</a> data are those of [Prudic et al. (2018)](https://doi.org/10.3390/insects9040186), with the Pollard walks and Malaise traps both recorded in the BioSCAN data.
 
 I developed this dashboard after reproducing the [analyses of the original study](https://github.com/jcoliver/bioscan) in a [ReproHack session](https://www.reprohack.org/).
 
@@ -81,7 +76,7 @@ graph TD
 
 My coding tasks included transforming the data to a long format,
 
-```
+```r
 # There are pseudovariables, that is, observations entered as variables. 
 # Since most R processes need the tidy format, convert below 
 # (see https://r4ds.had.co.nz/tidy-data.html). The specific numbers 
@@ -102,7 +97,7 @@ BioScan = BioScan %>% pivot_longer(
 
 merging three data sets, 
 
-```
+```r
 # The iNaturalist data set presents a challenge that differs from the 
 # pseudovariables found above. The number of animals of each species 
 # must be computed from repeated entries, per site.
@@ -115,7 +110,7 @@ iNaturalist = merge(iNaturalist,
 
 and, as ever, wrangling with the layout of the dashboard pages to preserve the format of a table.
 
-```
+```markdown
 Species details {style="background-color: #FCFCFC;"}
 =======================================================================
 
