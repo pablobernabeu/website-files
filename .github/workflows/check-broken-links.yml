@@ -105,8 +105,7 @@ jobs:
           hugo version
 
       # Built as the deploy builds it, from the committed HTML of each R
-      # Markdown post. The deploy first re-knits any post whose source is newer
-      # than its HTML; that needs R and is left to the deploy.
+      # Markdown post.
       - name: Build site
         run: hugo --minify
 

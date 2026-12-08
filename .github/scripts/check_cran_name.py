@@ -19,8 +19,8 @@ Labels such as the "Citation (CRAN)" buttons, and prose such as "install it from
 references and are left alone. The auto-collected related-references.html files hold third-party
 metadata and are skipped, as are generated asset folders.
 
-A post's .Rmd and the .html knitted from it should change together, in one commit, so that the
-deploy finds no stale .Rmd and re-knits nothing; this check reads both.
+A post's .Rmd and the .html knitted from it should change together, in one commit, since the
+site is built from the committed .html; this check reads both.
 
 Exit code 1 on any finding. In GitHub Actions each finding is also an error annotation.
 """

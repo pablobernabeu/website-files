@@ -62,18 +62,25 @@ jobs:
           sudo mv hugo /usr/local/bin/
           hugo version
 
+      # A post whose .Rmd changed after its .html was last committed is
+      # deployed with the committed .html, and reported here and in the job
+      # summary. It is not knitted on the runner, where R and its packages
+      # differ from those renv.lock pins and the result would go live unseen.
+      # The commit itself fails check-rmd-twins.yml.
       - name: Check for stale Rmd → HTML pages
-        id: stale-rmd
         run: |
-          stale_file="${RUNNER_TEMP}/stale-rmd-files.txt"
-          : > "$stale_file"
+          stale_count=0
+          summary=""
 
           while IFS= read -r -d '' rmd; do
             html="${rmd%.Rmd}.html"
             reason=""
+            outcome="The committed HTML is deployed."
 
             if [ ! -f "$html" ]; then
               reason="HTML output is missing"
+              # Hugo ignores .Rmd files (ignoreFiles in config.toml).
+              outcome="The post is not published."
             else
               # A knit can change only figures: when the edited chunk is not
               # echoed, the regenerated .html is byte-identical and git records
@@ -89,79 +96,18 @@ jobs:
             fi
 
             if [ -n "$reason" ]; then
-              printf '%s\n' "$rmd" >> "$stale_file"
-              printf 'Stale: %s (%s)\n' "$rmd" "$reason"
+              stale_count=$((stale_count + 1))
+              echo "::warning file=${rmd}::Stale: ${reason}. ${outcome}"
+              summary+="- \`${rmd}\`: ${reason}. ${outcome}"$'\n'
             fi
           done < <(find content -type f -name '*.Rmd' -print0)
 
-          stale_count="$(wc -l < "$stale_file")"
-          echo "count=$stale_count" >> "$GITHUB_OUTPUT"
           if [ "$stale_count" -gt 0 ]; then
-            echo "has_stale=true" >> "$GITHUB_OUTPUT"
             echo "Found $stale_count stale Rmd file(s)."
+            printf 'Stale Rmd posts:\n\n%s' "$summary" >> "$GITHUB_STEP_SUMMARY"
           else
-            echo "has_stale=false" >> "$GITHUB_OUTPUT"
             echo "All HTML pages are up to date."
           fi
-
-      - name: Set up R
-        if: steps.stale-rmd.outputs.has_stale == 'true'
-        uses: r-lib/actions/setup-r@465b7d8e732ca3921382b1674c59bada9cbf3399 # v2
-        with:
-          r-version: "release"
-
-      - name: Install system dependencies
-        if: steps.stale-rmd.outputs.has_stale == 'true'
-        run: |
-          sudo apt-get update
-          sudo apt-get install -y libcurl4-openssl-dev libssl-dev libxml2-dev
-
-      - name: Install R packages
-        if: steps.stale-rmd.outputs.has_stale == 'true'
-        run: |
-          install.packages(c("blogdown"), repos = "https://cloud.r-project.org")
-          blogdown::install_hugo("0.62.0")
-        shell: Rscript {0}
-
-      - name: Rebuild stale Rmd posts
-        if: steps.stale-rmd.outputs.has_stale == 'true'
-        run: |
-          stale_file <- file.path(Sys.getenv("RUNNER_TEMP"), "stale-rmd-files.txt")
-          stale_files <- readLines(stale_file, warn = FALSE)
-          stopifnot(length(stale_files) > 0)
-
-          # A post that cannot be knitted here must not stop the deploy: some
-          # sources need packages or credentials the runner has no reason to hold
-          # (e.g. a Scopus API key). Publishing the previously committed HTML is a
-          # better outcome than taking the whole site offline, so failures are
-          # reported and the build continues.
-          failed <- character(0)
-          for (rmd in stale_files) {
-            cat("Rebuilding:", rmd, "\n")
-            tryCatch(
-              blogdown::build_site(build_rmd = rmd),
-              error = function(e) {
-                failed <<- c(failed, rmd)
-                cat("::warning file=", rmd, "::Could not rebuild: ",
-                    conditionMessage(e), "\n", sep = "")
-              }
-            )
-          }
-
-          summary_path <- Sys.getenv("GITHUB_STEP_SUMMARY")
-          if (nzchar(summary_path)) {
-            lines <- if (length(failed) == 0) {
-              sprintf("Rebuilt %d stale Rmd post(s).", length(stale_files))
-            } else {
-              c(sprintf("Rebuilt %d of %d stale Rmd post(s). Still stale:",
-                        length(stale_files) - length(failed), length(stale_files)),
-                paste0("- `", failed, "`"))
-            }
-            cat(lines, file = summary_path, sep = "\n", append = TRUE)
-          }
-        shell: Rscript {0}
-        env:
-          RSTUDIO_PANDOC: /usr/bin
 
       - name: Build site
         run: hugo --minify
