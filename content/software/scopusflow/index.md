@@ -13,11 +13,14 @@ apa_captions: true
 slug: scopusflow
 publication: 'Version 0.4.0 on the Comprehensive R Archive Network (CRAN) and Version 0.3.0 on PyPI [Computer software]'
 doi: 10.32614/CRAN.package.scopusflow
+doi_group: R
 citations:
   - label: 'Citation (CRAN)'
     file: cite-cran.bib
+    group: R
   - label: 'Citation (PyPI)'
     file: cite-pypi.bib
+    group: Python
 categories:
   - software
 tags:
@@ -32,21 +35,34 @@ summary: 'Reproducible, quota-aware Scopus searches in R and Python.'
 featured: no
 open_materials: true
 url_code: https://github.com/pablobernabeu/scopusflow
+code_group: R
 links:
-  - name: Python code
-    url: https://github.com/pablobernabeu/scopusflow-py
   - name: R documentation
     url: https://pablobernabeu.github.io/scopusflow/
+    group: R
+    short: Documentation
   - name: Python documentation
     url: https://pablobernabeu.github.io/scopusflow-py/
+    group: Python
+    short: Documentation
   - name: R app guide
     url: https://pablobernabeu.github.io/scopusflow/articles/using-the-app.html
+    group: R
+    short: App guide
   - name: Python app guide
     url: https://pablobernabeu.github.io/scopusflow-py/guides/the-app/
+    group: Python
+    short: App guide
   - name: CRAN
     url: https://CRAN.R-project.org/package=scopusflow
+    group: R
   - name: PyPI
     url: https://pypi.org/project/scopusflow/
+    group: Python
+  - name: Python code
+    url: https://github.com/pablobernabeu/scopusflow-py
+    group: Python
+    short: Code
   - name: Blog post
     url: /2026/scopusflow-a-literature-search-you-can-rerun/
 package_docs:

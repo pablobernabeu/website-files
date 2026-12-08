@@ -2,6 +2,28 @@
 {{ $page := .page }}
 {{ $link := "" }}
 
+{{/* Twin R and Python packages put the buttons for one language in a row of their
+     own, under the label 'R' or 'Python', after the buttons both languages share.
+     An entry joins a row through `group` (under `citations` or `links`),
+     `code_group` (url_code) or `doi_group` (doi), and takes its label in the row
+     from `short`, as the row names the language. Screen readers hear the language
+     before each label. List rows keep one run of buttons with their full labels. */}}
+{{ $groups := slice }}
+{{ if not $is_list }}
+  {{ range $page.Params.citations }}
+    {{ with .group }}{{ if not (in $groups .) }}{{ $groups = $groups | append . }}{{ end }}{{ end }}
+  {{ end }}
+  {{ range $page.Params.links }}
+    {{ with .group }}{{ if not (in $groups .) }}{{ $groups = $groups | append . }}{{ end }}{{ end }}
+  {{ end }}
+{{ end }}
+{{ $grouping := gt (len $groups) 0 }}
+{{/* url_code and the DOI leave the shared buttons only for a row that exists. */}}
+{{ $code_grouped := false }}
+{{ with $page.Params.code_group }}{{ $code_grouped = in $groups . }}{{ end }}
+{{ $doi_grouped := false }}
+{{ with $page.Params.doi_group }}{{ $doi_grouped = in $groups . }}{{ end }}
+
 {{/* ***** TODO: Deprecate `url_preprint` in favour of `url_fulltext` given there's now a dedicated "Preprint" pub. type. ***** */}}
 {{ with $page.Params.url_preprint }}
   {{ $resource := $page.Resources.GetMatch . }}
@@ -38,11 +60,13 @@
 {{ with $page.Params.citations }}
   {{ range . }}
     {{ $entry := . }}
+    {{ if not (and $grouping $entry.group) }}
     {{ with $page.Resources.GetMatch $entry.file }}
 <button type="button" class="btn btn-outline-primary my-1 mr-1{{ if $is_list }} btn-sm{{end}} js-cite-modal"
         data-filename="{{ .RelPermalink }}">
   {{ $entry.label | default (i18n "btn_cite") }}
 </button>
+    {{ end }}
     {{ end }}
   {{ end }}
 {{ else }}
@@ -54,14 +78,17 @@
 </button>
 {{ end }}
 {{ end }}
+{{ $code_link := "" }}
 {{ with $page.Params.url_code }}
   {{ $resource := $page.Resources.GetMatch . }}
   {{ if $resource }}
-    {{ $link = $resource.RelPermalink }}
+    {{ $code_link = $resource.RelPermalink }}
   {{ else }}
-    {{ $link = . | relURL }}
+    {{ $code_link = . | relURL }}
   {{ end }}
-<a class="btn btn-outline-primary my-1 mr-1{{ if $is_list }} btn-sm{{end}}" href="{{ $link }}">
+{{ end }}
+{{ if and $code_link (not $code_grouped) }}
+<a class="btn btn-outline-primary my-1 mr-1{{ if $is_list }} btn-sm{{end}}" href="{{ $code_link }}">
   {{ i18n "btn_code" }}
 </a>
 {{ end }}
@@ -146,33 +173,26 @@
 </a>
 {{ end }}
 {{ with $page.Params.doi }}
+{{ if not $doi_grouped }}
 <a class="btn btn-outline-primary my-1 mr-1{{ if $is_list }} btn-sm{{end}}" href="https://doi.org/{{ . }}">
   DOI
 </a>
 {{ end }}
+{{ end }}
+{{/* Links open in the same tab: readers can choose to open them in a new one. */}}
 {{ range $page.Params.links }}
+  {{ if not (and $grouping .group) }}
   {{ $pack := or .icon_pack "fas" }}
   {{ $pack_prefix := $pack }}
   {{ if in (slice "fab" "fas" "far" "fal") $pack }}
     {{ $pack_prefix = "fa" }}
   {{ end }}
-  {{ $link := .url | default "" }}
-  {{ $scheme := (urls.Parse $link).Scheme }}
-  {{ $target := "" }}
-  {{ if not $scheme }}
-    {{ $resource := $page.Resources.GetMatch $link }}
-    {{ if $resource }}
-      {{ $link = $resource.RelPermalink }}
-    {{ else }}
-      {{ $link = $link | relURL }}
-    {{ end }}
-  {{ else if in (slice "http" "https") $scheme }}
-    {{/* Links open in same tab - users can choose to open in new tab */}}
-  {{ end }}
-  <a class="btn btn-outline-primary my-1 mr-1{{ if $is_list }} btn-sm{{end}}" href="{{ $link | safeURL }}" {{ $target | safeHTMLAttr }}>
+  {{ $link := partial "page_link_url.html" (dict "page" $page "url" .url) }}
+  <a class="btn btn-outline-primary my-1 mr-1{{ if $is_list }} btn-sm{{end}}" href="{{ $link | safeURL }}">
     {{ if .icon }}<i class="{{ $pack }} {{ $pack_prefix }}-{{ .icon }} {{if .name}}mr-1{{end}}"></i>{{end}}
     {{ with .name }}{{ . | safeHTML }}{{end}}
   </a>
+  {{ end }}
 {{ end }}
 {{ $scholar_titles_lc := slice }}
 {{ with site.Data.scholar_index }}
@@ -198,4 +218,32 @@
 <a href="{{ $scholar_url }}" title="Search on Google Scholar" aria-label="Search Google Scholar for this title" class="mr-1 scholar-icon-link" style="background:transparent!important;background-image:none!important;border:none!important;padding:0!important;box-shadow:none!important;margin-top:0!important;margin-bottom:0!important;display:inline-flex!important;align-items:center!important;vertical-align:middle!important;">
   <img loading="lazy" decoding="async" src="/img/google-scholar-favicon.png" alt="" aria-hidden="true" width="24" height="24" style="display:inline-block;vertical-align:middle;">
 </a>
+{{ end }}
+{{/* The language rows. Within each: documentation, app guide, registry and any code
+     link in front-matter order, then url_code, the DOI and the citation. The break
+     and the label are flat siblings of the buttons, as academic.js and custom.scss
+     select the buttons as direct children of .btn-links. */}}
+{{ range $g := $groups }}
+<span class="lg-break" aria-hidden="true"></span><span class="lg-label" aria-hidden="true">{{ $g }}</span>
+  {{ range $page.Params.links }}
+    {{ if eq .group $g }}
+    {{ $link := partial "page_link_url.html" (dict "page" $page "url" .url) }}
+<a class="btn btn-outline-primary my-1 mr-1" href="{{ $link | safeURL }}"><span class="sr-only">{{ $g }} </span>{{ .short | default .name | safeHTML }}</a>
+    {{ end }}
+  {{ end }}
+  {{ if and $code_link (eq $page.Params.code_group $g) }}
+<a class="btn btn-outline-primary my-1 mr-1" href="{{ $code_link }}"><span class="sr-only">{{ $g }} </span>{{ i18n "btn_code" }}</a>
+  {{ end }}
+  {{ if eq $page.Params.doi_group $g }}
+    {{ with $page.Params.doi }}
+<a class="btn btn-outline-primary my-1 mr-1" href="https://doi.org/{{ . }}"><span class="sr-only">{{ $g }} </span>DOI</a>
+    {{ end }}
+  {{ end }}
+  {{ range $page.Params.citations }}
+    {{ if eq .group $g }}
+    {{ with $page.Resources.GetMatch .file }}
+<button type="button" class="btn btn-outline-primary my-1 mr-1 js-cite-modal" data-filename="{{ .RelPermalink }}"><span class="sr-only">{{ $g }} </span>{{ i18n "btn_cite" }}</button>
+    {{ end }}
+    {{ end }}
+  {{ end }}
 {{ end }}

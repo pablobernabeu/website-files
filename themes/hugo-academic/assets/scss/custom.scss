@@ -3797,6 +3797,31 @@ section.home-section:first-of-type {
   margin-top: 0 !important;
 }
 
+// Twin packages' language rows (page_links.html): a break, a label naming the
+// language, then its buttons. The label is as wide as 'Python', so the first buttons
+// of the two rows line up. On a phone a row wraps, and a wrapped button would sit
+// under the label, so there the label takes a line of its own above its buttons.
+.btn-links > .lg-break {
+  display: block;
+}
+
+.btn-links > .lg-label {
+  display: inline-block;
+  min-width: 3.6em;
+  margin-right: 0.25rem;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+  vertical-align: middle;
+}
+
+@media (max-width: 575.98px) {
+  .btn-links > .lg-label {
+    display: block;
+    margin: 0.35rem 0 0;
+  }
+}
+
 // Reduce margin above first publication title on home page (desktop)
 @media (min-width: 992px) {
   #publication > div > div > div:nth-child(2) > div:nth-child(1) > div.media-body > h3 {

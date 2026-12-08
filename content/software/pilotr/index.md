@@ -13,11 +13,14 @@ apa_captions: true
 slug: pilotr
 publication: 'Version 0.3.1 on the Comprehensive R Archive Network (CRAN) and Version 0.3.0 on PyPI [Computer software]'
 doi: 10.32614/CRAN.package.pilotr
+doi_group: R
 citations:
   - label: 'Citation (CRAN)'
     file: cite-cran.bib
+    group: R
   - label: 'Citation (PyPI)'
     file: cite-pypi.bib
+    group: Python
 categories:
   - software
 tags:
@@ -35,14 +38,20 @@ url_code: https://github.com/pablobernabeu/pilotr
 links:
   - name: R documentation
     url: https://pablobernabeu.github.io/pilotr/r/
+    group: R
+    short: Documentation
   - name: Python documentation
     url: https://pablobernabeu.github.io/pilotr/python/
+    group: Python
+    short: Documentation
   - name: Browser app
     url: https://pablobernabeu.github.io/pilotr/app/
   - name: CRAN
     url: https://CRAN.R-project.org/package=pilotr
+    group: R
   - name: PyPI
     url: https://pypi.org/project/pilotr/
+    group: Python
   - name: Blog post
     url: /2026/pilotr-pilot-the-study-before-running-it/
 package_docs:

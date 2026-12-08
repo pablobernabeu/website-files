@@ -13,11 +13,14 @@ apa_captions: true
 slug: theoryforge
 publication: 'Version 0.6.0 [Computer software]. Comprehensive R Archive Network (CRAN) and PyPI'
 doi: 10.32614/CRAN.package.theoryforge
+doi_group: R
 citations:
   - label: 'Citation (CRAN)'
     file: cite-cran.bib
+    group: R
   - label: 'Citation (PyPI)'
     file: cite-pypi.bib
+    group: Python
 categories:
   - software
 tags:
@@ -35,14 +38,20 @@ url_code: https://github.com/pablobernabeu/theoryforge
 links:
   - name: R documentation
     url: https://pablobernabeu.github.io/theoryforge/r/
+    group: R
+    short: Documentation
   - name: Python documentation
     url: https://pablobernabeu.github.io/theoryforge/python/
+    group: Python
+    short: Documentation
   - name: Browser apps
     url: https://pablobernabeu.github.io/theoryforge/
   - name: CRAN
     url: https://CRAN.R-project.org/package=theoryforge
+    group: R
   - name: PyPI
     url: https://pypi.org/project/theoryforge/
+    group: Python
   - name: Blog post
     url: /2026/theoryforge-a-theory-you-can-check/
 package_docs:

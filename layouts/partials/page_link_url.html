@@ -1,0 +1,12 @@
+{{/* The address of an entry under `links` in front matter: a full URL as given, or
+     a file of the page bundle, or else a path on this site. */}}
+{{ $link := .url | default "" }}
+{{ if not (urls.Parse $link).Scheme }}
+  {{ $resource := .page.Resources.GetMatch $link }}
+  {{ if $resource }}
+    {{ $link = $resource.RelPermalink }}
+  {{ else }}
+    {{ $link = $link | relURL }}
+  {{ end }}
+{{ end }}
+{{ return $link }}
