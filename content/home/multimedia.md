@@ -9,7 +9,7 @@ active = true  # Activate this widget? true/false
 weight = 150  # Order that this section will appear.
 
 title = "Videos and Podcasts"
-subtitle = "Not the most riveting channel on <a href='https://www.youtube.com/@pablo-bernabeu/videos'><b>YouTube</b></a>, much less on <a href='https://open.spotify.com/show/4QXENVjprdaGkTvOexGvD3'><b>Spotify</b></a>, <a href='https://podcasts.apple.com/us/podcast/codex-mentis-science-and-technology-to-study-cognition/id1837010092'><b>Apple Podcasts</b></a>, <a href='https://www.audible.co.uk/podcast/Codex-Mentis-Science-and-technology-to-study-cognition/B0GNJC33DW'><b>Audible</b></a> or <a href='https://www.ivoox.com/en/podcast-codex-mentis-science-and-tech-to-study-cognition_sq_f12741704_1.html'><b>iVoox</b></a>."
+subtitle = "Not the most riveting channel on <a href='https://www.youtube.com/@pablo-bernabeu/videos'><b>YouTube</b></a>, much less on <a href='https://open.spotify.com/show/4QXENVjprdaGkTvOexGvD3'><b>Spotify</b></a>, <a href='https://podcasts.apple.com/us/podcast/codex-mentis-science-and-technology-to-study-cognition/id1837010092'><b>Apple Podcasts</b></a>, <a href='https://www.audible.co.uk/podcast/Codex-Mentis-Science-and-technology-to-study-cognition/B0GNJC33DW'><b>Audible</b></a> or <a href='https://www.ivoox.com/en/podcast-codex-mentis-science-and-tech-to-study-cognition_sq_f12741704_1.html'><b>iVoox</b></a>. The podcast episodes are created using NotebookLM, with all the benefits and blind spots of human editing."
 
 [design]
 # Choose how many columns the section has. Valid values: 1 or 2.
@@ -128,11 +128,9 @@ document.addEventListener('click', function(event) {
 
 <div class="multimedia-entry bg-alt">
 
-### <span style='color:grey; font-size:70%;'>2026 ·</span>&nbsp; Unlock the Lab: Your guide to reading science like a scientist
+### <span style='color:grey; font-size:70%;'>2026 · <i class='fa-solid fa-wand-magic-sparkles' aria-hidden='true'></i> NotebookLM ·</span>&nbsp; Unlock the Lab: Your guide to reading science like a scientist
 
 <div class="multimedia-summary">
-
-<div style='margin: -5px 0 2px 0;'><i class="fa-solid fa-wand-magic-sparkles" style='color:darkgrey; font-size:75%;'></i>&nbsp;<span style='color:darkgrey; font-style:italic; font-size:85%;'>Created using NotebookLM, with all the benefits and blind spots of human editing.</span></div>
 
 In this episode of Codex Mentis, we look at how research is produced and reaches the public, and why it needs to be read with scepticism. We begin with Dr Pablo Bernabeu's web application, which uses a peer-anchored design to help users calibrate their judgements by predicting community standards across forty-eight fictional research scenarios. It trains them to identify red flags such as predatory publishing, underpowered samples and overblown conclusions that often hide mundane data behind sensationalised media narratives. We then turn to research integrity, beginning with a systematic review and meta-analysis of the prevalence of misconduct. Far fewer researchers admit to questionable research practices than report seeing them in colleagues, a gap that points to a culture of silence. We examine practices such as hypothesising after the results are known (HARKing) and salami publication. We also explain the randomised response technique, a mathematical method used in large-scale surveys to elicit honest answers about misconduct. Qualitative findings describe academia as a 'bad barrel', where systemic 'publish or perish' pressures and over-reliance on journal impact factors discourage the publication of valid negative results. Finally, a study of over forty-one million papers finds that artificial intelligence tools accelerate scientists' careers and raise their impact, but narrow the collective focus of science. The tools seem to automate established fields without exploring new ones.
 
@@ -166,11 +164,9 @@ Hao, Q., Xu, F., Li, Y., & Evans, J. (2026). Artificial intelligence tools expan
 
 <div class="multimedia-entry">
 
-### <span style='color:grey; font-size:70%;'>2026 ·</span>&nbsp; Modality switch effects: The brain friction of switching senses
+### <span style='color:grey; font-size:70%;'>2026 · <i class='fa-solid fa-wand-magic-sparkles' aria-hidden='true'></i> NotebookLM ·</span>&nbsp; Modality switch effects: The brain friction of switching senses
 
 <div class="multimedia-summary">
-
-<div style='margin: -5px 0 2px 0;'><i class="fa-solid fa-wand-magic-sparkles" style='color:darkgrey; font-size:75%;'></i>&nbsp;<span style='color:darkgrey; font-style:italic; font-size:85%;'>Created using NotebookLM, with all the benefits and blind spots of human editing.</span></div>
 
 This episode explores whether the human mind functions as an abstract symbol processor or as a simulator rooted in bodily experience. The 'modality switch effect' is the measurable cognitive cost of shifting from one sensory modality to another, such as from sound to sight. Early research showed that people are consistently slower to verify properties of concepts after switching senses, suggesting that the brain must reconfigure its neural resources to understand language. However, later studies proposed that the brain might favour efficiency, often relying on 'quick and fuzzy' linguistic shortcuts before engaging costlier sensory simulations. Event-related potential studies show that the switch effect occurs as early as 160 milliseconds after seeing a word, supporting the idea that grounding is a fundamental part of accessing meaning. Other findings suggest that even second languages, typically learned in abstract classroom settings, can recruit the body's native sensory systems. Recent research indicates that these simulations are so automatic that they activate even during 'shallow' tasks, in which participants are not explicitly trying to process word meaning. Finally, we ask whether, in a world increasingly shaped by flat screens and artificial intelligence, a lack of physical interaction might make human thought shallower.
 
@@ -204,11 +200,9 @@ Wentura, D., Shi, E., & Degner, J. (2024). Examining modal and amodal language p
 
 <div class="multimedia-entry bg-alt">
 
-### <span style='color:grey; font-size:70%;'>2026 ·</span>&nbsp; The dead salmon problem: Multiple tests, minimality and data driven alternatives
+### <span style='color:grey; font-size:70%;'>2026 · <i class='fa-solid fa-wand-magic-sparkles' aria-hidden='true'></i> NotebookLM ·</span>&nbsp; The dead salmon problem: Multiple tests, minimality and data driven alternatives
 
 <div class="multimedia-summary">
-
-<div style='margin: -5px 0 2px 0;'><i class="fa-solid fa-wand-magic-sparkles" style='color:darkgrey; font-size:75%;'></i>&nbsp;<span style='color:darkgrey; font-style:italic; font-size:85%;'>Created using NotebookLM, with all the benefits and blind spots of human editing.</span></div>
 
 In 2009, a dead Atlantic salmon was placed in a functional magnetic resonance imaging scanner to test its calibration parameters. Standard statistical software produced results suggesting that the fish was contemplating human emotions. This illustrates a widespread problem in science, the multiple tests trap. Conducting thousands of tests without adjustment guarantees that random noise will eventually look like a discovery, just as enough coin flips will produce a streak of ten heads.
 
@@ -248,11 +242,9 @@ Rubin, M. (2021). When to adjust alpha during multiple testing: A consideration 
 
 <div class="multimedia-entry">
 
-### <span style='color:grey; font-size:70%;'>2026 ·</span>&nbsp; The digital parrot or the universal machine? Debating the mind in the model
+### <span style='color:grey; font-size:70%;'>2026 · <i class='fa-solid fa-wand-magic-sparkles' aria-hidden='true'></i> NotebookLM ·</span>&nbsp; The digital parrot or the universal machine? Debating the mind in the model
 
 <div class="multimedia-summary">
-
-<div style='margin: -5px 0 2px 0;'><i class="fa-solid fa-wand-magic-sparkles" style='color:darkgrey; font-size:75%;'></i>&nbsp;<span style='color:darkgrey; font-style:italic; font-size:85%;'>Created using NotebookLM, with all the benefits and blind spots of human editing.</span></div>
 
 In this episode of Codex Mentis, we ask whether a machine that writes Shakespearean sonnets about traffic jams can help us understand the human mind. Large Language Models (LLMs) could unsettle cognitive science, as they challenge how we think humans learn to speak.
 
@@ -301,11 +293,9 @@ Warstadt, A., Mueller, A., Choshen, L., Wilcox, E., Zhuang, C., Ciro, J., Mosque
 
 <div class="multimedia-entry bg-alt">
 
-### <span style='color:grey; font-size:70%;'>2026 ·</span>&nbsp; Beyond the cloud: Reclaiming data sovereignty in speech transcription
+### <span style='color:grey; font-size:70%;'>2026 · <i class='fa-solid fa-wand-magic-sparkles' aria-hidden='true'></i> NotebookLM ·</span>&nbsp; Beyond the cloud: Reclaiming data sovereignty in speech transcription
 
 <div class="multimedia-summary">
-
-<div style='margin: -5px 0 2px 0;'><i class="fa-solid fa-wand-magic-sparkles" style='color:darkgrey; font-size:75%;'></i>&nbsp;<span style='color:darkgrey; font-style:italic; font-size:85%;'>Created using NotebookLM, with all the benefits and blind spots of human editing.</span></div>
 
 In this episode of Codex Mentis, we look at generative AI in research methods, focusing on a production-ready, open-source workflow for secure speech transcription developed by Dr Pablo Bernabeu. OpenAI’s Whisper models have set a new standard for speech-to-text accuracy. However, consumer cloud interfaces such as ChatGPT or Google Gemini are often incompatible with the demands of academic and clinical research. They cap file sizes, their processing lacks methodological reproducibility, and sending sensitive human data to third-party servers carries significant privacy and GDPR risks. The workflow instead runs entirely offline on high-performance computing systems within a secure institutional perimeter, giving researchers complete data sovereignty. It uses SLURM job scheduling for unlimited scaling across GPU nodes and quality controls that fix common AI hallucinations, such as spurious repetitions and accidental language switching. Its multi-tiered masking of personal names and its speaker diarisation protect participants' anonymity and structure the dialogue without compromising the meaning of the data. The episode shows how researchers can use modern AI while meeting the requirements of ethical compliance and long-term scientific sustainability.
 
@@ -321,11 +311,9 @@ View [sources and related content](/2025/speech-transcription-python).
 
 <div class="multimedia-entry">
 
-### <span style='color:grey; font-size:70%;'>2025 ·</span>&nbsp; The modular mini-grammar: Building testable and reproducible artificial languages using FAIR principles
+### <span style='color:grey; font-size:70%;'>2025 · <i class='fa-solid fa-wand-magic-sparkles' aria-hidden='true'></i> NotebookLM ·</span>&nbsp; The modular mini-grammar: Building testable and reproducible artificial languages using FAIR principles
 
 <div class="multimedia-summary">
-
-<div style='margin: -5px 0 2px 0;'><i class="fa-solid fa-wand-magic-sparkles" style='color:darkgrey; font-size:75%;'></i>&nbsp;<span style='color:darkgrey; font-style:italic; font-size:85%;'>Created using NotebookLM, with all the benefits and blind spots of human editing.</span></div>
 
 In science, methods and findings are inseparable. Yet reproducibility remains a challenge, especially in experimental linguistics and cognitive science. To err is human, but in creating research materials, best practices can greatly reduce mistakes and improve long-term efficiency.
 
@@ -351,11 +339,9 @@ View [sources and related content](/presentation/making-research-materials-finda
 
 <div class="multimedia-entry bg-alt">
 
-### <span style='color:grey; font-size:70%;'>2025 ·</span>&nbsp; Third language learning and morphosyntactic transfer
+### <span style='color:grey; font-size:70%;'>2025 · <i class='fa-solid fa-wand-magic-sparkles' aria-hidden='true'></i> NotebookLM ·</span>&nbsp; Third language learning and morphosyntactic transfer
 
 <div class="multimedia-summary">
-
-<div style='margin: -5px 0 2px 0;'><i class="fa-solid fa-wand-magic-sparkles" style='color:darkgrey; font-size:75%;'></i>&nbsp;<span style='color:darkgrey; font-style:italic; font-size:85%;'>Created using NotebookLM, with all the benefits and blind spots of human editing.</span></div>
 
 In this episode of Codex Mentis, we explain why learning a third language is not simply ‘second language learning, but easier’. Third Language Acquisition (L3) requires the brain to manage two existing linguistic systems, creating a ‘two-blueprint’ problem where prior knowledge can help or hinder in unexpected ways. We explore cross-linguistic influence, including evidence that learners may borrow rules from the ‘wrong’ prior language. We also discuss cognitive economy, the central idea that the mind reuses what it already has, even at a cost.
 
@@ -373,11 +359,9 @@ View [sources and related content](/publication/third-language-longitudinal-data
 
 <div class="multimedia-entry">
 
-### <span style='color:grey; font-size:70%;'>2025 ·</span>&nbsp; Behind the curtains: Methods used to investigate conceptual processing
+### <span style='color:grey; font-size:70%;'>2025 · <i class='fa-solid fa-wand-magic-sparkles' aria-hidden='true'></i> NotebookLM ·</span>&nbsp; Behind the curtains: Methods used to investigate conceptual processing
 
 <div class="multimedia-summary">
-
-<div style='margin: -5px 0 2px 0;'><i class="fa-solid fa-wand-magic-sparkles" style='color:darkgrey; font-size:75%;'></i>&nbsp;<span style='color:darkgrey; font-style:italic; font-size:85%;'>Created using NotebookLM, with all the benefits and blind spots of human editing.</span></div>
 
 The nature of meaning has been debated for centuries, and in recent decades scientists have developed methods that turn questions about it into measurable data. In this episode of Codex Mentis, we look behind the curtains of cognitive science at the methods used to investigate how the brain processes language and constructs meaning.
 
@@ -399,11 +383,9 @@ View [sources and related content](/publication/pablo-bernabeu-2022-phd-thesis).
 
 <div class="multimedia-entry bg-alt">
 
-### <span style='color:grey; font-size:70%;'>2025 ·</span>&nbsp; The architecture of meaning: Inside the words we use
+### <span style='color:grey; font-size:70%;'>2025 · <i class='fa-solid fa-wand-magic-sparkles' aria-hidden='true'></i> NotebookLM ·</span>&nbsp; The architecture of meaning: Inside the words we use
 
 <div class="multimedia-summary">
-
-<div style='margin: -5px 0 2px 0;'><i class="fa-solid fa-wand-magic-sparkles" style='color:darkgrey; font-size:75%;'></i>&nbsp;<span style='color:darkgrey; font-style:italic; font-size:85%;'>Created using NotebookLM, with all the benefits and blind spots of human editing.</span></div>
 
 Understanding a simple word seems instantaneous, yet how the brain does it has been the subject of one of the longest-running debates in cognitive science.
 

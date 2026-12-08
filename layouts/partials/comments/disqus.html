@@ -1,9 +1,8 @@
 {{ if site.Params.comments.disqus.shortname }}
 <div id="disqus_thread">
   <p class="text-muted">
-    Comments are provided by Disqus and are not loaded automatically. Loading them connects your browser to Disqus, which may use cookies and process data under its
-    <a href="https://help.disqus.com/en/articles/1717103-disqus-privacy-policy">privacy policy</a>.
-    See this site's <a href="{{ "privacy/" | relURL }}">privacy notice</a> for details.
+    Comments are hosted by Disqus, which may set cookies, and load only if you ask
+    (<a href="{{ "privacy/" | relURL }}">privacy notice</a>).
   </p>
   <button type="button" id="load-disqus-comments" class="btn btn-outline-primary">Load comments from Disqus</button>
   <p id="disqus-status" class="small text-muted mt-2" role="status" aria-live="polite"></p>

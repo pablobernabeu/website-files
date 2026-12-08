@@ -7922,6 +7922,12 @@ body.dark .section-heading > h1 {
 // Search Results Styling
 ////////////////////////////
 
+// Search marks each matching word in the results. Bootstrap pads every mark, which
+// split a hyphenated match such as 'mixed-effects' into 'mixed - effects'.
+#search .section-search-results mark {
+  padding: 0;
+}
+
 // Style search result titles with elegant colors
 #search > div > section.section-search-results h3,
 .section-search-results h3,
