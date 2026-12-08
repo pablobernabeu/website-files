@@ -68,8 +68,9 @@ document.addEventListener('DOMContentLoaded', function() {
 {{ end }}
 
 <!-- Long tables open as a preview of their first rows, with a button that shows the
-     rest. Only where the front matter asks for it. -->
-{{ if .Params.table_preview }}
+     rest: on a page whose front matter asks for it, and on the home page, where a
+     section asks for it with css_class = "table-preview". -->
+{{ if or .Params.table_preview .IsHome }}
 <script src="{{ "js/table-preview.js" | relURL }}?v={{ substr (readFile "static/js/table-preview.js" | md5) 0 10 }}" defer></script>
 {{ end }}
 

@@ -47,7 +47,7 @@ subtitle = ""
  css_style = ""
  
  # CSS class.
- css_class = ""
+ css_class = "table-preview"  # the table opens on its newest rows (static/js/table-preview.js)
 +++
 
 

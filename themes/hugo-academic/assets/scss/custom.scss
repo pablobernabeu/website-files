@@ -7152,19 +7152,36 @@ textarea {
   display: none;
 }
 
-.article-style table.table-preview tr.table-preview-edge > td {
+// The home page's Presentations table takes the same preview (the rules from here to
+// the toggle's hover). On a phone its rows are laid out as entries (the rules on
+// section#presentations), which these rules have to outrank.
+@media screen {
+  section.home-section table.table-preview tr.table-preview-hidden {
+    display: none !important;
+  }
+}
+
+.article-style table.table-preview tr.table-preview-edge > td,
+section.home-section table.table-preview tr.table-preview-edge > td {
   -webkit-mask-image: linear-gradient(to bottom, #000 15%, transparent 95%);
   mask-image: linear-gradient(to bottom, #000 15%, transparent 95%);
 }
 
-.article-style table.table-preview > tfoot td {
-  border: 0;
-  padding: 0.6rem 0 0;
-  text-align: center;
-  background: transparent;
+.article-style table.table-preview > tfoot td,
+section.home-section table.table-preview > tfoot td {
+  border: 0 !important;
+  padding: 0.6rem 0 0 !important;
+  text-align: center !important;
+  background: transparent !important;
 }
 
-.article-style .table-preview-toggle {
+section.home-section table.table-preview > tfoot tr {
+  border: 0 !important;
+  background: transparent !important;
+}
+
+.article-style .table-preview-toggle,
+section.home-section .table-preview-toggle {
   font: inherit;
   font-size: 0.9rem;
   font-weight: 600;
@@ -7177,7 +7194,9 @@ textarea {
 }
 
 .article-style .table-preview-toggle:hover,
-.article-style .table-preview-toggle:focus-visible {
+.article-style .table-preview-toggle:focus-visible,
+section.home-section .table-preview-toggle:hover,
+section.home-section .table-preview-toggle:focus-visible {
   background: rgba(55, 158, 138, 0.12);
 }
 
@@ -7215,12 +7234,14 @@ textarea {
     display: table-row;
   }
 
-  .article-style table.table-preview tr.table-preview-edge > td {
+  .article-style table.table-preview tr.table-preview-edge > td,
+  section.home-section table.table-preview tr.table-preview-edge > td {
     -webkit-mask-image: none;
     mask-image: none;
   }
 
-  .article-style table.table-preview > tfoot {
+  .article-style table.table-preview > tfoot,
+  section.home-section table.table-preview > tfoot {
     display: none;
   }
 }
