@@ -74,8 +74,6 @@ graph TD
   F --> H
 </div>
 ```
-#### &nbsp; <i class="fa fa-file"></i>&nbsp; <a href='https://osf.io/tjr54'>Read the preregistration</a>
-
 ### Reference
 
 González Alonso, J., Bernabeu, P., Silva, G., DeLuca, V., Poch, C., Ivanova, I., & Rothman, J. (2025). Starting from the very beginning: Unraveling third language (L3) development with longitudinal data from artificial language learning and EEG. *International Journal of Multilingualism, 22*(1), 119–142. https://doi.org/10.1080/14790718.2024.2415993

@@ -64,13 +64,11 @@ graph TD
   F -- "for police officers, criminals" --> G
 </div>
 ```
-#### &nbsp; <i class="fa fa-file"></i>&nbsp; <a href='https://osf.io/w4q6t'>Read the preregistration</a>
-
 <div style='margin-top:4%;'></div>
 
-##### <a href='https://osf.io/h36wr/'>Video demonstration of the procedure followed in our lab</a>
+A video demonstration of the procedure followed in our lab:
 
-<iframe title="Document: Multi-region investigation of ‘man’ as default in attitudes" src="https://mfr.de-1.osf.io/render?url=https://osf.io/download/h36wr/?direct%26mode=render"
+<iframe title="Video: demonstration of the procedure followed in our lab" src="https://mfr.de-1.osf.io/render?url=https://osf.io/download/h36wr/?direct%26mode=render"
     width="100%"
     scrolling="yes"
     height="394px"

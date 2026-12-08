@@ -52,6 +52,9 @@ url_video: "https://osf.io/h36wr"
 links:
   - name: 'Stage 1 Registered Report'
     url: https://osf.io/preprints/psyarxiv/t2pjv_v1
+  - name: 'Data from our lab'
+    url: https://osf.io/waf48/
+    list: false
 ---
 
 
@@ -67,17 +70,11 @@ graph TD
   E --> F
 {{< /diagram >}}
 
-#### &nbsp; <i class="fa fa-folder"></i>&nbsp; <a href='https://osf.io/e428p/'>General project</a>
-
-#### &nbsp; <i class="fa fa-file"></i>&nbsp; <a href='https://doi.org/10.31234/osf.io/t2pjv'>Stage 1 Registered Report</a>
-
-#### &nbsp; <i class="fa fa-database"></i>&nbsp; <a href='https://osf.io/waf48/'>Data from our lab</a>
-      
 <div style = 'margin-bottom: 4%;'></div>
 
-##### <a href='https://osf.io/h36wr/'>Video demonstration of the procedure followed in our lab</a>
+A video demonstration of the procedure followed in our lab:
 
-<iframe title="Document: Investigating object orientation effects across 18 languages" src="https://mfr.de-1.osf.io/render?url=https://osf.io/download/h36wr/?direct%26mode=render"
+<iframe title="Video: demonstration of the procedure followed in our lab" src="https://mfr.de-1.osf.io/render?url=https://osf.io/download/h36wr/?direct%26mode=render"
     width="100%"
     scrolling="yes"
     height="394px"
