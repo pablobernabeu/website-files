@@ -1,4 +1,7 @@
-{{ if site.Params.comments.engine | and (index site.Params.comments.commentable .Type) | and (ne .Params.commentable false) | or .Params.commentable }}
+{{/* A post that only points elsewhere, through external_link, takes no comments:
+     its piece and any discussion of it are on the linked page. */}}
+{{ $pointer := and .Params.external_link (eq (trim (string .Content) " \t\r\n") "") }}
+{{ if and (not $pointer) (site.Params.comments.engine | and (index site.Params.comments.commentable .Type) | and (ne .Params.commentable false) | or .Params.commentable) }}
 <section id="comments">
   {{ if eq site.Params.comments.engine 1 }}
     {{ partial "comments/disqus.html" . }}

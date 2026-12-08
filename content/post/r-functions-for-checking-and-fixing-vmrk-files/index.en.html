@@ -160,6 +160,7 @@ number_trials(paste0(eeg_tools, &#39;example.vmrk&#39;),
 ## [54] &quot;Mk42=Stimulus,S  3,57140,1,0&quot;                                                      
 ## [55] &quot;Mk43=Stimulus,S103,57145,1,0&quot;                                                      
 ## [56] &quot;Mk44=Stimulus,S  6,59661,1,0&quot;</code></pre>
+<p>Every sixth line from [15] to [51] holds the <code>S  5</code> marker that opens a trial, and these lines now end with the trial numbers 1 to 7.</p>
 </div>
 <div id="removing-trial-numbers" class="section level2">
 <h2>Removing trial numbers</h2>
@@ -226,6 +227,7 @@ remove_trial_numbers(paste0(eeg_tools, &#39;example_numbered_trials.vmrk&#39;))<
 ## [54] &quot;Mk42=Stimulus,S  3,57140,1,0&quot;                                                      
 ## [55] &quot;Mk43=Stimulus,S103,57145,1,0&quot;                                                      
 ## [56] &quot;Mk44=Stimulus,S  6,59661,1,0&quot;</code></pre>
+<p>The numbers are gone, and the result matches the original <code>example.vmrk</code> line for line.</p>
 </div>
 <div id="counting-markers" class="section level2">
 <h2>Counting markers</h2>

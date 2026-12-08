@@ -65,6 +65,8 @@ number_trials(paste0(eeg_tools, 'example.vmrk'),
 
 ```
 
+Every sixth line from [15] to [51] holds the `S  5` marker that opens a trial, and these lines now end with the trial numbers 1 to 7.
+
 
 ## Removing trial numbers
 
@@ -81,6 +83,8 @@ source(paste0(eeg_tools, 'remove_trial_numbers.R'))
 remove_trial_numbers(paste0(eeg_tools, 'example_numbered_trials.vmrk'))
 
 ```
+
+The numbers are gone, and the result matches the original `example.vmrk` line for line.
 
 
 ## Counting markers

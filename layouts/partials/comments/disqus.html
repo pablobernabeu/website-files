@@ -1,10 +1,10 @@
 {{ if site.Params.comments.disqus.shortname }}
 <div id="disqus_thread">
-  <p class="text-muted">
+  <p class="text-muted" id="disqus-note">
     Comments are hosted by Disqus, which may set cookies, and load only if you ask
     (<a href="{{ "privacy/" | relURL }}">privacy notice</a>).
   </p>
-  <button type="button" id="load-disqus-comments" class="btn btn-outline-primary">Load comments from Disqus</button>
+  <button type="button" id="load-disqus-comments" class="btn btn-outline-primary" aria-describedby="disqus-note">Load comments from Disqus</button>
   <p id="disqus-status" class="small text-muted mt-2" role="status" aria-live="polite"></p>
   <noscript>JavaScript is required to load Disqus comments.</noscript>
 </div>

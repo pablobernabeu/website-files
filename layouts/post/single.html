@@ -14,7 +14,8 @@
          there. */}}
     <section class="article-abstract mb-4" aria-labelledby="article-abstract-heading">
       <h2 id="article-abstract-heading" class="sr-only">{{ i18n "abstract" }}</h2>
-      <p>{{ . | markdownify }}</p>
+      {{/* An abstract of several paragraphs comes out of markdownify in <p>s. */}}
+      {{ $a := . | markdownify }}{{ if in (string $a) "</p>" }}{{ $a }}{{ else }}<p>{{ $a }}</p>{{ end }}
     </section>
     {{ end }}
 
@@ -33,6 +34,10 @@
          start Bootstrap tooltips and popovers, which this site does not run (see
          custom_js.html), so the tag is dropped here, where a re-knit cannot restore it. */}}
     <div class="article-style" data-code-folding="{{ if eq (lower (printf "%v" .Params.code_folding)) "hide" }}hide{{ else }}show{{ end }}"{{ if partial "contents-flag.html" .Content }} data-contents{{ end }}>
+      {{/* A post that only points elsewhere, through external_link, has an empty
+           body, and shows its summary there, so the page says what the linked piece
+           is about. */}}
+      {{ if and .Params.external_link (eq (trim (string .Content) " \t\r\n") "") }}{{ with .Params.summary }}<p>{{ . | markdownify }}</p>{{ end }}{{ end }}
       {{ partial "media-facades.html" (.Content | replaceRE `<script src="[^"]*/kePrint/kePrint\.js"></script>\s*` "") }}
     </div>
 
