@@ -4562,6 +4562,62 @@ body.dark .theme-menu .dropdown-item:hover {
   padding-top: 0 !important;
 }
 
+// The A to Z index of a taxonomy (/tags/, /categories/; layouts/_default/terms.html):
+// the terms in columns under their initial letters, each with its number of pages
+// in grey. A letter's group stays in one column.
+.taxonomy-index-lede {
+  color: #6c757d;
+  margin: 0 0 1.5rem;
+  padding-top: 1.75rem;
+}
+
+.taxonomy-index-cols {
+  columns: 10.5rem auto;
+  column-gap: 1.5rem;
+}
+
+@media (min-width: 768px) {
+  .taxonomy-index-cols {
+    columns: 14rem auto;
+    column-gap: 2rem;
+  }
+}
+
+.taxonomy-index-group {
+  break-inside: avoid;
+  margin-bottom: 1rem;
+}
+
+#top div div h2.taxonomy-index-letter {
+  font-size: 1rem;
+  font-weight: 700;
+  margin: 0 0 0.25rem !important;
+  padding: 0;
+  border: 0;
+}
+
+.taxonomy-index-group ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.taxonomy-index-group li {
+  margin: 0 0 0.2rem;
+  line-height: 1.35;
+}
+
+.taxonomy-index-count {
+  color: #6c757d;
+  font-size: 0.8em;
+  font-variant-numeric: tabular-nums;
+}
+
+body.dark .taxonomy-index-lede,
+body.dark .taxonomy-index-count {
+  color: #a3a3a3;
+}
+
 // A publication's Citation dialog: its APA reference, with a hanging indent as in a
 // reference list, above its BibTeX, each under a small label. The panel stays white
 // on the dark theme, so the text and the DOI link keep the light theme's colours.

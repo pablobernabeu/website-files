@@ -1,4 +1,6 @@
 {{- define "main" -}}
+{{/* A topic's page. Named tag.html, not list.html, so that /tags/ itself takes
+     _default/terms.html, the A to Z index. */}}
 
 {{ partial "page_header.html" . }}
 
@@ -7,8 +9,7 @@
   <div class="article-style">{{ . }}</div>
   {{ end }}
 
-  {{/* The "s" tag is an internal marker for the posts listed on the blog page. */}}
-  {{ $paginator := .Paginate (where .Data.Pages "RelPermalink" "!=" "/tags/s/") }}
+  {{ $paginator := .Paginate .Data.Pages }}
   {{ range $paginator.Pages }}
     {{ $link := .RelPermalink }}
     {{ $target := "" }}

@@ -1,0 +1,27 @@
+{{- define "main" -}}
+{{/* Index of a taxonomy (/tags/, /categories/): every term on one page, A to Z,
+     with the number of pages that carry it, so that a topic can be found by eye
+     or with find-in-page. The "s" tag only selects the posts listed on the blog,
+     so it is left out. The look is in custom.scss (.taxonomy-index). */}}
+{{ partial "page_header.html" . }}
+
+{{ $terms := slice }}
+{{ range .Data.Terms.Alphabetical }}{{ if ne .Name "s" }}{{ $terms = $terms | append . }}{{ end }}{{ end }}
+
+<div class="universal-wrapper taxonomy-index">
+  <p class="taxonomy-index-lede">{{ len $terms }} {{ lower .Title }}, A to Z, with the number of pages on each.</p>
+  {{ $letter := "" }}
+  <div class="taxonomy-index-cols">
+  {{ range $terms }}
+    {{ $first := upper (substr .Page.Title 0 1) }}
+    {{ if ne $first $letter }}
+      {{ if ne $letter "" }}</ul></section>{{ end }}
+      {{ $letter = $first }}
+      <section class="taxonomy-index-group"><h2 class="taxonomy-index-letter">{{ $letter }}</h2><ul>
+    {{ end }}
+    <li><a href="{{ .Page.RelPermalink }}">{{ .Page.Title }}</a> <span class="taxonomy-index-count">{{ .Count }}<span class="sr-only"> pages</span></span></li>
+  {{ end }}
+  {{ if ne $letter "" }}</ul></section>{{ end }}
+  </div>
+</div>
+{{- end -}}
