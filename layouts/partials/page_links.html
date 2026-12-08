@@ -88,19 +88,26 @@
     {{ $code_link = . | relURL }}
   {{ end }}
 {{ end }}
-{{ if and $code_link (not $code_grouped) }}
-<a class="btn btn-outline-primary my-1 mr-1{{ if $is_list }} btn-sm{{end}}" href="{{ $code_link }}">
-  {{ i18n "btn_code" }}
-</a>
-{{ end }}
+{{ $data_link := "" }}
 {{ with $page.Params.url_data }}
   {{ $resource := $page.Resources.GetMatch . }}
   {{ if $resource }}
-    {{ $link = $resource.RelPermalink }}
+    {{ $data_link = $resource.RelPermalink }}
   {{ else }}
-    {{ $link = . | relURL }}
+    {{ $data_link = . | relURL }}
   {{ end }}
-<a class="btn btn-outline-primary my-1 mr-1{{ if $is_list }} btn-sm{{end}}" href="{{ $link }}">
+{{ end }}
+{{/* Where url_code and url_data are the same address, one 'Code and data' button
+     opens it. The front matter keeps both, which the Open Materials and Open Data
+     badges link to. */}}
+{{ $code_and_data := and $code_link (not $code_grouped) (eq $code_link $data_link) }}
+{{ if and $code_link (not $code_grouped) }}
+<a class="btn btn-outline-primary my-1 mr-1{{ if $is_list }} btn-sm{{end}}" href="{{ $code_link }}">
+  {{ if $code_and_data }}Code and data{{ else }}{{ i18n "btn_code" }}{{ end }}
+</a>
+{{ end }}
+{{ if and $data_link (not $code_and_data) }}
+<a class="btn btn-outline-primary my-1 mr-1{{ if $is_list }} btn-sm{{end}}" href="{{ $data_link }}">
   {{ i18n "btn_data" }}
 </a>
 {{ end }}
@@ -115,11 +122,12 @@
   {{ end }}
 {{ end }}
 {{ else }}
-{{ with $page.Params.url_project }}
+{{/* Left out where it is the address the Code button already opens. */}}
+{{ with $page.Params.url_project }}{{ if ne (. | relURL) $code_link }}
 <a class="btn btn-outline-primary my-1 mr-1{{ if $is_list }} btn-sm{{end}}" href="{{ . }}">
   {{ i18n "btn_project" }}
 </a>
-{{ end }}
+{{ end }}{{ end }}
 {{ end }}
 {{ with $page.Params.url_poster }}
   {{ $resource := $page.Resources.GetMatch . }}
