@@ -50,6 +50,7 @@ vor = "vor"             # German word
 ist = "ist"             # German/Dutch word
 auf = "auf"             # German word
 ser = "ser"             # Spanish word
+simular = "simular"     # Spanish, "to simulate" (the reproducibilidad talk)
 statuts = "statuts"     # French, the title of the 1866 statutes of the Societe de Linguistique de Paris
 mor = "mor"             # the given name of Mor Naaman, an author in the generative-AI post's references.yaml
 broadley = "broadley"   # the surname of Thomas Broadley, an author in the same references.yaml
