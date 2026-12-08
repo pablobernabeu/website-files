@@ -1,0 +1,8 @@
+{{- /* Apple podcast players in a page's body become a link to the episode until
+       pressed, so that a page contacts Apple only when a reader asks for an
+       episode. academic.js then puts the player in the link's place; without
+       JavaScript the link opens the episode on Apple Podcasts. Takes .Content
+       and returns it. */ -}}
+{{- $html := string . -}}
+{{- $html = replaceRE `<iframe title="Podcast episode: ([^"]+)"[^>]*src="https://embed\.podcasts\.apple\.com/([^"]+)"[^>]*>\s*</iframe>` `<a class="podcast-placeholder" href="https://podcasts.apple.com/${2}" data-title="${1}"><i class="fas fa-play" aria-hidden="true"></i><span class="podcast-placeholder-text"><span class="podcast-placeholder-title">${1}</span><span class="podcast-placeholder-host">Podcast episode on Apple Podcasts</span></span></a>` $html -}}
+{{- return ($html | safeHTML) -}}

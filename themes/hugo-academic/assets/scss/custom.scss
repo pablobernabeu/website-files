@@ -7404,6 +7404,77 @@ body.dark .full-text-btn a:focus,
   margin-right: 8px;
 }
 
+// A podcast episode on a publication or software page, shown as a link until it is
+// pressed (media-facades.html), and the player that then takes its place, at the
+// width and corners the embedded player had.
+.article-style a.podcast-placeholder {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+  max-width: 720px;
+  margin: 0.5rem 0 1rem;
+  padding: 0.65rem 1rem;
+  border: 1px solid var(--border-color);
+  border-radius: 10px;
+  background-color: var(--bg-button-secondary);
+  color: var(--text-primary) !important;
+  text-decoration: none !important;
+}
+
+.article-style a.podcast-placeholder:hover,
+.article-style a.podcast-placeholder:focus-visible {
+  border-color: var(--code-fold-expand);
+  background-color: var(--bg-button-hover);
+}
+
+.article-style a.podcast-placeholder > i {
+  flex: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.25rem;
+  height: 2.25rem;
+  padding-left: 0.15rem;
+  border-radius: 50%;
+  background-color: #7f3fbf;
+  color: #fff;
+  font-size: 0.85rem;
+}
+
+.podcast-placeholder-text {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.35;
+}
+
+.podcast-placeholder-title {
+  font-weight: 600;
+}
+
+.podcast-placeholder-host {
+  font-size: 0.85em;
+  color: var(--text-secondary);
+}
+
+.article-container .article-style iframe.podcast-player {
+  display: block;
+  width: 100%;
+  max-width: 720px;
+  margin: 0.5rem 0 1rem;
+  overflow: hidden;
+  border: 0;
+  border-radius: 10px;
+}
+
+body.dark .article-style a.podcast-placeholder {
+  background-color: rgba(255, 255, 255, 0.04);
+}
+
+body.dark .article-style a.podcast-placeholder:hover,
+body.dark .article-style a.podcast-placeholder:focus-visible {
+  background-color: rgba(255, 255, 255, 0.08);
+}
+
 // Multimedia section collapsible summaries - matches the pub-abstract collapsed style
 // Collapsed by default, expandable on click with fade gradient and hover button
 

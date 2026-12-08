@@ -39,7 +39,7 @@
     </a>
     {{ end }}
 
-    <div class="article-style">{{ .Content }}{{ partial "related-references.html" . }}</div>
+    <div class="article-style">{{ partial "media-facades.html" .Content }}{{ partial "related-references.html" . }}</div>
 
     {{ partial "page_footer" . }}
 

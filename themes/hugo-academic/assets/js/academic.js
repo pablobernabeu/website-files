@@ -2279,6 +2279,23 @@
     }
   );
 
+  // A podcast episode is a link until pressed (media-facades.html); pressing it,
+  // by click or with Enter, puts Apple's player in its place. A click meant to
+  // open a new tab or window is left to the browser.
+  $(document).on("click", "a.podcast-placeholder", function (e) {
+    if (e.button !== 0 || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
+    e.preventDefault();
+    const player = document.createElement("iframe");
+    player.src = this.href.replace("https://podcasts.apple.com/", "https://embed.podcasts.apple.com/");
+    player.title = "Podcast episode: " + this.getAttribute("data-title");
+    player.height = "175";
+    player.className = "podcast-player";
+    player.setAttribute("allow", "autoplay *; encrypted-media *; fullscreen *; clipboard-write");
+    player.setAttribute("sandbox", "allow-forms allow-popups allow-same-origin allow-scripts allow-storage-access-by-user-activation allow-top-navigation-by-user-activation");
+    this.replaceWith(player);
+    player.focus();
+  });
+
   // The keyboard's way in: expanding removes the button, so focus moves on to the
   // "View complete content" link that takes its place.
   $(document).on("click", ".home-abstract-expand", function () {
