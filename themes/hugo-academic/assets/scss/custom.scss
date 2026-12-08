@@ -1240,9 +1240,10 @@ h3#related-podcasts {
 }
 
 // Sibling version (.md pages: id is on the h3 itself, p is a sibling)
-// Needed because h3#reference ~ p applies hanging indent to all subsequent siblings
-h3#related-podcast ~ p,
-h3#related-podcasts ~ p {
+// Needed because h3#reference ~ p applies hanging indent to all subsequent siblings.
+// The :not(:is()) is there for speed, as in the reference rule further down.
+h3#related-podcast ~ p:not(:is(.hanging-indent > p)),
+h3#related-podcasts ~ p:not(:is(.hanging-indent > p)) {
   text-indent: 0 !important;
   margin-left: 0 !important;
 }
@@ -6850,9 +6851,18 @@ div.lds-ring:after {
   overflow-wrap: anywhere; // a long DOI otherwise runs past a phone's edge
 }
 
-// Sibling rule for Hugo/Goldmark-rendered plain-Markdown reference sections
-h2#references ~ p, h3#references ~ p, h4#references ~ p,
-h2#reference  ~ p, h3#reference  ~ p, h4#reference  ~ p {
+// Sibling rule for Hugo/Goldmark-rendered plain-Markdown reference sections.
+// The :not() lets the browser reject each of the thousands of related-reference
+// paragraphs (div.hanging-indent > p) before it walks back through their earlier
+// siblings, a cost that grows with the square of the list and froze the largest
+// publication pages. The :is() inside keeps LibSass from dropping the :not(),
+// which it does to a complex :not() that is nested or repeated.
+h2#references ~ p:not(:is(.hanging-indent > p)),
+h3#references ~ p:not(:is(.hanging-indent > p)),
+h4#references ~ p:not(:is(.hanging-indent > p)),
+h2#reference ~ p:not(:is(.hanging-indent > p)),
+h3#reference ~ p:not(:is(.hanging-indent > p)),
+h4#reference ~ p:not(:is(.hanging-indent > p)) {
   text-indent: -2em;
   margin-left: 2em;
   overflow-wrap: anywhere;
