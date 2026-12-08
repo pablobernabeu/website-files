@@ -1957,38 +1957,45 @@
     }
   });
 
+  // A 'Show script' button (on the gesture-processing post) loads a file from
+  // GitHub into the page through emgithub on its first press, and shows or hides it
+  // after that, so the file is fetched once. aria-expanded tells screen readers
+  // which state the button is in.
+  document.querySelectorAll(".script-container .toggle-script").forEach((button, i) => {
+    const wrapper = button.closest(".script-container").querySelector(".script-wrapper");
+    if (!wrapper) return;
+    if (!wrapper.id) wrapper.id = "script-wrapper-" + (i + 1);
+    button.type = "button";
+    button.setAttribute("aria-expanded", "false");
+    button.setAttribute("aria-controls", wrapper.id);
+  });
+
   document.addEventListener("click", function (event) {
-    if (event.target.classList.contains("toggle-script")) {
-      let container = event.target.closest(".script-container");
-      let scriptWrapper = container.querySelector(".script-wrapper");
-      let existingEmbed = scriptWrapper.querySelector(".toggle-github-embed");
-      let scriptSrc = container.dataset.src;
-
-      if (existingEmbed) {
-        // Remove existing embed
-        existingEmbed.remove();
-        event.target.textContent = "Show script";
-        console.log("Script removed");
-      } else {
-        // Create and insert a new embed
-        let embedContainer = document.createElement("div");
-        embedContainer.className = "toggle-github-embed";
-
-        let newScript = document.createElement("script");
-        newScript.src = scriptSrc;
-
-        embedContainer.appendChild(newScript);
-        scriptWrapper.appendChild(embedContainer);
-
-        event.target.textContent = "Hide script";
-        console.log("Script added");
-      }
+    const button = event.target.closest(".toggle-script");
+    if (!button) return;
+    const container = button.closest(".script-container");
+    const wrapper = container && container.querySelector(".script-wrapper");
+    if (!wrapper) return;
+    const open = button.getAttribute("aria-expanded") !== "true";
+    let embed = wrapper.querySelector(".toggle-github-embed");
+    if (open && !embed) {
+      embed = document.createElement("div");
+      embed.className = "toggle-github-embed";
+      const script = document.createElement("script");
+      script.src = container.dataset.src;
+      embed.appendChild(script);
+      wrapper.appendChild(embed);
     }
+    if (embed) embed.hidden = !open;
+    button.setAttribute("aria-expanded", open ? "true" : "false");
+    button.textContent = open ? "Hide script" : "Show script";
   });
 
   // Fold code chunks. Chunks start open, unless the post or software page opts into
   // starting them closed with `code_folding: hide` in its front matter, which its
-  // layout exposes as data-code-folding="hide" on the body.
+  // layout exposes as data-code-folding="hide" on the body. A chunk of more than 80
+  // lines starts closed on any page: open, it would fill several screens, and its
+  // 'Expand' line and the 'Show all code' button are one press away.
 
   const codeChunks = [];
 
@@ -2060,14 +2067,15 @@
       const d = document.createElement("details");
       const summary = document.createElement("summary");
 
-      d.open = !el.closest('[data-code-folding="hide"]');
+      const pre = el.tagName === "CODE" ? el.parentNode : el;
+      const lines = pre.textContent.replace(/\n$/, "").split("\n").length;
+      d.open = !el.closest('[data-code-folding="hide"]') && lines <= 80;
       styleCodeFoldSummary(summary, d.open);
 
       d.addEventListener("toggle", () => {
         styleCodeFoldSummary(summary, d.open);
       });
 
-      const pre = el.tagName === "CODE" ? el.parentNode : el;
       d.appendChild(summary);
       pre.before(d);
       d.append(pre);
@@ -2089,6 +2097,22 @@
         }
       }
     });
+
+  // The output of sessionInfo() ends several posts, where it records the versions of
+  // R and its packages for anyone repeating the analysis. It is folded behind a line
+  // naming it, in the look of the Contents list, so that it no longer takes a screen
+  // or two before the end of the post. The print handler below opens it.
+  document.querySelectorAll('.article-style pre[data-chunk="output"]').forEach((pre) => {
+    const version = /^R version (\S+)/.exec(pre.textContent.trim());
+    if (!version) return;
+    const d = document.createElement("details");
+    d.className = "session-info";
+    const summary = document.createElement("summary");
+    summary.textContent = "R session information (R " + version[1] + ")";
+    d.appendChild(summary);
+    pre.before(d);
+    d.append(pre);
+  });
 
   // A post with two or more code chunks gets one button, just before the first of
   // them, that opens or closes them all. Its label says what a press will do: "Show

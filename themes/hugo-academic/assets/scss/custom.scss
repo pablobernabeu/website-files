@@ -6823,6 +6823,78 @@ textarea {
   margin-top: 0.5rem;
 }
 
+// Two folds drawn like the Contents list: the output of sessionInfo() (academic.js),
+// which sits as close to its call as any other output, and a long reference list
+// with more sections after it (static/js/references-fold.js). Each shows a box
+// with a line naming what it holds, and its content inside the box once opened.
+// The rules are for screens only: in print the content is opened and the summary
+// hidden (the print rules below and the handlers in the scripts), and a box with
+// a chevron would mean nothing on paper.
+.article-style details:has(+ details.session-info) > pre {
+  margin-bottom: 0;
+}
+
+@media screen {
+  .article-style details.session-info,
+  .article-style details.references-fold {
+    margin: 0.5rem 0 2.25rem;
+    border: 1px solid var(--article-toc-border);
+    border-radius: 0.5rem;
+  }
+
+  .article-style details.references-fold {
+    margin: 0 0 1.25rem;
+  }
+
+  .article-style details.session-info > summary,
+  .article-style details.references-fold > summary {
+    display: flex !important;
+    align-items: center;
+    margin: 0 !important;
+    padding: 0.5rem 0.9rem;
+    text-align: left !important;
+    font-size: 0.95rem;
+    font-weight: 600;
+    color: var(--text-secondary);
+  }
+
+  .article-style details.session-info > summary::before,
+  .article-style details.references-fold > summary::before {
+    content: "";
+    flex: none;
+    width: 0.45em;
+    height: 0.45em;
+    margin: 0 0.7em 0 0.1em;
+    border-right: 0.14em solid currentColor;
+    border-bottom: 0.14em solid currentColor;
+    transform: rotate(-45deg);
+  }
+
+  .article-style details.session-info[open] > summary::before,
+  .article-style details.references-fold[open] > summary::before {
+    transform: rotate(45deg);
+  }
+
+  .article-style details.session-info > summary:hover,
+  .article-style details.references-fold > summary:hover {
+    color: var(--text-primary);
+  }
+
+  .article-style details.session-info > summary:focus-visible,
+  .article-style details.references-fold > summary:focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: -2px;
+  }
+
+  .article-style details.session-info > pre {
+    margin: 0 0.9rem 0.9rem !important;
+  }
+
+  .article-style details.references-fold > #refs {
+    padding: 0 0.9rem 0.4rem;
+  }
+}
+
 // A plot, which blogdown emits as a bare paragraph wrapping the figure, keeps a wider
 // gap. The <details> carries no border or padding, so the code block's 2.25rem bottom
 // margin collapses through it, and this negative top margin nets 1.5rem. The [open]
