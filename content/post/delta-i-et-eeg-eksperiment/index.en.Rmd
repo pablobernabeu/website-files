@@ -29,11 +29,13 @@ projects: []
 ---
 
 
-<div class='alert alert-warning' style='padding-bottom: 0;'>
+<div class='alert alert-warning' style='padding-bottom: 0;' lang='nb'>
 
 Rekrutteringen til denne studien er avsluttet.
 
 </div>
+
+<div lang="nb">
 
 #### Ved å delta i vårt eksperiment og gjøre noen enkle oppgaver på en datamaskin, kan du bidra til forskning og tjene 250 kr i timen (gavekort). EEG er helt smertefritt.
 
@@ -82,3 +84,4 @@ Tusen takk for din interesse i denne studien.
 
 <span style='color:darkgrey;'>Takk til Mona Kirknes Fossum og Marit Westergaard for hjelpen med oversettelsen av denne annonsen.</span>
 
+</div>

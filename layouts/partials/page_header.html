@@ -3,6 +3,10 @@
 {{ $anchor := $page.Params.image.focal_point | default "Smart" }}
 
 {{ $title := .Title | markdownify }}
+{{/* A page written in another language names it in its front matter (lang: es),
+     and its title, summary and body carry that lang attribute, here and in the
+     lists, so that screen readers switch to that language. The labels around
+     them stay in the site's English. */}}
 {{ if and (not $title) .IsNode }}
 {{ if eq .Type "post" }}
 {{ $title = i18n "posts" }}
@@ -47,10 +51,10 @@
 {{end}}
 
 <div class="article-container pt-3">
-  <h1>{{ $title | markdownify }}</h1>
+  <h1{{ with $page.Params.lang }} lang="{{ . }}"{{ end }}>{{ $title | markdownify }}</h1>
 
   {{ with $page.Params.subtitle | markdownify }}
-  <p class="page-subtitle">{{ . | markdownify | emojify }}</p>
+  <p class="page-subtitle"{{ with $page.Params.lang }} lang="{{ . }}"{{ end }}>{{ . | markdownify | emojify }}</p>
   {{end}}
 
   {{ partial "publication-type-badge.html" $page }}
@@ -86,10 +90,10 @@
 {{end}}
 
 <div class="{{$ctnr}} pt-3">
-  <h1>{{ $title | markdownify }}</h1>
+  <h1{{ with $page.Params.lang }} lang="{{ . }}"{{ end }}>{{ $title | markdownify }}</h1>
 
   {{ with $page.Params.subtitle | markdownify }}
-  <p class="page-subtitle">{{ . | markdownify | emojify }}</p>
+  <p class="page-subtitle"{{ with $page.Params.lang }} lang="{{ . }}"{{ end }}>{{ . | markdownify | emojify }}</p>
   {{end}}
 
   {{ partial "publication-type-badge.html" $page }}

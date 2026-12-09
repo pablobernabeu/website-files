@@ -18,7 +18,7 @@
       {{ $target = "target=\"_blank\" rel=\"noopener\"" }}
     {{ end }}
     <div>
-      <h2><a href="{{$link}}" {{ $target | safeHTMLAttr }}>{{ .Title | markdownify | emojify }}</a></h2>
+      <h2{{ with .Params.lang }} lang="{{ . }}"{{ end }}><a href="{{$link}}" {{ $target | safeHTMLAttr }}>{{ .Title | markdownify | emojify }}</a></h2>
       {{/* Show page type based on section */}}
       <p class="taxonomy-page-type">
         {{ if eq .Section "post" }}Post
@@ -27,7 +27,7 @@
         {{ else if eq .Section "presentation" }}Presentation
         {{ end }}
       </p>
-      <div class="article-style">
+      <div class="article-style"{{ with .Params.lang }} lang="{{ . }}"{{ end }}>
         {{ if .Params.summary }}
           {{ .Params.summary | markdownify | plainify | emojify }}
         {{ else if .Params.abstract }}

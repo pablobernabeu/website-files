@@ -34,14 +34,14 @@
 
 <div class="media stream-item">
   <div class="media-body">
-    <h3 class="article-title mb-0 mt-0">
+    <h3 class="article-title mb-0 mt-0"{{ with $item.Params.lang }} lang="{{ . }}"{{ end }}>
       <a href="{{$link}}" {{ $target | safeHTMLAttr }}>{{ $item.Title | markdownify }}</a>
     </h3>
 
     {{ partial "publication-type-badge.html" $item }}
 
     {{ with $summary }}
-    <div class="article-style">{{ . | replaceRE "▼" "" | replaceRE "▶" "" | safeHTML }}</div>
+    <div class="article-style"{{ with $item.Params.lang }} lang="{{ . }}"{{ end }}>{{ . | replaceRE "▼" "" | replaceRE "▶" "" | safeHTML }}</div>
     {{ end }}
 
     {{ $scholar_titles_lc_li := slice }}
