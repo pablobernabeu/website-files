@@ -14,6 +14,7 @@ on:
       - "config.toml"
       - ".github/scripts/verify_cdn_sri.py"
       - ".github/scripts/check_feeds.py"
+      - ".github/scripts/check_related_references_markup.py"
       - "scripts/subset_fontawesome.py"
   workflow_run:
     # The nightly collection merges its own pull request with GITHUB_TOKEN, and
@@ -118,6 +119,15 @@ jobs:
       # warning and in the job summary, and the deploy goes on.
       - name: Check that the feeds are well-formed XML
         run: python3 .github/scripts/check_feeds.py public
+
+      # The related references are third-party text that the collector
+      # commits without review, and each publication page inlines them as raw
+      # HTML. The collector turns any markup beyond italics, bold, sub- and
+      # superscripts and the DOI link into text; this stops the deploy if
+      # anything else reaches a built page, so that a hand edit or a change to
+      # the collector cannot put live markup on the site.
+      - name: Check the markup of the related references
+        run: python3 .github/scripts/check_related_references_markup.py public
 
       # A browser silently refuses a CDN file whose hash differs from the
       # integrity attribute on its tag, so a wrong hash in
