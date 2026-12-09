@@ -7363,7 +7363,8 @@ section.home-section table.table-preview > tfoot tr {
 }
 
 .article-style .table-preview-toggle,
-section.home-section .table-preview-toggle {
+section.home-section .table-preview-toggle,
+#search-hits .table-preview-toggle {
   font: inherit;
   font-size: 0.9rem;
   font-weight: 600;
@@ -7378,25 +7379,29 @@ section.home-section .table-preview-toggle {
 // The tint is the button's own teal, which has to be !important to outrank the
 // site-wide button:hover fill, a mint green.
 .article-style .table-preview-toggle:focus-visible,
-section.home-section .table-preview-toggle:focus-visible {
+section.home-section .table-preview-toggle:focus-visible,
+#search-hits .table-preview-toggle:focus-visible {
   background: rgba(55, 158, 138, 0.12) !important;
   outline: 2px solid currentColor;
   outline-offset: 2px;
 }
 
 .article-style .table-preview-toggle:focus:not(:focus-visible),
-section.home-section .table-preview-toggle:focus:not(:focus-visible) {
+section.home-section .table-preview-toggle:focus:not(:focus-visible),
+#search-hits .table-preview-toggle:focus:not(:focus-visible) {
   outline: none;
 }
 
 @media (hover: hover) {
   .article-style .table-preview-toggle:hover,
-  section.home-section .table-preview-toggle:hover {
+  section.home-section .table-preview-toggle:hover,
+  #search-hits .table-preview-toggle:hover {
     background: rgba(55, 158, 138, 0.12) !important;
   }
 
   body.dark .article-style .table-preview-toggle:hover,
-  body.dark section.home-section .table-preview-toggle:hover {
+  body.dark section.home-section .table-preview-toggle:hover,
+  body.dark #search-hits .table-preview-toggle:hover {
     background: rgba(55, 158, 138, 0.2) !important;
   }
 }
@@ -8234,6 +8239,34 @@ body.dark .section-heading > h1 {
 // split a hyphenated match such as 'mixed-effects' into 'mixed - effects'.
 #search .section-search-results mark {
   padding: 0;
+}
+
+// The search lists ten results and then a 'Show all N results' button, which takes
+// the long-table preview's button (the .table-preview-toggle rules).
+#search-hits .search-show-all {
+  margin: 0.6rem 0 1.5rem;
+  text-align: center;
+}
+
+// The sentence shown under a result whose match is in its text links to that
+// sentence. It keeps the colour of the summary it replaces, with a faint underline
+// and without the shading of links in running text, so that it reads as text and
+// the title stays the result's main link. The #search step outranks the teal of
+// 'html body .search-results .search-hit a' and the plain links of
+// '#search > div > section.section-search-results a', both further down.
+html body #search .search-hit a.search-hit-sentence,
+html body.dark #search .search-hit a.search-hit-sentence {
+  color: inherit !important;
+  -webkit-text-fill-color: currentColor;
+  background-image: none !important;
+  text-decoration: underline !important;
+  text-decoration-color: rgba(128, 128, 128, 0.5) !important;
+  text-underline-offset: 0.15em;
+}
+
+html body #search .search-hit a.search-hit-sentence:hover,
+html body #search .search-hit a.search-hit-sentence:focus-visible {
+  text-decoration-color: currentColor !important;
 }
 
 // Style search result titles with elegant colors

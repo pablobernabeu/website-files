@@ -131,11 +131,12 @@
 {{/* Search modal styling */}}
 <link rel="stylesheet" href="{{ "css/search-modal.css" | relURL }}" />
 
-{{/* The search index (/index.json, over 200 KB) is read by the site search, by
-     the topic tags that article-ancillary-tags.js adds to a page and by the tag
-     network on the home page. None of them needs it to draw the page, so each
-     asks for it through getSearchIndex() only when it comes to need it, and all
-     of them share the first request. The file is therefore downloaded at most
+{{/* The search index (/index.json, over 200 KB) is read by the topic tags that
+     article-ancillary-tags.js adds to a page and by the tag network on the home
+     page; the site search reads the full text in /search-text.json instead
+     (academic-search.js). Neither needs the index to draw the page, so each asks
+     for it through getSearchIndex() only when it comes to need it, and both
+     share the first request. The file is therefore downloaded at most
      once on a page, and not at all on a page where nothing asks for it. A failed
      request is forgotten, so that the next call makes a fresh one. */}}
 <script>

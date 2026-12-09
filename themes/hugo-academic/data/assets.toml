@@ -77,10 +77,12 @@
   version = "3.5.7"
   sri = "sha256-yt2kYMy0w8AbtF89WXb2P1rfjcP/HTHLT7097U8Y5b8="
   url = "https://cdnjs.cloudflare.com/ajax/libs/fancybox/%s/jquery.fancybox.min.js"
-[js.fuse]
-  version = "3.2.1"
-  sri = "sha256-VzgmKYmhsGNNN4Ph1kMW+BjoYJM2jV5i4IlFoeZA9XI="
-  url = "https://cdnjs.cloudflare.com/ajax/libs/fuse.js/%s/fuse.min.js"
+[js.minisearch]
+  # The site search. cdnjs's minified build of the UMD file in the npm package,
+  # whose unminified copy on cdnjs (umd/index.js) is byte for byte the npm file.
+  version = "7.2.0"
+  sri = "sha512-bxNn8csqHSaI1AgYVvi4ejDdG9GfPbmth/TBcxd6J02ShNFQRqRJVPqqCvRHYV1nnvwCTeteqWuoOAeNewQ9CQ=="
+  url = "https://cdnjs.cloudflare.com/ajax/libs/minisearch/%s/umd/index.min.js"
 [js.mark]
   version = "8.11.1"
   sri = "sha256-4HLtjeVgH0eIB3aZ9mLYF6E8oU5chNdjU6p6rrXpl9U="

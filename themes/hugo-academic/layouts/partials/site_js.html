@@ -84,11 +84,12 @@
     {{ if ne site.Params.search.engine 0 }}
     {{/* Configure search engine. */}}
     {{ $min_length := site.Params.search.academic.min_length | default 1 }}
-    {{ $threshold := site.Params.search.academic.threshold | default 0.3 }}
     {{ $search_i18n := dict "placeholder" (i18n "search_placeholder") "results" (i18n "search_results") "no_results" (i18n "search_no_results") }}
-    {{/* The index's URL is not passed here: getSearchIndex(), in the site's
-         layouts/partials/custom_head.html, fetches it for every script that reads it. */}}
-    {{ $search_config := dict "threshold" $threshold "minLength" $min_length }}
+    {{/* textURL is /search-text.json, the full text that academic-search.js searches
+         (the SearchText output format in config.toml). */}}
+    {{ $text_url := "" }}
+    {{ with site.Home.OutputFormats.Get "SearchText" }}{{ $text_url = .RelPermalink }}{{ end }}
+    {{ $search_config := dict "minLength" $min_length "textURL" $text_url }}
     <script>
       const search_config = {{ $search_config | jsonify | safeJS }};
       const i18n = {{ $search_i18n | jsonify | safeJS }};
@@ -111,12 +112,12 @@
     {{ end }}
 
     {{ if eq site.Params.search.engine 1 }}
-    {{/* Fuse search result template. */}}
-    <script id="search-hit-fuse-template" type="text/x-template">
+    {{/* Search result template. */}}
+    <script id="search-hit-template" type="text/x-template">
       <div class="search-hit" id="summary-{{"{{key}}"}}">
       <div class="search-hit-content">
         <div class="search-hit-name">
-          {{ printf "<a href=\"%s\" onclick=\"event.preventDefault(); window.location.href = this.href;\">%s</a>" "{{relpermalink}}" "{{title}}" | safeHTML }}
+          {{ printf "<a href=\"%s\">%s</a>" "{{relpermalink}}" "{{title}}" | safeHTML }}
           <div class="article-metadata search-hit-type">{{"{{type}}"}}</div>
           <p class="search-hit-description">{{"{{snippet}}"}}</p>
         </div>
@@ -138,9 +139,9 @@
     </script>
     {{ end }}
 
-    {{/* Fuse search engine. */}}
+    {{/* Academic's search engine, run by MiniSearch (academic-search.js). */}}
     {{ if and (eq site.Params.search.engine 1) ($scr.Get "use_cdn") }}
-    {{ partial "functions/asset_tag" (dict "tag" "script" "url" (printf $js.fuse.url $js.fuse.version) "sri" $js.fuse.sri) }}
+    {{ partial "functions/asset_tag" (dict "tag" "script" "url" (printf $js.minisearch.url $js.minisearch.version) "sri" $js.minisearch.sri) }}
     {{ partial "functions/asset_tag" (dict "tag" "script" "url" (printf $js.mark.url $js.mark.version) "sri" $js.mark.sri) }}
     {{ end }}
 

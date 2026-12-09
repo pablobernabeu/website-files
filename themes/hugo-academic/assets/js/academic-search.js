@@ -1,301 +1,657 @@
 /*************************************************
- *  Academic
- *  https://github.com/gcushen/hugo-academic
+ *  Site search
  *
- *  In-built Fuse based search algorithm.
+ *  MiniSearch over /search-text.json, the full text of the pages that
+ *  /index.json lists (layouts/index.searchtext.json). A page must contain every
+ *  word of the query; when no page does, whatever has any of the words is
+ *  listed under a line that says so, after any section of the home page that
+ *  has them all. Typing errors are tolerated in words of more than four letters,
+ *  and words of more than three letters also match the start of a longer word.
+ *  Where a result's match is in its text but not in its title or summary, the
+ *  sentence holding it is shown, as a link to that sentence.
+ *
+ *  The first part (core) is also loaded by scripts/check-search.js, which runs a
+ *  fixed set of queries in Node against a build, so that a change in ranking
+ *  can be seen before it is deployed.
  **************************************************/
 
-/* ---------------------------------------------------------------------------
- * Configuration.
- * --------------------------------------------------------------------------- */
+;(function () {
+  "use strict";
 
-// Configure Fuse.
-let fuseOptions = {
-  shouldSort: true,
-  includeMatches: true,
-  tokenize: true,
-  threshold: 0.25, // Balanced matching
-  location: 0,
-  distance: 50, // Allow more distance flexibility
-  maxPatternLength: 32,
-  minMatchCharLength: search_config.minLength,
-  findAllMatches: false, // Stop at first good match for better performance
-  ignoreLocation: false, // Consider location in matching
-  keys: [
-    { name: "title", weight: 0.99 } /* 1.0 doesn't work o_O */,
-    { name: "summary", weight: 0.6 },
-    { name: "authors", weight: 0.5 },
-    { name: "content", weight: 0.2 },
-    { name: "tags", weight: 0.6 },
-    { name: "categories", weight: 0.5 },
-  ],
-};
+  /* -------------------------------------------------------------------------
+   * Core: indexing, ranking and the matched sentence. No DOM.
+   * ------------------------------------------------------------------------- */
 
-// Configure summary.
-let summaryLength = 60;
+  // Typing errors are allowed up to a fifth of a word's letters, in words of more
+  // than four letters, and words of more than three letters also match the start
+  // of a longer one ('converg', 'Bayes'). Matches in the title count most, then
+  // those in the summary and the topics, then those in the text.
+  var FUZZY = 0.2;
+  var MAX_FUZZY = 6;
+  var fuzzyFor = function (term) {
+    return term.length > 4 ? FUZZY : false;
+  };
+  var prefixFor = function (term) {
+    return term.length > 3;
+  };
+  var BOOST = { title: 4, summary: 2, tags: 2, text: 1 };
 
-/* ---------------------------------------------------------------------------
- * Functions.
- * --------------------------------------------------------------------------- */
-
-// Get query from URI.
-function getSearchQuery(name) {
-  return decodeURIComponent(
-    (location.search.split(name + "=")[1] || "").split("&")[0]
-  ).replace(/\+/g, " ");
-}
-
-// Set query in URI without reloading the page.
-function updateURL(url) {
-  if (history.replaceState) {
-    window.history.replaceState({ path: url }, "", url);
-  }
-}
-
-// Pre-process new search query.
-function initSearch(force, fuse) {
-  let query = $("#search-query").val();
-
-  // If query deleted or empty, clear results immediately and update URL.
-  if (query.length < 1) {
-    $("#search-hits").empty();
-    $("#search-status").empty();
-    // Remove query parameter from URL
-    let cleanURL =
-      window.location.protocol +
-      "//" +
-      window.location.host +
-      window.location.pathname +
-      window.location.hash;
-    updateURL(cleanURL);
-    return;
+  // Case and accents are ignored, so that 'Machler' finds 'Mächler'. Most words
+  // are plain ASCII and skip the slower step, which counts on a slow phone.
+  var NON_ASCII = /[^\u0000-\u007f]/;
+  function processTerm(term) {
+    var t = term.normalize && NON_ASCII.test(term) ? term.normalize("NFD").replace(/[\u0300-\u036f]/g, "") : term;
+    return t.toLowerCase();
   }
 
-  // Check for timer event (enter key not pressed) and query less than minimum length required.
-  if (!force && query.length < fuseOptions.minMatchCharLength) {
-    $("#search-hits").empty();
-    $("#search-status").empty();
-    return;
-  }
-
-  // Do search.
-  $("#search-hits").empty();
-  searchAcademic(query, fuse);
-
-  // A query typed just before the overlay closed can still be searched
-  // afterwards, when the index arrives, and by then toggleSearchDialog() has
-  // taken the query out of the URL. Only an open overlay puts it back.
-  if (!$("body").hasClass("searching")) {
-    return;
-  }
-  let newURL =
-    window.location.protocol +
-    "//" +
-    window.location.host +
-    window.location.pathname +
-    "?q=" +
-    encodeURIComponent(query) +
-    window.location.hash;
-  updateURL(newURL);
-}
-
-// Perform search.
-function searchAcademic(query, fuse) {
-  let results = fuse.search(query);
-  // console.log({"results": results});
-
-  if (results.length > 0) {
-    $("#search-hits").append(
-      '<h3 class="mt-0">' + results.length + " " + i18n.results + "</h3>"
-    );
-    parseResults(query, results);
-  } else {
-    $("#search-hits").append(
-      '<div class="search-no-results">' + i18n.no_results + "</div>"
-    );
-  }
-  // The same message for screen readers, in the status element beside the results.
-  $("#search-status").text(
-    results.length > 0 ? results.length + " " + i18n.results : i18n.no_results
-  );
-}
-
-// Parse search results.
-function parseResults(query, results) {
-  $.each(results, function (key, value) {
-    let content_key = value.item.section;
-    let content = "";
-    let snippet = "";
-    let snippetHighlights = [];
-
-    // Show abstract in results for content types where the abstract is often the primary content.
-    if (["publication", "presentation"].includes(content_key)) {
-      content = value.item.summary;
-    } else {
-      content = value.item.content;
-    }
-
-    if (fuseOptions.tokenize) {
-      snippetHighlights.push(query);
-    } else {
-      $.each(value.matches, function (matchKey, matchValue) {
-        if (matchValue.key == "content") {
-          let start =
-            matchValue.indices[0][0] - summaryLength > 0
-              ? matchValue.indices[0][0] - summaryLength
-              : 0;
-          let end =
-            matchValue.indices[0][1] + summaryLength < content.length
-              ? matchValue.indices[0][1] + summaryLength
-              : content.length;
-          snippet += content.substring(start, end);
-          snippetHighlights.push(
-            matchValue.value.substring(
-              matchValue.indices[0][0],
-              matchValue.indices[0][1] - matchValue.indices[0][0] + 1
-            )
-          );
-        }
-      });
-    }
-
-    if (snippet.length < 1) {
-      snippet += value.item.summary; // Alternative fallback: `content.substring(0, summaryLength*2);`
-    }
-
-    // Load template.
-    let template = $("#search-hit-fuse-template").html();
-
-    // Localize content types.
-    if (content_key in content_type) {
-      content_key = content_type[content_key];
-    }
-
-    // Override type for home page sections.
-    if (value.item.relpermalink && value.item.relpermalink.includes('/#')) {
-      content_key = 'Section on home page';
-    }
-
-    // Replace hyphens with spaces in content type.
-    content_key = content_key.replace(/-/g, ' ');
-
-    // Parse template.
-    let templateData = {
-      key: key,
-      title: value.item.title,
-      type: content_key,
-      relpermalink: value.item.relpermalink,
-      snippet: snippet,
-    };
-    let output = render(template, templateData);
-    $("#search-hits").append(output);
-
-    // Highlight search terms in result.
-    $.each(snippetHighlights, function (hlKey, hlValue) {
-      $("#summary-" + key).mark(hlValue);
+  function createIndex(MiniSearch) {
+    return new MiniSearch({
+      fields: ["title", "summary", "tags", "text"],
+      extractField: function (doc, field) {
+        if (field === "tags") return (doc.tags || []).concat(doc.categories || []).join(" ");
+        if (field === "text") return doc.full;
+        return doc[field];
+      },
+      processTerm: processTerm,
+      searchOptions: {
+        boost: BOOST,
+        fuzzy: fuzzyFor,
+        maxFuzzy: MAX_FUZZY,
+        prefix: prefixFor
+      }
     });
-  });
-  
-  // Add click handlers for search result links using event delegation
-  $(document).off('click.searchresults').on('click.searchresults', '#search-hits a', function(e) {
-    const href = $(this).attr('href');
-    
-    // Prevent default link behavior
-    e.preventDefault();
-    e.stopPropagation();
-    
-    // Extract hash from href
-    let targetHash = null;
-    let isTargetHomePage = false;
-    
-    try {
-      const targetUrl = new URL(href, window.location.origin);
-      if (targetUrl.hash) {
-        targetHash = targetUrl.hash.substring(1);
-      }
-      isTargetHomePage = targetUrl.pathname === '/' || targetUrl.pathname === '/index.html' || targetUrl.pathname === '';
-    } catch (err) {
-      const hashMatch = href.match(/#(.+)$/);
-      if (hashMatch) {
-        targetHash = hashMatch[1];
-      }
-      isTargetHomePage = href.startsWith('/#') || href.startsWith('#');
-    }
-    
-    const isCurrentlyHomePage = window.location.pathname === '/' || window.location.pathname === '/index.html';
-    const isHomePageHashNav = targetHash && isTargetHomePage && isCurrentlyHomePage;
-    
-    // Close search by simulating Escape key press (this triggers toggleSearchDialog)
-    $(document).trigger($.Event('keydown', { which: 27 }));
-    
-    // Navigate after search closes
-    setTimeout(function() {
-      if (isHomePageHashNav) {
-        window.location.assign('/#' + targetHash);
-      } else {
-        window.location.href = href;
-      }
-    }, 150);
-    
-    return false;
-  });
-}
-
-function render(template, data) {
-  // Replace placeholders with their values.
-  let key, find, re;
-  for (key in data) {
-    find = "\\{\\{\\s*" + key + "\\s*\\}\\}"; // Expect placeholder in the form `{{x}}`.
-    re = new RegExp(find, "g");
-    template = template.replace(re, data[key]);
   }
-  return template;
-}
 
-/* ---------------------------------------------------------------------------
- * Initialize.
- * --------------------------------------------------------------------------- */
+  // Text reduced to its words, lower case and without accents, one space apart,
+  // in which a query of several words can be looked for as a phrase. MiniSearch's
+  // own tokenizer splits it: written here, its pattern (Unicode property escapes)
+  // would stop older browsers from parsing the whole bundle, not just the search.
+  function phraseText(s, tokenize) {
+    return " " + tokenize(processTerm(s)).join(" ") + " ";
+  }
 
-// If Academic's in-built search is enabled and Fuse loaded, then initialize it.
-if (typeof Fuse === "function") {
-  // The index is fetched when it is first needed rather than with every page:
-  // when the overlay opens, when the page arrives with a query in its URL or
-  // when a query is typed. getSearchIndex(), in layouts/partials/custom_head.html,
-  // shares a single download with the other scripts that read the index.
-  let fuse = null;
-  let fuseRequest = null;
+  // The text of a page that is searched: its text, then that of any summary in a
+  // second tab, with where each of those starts and the id that opens it.
+  function prepare(doc, i, tokenize) {
+    doc.id = i;
+    doc.full = doc.text || "";
+    doc.parts = [];
+    (doc.tabs || []).forEach(function (tab) {
+      doc.full += "\n";
+      doc.parts.push({ start: doc.full.length, id: tab.id });
+      doc.full += tab.text;
+    });
+    doc.folded = foldAccents(doc.full);
+    doc.phraseHead = phraseText(doc.title + "\n" + doc.summary, tokenize);
+    doc.phraseText = phraseText(doc.full, tokenize);
+  }
 
-  const loadFuse = function () {
-    if (!fuseRequest) {
-      fuseRequest = getSearchIndex().then(function (search_index) {
-        fuse = new Fuse(search_index, fuseOptions);
-        return fuse;
+  // Adds the pages a few at a time, giving way between slices so that typing is
+  // not held up while the index is built on a slow phone. `pause` resolves when
+  // the browser may carry on; without it, everything is added at once. A page is
+  // added in one go, so the shortest go first: the browser speeds up code that has
+  // already run many times, which shortens the pause on the longest.
+  function addDocuments(index, docs, pause) {
+    var tokenize = index.constructor.getDefault("tokenize");
+    if (!pause) {
+      docs.forEach(function (doc, i) {
+        prepare(doc, i, tokenize);
       });
-      // Forget a failed download, so that the next attempt makes a fresh one.
-      fuseRequest.catch(function () {
-        fuseRequest = null;
+      index.addAll(docs);
+      return Promise.resolve(index);
+    }
+    var order = docs.map(function (doc, i) {
+      return i;
+    }).sort(function (a, b) {
+      return (docs[a].text || "").length - (docs[b].text || "").length;
+    });
+    var next = 0;
+    return new Promise(function (resolve, reject) {
+      (function slice() {
+        try {
+          var start = Date.now();
+          while (next < order.length && Date.now() - start < 8) {
+            var i = order[next++];
+            prepare(docs[i], i, tokenize);
+            index.add(docs[i]);
+          }
+        } catch (err) {
+          reject(err);
+          return;
+        }
+        // After the last page, too, so that the first search has a task of its own.
+        pause().then(next < order.length ? slice : function () {
+          resolve(index);
+        });
+      })();
+    });
+  }
+
+  function isHomeSection(doc) {
+    return doc.relpermalink.indexOf("/#") === 0;
+  }
+
+  function editDistanceWithin(a, b, max) {
+    if (Math.abs(a.length - b.length) > max) return false;
+    var prev = [];
+    for (var j = 0; j <= b.length; j++) prev[j] = j;
+    for (var i = 1; i <= a.length; i++) {
+      var cur = [i];
+      var best = i;
+      for (j = 1; j <= b.length; j++) {
+        cur[j] = Math.min(prev[j] + 1, cur[j - 1] + 1, prev[j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1));
+        if (cur[j] < best) best = cur[j];
+      }
+      if (best > max) return false;
+      prev = cur;
+    }
+    return prev[b.length] <= max;
+  }
+
+  // Which of the words a result matched stand for which word of the query, as
+  // MiniSearch matched them: the word itself, a longer word it starts, or a word
+  // within the typing errors allowed. Each group records whether its word is in
+  // the title or summary, and which of its forms are in the text.
+  function groupTerms(queryTerms, match) {
+    return queryTerms.map(function (q) {
+      var fuzzy = fuzzyFor(q);
+      var maxDistance = fuzzy ? Math.min(MAX_FUZZY, Math.round(q.length * fuzzy)) : 0;
+      var terms = Object.keys(match).filter(function (t) {
+        return t === q || (prefixFor(q) && t.indexOf(q) === 0) ||
+          (maxDistance > 0 && editDistanceWithin(t, q, maxDistance));
+      });
+      return {
+        terms: terms,
+        inHead: terms.some(function (t) {
+          return match[t].indexOf("title") >= 0 || match[t].indexOf("summary") >= 0;
+        }),
+        inText: terms.filter(function (t) {
+          return match[t].indexOf("text") >= 0;
+        })
+      };
+    }).filter(function (g) {
+      return g.terms.length > 0;
+    });
+  }
+
+  // A page that has the words of the query together, in that order, ranks above
+  // one that has them scattered: twice as high if they are together in its text,
+  // three times if in its title or summary.
+  function rewardPhrase(results, queryTerms) {
+    if (queryTerms.length < 2) return;
+    var phrase = " " + queryTerms.join(" ") + " ";
+    results.forEach(function (result) {
+      if (result.doc.phraseHead.indexOf(phrase) >= 0) result.score *= 3;
+      else if (result.doc.phraseText.indexOf(phrase) >= 0) result.score *= 2;
+    });
+  }
+
+  // Runs a query. Every word is required. If nothing has them all, any word will
+  // do. If only sections of the home page have them all, any word will do as long
+  // as a page has one, and those sections are listed first. Pages then come before
+  // sections, each in order of relevance. Returns the results, whether every word
+  // was required and, if not, how many of the first results have every word.
+  function search(index, docs, query, MiniSearch) {
+    var queryTerms = [];
+    MiniSearch.getDefault("tokenize")(query).forEach(function (t) {
+      var p = t && processTerm(t);
+      if (p && queryTerms.indexOf(p) < 0) queryTerms.push(p);
+    });
+    var hasPage = function (hits) {
+      return hits.some(function (hit) {
+        return !isHomeSection(docs[hit.id]);
+      });
+    };
+    var allWords = true;
+    var complete = {};
+    var hits = queryTerms.length ? index.search(query, { combineWith: "AND" }) : [];
+    if (!hasPage(hits) && queryTerms.length > 1) {
+      var anyWord = index.search(query, { combineWith: "OR" });
+      if (anyWord.length && (!hits.length || hasPage(anyWord))) {
+        hits.forEach(function (hit) {
+          complete[hit.id] = true;
+        });
+        hits = anyWord;
+        allWords = false;
+      }
+    }
+    var results = hits.map(function (hit) {
+      return {
+        doc: docs[hit.id],
+        score: hit.score,
+        match: hit.match,
+        terms: Object.keys(hit.match),
+        complete: complete[hit.id] === true
+      };
+    });
+    rewardPhrase(results, queryTerms);
+    results.sort(function (a, b) {
+      return (b.complete - a.complete) || (isHomeSection(a.doc) - isHomeSection(b.doc)) ||
+        (b.score - a.score) || (a.doc.id - b.doc.id);
+    });
+    return {
+      results: results,
+      allWords: allWords,
+      complete: Object.keys(complete).length,
+      queryTerms: queryTerms
+    };
+  }
+
+  // A full stop after one of these does not end a sentence.
+  var ABBREVIATION = /(?:^|[\s(])(?:e\.g|i\.e|al|cf|vs|fig|figs|eq|eqs|dr|prof|mr|mrs|ms|st|no|vol|pp|ed|eds|approx|ca|[a-z])$/i;
+  var SENTENCE_END = /[.!?]+["'\u2019\u201d)\]]*\s+(?=["'\u2018\u201c(\[]?[A-Z0-9\u00c0-\u00dd])/g;
+  var SNIPPET_LENGTH = 220;
+
+  // The sentence around a position, within its line (the text has a line break
+  // at the end of each paragraph, heading, list item or table cell).
+  function sentenceAround(text, pos) {
+    var lineStart = text.lastIndexOf("\n", pos - 1) + 1;
+    var lineEnd = text.indexOf("\n", pos);
+    if (lineEnd < 0) lineEnd = text.length;
+    var line = text.slice(lineStart, lineEnd);
+    var start = 0;
+    var end = line.length;
+    var m;
+    SENTENCE_END.lastIndex = 0;
+    while ((m = SENTENCE_END.exec(line))) {
+      if (ABBREVIATION.test(line.slice(Math.max(0, m.index - 8), m.index))) continue;
+      var next = m.index + m[0].length;
+      if (next <= pos - lineStart) {
+        start = next;
+      } else {
+        end = m.index + m[0].replace(/\s+$/, "").length;
+        break;
+      }
+    }
+    return { start: lineStart + start, end: lineStart + end };
+  }
+
+  // Strips accents without changing the length of the text, so that positions
+  // found in the copy hold in the original.
+  function foldAccents(text) {
+    return text.replace(/[^\u0000-\u007f]/g, function (ch) {
+      var base = ch.normalize ? ch.normalize("NFD") : ch;
+      return base.length > 1 && base.charCodeAt(0) < 0x7f ? base[0] : ch;
+    });
+  }
+
+  function escapeRegExp(s) {
+    return s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+  }
+
+  // Any of the words, standing as a whole word.
+  function wordPattern(terms) {
+    return new RegExp("(^|[^0-9A-Za-z\\u00c0-\\u024f])(" + terms.map(escapeRegExp).join("|") +
+      ")(?=[^0-9A-Za-z\\u00c0-\\u024f]|$)", "gi");
+  }
+
+  // A text fragment (#:~:text=) that takes the browser to the snippet and
+  // highlights it: its first and last words, or all of it if it is short. Text in
+  // a tab that does not open first is reached through the tab's id, which opens it
+  // (summary-tabs.html) and is where the browser goes if the text is not found.
+  // A short snippet that ends a line may be (the end of) a heading, which a long
+  // post also lists in its contents at the top (static/js/section-links.js). The
+  // browser goes to the first match, so the heading is asked for first, by the '#'
+  // link that follows it there, and the snippet alone after that.
+  function textFragment(snippet, id, endsLine) {
+    var encode = function (s) {
+      return encodeURIComponent(s).replace(/-/g, "%2D");
+    };
+    var words = snippet.split(/\s+/).filter(Boolean);
+    if (words.length <= 10) {
+      var text = encode(words.join(" "));
+      return "#" + (id || "") + ":~:text=" + (endsLine && !id ? text + ",-%23&text=" + text : text);
+    }
+    return "#" + (id || "") + ":~:text=" + encode(words.slice(0, 5).join(" ")) + "," +
+      encode(words.slice(-5).join(" "));
+  }
+
+  // The sentence to show under a result, or null to show the summary: null when
+  // every word the result matched is in its title or summary, or when those that
+  // are not are found only in its topics. Otherwise the sentence of the text that
+  // holds the most of those words (then of the others), shortened around the
+  // first of them if it is long.
+  function matchedSentence(result, queryTerms) {
+    var text = result.doc.full;
+    var folded = result.doc.folded;
+    var groups = groupTerms(queryTerms, result.match);
+    var needed = groups.filter(function (g) {
+      return !g.inHead && g.inText.length;
+    });
+    if (!needed.length) return null;
+    var others = groups.filter(function (g) {
+      return needed.indexOf(g) < 0 && g.inText.length;
+    });
+    var present = function (from, to, set) {
+      var piece = folded.slice(from, to);
+      return set.filter(function (g) {
+        return wordPattern(g.inText).test(piece);
+      }).length;
+    };
+    var find = wordPattern([].concat.apply([], needed.map(function (g) { return g.inText; })));
+    var full = needed.length * 10 + others.length;
+    var best = null;
+    var seen = {};
+    var m;
+    for (var tries = 0; tries < 60 && (m = find.exec(folded)); tries++) {
+      var pos = m.index + m[1].length;
+      var s = sentenceAround(text, pos);
+      if (seen[s.start]) continue;
+      seen[s.start] = true;
+      var score = present(s.start, s.end, needed) * 10 + present(s.start, s.end, others);
+      if (!best || score > best.score) best = { start: s.start, end: s.end, pos: pos, score: score };
+      if (score === full) break;
+    }
+    if (!best) return null;
+    var start = best.start;
+    var end = best.end;
+    if (end - start > SNIPPET_LENGTH) {
+      start = Math.max(start, best.pos - 80);
+      if (start > best.start) {
+        var space = text.indexOf(" ", start);
+        start = space >= 0 && space < best.pos ? space + 1 : best.pos;
+      }
+      end = Math.min(best.end, start + SNIPPET_LENGTH);
+      if (end < best.end) end = Math.max(text.lastIndexOf(" ", end), best.pos + 1);
+    }
+    var snippet = text.slice(start, end).trim();
+    var tab = result.doc.parts.filter(function (part) {
+      return part.start <= best.start;
+    }).pop();
+    var endsLine = end === best.end && (end >= text.length || text[end] === "\n");
+    return {
+      text: snippet,
+      cutStart: start > best.start,
+      cutEnd: end < best.end,
+      fragment: textFragment(snippet, tab && tab.id, endsLine)
+    };
+  }
+
+  var core = {
+    createIndex: createIndex,
+    addDocuments: addDocuments,
+    search: search,
+    matchedSentence: matchedSentence
+  };
+
+  if (typeof module === "object" && module && module.exports) {
+    module.exports = core;
+    return;
+  }
+
+  /* -------------------------------------------------------------------------
+   * The search overlay.
+   * ------------------------------------------------------------------------- */
+
+  if (typeof window.jQuery !== "function" || typeof window.MiniSearch !== "function" ||
+      typeof search_config === "undefined") {
+    return;
+  }
+  var $ = window.jQuery;
+  var MiniSearch = window.MiniSearch;
+
+  // Results shown before the 'Show all' button, and how many more may follow
+  // without one, as in the long-table preview (static/js/table-preview.js).
+  var SHOWN = 10;
+  var MARGIN = 5;
+  var FALLBACK_NOTE = "No page contains every word, so these contain some of them.";
+  var SECTIONS_NOTE = "Only home-page sections contain every word, so pages with some of them follow.";
+
+  // Get query from URI.
+  function getSearchQuery(name) {
+    return decodeURIComponent(
+      (location.search.split(name + "=")[1] || "").split("&")[0]
+    ).replace(/\+/g, " ");
+  }
+
+  // Set query in URI without reloading the page.
+  function updateURL(url) {
+    if (history.replaceState) {
+      window.history.replaceState({ path: url }, "", url);
+    }
+  }
+
+  function escapeHTML(s) {
+    return String(s).replace(/[&<>"']/g, function (c) {
+      return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
+    });
+  }
+
+  // Fills the placeholders of the form `{{x}}`. A function as the replacement
+  // keeps a `$` in the data from being read as a pattern.
+  function render(template, data) {
+    Object.keys(data).forEach(function (key) {
+      template = template.replace(new RegExp("\\{\\{\\s*" + key + "\\s*\\}\\}", "g"), function () {
+        return data[key];
+      });
+    });
+    return template;
+  }
+
+  function typeLabel(doc) {
+    if (isHomeSection(doc)) return "Section on home page";
+    var key = doc.section || "";
+    if (key in content_type) key = content_type[key];
+    return key.replace(/-/g, " ");
+  }
+
+  // The words a result matched are marked wherever they stand as whole words.
+  var MARK_OPTIONS = {
+    separateWordSearch: false,
+    accuracy: {
+      value: "exactly",
+      limiters: ",.;:!?()[]{}'\"\u2018\u2019\u201c\u201d-\u2013\u2014/\\_*+=<>|&%#@~`^$".split("")
+    }
+  };
+
+  function appendResults(results, from, to, queryTerms) {
+    var template = $("#search-hit-template").html();
+    var html = [];
+    for (var key = from; key < to; key++) {
+      var doc = results[key].doc;
+      var snippet = escapeHTML(doc.summary || "");
+      var sentence = isHomeSection(doc) ? null : matchedSentence(results[key], queryTerms);
+      if (sentence) {
+        snippet = (sentence.cutStart ? "\u2026 " : "") +
+          '<a class="search-hit-sentence" href="' + escapeHTML(doc.relpermalink + sentence.fragment) + '">' +
+          escapeHTML(sentence.text) + "</a>" + (sentence.cutEnd ? " \u2026" : "");
+      }
+      html.push(render(template, {
+        key: key,
+        title: escapeHTML(doc.title),
+        type: escapeHTML(typeLabel(doc)),
+        relpermalink: escapeHTML(doc.relpermalink),
+        snippet: snippet
+      }));
+    }
+    $("#search-hits").append(html.join(""));
+    for (key = from; key < to; key++) {
+      $("#summary-" + key).mark(results[key].terms, MARK_OPTIONS);
+    }
+  }
+
+  // The results on display, kept for the 'Show all' button.
+  var current = null;
+
+  function showResults(found, query) {
+    var results = found.results;
+    var $hits = $("#search-hits");
+    var status;
+    var shown = results.length - SHOWN > MARGIN ? SHOWN : results.length;
+    current = { query: query, found: found, shown: shown };
+    if (!results.length) {
+      $hits.append('<div class="search-no-results">' + i18n.no_results + "</div>");
+      status = i18n.no_results;
+    } else {
+      var count = results.length === 1 ? "1 result found" : results.length + " " + i18n.results;
+      var note = found.allWords ? "" : found.complete ? SECTIONS_NOTE : FALLBACK_NOTE;
+      if (note) $hits.append('<p class="search-fallback">' + note + "</p>");
+      $hits.append('<h3 class="mt-0">' + count + "</h3>");
+      status = note ? note + " " + count : count;
+      appendResults(results, 0, shown, found.queryTerms);
+      if (shown < results.length) {
+        $hits.append('<div class="search-show-all"><button type="button" class="table-preview-toggle">Show all ' +
+          results.length + " results</button></div>");
+      }
+    }
+    // The same message for screen readers, in the status element beside the results.
+    $("#search-status").text(status);
+  }
+
+  // The button is handled from the document because layouts/partials/custom_head.html
+  // keeps the last results and puts them back when the overlay is opened again,
+  // perhaps on another page; those are searched again before the rest is added.
+  // The button goes, and the first result it brought takes the focus.
+  $(document).on("click.searchresults", "#search-hits .search-show-all button", function () {
+    var reveal = function () {
+      var query = $("#search-query").val();
+      if (!current || current.query !== query) {
+        $("#search-hits").empty();
+        showResults(search(index, docs, query, MiniSearch), query);
+      }
+      var results = current.found.results;
+      var from = current.shown;
+      $("#search-hits .search-show-all").remove();
+      appendResults(results, from, results.length, current.found.queryTerms);
+      current.shown = results.length;
+      $("#summary-" + from + " a").first().focus();
+    };
+    if (index) reveal();
+    else load().then(reveal, function () {});
+  });
+
+  // Pre-process new search query.
+  function initSearch(force) {
+    var query = $("#search-query").val();
+
+    // If query deleted or empty, clear results immediately and update URL.
+    if (query.length < 1) {
+      $("#search-hits").empty();
+      $("#search-status").empty();
+      updateURL(window.location.protocol + "//" + window.location.host + window.location.pathname +
+        window.location.hash);
+      return;
+    }
+
+    // Check for timer event (enter key not pressed) and query less than minimum length required.
+    if (!force && query.length < search_config.minLength) {
+      $("#search-hits").empty();
+      $("#search-status").empty();
+      return;
+    }
+
+    // A key that leaves the query as it was, such as Shift+Tab back to the box,
+    // keeps the results, with any that 'Show all' added, and the focus with them.
+    if (!force && current && current.query === query && $("#search-hits").children().length) {
+      return;
+    }
+
+    $("#search-hits").empty();
+    showResults(search(index, docs, query, MiniSearch), query);
+
+    // A query typed just before the overlay closed can still be searched
+    // afterwards, when the index arrives, and by then toggleSearchDialog() has
+    // taken the query out of the URL. Only an open overlay puts it back.
+    if (!$("body").hasClass("searching")) {
+      return;
+    }
+    updateURL(window.location.protocol + "//" + window.location.host + window.location.pathname +
+      "?q=" + encodeURIComponent(query) + window.location.hash);
+  }
+
+  // A result is a plain link. A click that asks for a new tab or window (Ctrl, Cmd,
+  // Shift or Alt held, or a button other than the first) is left to the browser,
+  // and the overlay stays open. Any other click closes the overlay, which also
+  // takes the query out of the address, so that going back returns to the page
+  // without it. A link to a section of the home page, from the home page, then
+  // waits for the overlay to close before it scrolls; any other link is followed
+  // by the browser itself, which is what lets a text fragment take effect.
+  $(document).on("click.searchresults", "#search-hits a", function (e) {
+    if (e.button !== 0 || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
+    var url = new URL(this.href, window.location.href);
+    var isHome = function (path) {
+      return path === "/" || path === "/index.html";
+    };
+    $(document).trigger($.Event("keydown", { which: 27 }));
+    if (url.hash && url.origin === window.location.origin && isHome(url.pathname) &&
+        isHome(window.location.pathname)) {
+      e.preventDefault();
+      setTimeout(function () {
+        window.location.assign("/" + url.hash);
+      }, 150);
+    }
+  });
+
+  // Gives way to the browser between slices of indexing. A nested setTimeout waits
+  // at least 4 ms, which over some hundreds of slices on a slow phone adds a second
+  // or more; a message posted to a channel comes back as soon as the browser is free.
+  var pause = (function () {
+    if (typeof MessageChannel !== "function") {
+      return function () {
+        return new Promise(function (resolve) {
+          setTimeout(resolve, 0);
+        });
+      };
+    }
+    var channel = new MessageChannel();
+    var waiting = [];
+    channel.port1.onmessage = function () {
+      waiting.shift()();
+    };
+    return function () {
+      return new Promise(function (resolve) {
+        waiting.push(resolve);
+        channel.port2.postMessage(0);
+      });
+    };
+  })();
+
+  // The text is fetched when it is first needed rather than with every page: when
+  // the overlay opens, when the page arrives with a query in its URL or when a
+  // query is typed. A failed download is forgotten, so that the next attempt makes
+  // a fresh one.
+  var index = null;
+  var docs = null;
+  var request = null;
+
+  var load = function () {
+    if (!request) {
+      request = fetch(search_config.textURL)
+        .then(function (response) {
+          if (!response.ok) throw new Error("Search text: HTTP " + response.status);
+          return response.json();
+        })
+        .then(function (data) {
+          var built = createIndex(MiniSearch);
+          return addDocuments(built, data, pause).then(function () {
+            docs = data;
+            index = built;
+          });
+        });
+      request.catch(function () {
+        request = null;
       });
     }
-    return fuseRequest;
+    return request;
   };
 
   // A query typed while the index is still on its way is searched once it
   // arrives. Only the latest request is kept, since initSearch() reads the
   // query from the box at that point.
-  let searchPending = false;
-  let pendingForce = false;
-  const search = function (force) {
-    if (fuse) {
-      initSearch(force, fuse);
+  var searchPending = false;
+  var pendingForce = false;
+  var runSearch = function (force) {
+    if (index) {
+      initSearch(force);
       return;
     }
     pendingForce = force;
     if (searchPending) return;
     searchPending = true;
-    loadFuse().then(
-      function (fuse) {
+    load().then(
+      function () {
         searchPending = false;
-        initSearch(pendingForce, fuse);
+        initSearch(pendingForce);
       },
       function () {
         searchPending = false;
@@ -307,27 +663,27 @@ if (typeof Fuse === "function") {
   // (see manageSearchOverlayFocus in academic.js), so watching for that class
   // starts the download whichever of them was used, before a key is typed.
   if (window.MutationObserver) {
-    const overlayWatcher = new MutationObserver(function () {
-      if (fuse) {
+    var overlayWatcher = new MutationObserver(function () {
+      if (index) {
         overlayWatcher.disconnect();
       } else if (document.body.classList.contains("searching")) {
-        loadFuse().catch(function () {});
+        load().catch(function () {});
       }
     });
     overlayWatcher.observe(document.body, { attributes: true, attributeFilter: ["class"] });
   }
 
   // On page load, check for search query in URL.
-  const initialQuery = getSearchQuery("q");
+  var initialQuery = getSearchQuery("q");
   if (initialQuery) {
-    loadFuse().then(function (fuse) {
+    load().then(function () {
       $("body").addClass("searching");
       $(".search-results")
         .css({ opacity: 0, visibility: "visible" })
         .animate({ opacity: 1 }, 200);
       $("#search-query").val(initialQuery);
       $("#search-query").focus();
-      initSearch(true, fuse);
+      initSearch(true);
     }, function () {});
   }
 
@@ -336,7 +692,7 @@ if (typeof Fuse === "function") {
     clearTimeout($.data(this, "searchTimer")); // Ensure only one timer runs!
 
     // Check if query is empty - clear immediately without timer
-    let query = $(this).val();
+    var query = $(this).val();
     if (query.length < 1) {
       $("#search-hits").empty();
       $("#search-status").empty();
@@ -344,14 +700,14 @@ if (typeof Fuse === "function") {
     }
 
     if (e.keyCode == 13) {
-      search(true);
+      runSearch(true);
     } else {
       $(this).data(
         "searchTimer",
         setTimeout(function () {
-          search(false);
+          runSearch(false);
         }, 250)
       );
     }
   });
-}
+})();

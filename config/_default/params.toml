@@ -247,10 +247,9 @@ plugins_js  = []
   #   2: Algolia (https://www.algolia.com)
   engine = 1
 
-  # Configuration of Academic search engine for more precise results
+  # Configuration of Academic search engine (themes/hugo-academic/assets/js/academic-search.js)
   [search.academic]
-    threshold = 0.3  # Balanced for performance and accuracy
-    min_length = 2   # Standard minimum for good UX
+    min_length = 2   # Characters typed before the search runs without Enter
 
   # Configuration of Algolia search engine.
   # Paste the values from your Algolia dashboard.
