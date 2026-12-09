@@ -5333,6 +5333,16 @@ body.dark #software > div > div > div.col-12 > div > div.media-body > div.btn-li
   vertical-align: middle !important;
 }
 
+// That display would otherwise show a button a script has hidden, such as
+// 'Copy APA' in the Citation dialog of a page that has no APA reference.
+.btn-outline-primary[hidden],
+.btn-sm[hidden],
+.btn-links .btn[hidden],
+.btn-links a[hidden],
+.btn-links button[hidden] {
+  display: none !important;
+}
+
 .btn-outline-primary i,
 .btn-sm i,
 .btn-links .btn i,
