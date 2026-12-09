@@ -3615,21 +3615,21 @@ and from bio portrait information. */
   // Add margin between icons only (not on outer edges)
   .navbar-nav-right .nav-item:not(:last-child),
   .nav-icons .nav-item:not(:last-child) {
-    margin-right: #{"clamp(0.8rem, 1vw, 0.5rem)"} !important;
+    margin-right: #{"clamp(0.5rem, 1vw, 0.8rem)"} !important;
   }
   
   // Very narrow mobile viewports: reduce margin between icons
   @media (max-width: 400px) {
     .navbar-nav-right .nav-item:not(:last-child),
     .nav-icons .nav-item:not(:last-child) {
-      margin-right: #{"clamp(0.5rem, 0.8vw, 0.3rem)"} !important;
+      margin-right: #{"clamp(0.3rem, 0.8vw, 0.5rem)"} !important;
     }
   }
   
   @media (max-width: 350px) {
     .navbar-nav-right .nav-item:not(:last-child),
     .nav-icons .nav-item:not(:last-child) {
-      margin-right: #{"clamp(0.3rem, 0.6vw, 0.2rem)"} !important;
+      margin-right: #{"clamp(0.2rem, 0.6vw, 0.3rem)"} !important;
     }
   }
   
