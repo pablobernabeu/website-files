@@ -1,0 +1,62 @@
+name: Package versions
+
+# The package pages under content/software/ cite each package's CRAN and PyPI
+# release by version, in their .bib files and in their APA references. Once a
+# week this compares those versions with the registries and, where a newer
+# release exists, opens a pull request that cites it, or updates the one already
+# open. A new year or a changed title is listed in its description for a hand
+# edit. See .github/scripts/update_package_versions.py. The posts are not
+# touched: each cites the version it was rendered with.
+#
+# The pull request is opened with GITHUB_TOKEN, so no other workflow runs on it.
+# Merging it is a push to master like any other, which runs the checks and the
+# deploy. The branch matches the automated/** exclusion of the repository's
+# branch ruleset, so it can be updated by force and deleted.
+
+on:
+  schedule:
+    # Tuesdays at 06:30 UTC
+    - cron: "30 6 * * 2"
+  workflow_dispatch: # Allow manual triggering
+
+permissions:
+  contents: read
+
+concurrency:
+  group: package-versions-${{ github.repository }}
+  cancel-in-progress: false
+
+jobs:
+  package-versions:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+      pull-requests: write
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Compare the cited versions with CRAN and PyPI
+        run: python3 .github/scripts/update_package_versions.py --summary "$RUNNER_TEMP/package-versions.md"
+
+      # With no change left, the action opens nothing and deletes a branch whose
+      # pull request has been merged or made redundant by a hand edit.
+      - name: Open or update the pull request
+        uses: peter-evans/create-pull-request@5f6978faf089d4d20b00c7766989d076bb2fc7f1 # v8.1.1
+        with:
+          token: ${{ secrets.GITHUB_TOKEN }}
+          branch: automated/package-versions
+          delete-branch: true
+          add-paths: content/software/
+          # In the site owner's name, like the other edits to the site's content.
+          author: Pablo Bernabeu <20436359+pablobernabeu@users.noreply.github.com>
+          committer: Pablo Bernabeu <20436359+pablobernabeu@users.noreply.github.com>
+          commit-message: |
+            Cite the current CRAN and PyPI package versions
+
+            Versions read from CRAN and PyPI by the weekly package version check.
+          title: Cite the current CRAN and PyPI package versions
+          body-path: ${{ runner.temp }}/package-versions.md
+          labels: automated
