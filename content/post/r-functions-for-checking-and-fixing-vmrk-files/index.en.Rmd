@@ -13,7 +13,7 @@ tags:
   - event-related potentials
   - s
 subtitle: ''
-summary: 'Electroencephalography (EEG) has become a cornerstone for understanding the intricate workings of the human brain in the field of neuroscience. However, EEG software and hardware come with their own set of constraints, particularly in the management of markers, also known as triggers. This article aims to shed light on these limitations and future prospects of marker management in EEG studies, while also introducing R functions that can help deal with vmrk files from BrainVision.'
+summary: 'In current EEG systems, markers (also called triggers) can only be numbers from 1 to 255, which often leaves no room to record the order of the trials. This post discusses that limitation and presents R functions that number the trials in a vmrk file from BrainVision, remove the numbers again and count how often a marker occurs.'
 authors: []
 lastmod: ''
 featured: no
