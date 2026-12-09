@@ -791,25 +791,26 @@
     overlayWatcher.observe(document.body, { attributes: true, attributeFilter: ["class"] });
   }
 
-  // A finger or button pressed on a search control, or a pointer that rests on
-  // one, starts the download before the click opens the overlay: on a slow phone
-  // the press comes some hundreds of milliseconds sooner. A pointer that only
-  // passes over the control downloads nothing.
+  // A finger or button pressed on a search control, or a pointer or the keyboard
+  // focus resting on one for 100 ms, starts the download before the click opens
+  // the overlay: on a slow phone the press comes some hundreds of milliseconds
+  // sooner. A pointer or focus that only passes over the control downloads nothing.
   var hoverTimer = null;
   var prefetch = function () {
     if (!index) load().catch(function () {});
   };
   $(document)
     .on("pointerdown.searchprefetch touchstart.searchprefetch", ".js-search-trigger", prefetch)
-    .on("mouseenter.searchprefetch", ".js-search-trigger", function () {
+    .on("mouseenter.searchprefetch focusin.searchprefetch", ".js-search-trigger", function () {
       if (hoverTimer) return;
       hoverTimer = setTimeout(function () {
         hoverTimer = null;
         prefetch();
       }, 100);
     })
-    .on("mouseleave.searchprefetch", ".js-search-trigger", function (e) {
-      // The link holds an icon and a label that are triggers too.
+    .on("mouseleave.searchprefetch focusout.searchprefetch", ".js-search-trigger", function (e) {
+      // The navbar link, which custom_head.html makes a trigger, holds an icon and
+      // a label that are triggers too.
       if ($(e.relatedTarget).closest(".js-search-trigger").length) return;
       clearTimeout(hoverTimer);
       hoverTimer = null;
