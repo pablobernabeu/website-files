@@ -1,50 +1,88 @@
 name: IndexNow submission
 
-# Notifies IndexNow-participating search engines (Bing, Yandex, etc.) of the
-# site's URLs after each deploy. This is the correct, server-side IndexNow
-# pattern — submission happens once per publish, not on every visitor page load.
-# The IndexNow key is public by design (it lives at the host root).
+# Tells the search engines that take part in IndexNow (Bing, Yandex and
+# others) which pages a deploy added or changed. Submission happens once per
+# publish, on the server, not on visitors' page loads. The IndexNow key is
+# public by design (it lives at the host root).
+#
+# IndexNow is for changed pages (https://www.indexnow.org/faq), so each run
+# compares the deploy's commit in the published repository with the commit
+# before it (.github/scripts/indexnow_urls.py) and sends only the pages that
+# changed and that the sitemap lists, or nothing. A manual run sends the pages
+# of the latest deploy, or on request the whole sitemap.
 
 on:
   workflow_run:
     workflows: ["Deploy to GitHub Pages"]
     types: [completed]
-  schedule:
-    # Weekly safety net, Mondays at 07:00 UTC
-    - cron: "0 7 * * 1"
   workflow_dispatch:
+    inputs:
+      whole_sitemap:
+        description: "Submit every URL in the sitemap, not only the pages that the latest deploy changed"
+        type: boolean
+        default: false
 
-# Nothing is checked out and no GitHub API is called: the job only reads the
-# published sitemap over HTTP and posts it to IndexNow.
-permissions: {}
+# Checks out one script. The published repository is public and is cloned
+# without a token.
+permissions:
+  contents: read
 
 jobs:
   submit:
     # On workflow_run, only proceed if the deploy actually succeeded.
     if: ${{ github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success' }}
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     steps:
-      - name: Submit sitemap URLs to IndexNow
+      - name: Check out the script
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          sparse-checkout: .github/scripts/indexnow_urls.py
+          sparse-checkout-cone-mode: false
+          persist-credentials: false
+
+      # The commits of the last 30 deploys without their files: the script
+      # fetches only the pages it compares.
+      - name: Fetch the recent history of the published site
+        run: |
+          git clone --quiet --filter=blob:none --no-checkout --depth 30 --single-branch \
+            --branch master https://github.com/pablobernabeu/pablobernabeu.github.io.git published
+
+      # deploy.yml names the source commit in the message of the commit it
+      # publishes, and the deploy run's head_sha is that commit.
+      - name: List the URLs to submit
+        env:
+          DEPLOYED_SHA: ${{ github.event.workflow_run.head_sha }}
+          WHOLE_SITEMAP: ${{ inputs.whole_sitemap }}
+        run: |
+          args=(published)
+          if [ -n "$DEPLOYED_SHA" ]; then
+            args+=("$DEPLOYED_SHA")
+          fi
+          if [ "$WHOLE_SITEMAP" = "true" ]; then
+            args+=(--all)
+          fi
+          python3 .github/scripts/indexnow_urls.py "${args[@]}" > urls.txt
+
+      - name: Submit the URLs to IndexNow
         run: |
           set -euo pipefail
           HOST="pablobernabeu.github.io"
           KEY="ba7d2697a8f44966bd90543d188a8aac"
           KEYLOC="https://${HOST}/${KEY}.txt"
 
-          echo "Fetching sitemap from https://${HOST}/sitemap.xml ..."
-          urls=$(curl -fsSL "https://${HOST}/sitemap.xml" | grep -oE '<loc>[^<]+</loc>' | sed -E 's#</?loc>##g')
-          count=$(printf '%s\n' "$urls" | grep -c . || true)
-          echo "Found ${count} URLs."
+          count=$(grep -c . urls.txt || true)
           if [ "${count}" -eq 0 ]; then
-            echo "No URLs found; nothing to submit."
+            echo "No changed page to submit."
             exit 0
           fi
 
-          payload=$(printf '%s\n' "$urls" | jq -R . | jq -s \
+          payload=$(jq -R . urls.txt | jq -s \
             --arg host "$HOST" --arg key "$KEY" --arg keyloc "$KEYLOC" \
             '{host: $host, key: $key, keyLocation: $keyloc, urlList: .}')
 
-          echo "Submitting ${count} URLs to IndexNow ..."
+          echo "Submitting ${count} URLs to IndexNow:"
+          cat urls.txt
           http=$(curl -sS -o /tmp/indexnow_resp.txt -w '%{http_code}' \
             -X POST 'https://api.indexnow.org/indexnow' \
             -H 'Content-Type: application/json; charset=utf-8' \
