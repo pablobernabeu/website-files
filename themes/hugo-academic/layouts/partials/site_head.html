@@ -61,8 +61,10 @@
   {{ end }}
 
   {{/* Config LaTeX math rendering. */}}
-  {{/* Auto-detect math content in knitted HTML posts (e.g., <span class="math inline">) */}}
-  {{ $hasMathContent := or (findRE "class=\"math" .Content 1) (findRE `\\\(` .Content 1) }}
+  {{/* Auto-detect math content in knitted HTML posts (e.g., <span class="math inline">).
+       Pandoc puts every formula in such a span. A bare \( is not tested, because code
+       can contain one too (an R lambda, a sed pattern). */}}
+  {{ $hasMathContent := findRE "class=\"math" .Content 1 }}
   {{ if or .Params.math site.Params.math $hasMathContent }}
   {{ $mathjax_config := resources.Get "js/mathjax-config.js" }}
   <script src="{{ $mathjax_config.RelPermalink }}"></script>
@@ -144,7 +146,7 @@
       {{ $load := $v.async }}
 
       {{/* Only load MathJax if required. */}}
-      {{ $hasMathInContent := or (findRE "class=\"math" $.Content 1) (findRE `\\\(` $.Content 1) }}
+      {{ $hasMathInContent := findRE "class=\"math" $.Content 1 }}
       {{ if (eq $k "mathJax") | and (not (or $.Params.math site.Params.math $hasMathInContent)) }}
         {{ $load = false }}
       {{end}}
