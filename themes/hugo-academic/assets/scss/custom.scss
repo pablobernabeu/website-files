@@ -8711,15 +8711,17 @@ details summary {
 }
 
 // The "Expand" link's teal, set inline by academic.js through this variable: #237A69
-// reaches 5.2:1 on the white page, and the lighter #379E8A 5.5:1 on the dark one. The
-// quieter "Collapse" grey is set the same way, at 5.3:1 and 7.0:1.
+// reaches 5.2:1 on the white page, and the lighter #38A18D 5.7:1 on the dark one. The
+// preview buttons take the same teal, and on the dark theme's paler panels (the home
+// page's sections, the search results) it still reaches 4.5:1. The quieter "Collapse"
+// grey is set the same way, at 5.3:1 and 7.0:1.
 :root {
   --code-fold-expand: #237A69;
   --code-fold-collapse: #6b6b6b;
 }
 
 body.dark {
-  --code-fold-expand: #379E8A;
+  --code-fold-expand: #38A18D;
   --code-fold-collapse: #94a3b8;
 }
 
