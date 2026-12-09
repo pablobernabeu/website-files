@@ -115,9 +115,10 @@ jobs:
 
       # A feed that is not well-formed XML is rejected whole by its readers,
       # R-bloggers among them, and nothing on the site shows it. Every .xml
-      # file of the build is parsed. A file that fails is reported as a
-      # warning and in the job summary, and the deploy goes on.
-      - name: Check that the feeds are well-formed XML
+      # file of the build is parsed, and each feed item is checked for a
+      # figure drawn twice or a diagram left as source. A fault is reported
+      # as a warning and in the job summary, and the deploy goes on.
+      - name: Check the feeds
         run: python3 .github/scripts/check_feeds.py public
 
       # The related references are third-party text that the collector
