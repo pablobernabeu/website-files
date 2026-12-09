@@ -1,0 +1,61 @@
+{{- /* /search-text.json: the full text of the pages and home page sections that
+     /index.json lists, for the site search (academic-search.js). /index.json keeps
+     only the start of each page and stays as it is, since the topic tags and the
+     tag network read it too. The pages come from partials/functions/search_pages.html
+     and the text from partials/functions/search_plain.html. A page's text is its
+     abstract, where it has one, and its body; the related references and the
+     citation dialog are outside the body and stay out. A publication's
+     plain-language summary and a talk's longer summary open in a second tab, so each
+     goes in "tabs" with the id that opens it, for the search to link to it. The 's'
+     tag only selects posts for search, so it is not indexed. */ -}}
+{{- $entries := slice -}}
+{{- range partialCached "functions/search_pages.html" . -}}
+  {{- /* The description, as /index.json gives it. */ -}}
+  {{- $desc := "" -}}
+  {{- if .Params.summary -}}
+    {{- $desc = .Params.summary | markdownify | plainify | htmlUnescape | truncate 200 -}}
+  {{- else if .Params.abstract -}}
+    {{- $desc = .Params.abstract | markdownify | plainify | htmlUnescape | truncate 200 -}}
+  {{- else -}}
+    {{- $desc = .Summary | truncate 200 -}}
+  {{- end -}}
+  {{- $html := .Content -}}
+  {{- with .Params.abstract -}}
+    {{- $html = printf "<p>%s</p>%s" (. | markdownify) $html -}}
+  {{- end -}}
+  {{- $tabs := slice -}}
+  {{- with .Params.lay_summary -}}
+    {{- $tabs = $tabs | append (dict "id" "plain-language-summary" "text" (partial "functions/search_plain.html" (. | markdownify) | default "")) -}}
+  {{- end -}}
+  {{- with .Params.abstract_long -}}
+    {{- $tabs = $tabs | append (dict "id" "longer-summary" "text" (partial "functions/search_plain.html" (. | markdownify) | default "")) -}}
+  {{- end -}}
+  {{- $tags := slice -}}
+  {{- range .Params.Tags -}}
+    {{- if ne . "s" -}}
+      {{- $tags = $tags | append . -}}
+    {{- end -}}
+  {{- end -}}
+  {{- $entry := dict "relpermalink" .RelPermalink "title" (.Title | markdownify | plainify | htmlUnescape) "summary" ($desc | plainify | htmlUnescape) "section" .Section "tags" $tags "categories" (.Params.Categories | default slice) "text" (partial "functions/search_plain.html" $html | default "") -}}
+  {{- with $tabs -}}
+    {{- $entry = merge $entry (dict "tabs" .) -}}
+  {{- end -}}
+  {{- $entries = $entries | append $entry -}}
+{{- end -}}
+
+{{- /* The home page's sections, with the text their widgets render. */ -}}
+{{- $home := site.GetPage "/home" -}}
+{{- range partialCached "functions/search_home_sections.html" . -}}
+  {{- $html := .content | markdownify -}}
+  {{- $name := .name -}}
+  {{- with $home -}}
+    {{- with .Resources.GetMatch $name -}}
+      {{- $html = .Content -}}
+    {{- end -}}
+  {{- end -}}
+  {{- $entries = $entries | append (dict "relpermalink" (printf "/#%s" .id) "title" .title "summary" "" "section" "" "tags" slice "categories" slice "text" (partial "functions/search_plain.html" $html | default "")) -}}
+{{- end -}}
+{{- with site.GetPage "/authors/admin" -}}
+  {{- $entries = $entries | append (dict "relpermalink" "/#bio" "title" "Profile" "summary" "" "section" "" "tags" slice "categories" slice "text" (partial "functions/search_plain.html" .Content | default "")) -}}
+{{- end -}}
+{{- $entries | jsonify -}}

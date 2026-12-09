@@ -1,0 +1,33 @@
+{{- /* The pages that the site search covers. Both /index.json and /search-text.json
+     take their list from here, so that the two cannot disagree. Drafts and private
+     pages are left out, and so are author pages, whose bio is indexed as a home page
+     section. A blog post is included only if it carries the 's' tag: the tag is
+     how a post is put into search and the /post/ listing, so it must not be removed
+     from a post's front matter. */ -}}
+{{- $pages := site.RegularPages -}}
+{{- /* The index page of docs is not in RegularPages. */ -}}
+{{- $pages = $pages | union (where (where site.Pages "Kind" "section") "Type" "docs") -}}
+{{- $pages = $pages | union (where (where site.Pages "Section" "authors") "Params.name" "!=" nil) -}}
+{{- $selected := slice -}}
+{{- range $pages -}}
+  {{- if and (not .Draft) (not .Params.private) -}}
+    {{- $shouldIndex := true -}}
+    {{- if eq .Section "authors" -}}
+      {{- $shouldIndex = false -}}
+    {{- else if eq .Section "post" -}}
+      {{- $hasStag := false -}}
+      {{- range .Params.Tags -}}
+        {{- if eq . "s" -}}
+          {{- $hasStag = true -}}
+        {{- end -}}
+      {{- end -}}
+      {{- if not $hasStag -}}
+        {{- $shouldIndex = false -}}
+      {{- end -}}
+    {{- end -}}
+    {{- if $shouldIndex -}}
+      {{- $selected = $selected | append . -}}
+    {{- end -}}
+  {{- end -}}
+{{- end -}}
+{{- return $selected -}}

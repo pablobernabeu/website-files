@@ -1,0 +1,21 @@
+{{- /* Turns rendered HTML into the plain text that /search-text.json indexes. Code
+     blocks and printed output (<pre>), scripts, which hold the data of
+     htmlwidgets, styles, inline SVG figures and text boxes are dropped first, as
+     they would more than double the file and match queries with code, not prose.
+     Inline code stays, so that a function named in the text can be found. Every
+     block tag becomes a line break, which keeps a heading, list item or table cell
+     from running into the next and lets the search cut the text into sentences.
+     plainify turns </p> into a line break, but it drops one that follows a space,
+     so the space around each block tag goes with it. */ -}}
+{{- $h := . -}}
+{{- $h = replaceRE `(?s)<!--.*?-->` " " $h -}}
+{{- $h = replaceRE `(?is)<pre[\s>].*?</pre>` " " $h -}}
+{{- $h = replaceRE `(?is)<script[\s>].*?</script>` " " $h -}}
+{{- $h = replaceRE `(?is)<style[\s>].*?</style>` " " $h -}}
+{{- $h = replaceRE `(?is)<svg[\s>].*?</svg>` " " $h -}}
+{{- $h = replaceRE `(?is)<textarea[\s>].*?</textarea>` " " $h -}}
+{{- $h = replaceRE `(?i)\s*</?(p|div|section|article|aside|header|footer|nav|figure|figcaption|blockquote|details|summary|h[1-6]|ul|ol|li|dl|dt|dd|table|caption|thead|tbody|tfoot|tr|td|th|br|hr)\b[^>]*>\s*` "</p>" $h -}}
+{{- $t := $h | plainify | htmlUnescape -}}
+{{- $t = replaceRE `[\t\f\v\r \x{00a0}]+` " " $t -}}
+{{- $t = replaceRE `\s*\n\s*` "\n" $t -}}
+{{- return (trim $t " \n") -}}

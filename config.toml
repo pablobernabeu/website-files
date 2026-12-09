@@ -85,7 +85,7 @@ buildDrafts = false
   post = "/:year/:slug/"
 
 [outputs]
-  home = [ "HTML", "RSS", "JSON", "WebAppManifest" ]
+  home = [ "HTML", "RSS", "JSON", "WebAppManifest", "SearchText" ]
   section = [ "HTML", "RSS" ]
   taxonomy = [ "HTML", "RSS" ]
   term = [ "HTML", "RSS" ]
@@ -96,6 +96,14 @@ buildDrafts = false
 [outputFormats.WebAppManifest]
   mediaType = "application/manifest+json"
   rel = "manifest"
+
+# /search-text.json, the full text of the pages the site search covers
+# (layouts/index.searchtext.json). The search fetches it when it opens.
+[outputFormats.SearchText]
+  mediaType = "application/json"
+  baseName = "search-text"
+  isPlainText = true
+  notAlternative = true
 
 [markup]
   defaultMarkdownHandler = "goldmark"
