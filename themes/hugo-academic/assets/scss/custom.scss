@@ -6540,8 +6540,9 @@ html body .article-tags a.ancillary-tag:focus:visited {
   }
 }
 
-// Dark theme pagination
-[data-theme="dark"] {
+// Dark theme pagination. It follows body.dark, which the theme switch sets, like the
+// rest of the dark theme.
+body.dark {
   .pagination .page-link {
     background-color: #2a2a2a !important;
     color: #fff !important;

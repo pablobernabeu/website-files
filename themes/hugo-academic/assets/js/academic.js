@@ -1050,6 +1050,13 @@
           .animate({ opacity: 1 }, 500);
       }
       $("body").removeClass("dark");
+      // On a page that loaded dark, the pre-paint script in custom_head.html also
+      // marked <html>, with data-theme and an inline navy background that fills the
+      // window below a short page. Both have to go, or the navy stays under the page.
+      const root = document.documentElement;
+      root.removeAttribute("data-theme");
+      root.style.backgroundColor = "";
+      root.style.color = "";
       if (codeHlEnabled) {
         codeHlLight.disabled = false;
         codeHlDark.disabled = true;
@@ -1067,6 +1074,11 @@
           .animate({ opacity: 1 }, 500);
       }
       $("body").addClass("dark");
+      // Mark <html> as the pre-paint script does for a page that loads dark.
+      const root = document.documentElement;
+      root.setAttribute("data-theme", "dark");
+      root.style.backgroundColor = "#0f172a";
+      root.style.color = "#e2e8f0";
       if (codeHlEnabled) {
         codeHlLight.disabled = true;
         codeHlDark.disabled = false;
