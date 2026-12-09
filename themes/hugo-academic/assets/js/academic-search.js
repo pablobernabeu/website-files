@@ -82,8 +82,6 @@
       doc.full += tab.text;
     });
     doc.folded = foldAccents(doc.full);
-    doc.phraseHead = phraseText(doc.title + "\n" + doc.summary, tokenize);
-    doc.phraseText = phraseText(doc.full, tokenize);
   }
 
   // Adds the pages a few at a time, giving way between slices so that typing is
@@ -176,13 +174,21 @@
 
   // A page that has the words of the query together, in that order, ranks above
   // one that has them scattered: twice as high if they are together in its text,
-  // three times if in its title or summary.
-  function rewardPhrase(results, queryTerms) {
+  // three times if in its title or summary. A page's words are listed the first
+  // time it is found by a query of several words, not while the index is built,
+  // which the first search on a slow phone has to wait for.
+  function rewardPhrase(results, queryTerms, tokenize) {
     if (queryTerms.length < 2) return;
     var phrase = " " + queryTerms.join(" ") + " ";
     results.forEach(function (result) {
-      if (result.doc.phraseHead.indexOf(phrase) >= 0) result.score *= 3;
-      else if (result.doc.phraseText.indexOf(phrase) >= 0) result.score *= 2;
+      var doc = result.doc;
+      if (doc.phraseHead === undefined) doc.phraseHead = phraseText(doc.title + "\n" + doc.summary, tokenize);
+      if (doc.phraseHead.indexOf(phrase) >= 0) {
+        result.score *= 3;
+        return;
+      }
+      if (doc.phraseText === undefined) doc.phraseText = phraseText(doc.full, tokenize);
+      if (doc.phraseText.indexOf(phrase) >= 0) result.score *= 2;
     });
   }
 
@@ -193,7 +199,8 @@
   // was required and, if not, how many of the first results have every word.
   function search(index, docs, query, MiniSearch) {
     var queryTerms = [];
-    MiniSearch.getDefault("tokenize")(query).forEach(function (t) {
+    var tokenize = MiniSearch.getDefault("tokenize");
+    tokenize(query).forEach(function (t) {
       var p = t && processTerm(t);
       if (p && queryTerms.indexOf(p) < 0) queryTerms.push(p);
     });
@@ -224,7 +231,7 @@
         complete: complete[hit.id] === true
       };
     });
-    rewardPhrase(results, queryTerms);
+    rewardPhrase(results, queryTerms, tokenize);
     results.sort(function (a, b) {
       return (b.complete - a.complete) || (isHomeSection(a.doc) - isHomeSection(b.doc)) ||
         (b.score - a.score) || (a.doc.id - b.doc.id);
@@ -607,9 +614,9 @@
   })();
 
   // The text is fetched when it is first needed rather than with every page: when
-  // the overlay opens, when the page arrives with a query in its URL or when a
-  // query is typed. A failed download is forgotten, so that the next attempt makes
-  // a fresh one.
+  // a search control is pressed or rested on, when the overlay opens, when the
+  // page arrives with a query in its URL or when a query is typed. A failed
+  // download is forgotten, so that the next attempt makes a fresh one.
   var index = null;
   var docs = null;
   var request = null;
@@ -672,6 +679,30 @@
     });
     overlayWatcher.observe(document.body, { attributes: true, attributeFilter: ["class"] });
   }
+
+  // A finger or button pressed on a search control, or a pointer that rests on
+  // one, starts the download before the click opens the overlay: on a slow phone
+  // the press comes some hundreds of milliseconds sooner. A pointer that only
+  // passes over the control downloads nothing.
+  var hoverTimer = null;
+  var prefetch = function () {
+    if (!index) load().catch(function () {});
+  };
+  $(document)
+    .on("pointerdown.searchprefetch touchstart.searchprefetch", ".js-search-trigger", prefetch)
+    .on("mouseenter.searchprefetch", ".js-search-trigger", function () {
+      if (hoverTimer) return;
+      hoverTimer = setTimeout(function () {
+        hoverTimer = null;
+        prefetch();
+      }, 100);
+    })
+    .on("mouseleave.searchprefetch", ".js-search-trigger", function (e) {
+      // The link holds an icon and a label that are triggers too.
+      if ($(e.relatedTarget).closest(".js-search-trigger").length) return;
+      clearTimeout(hoverTimer);
+      hoverTimer = null;
+    });
 
   // On page load, check for search query in URL.
   var initialQuery = getSearchQuery("q");
