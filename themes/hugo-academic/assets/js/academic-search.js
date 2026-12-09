@@ -70,9 +70,32 @@
     return " " + tokenize(processTerm(s)).join(" ") + " ";
   }
 
+  // The words of a page's title and summary, and of all its text, for
+  // rewardPhrase(). Listing them as each page was indexed made the index ready
+  // about half a second later on a slow phone, so addPhrases() lists them once it
+  // is ready.
+  function listPhrases(doc, tokenize) {
+    if (doc.phraseText !== undefined) return;
+    doc.phraseHead = phraseText(doc.title + "\n" + doc.summary, tokenize);
+    doc.phraseText = phraseText(doc.full, tokenize);
+  }
+
+  // Lists the words of every page, a few pages at a time with `pause` before each
+  // slice, so that a search waiting for the index runs first and none has to list
+  // them all in one long task.
+  function addPhrases(docs, tokenize, pause) {
+    var next = 0;
+    var slice = function () {
+      var start = Date.now();
+      while (next < docs.length && Date.now() - start < 8) listPhrases(docs[next++], tokenize);
+      return next < docs.length ? pause().then(slice) : undefined;
+    };
+    return pause().then(slice);
+  }
+
   // The text of a page that is searched: its text, then that of any summary in a
   // second tab, with where each of those starts and the id that opens it.
-  function prepare(doc, i, tokenize) {
+  function prepare(doc, i) {
     doc.id = i;
     doc.full = doc.text || "";
     doc.parts = [];
@@ -90,10 +113,9 @@
   // added in one go, so the shortest go first: the browser speeds up code that has
   // already run many times, which shortens the pause on the longest.
   function addDocuments(index, docs, pause) {
-    var tokenize = index.constructor.getDefault("tokenize");
     if (!pause) {
       docs.forEach(function (doc, i) {
-        prepare(doc, i, tokenize);
+        prepare(doc, i);
       });
       index.addAll(docs);
       return Promise.resolve(index);
@@ -110,7 +132,7 @@
           var start = Date.now();
           while (next < order.length && Date.now() - start < 8) {
             var i = order[next++];
-            prepare(docs[i], i, tokenize);
+            prepare(docs[i], i);
             index.add(docs[i]);
           }
         } catch (err) {
@@ -142,7 +164,6 @@
         });
       });
     }
-    var tokenize = index.constructor.getDefault("tokenize");
     var reader = response.body.getReader();
     var decoder = new TextDecoder();
     var docs = [];
@@ -208,7 +229,7 @@
       var i = take(all);
       if (i < 0) return Promise.resolve();
       do {
-        prepare(docs[i], i, tokenize);
+        prepare(docs[i], i);
         index.add(docs[i]);
         added += length(i);
       } while (Date.now() - begun < 8 && (i = take(all)) >= 0);
@@ -287,21 +308,15 @@
 
   // A page that has the words of the query together, in that order, ranks above
   // one that has them scattered: twice as high if they are together in its text,
-  // three times if in its title or summary. A page's words are listed the first
-  // time it is found by a query of several words, not while the index is built,
-  // which the first search on a slow phone has to wait for.
+  // three times if in its title or summary. A page whose words addPhrases() has
+  // yet to list (in Node, all of them) has them listed here.
   function rewardPhrase(results, queryTerms, tokenize) {
     if (queryTerms.length < 2) return;
     var phrase = " " + queryTerms.join(" ") + " ";
     results.forEach(function (result) {
-      var doc = result.doc;
-      if (doc.phraseHead === undefined) doc.phraseHead = phraseText(doc.title + "\n" + doc.summary, tokenize);
-      if (doc.phraseHead.indexOf(phrase) >= 0) {
-        result.score *= 3;
-        return;
-      }
-      if (doc.phraseText === undefined) doc.phraseText = phraseText(doc.full, tokenize);
-      if (doc.phraseText.indexOf(phrase) >= 0) result.score *= 2;
+      listPhrases(result.doc, tokenize);
+      if (result.doc.phraseHead.indexOf(phrase) >= 0) result.score *= 3;
+      else if (result.doc.phraseText.indexOf(phrase) >= 0) result.score *= 2;
     });
   }
 
@@ -637,8 +652,8 @@
       current.shown = results.length;
       $("#summary-" + from + " a").first().focus();
     };
-    if (index) reveal();
-    else load().then(reveal, function () {});
+    if (ready()) reveal();
+    else whenReady().then(reveal, function () {});
   });
 
   // Pre-process new search query.
@@ -734,6 +749,9 @@
   var index = null;
   var docs = null;
   var request = null;
+  // From when the index is ready until every page's words are listed, the
+  // promise that they will be.
+  var phrased = null;
 
   var load = function () {
     if (!request) {
@@ -744,6 +762,11 @@
           return addResponse(built, response, pause).then(function (data) {
             docs = data;
             index = built;
+            // Should listing fail, rewardPhrase() lists the words a search needs.
+            var done = function () {
+              phrased = null;
+            };
+            phrased = addPhrases(data, MiniSearch.getDefault("tokenize"), pause).then(done, done);
           });
         });
       request.catch(function () {
@@ -753,20 +776,36 @@
     return request;
   };
 
+  // A query can be searched once the index is ready and, if it has several words,
+  // once every page's words are listed as well, so that rewardPhrase() does not
+  // list them in one long task. ready() says whether the query in the box can be
+  // searched now; whenReady() resolves when it, or `query`, can.
+  var several = function (query) {
+    return MiniSearch.getDefault("tokenize")(query).filter(Boolean).length > 1;
+  };
+  var ready = function () {
+    return index !== null && !(phrased && several($("#search-query").val()));
+  };
+  var whenReady = function (query) {
+    return load().then(function () {
+      return phrased && several(query === undefined ? $("#search-query").val() : query) ? phrased : null;
+    });
+  };
+
   // A query typed while the index is still on its way is searched once it
   // arrives. Only the latest request is kept, since initSearch() reads the
   // query from the box at that point.
   var searchPending = false;
   var pendingForce = false;
   var runSearch = function (force) {
-    if (index) {
+    if (ready()) {
       initSearch(force);
       return;
     }
     pendingForce = force;
     if (searchPending) return;
     searchPending = true;
-    load().then(
+    whenReady().then(
       function () {
         searchPending = false;
         initSearch(pendingForce);
@@ -819,7 +858,7 @@
   // On page load, check for search query in URL.
   var initialQuery = getSearchQuery("q");
   if (initialQuery) {
-    load().then(function () {
+    whenReady(initialQuery).then(function () {
       $("body").addClass("searching");
       $(".search-results")
         .css({ opacity: 0, visibility: "visible" })
