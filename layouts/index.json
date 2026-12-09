@@ -1,136 +1,14 @@
-{{- /* Generate the optimized search index - Updated to include all tags */ -}}
+{{- /* /index.json: the topics of each page that the site search covers, and the
+     number of pages under each topic. The topic tags of a page
+     (static/js/article-ancillary-tags.js) and the tag network on the home page
+     (static/js/tag-cloud-network.js) read nothing else, and the search reads the
+     full text in /search-text.json, so nothing else is listed. Both scripts set
+     the 's' tag aside themselves. */ -}}
 {{- $index := slice -}}
-{{- /* The pages to index are chosen in partials/functions/search_pages.html, which
+{{- /* The pages are chosen in partials/functions/search_pages.html, which
      /search-text.json shares. */ -}}
 {{- range partialCached "functions/search_pages.html" . -}}
-
-  {{- /* Generate page description. */ -}}
-  {{- $desc := "" -}}
-  {{- if .Params.summary -}}
-    {{- $desc = .Params.summary | markdownify | plainify | htmlUnescape | truncate 200 -}}
-  {{- else if .Params.abstract -}}
-    {{- $desc = .Params.abstract | markdownify | plainify | htmlUnescape | truncate 200 -}}
-  {{- else -}}
-    {{- $desc = .Summary | truncate 200 -}}
-  {{- end -}}
-
-  {{- $authors := .Params.authors -}}
-  {{- $title := .Title}}
-  {{- $rel_permalink := .RelPermalink -}}
-  {{- $permalink := .Permalink -}}
-
-  {{/* Correct the title and URL for author profile pages. */}}
-  {{- if eq .Section "authors" -}}
-    {{- $title = .Params.name -}}
-    {{- $username := path.Base (path.Split .Path).Dir -}}
-    {{- with site.GetPage (printf "/authors/%s" $username) -}}
-      {{- $permalink = .Permalink -}}
-      {{- $rel_permalink = .RelPermalink -}}
-    {{- end -}}
-  {{- else -}}
-    {{/* Include a user's display name rather than username where possible. */}}
-    {{- if .Params.authors -}}
-      {{- $authorLen := len .Params.authors -}}
-      {{- if gt $authorLen 0 -}}
-        {{- $authors = slice -}}
-          {{- range $k, $v := .Params.authors -}}
-            {{- $person_page_path := (printf "/authors/%s" (anchorize $v)) -}}
-            {{- $person_page := site.GetPage $person_page_path -}}
-            {{- if and $person_page $person_page.File -}}
-              {{- $person := $person_page.Params -}}
-              {{- $authors = $authors | append $person.name -}}
-            {{- else -}}
-              {{- $authors = $authors | append ($v | plainify) -}}
-            {{- end -}}
-          {{- end -}}
-        {{- end -}}
-      {{- end -}}
-  {{- end -}}
-
-  {{- /* OPTIMIZATION: Create much smaller content excerpt instead of full content */ -}}
-  {{- $content := .Plain -}}
-  {{- $contentExcerpt := "" -}}
-  {{- /* Use larger excerpt for author pages to capture full bio */ -}}
-  {{- $excerptSize := 500 -}}
-  {{- if eq .Section "authors" -}}
-    {{- $excerptSize = 3000 -}}
-  {{- end -}}
-  {{- if gt (len $content) $excerptSize -}}
-    {{- $contentExcerpt = substr $content 0 $excerptSize -}}
-    {{- /* Simple truncation without word boundary detection for compatibility */ -}}
-  {{- else -}}
-    {{- $contentExcerpt = $content -}}
-  {{- end -}}
-
-  {{- /* Include all tags instead of limiting to 5 */ -}}
-  {{- $limitedTags := slice -}}
-  {{- if .Params.Tags -}}
-    {{- range .Params.Tags -}}
-      {{- $limitedTags = $limitedTags | append . -}}
-    {{- end -}}
-  {{- end -}}
-
-  {{- $limitedCategories := slice -}}
-  {{- if .Params.Categories -}}
-    {{- range first 3 .Params.Categories -}}
-      {{- $limitedCategories = $limitedCategories | append . -}}
-    {{- end -}}
-  {{- end -}}
-
-  {{- /* OPTIMIZATION: Limit authors */ -}}
-  {{- $limitedAuthors := slice -}}
-  {{- if $authors -}}
-    {{- range first 3 $authors -}}
-      {{- $limitedAuthors = $limitedAuthors | append . -}}
-    {{- end -}}
-  {{- end -}}
-
-  {{- /* Format section type for search display */ -}}
-  {{- $formattedType := .Type -}}
-  {{- if eq .Section "post" -}}
-    {{- $formattedType = "Post" -}}
-  {{- else if eq .Section "publication" -}}
-    {{- $formattedType = "Publication" -}}
-  {{- else if eq .Section "software" -}}
-    {{- $formattedType = "Software" -}}
-  {{- else if eq .Section "presentation" -}}
-    {{- $formattedType = "Presentation" -}}
-  {{- end -}}
-
-  {{- /* Add page to index with optimized content. */ -}}
-  {{- $index = $index | append (dict "objectID" .File.UniqueID "date" .Date.UTC.Unix "publishdate" .PublishDate "lastmod" .Lastmod.UTC.Unix "lang" .Lang "permalink" $permalink "relpermalink" $rel_permalink "title" ($title | markdownify | plainify) "summary" (plainify $desc) "content" (plainify $contentExcerpt) "authors" $limitedAuthors "kind" .Kind "type" $formattedType "section" .Section "tags" $limitedTags "categories" $limitedCategories) -}}
-
-{{- end -}}
-
-{{- /* Add home page with all widget content combined for searchability */ -}}
-{{- $homePage := site.GetPage "/" -}}
-{{- if $homePage -}}
-  {{- $homeWidgets := partialCached "functions/search_home_sections.html" . -}}
-
-  {{- /* Add individual entries for each widget section */ -}}
-  {{- range $homeWidgets -}}
-    {{- $sectionID := .id -}}
-    {{- $sectionTitle := .title -}}
-    {{- $sectionContent := .content -}}
-    {{- $permalink := printf "%s#%s" site.BaseURL $sectionID -}}
-    {{- $relpermalink := printf "/#%s" $sectionID -}}
-    {{- $uniqueID := printf "home-widget-%s" $sectionID -}}
-    
-    {{- $index = $index | append (dict "objectID" $uniqueID "date" 0 "publishdate" "0001-01-01T00:00:00Z" "lastmod" 0 "lang" "en" "permalink" $permalink "relpermalink" $relpermalink "title" $sectionTitle "summary" $sectionTitle "content" (plainify $sectionContent) "authors" slice "kind" "home" "type" "home" "section" $sectionTitle "tags" slice "categories" slice) -}}
-  {{- end -}}
-  
-  {{- /* Add bio widget separately since it pulls content from author profile */ -}}
-  {{- $authorPage := site.GetPage "/authors/admin" -}}
-  {{- if $authorPage -}}
-    {{- $bioContent := $authorPage.Plain -}}
-    {{- $bioExcerpt := $bioContent -}}
-    {{- if gt (len $bioContent) 3000 -}}
-      {{- $bioExcerpt = substr $bioContent 0 3000 -}}
-    {{- end -}}
-    {{- $bioPermalink := printf "%s#bio" site.BaseURL -}}
-    {{- $bioRelpermalink := "/#bio" -}}
-    {{- $index = $index | append (dict "objectID" "home-widget-bio" "date" 0 "publishdate" "0001-01-01T00:00:00Z" "lastmod" 0 "lang" "en" "permalink" $bioPermalink "relpermalink" $bioRelpermalink "title" "Profile" "summary" "Profile of Pablo Bernabeu" "content" (plainify $bioExcerpt) "authors" slice "kind" "home" "type" "home" "section" "Profile" "tags" slice "categories" slice) -}}
-  {{- end -}}
+  {{- $index = $index | append (dict "tags" (.Params.Tags | default slice)) -}}
 {{- end -}}
 
 {{- /* Add counts from the complete taxonomy so every linked tag agrees with its tag page. */ -}}

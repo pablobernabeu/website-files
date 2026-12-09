@@ -1,8 +1,8 @@
 {{- /* /search-text.json: the full text of the pages and home page sections that
-     /index.json lists, for the site search (academic-search.js). /index.json keeps
-     only the start of each page and stays as it is, since the topic tags and the
-     tag network read it too. The pages come from partials/functions/search_pages.html
-     and the text from partials/functions/search_plain.html. A page's text is its
+     the site search covers (academic-search.js). /index.json lists only the topics
+     of the same pages, for the topic tags and the tag network. The pages come from
+     partials/functions/search_pages.html and the text from
+     partials/functions/search_plain.html. A page's text is its
      abstract, where it has one, and its body; the related references and the
      citation dialog are outside the body and stay out. A publication's
      plain-language summary and a talk's longer summary open in a second tab, so each
@@ -10,7 +10,7 @@
      tag only selects posts for search, so it is not indexed. */ -}}
 {{- $entries := slice -}}
 {{- range partialCached "functions/search_pages.html" . -}}
-  {{- /* The description, as /index.json gives it. */ -}}
+  {{- /* The description: the summary, the abstract or the start of the text. */ -}}
   {{- $desc := "" -}}
   {{- if .Params.summary -}}
     {{- $desc = .Params.summary | markdownify | plainify | htmlUnescape | truncate 200 -}}

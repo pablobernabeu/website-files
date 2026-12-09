@@ -174,9 +174,9 @@
    */
   async function fetchTagCooccurrences(tags) {
     try {
-      // Shared with the site search, so that the index is downloaded only once
-      // (see getSearchIndex() in layouts/partials/custom_head.html). A page cached
-      // from before that function existed fetches the index directly instead.
+      // Requested once per page through getSearchIndex() (see
+      // layouts/partials/custom_head.html). A page cached from before that
+      // function existed fetches the index directly instead.
       const searchIndex = await (typeof window.getSearchIndex === 'function'
         ? window.getSearchIndex()
         : fetch('/index.json').then(response => response.json()));
@@ -1011,8 +1011,8 @@
   });
   themeObserver.observe(document.body, { attributes: true, attributeFilter: ['class'] });
 
-  // The network reads the search index (over 200 KB) and the tag cloud sits at
-  // the foot of the home page, so it is drawn only once a visitor comes within
+  // The network reads /index.json and the tag cloud sits at the foot of the
+  // home page, so it is drawn only once a visitor comes within
   // about a screen of it, and not at all on a visit that never gets that far.
   // Waiting for "load" as well keeps the layout stable when the tags are measured.
   function initWhenNear() {

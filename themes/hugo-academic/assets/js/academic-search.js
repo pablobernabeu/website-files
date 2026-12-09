@@ -1,11 +1,11 @@
 /*************************************************
  *  Site search
  *
- *  MiniSearch over /search-text.json, the full text of the pages that
- *  /index.json lists (layouts/index.searchtext.json). A page must contain every
- *  word of the query; when no page does, whatever has any of the words is
- *  listed under a line that says so, after any section of the home page that
- *  has them all. Typing errors are tolerated in words of more than four letters,
+ *  MiniSearch over /search-text.json, the full text of the pages and home page
+ *  sections that the search covers (layouts/index.searchtext.json). A page must
+ *  contain every word of the query; when no page does, whatever has any of the
+ *  words is listed under a line that says so, after any section of the home page
+ *  that has them all. Typing errors are tolerated in words of more than four letters,
  *  and words of more than three letters also match the start of a longer word.
  *  Where a result's match is in its text but not in its title or summary, the
  *  sentence holding it is shown, as a link to that sentence.
