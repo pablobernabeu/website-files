@@ -1033,6 +1033,19 @@ repair_empty_author_slots <- function(text) {
   paste0(field, rest)
 }
 
+# The archive names that CrossRef's deposit schema (5.4.0) allows. Its APA
+# formatter prints the last name a work lists after the reference, where APA 7
+# has nothing ('Cognitive Science, 45(10), 1-20. Portico.'), and the italics
+# patterns then read the name as the container. Only these names are taken
+# off, and only as the last part of a reference, so 'Portico' in a title stays.
+# None is printed there as a publisher: Portico, the one CrossRef member among
+# them, publishes journal articles, and APA names no publisher for those.
+CROSSREF_ARCHIVES <- c("ADS", "BL", "Cariniana Network", "CLOCKSS", "DWT",
+                       "HathiTrust", "Internet Archive", "KB", "LOCKSS", "LOC",
+                       "NAA", "NARA", "NDPP", "NSK", "PKP PN", "Portico", "PSNC",
+                       "Scholars Portal", "TNA")
+ARCHIVE_LABEL <- paste0("(?:", paste(CROSSREF_ARCHIVES, collapse = "|"), ")")
+
 #' Format a citation for embedding in Hugo markdown with DOI angle-bracket link.
 #' @param type The work's CrossRef type, when known, which add_apa_italics()
 #'   reads to tell a container from a publisher after a title ending in "?".
@@ -1053,11 +1066,10 @@ format_citation_for_hugo <- function(citation, doi, type = NULL) {
 
   citation <- trimws(citation)
 
-  # Remove the Portico preservation-service label that CrossRef's APA formatter
-  # puts last. Only there, so that "Portico" in a title is left alone, and the
-  # full stop before it stays.
-  citation <- gsub("\\.\\s*Portico\\.?(?=\\s*(?:https?://\\S+\\s*)?$)", ".", citation,
-                   perl = TRUE)
+  # Remove the archive name that CrossRef's APA formatter puts last (see
+  # CROSSREF_ARCHIVES), keeping the full stop before it.
+  citation <- gsub(paste0("\\.\\s*", ARCHIVE_LABEL, "\\.?(?=\\s*(?:https?://\\S+\\s*)?$)"),
+                   ".", citation, perl = TRUE)
   citation <- trimws(citation)
 
   # Repair escaped tags, <scp> and <break/> wrappers and LaTeX accents before
@@ -2418,6 +2430,43 @@ fix_container_italics_in_line <- function(ln, type = NULL) {
   paste0(parts[2L], redone, stop_mark, parts[4L])
 }
 
+#' Take an archive name off a stored reference (lint rule 16) and give back
+#' what it displaced. Older runs kept the name that CrossRef's APA formatter
+#' prints last (see CROSSREF_ARCHIVES). The reader then left the container
+#' roman, or the collector italicised the name in its place
+#' ('1-15. <em>CLOCKSS</em>.'), and one run took the full stop before it too
+#' ('The FASEB Journal, 37(11) https://doi.org/...'). A line left with no
+#' italics is italicised as format_citation_for_hugo() would italicise it,
+#' but only when it is part of a journal, proceedings or book, or its type is
+#' 'other' or not known (in the collection, chapters of handbooks). The
+#' last part of a whole book is its series ('Revisiting Modality. Issues in
+#' Hispanic and Lusophone Linguistics'), which add_apa_italics() would
+#' italicise in place of the title, and rule 9 would then put the series name
+#' in sentence case.
+#' Only the text before the first link is read, since a few lines hold the
+#' DOI link twice.
+#' @param type The reference's CrossRef type, passed on to add_apa_italics().
+fix_archive_label_in_line <- function(ln, type = NULL) {
+  at <- regexpr("\\s*<a\\s", ln, perl = TRUE)
+  if (at == -1L) return(ln)
+  parts <- regmatches(ln, regexec("^(\\s*<p[^>]*>)(.*)$", substr(ln, 1L, at - 1L),
+                                  perl = TRUE))[[1L]]
+  if (length(parts) == 0L) return(ln)
+  body <- parts[3L]
+  fixed <- sub(paste0("\\.\\s*(?:<em>)?", ARCHIVE_LABEL, "(?:</em>)?\\.?\\s*$"), ".",
+               body, perl = TRUE)
+  # A reference ends in a full stop before its DOI, or in the '?' or '!' of its title.
+  fixed <- sub("([\\p{L}\\p{N})])$", "\\1.", fixed, perl = TRUE)
+  if (identical(fixed, body)) return(ln)
+  type <- if (length(type) == 1L && !is.na(type)) tolower(type) else ""
+  container_known <- type %in% c("journal-article", "proceedings-article",
+                                 "book-chapter", "other", "")
+  if (container_known && !grepl("<(?:em|i)>", fixed, ignore.case = TRUE, perl = TRUE)) {
+    fixed <- paste0(add_apa_italics(sub("\\.$", "", fixed), type = type), ".")
+  }
+  paste0(parts[2L], fixed, substring(ln, at))
+}
+
 # ===========================================================================
 #  LINT EXISTING REFERENCES
 #  Re-scan every related-references.html in both sections for known bad
@@ -2706,6 +2755,20 @@ for (lf in lint_files) {
     hit <- match(doi, names(ref_types))
     if (is.na(hit)) "" else ref_types[[hit]]
   }
+
+  # 16. Take off the archive name that CrossRef's formatter prints last ('...,
+  #     1-20. Portico.'), and restore the full stop and the container italics
+  #     it displaced; see fix_archive_label_in_line(). Numbered after the rules
+  #     already in place, but run before rule 12, which would italicise the
+  #     name as the container, and before rule 9, which finds a title only up
+  #     to the container's italics.
+  label_hint <- paste0(ARCHIVE_LABEL, "(?:</em>)?\\.?\\s*<a\\s|[\\p{L}\\p{N})]\\s*<a\\s")
+  todo <- which(is_citation_line(lines) & grepl(label_hint, lines, perl = TRUE))
+  new_lines <- lines
+  new_lines[todo] <- vapply(lines[todo], function(ln) fix_archive_label_in_line(ln, type_of(ln)),
+                            character(1L), USE.NAMES = FALSE)
+  if (any(new_lines != lines)) { changed_lint <- TRUE }
+  lines <- new_lines
 
   # 12. Repair the inline markup that CrossRef passes through as text: escaped
   #     italics ("&lt;i&gt;", "&Lt;I&gt;"), <scp> and <break/> wrappers, LaTeX
