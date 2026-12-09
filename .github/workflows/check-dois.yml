@@ -6,7 +6,8 @@ on:
     - cron: "0 4 1,15 * *"
   workflow_dispatch: # Allow manual triggering
 
-# Checks out the tree and opens an issue when a DOI fails to resolve.
+# Checks out the tree, and opens, updates or closes an issue on the DOIs that
+# the registry does not know.
 permissions:
   contents: read
   issues: write
@@ -76,37 +77,31 @@ jobs:
           TOTAL=$(wc -l < dois.tsv | tr -d ' ')
           echo "Collected $TOTAL unique DOIs to check."
 
-          # 2. Resolve each DOI. A DOI counts as reachable when doi.org
-          #    redirects to a landing page (2xx/3xx) or the publisher answers
-          #    with an access/anti-bot gate (401 paywall, 403 forbidden,
-          #    429 rate-limited, 418 teapot). Any other definite HTTP answer,
-          #    a 404 or 410 above all, is a failure.
+          # 2. Ask the DOI registry whether each DOI is registered. Following
+          #    a DOI to the publisher's page tested the publisher instead:
+          #    each DOI that this check reported as broken from September to
+          #    November 2026 was registered, and had met a passing 500 or 503
+          #    from its publisher. The handle API at doi.org answers for the
+          #    registry, with responseCode 1 for a registered DOI and 100 for
+          #    one it does not know (https://www.doi.org/the-identifier/resources/factsheets/doi-resolution-documentation).
           #
-          #    A connection that never completes is neither, and no longer counts
-          #    as one. curl reports 000 for a DNS failure, a TLS error, a refused
-          #    connection and a timeout alike, none of which say anything about
-          #    whether the DOI is registered: they describe the runner's network
-          #    and the publisher's uptime at that moment. Counting one as broken
-          #    is what put 10.5334/joc.10 -- Brysbaert & Stevens (2018), which
-          #    resolves in about a second -- under an issue titled "Broken DOIs
-          #    detected" and left it open. Unreached DOIs are now tallied apart
-          #    and raise no issue on their own, but they still appear in the
-          #    report, so one that is never reachable does not go unseen.
+          #    Any other answer, or none, is tried twice more and then counted
+          #    as not reached. Those DOIs appear in the report but raise no
+          #    issue on their own, since they say nothing about the DOI.
           check_doi() {
-            local doi="$1" code
-            local ua="Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0 Safari/537.36"
+            local doi="$1" out code rc
             for attempt in 1 2 3; do
-              code=$(curl -s -o /dev/null -w '%{http_code}' -L \
-                --max-time 30 --connect-timeout 15 \
-                -H "User-Agent: $ua" \
-                "https://doi.org/$doi" 2>/dev/null) || code="000"
-              case "$code" in
-                2??|3??|401|403|429|418) printf 'OK\t%s\t%s\n' "$code" "$doi"; return 0 ;;
-                000) if [ "$attempt" -lt 3 ]; then sleep $(( attempt * 5 )); continue; fi
-                     printf 'UNREACHED\ttimeout\t%s\n' "$doi"; return 0 ;;
-                *)   printf 'FAIL\t%s\t%s\n' "$code" "$doi"; return 0 ;;
+              out=$(curl -s -w '\n%{http_code}' --max-time 30 --connect-timeout 15 \
+                "https://doi.org/api/handles/$doi" 2>/dev/null) || out=$'\n000'
+              code=${out##*$'\n'}
+              rc=$(printf '%s' "${out%$'\n'*}" | grep -oE '"responseCode": *[0-9]+' | grep -oE '[0-9]+$' || true)
+              case "$rc" in
+                1)   printf 'OK\t%s\t%s\n' "$code" "$doi"; return 0 ;;
+                100) printf 'FAIL\t%s\t%s\n' "$code" "$doi"; return 0 ;;
               esac
+              if [ "$attempt" -lt 3 ]; then sleep $(( attempt * 5 )); fi
             done
+            printf 'UNREACHED\t%s\t%s\n' "$code" "$doi"
           }
           export -f check_doi
 
@@ -130,12 +125,14 @@ jobs:
           echo "### Summary" >> doi-report.md
           echo "" >> doi-report.md
           echo "- **Total unique DOIs checked:** $TOTAL" >> doi-report.md
-          echo "- **Broken (the registry or publisher gave a definite failure):** $FAILED" >> doi-report.md
-          echo "- **Not reached (no answer after three tries; not evidence of a broken DOI):** $UNREACHED" >> doi-report.md
+          echo "- **Not registered (unknown to the DOI registry):** $FAILED" >> doi-report.md
+          echo "- **Not reached (no clear answer from the registry after three tries; not evidence of a broken DOI):** $UNREACHED" >> doi-report.md
           echo "" >> doi-report.md
 
           if [ "$FAILED" -gt 0 ]; then
-            echo "### Broken DOIs" >> doi-report.md
+            echo "### Not registered" >> doi-report.md
+            echo "" >> doi-report.md
+            echo "The registry does not know these DOIs, so each is most likely mistyped or cut short in the file named." >> doi-report.md
             echo "" >> doi-report.md
             echo "| DOI | HTTP Status | File |" >> doi-report.md
             echo "|-----|------------|------|" >> doi-report.md
@@ -149,7 +146,7 @@ jobs:
           if [ "$UNREACHED" -gt 0 ]; then
             echo "### Not reached" >> doi-report.md
             echo "" >> doi-report.md
-            echo "These did not answer within the timeout on any of three tries. That usually means the publisher was slow or briefly down, or the runner's network was; it is not evidence that the DOI is broken. Worth a look only if the same DOI keeps appearing here run after run." >> doi-report.md
+            echo "The registry gave no clear answer for these on any of three tries, which usually means that doi.org or the runner's network was briefly down. It is not evidence that the DOI is broken. Worth a look only if the same DOI keeps appearing here run after run." >> doi-report.md
             echo "" >> doi-report.md
             echo "| DOI | File |" >> doi-report.md
             echo "|-----|------|" >> doi-report.md
@@ -160,16 +157,19 @@ jobs:
             echo "" >> doi-report.md
           fi
 
+          # A run counts as clean, and closes the open issue, only when every
+          # DOI was confirmed: an outage at doi.org must not close it.
           if [ "$FAILED" -gt 0 ]; then
             echo "has_failures=true" >> "$GITHUB_OUTPUT"
           else
             if [ "$UNREACHED" -eq 0 ]; then
-              echo "All DOIs resolved successfully." >> doi-report.md
+              echo "All DOIs are registered." >> doi-report.md
+              echo "clean=true" >> "$GITHUB_OUTPUT"
             fi
             echo "has_failures=false" >> "$GITHUB_OUTPUT"
           fi
 
-          echo "=== DOI Check Complete: $TOTAL checked, $FAILED broken, $UNREACHED not reached ==="
+          echo "=== DOI Check Complete: $TOTAL checked, $FAILED not registered, $UNREACHED not reached ==="
           cat doi-report.md
 
       - name: Upload report
@@ -180,10 +180,44 @@ jobs:
           path: doi-report.md
           retention-days: 30
 
-      - name: Create issue if DOIs are broken
+      # A run updates the newest open issue rather than opening another, and a
+      # clean run closes them all. Only this workflow's own issues are touched:
+      # those with its exact title and the automated label.
+      - name: Find the open DOI issues
+        id: open-issues
+        if: steps.check.outputs.has_failures == 'true' || steps.check.outputs.clean == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          numbers="$(gh issue list --repo "$GITHUB_REPOSITORY" --state open --label automated \
+            --search 'in:title "Broken DOIs detected"' --json number,title \
+            --jq '[.[] | select(.title == "Broken DOIs detected") | .number] | sort | reverse | map(tostring) | join(" ")')"
+          echo "numbers=$numbers" >> "$GITHUB_OUTPUT"
+          echo "newest=${numbers%% *}" >> "$GITHUB_OUTPUT"
+
+      - name: Create or update the DOI issue
         if: steps.check.outputs.has_failures == 'true'
         uses: peter-evans/create-issue-from-file@fca9117c27cdc29c6c4db3b86c48e4115a786710 # v6.0.0
         with:
           title: "Broken DOIs detected"
           content-filepath: doi-report.md
+          issue-number: ${{ steps.open-issues.outputs.newest }}
           labels: maintenance, automated
+
+      - name: Close the DOI issues that are resolved or duplicated
+        if: steps.check.outputs.has_failures == 'true' || steps.check.outputs.clean == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          NUMBERS: ${{ steps.open-issues.outputs.numbers }}
+          KEEP: ${{ steps.check.outputs.has_failures == 'true' && steps.open-issues.outputs.newest || '' }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          for number in $NUMBERS; do
+            [ "$number" = "$KEEP" ] && continue
+            if [ -n "$KEEP" ]; then
+              comment="Superseded by #$KEEP, which carries the latest report."
+            else
+              comment="The check on $(date -u +'%-d %B %Y') found every DOI registered: $RUN_URL"
+            fi
+            gh issue close "$number" --repo "$GITHUB_REPOSITORY" --comment "$comment"
+          done
