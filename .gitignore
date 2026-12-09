@@ -39,6 +39,9 @@ content/software/**/date and time of previous retrieval of DOIs.txt
 
 .DS_Store
 Thumbs.db
+# Python bytecode caches, written when the repository's scripts run locally.
+__pycache__/
+*.py[cod]
 content/authors/admin/_index-PabloBernabeu.md
 # Claude Code working directory. Holds machine-specific paths and, under
 # worktrees/, whole checkouts of this repository.
