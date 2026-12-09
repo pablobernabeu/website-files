@@ -1180,6 +1180,17 @@
     // Initialize theme variation.
     initThemeVariation();
 
+    // The menu lists only the other theme, so the item just chosen is hidden at
+    // once and keyboard focus would fall to the page. It goes back to the menu's
+    // button instead. A click with the mouse (detail above 0) leaves focus alone,
+    // since on the button it would hold the desktop menu open (:focus-within)
+    // after the pointer has left.
+    function refocusThemeToggle(e, item) {
+      if (e.detail !== 0) return;
+      const toggle = $(item).closest(".theme-dropdown").find(".js-theme-toggle")[0];
+      if (toggle) toggle.focus({ preventScroll: true });
+    }
+
     // Light theme button - set to light mode specifically
     $(document).on("click", ".js-set-theme-light", function (e) {
       e.preventDefault();
@@ -1205,6 +1216,7 @@
       
       // Close dropdown menu
       $(".theme-menu").removeClass("show");
+      refocusThemeToggle(e, this);
       return false;
     });
 
@@ -1233,6 +1245,7 @@
       
       // Close dropdown menu
       $(".theme-menu").removeClass("show");
+      refocusThemeToggle(e, this);
       return false;
     });
 
