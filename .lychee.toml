@@ -33,6 +33,11 @@ exclude = [
 # Redirects are followed, so 301 and 302 never reach this check.
 accept = ["200..=299", 403, 429]
 
+# A site that times out on every try is still listed in the report, but it no
+# longer fails the run by itself, so the issue closes once no link is dead.
+# Several slow sites time out in most weekly runs.
+accept_timeouts = true
+
 # Include only these file types
 include_mail = false
 
