@@ -125,6 +125,119 @@
     });
   }
 
+  // Indexes the pages of a /search-text.json response while it downloads, so that
+  // on a slow connection most of the work is done by the time the last byte comes.
+  // The text is an array of objects, one per page, and a page is taken once its
+  // closing brace has arrived; braces and brackets within strings do not count.
+  // The pages that have arrived are added as addDocuments() adds them, the
+  // shortest first in slices with `pause` between, but a long page waits until as
+  // much text as it holds has been added, so that the browser has sped the code
+  // up first. Resolves with the pages, in the order of the file.
+  var WARM_UP = 4000;
+  function addResponse(index, response, pause) {
+    if (!response.body || typeof response.body.getReader !== "function" || typeof TextDecoder !== "function") {
+      return response.json().then(function (docs) {
+        return addDocuments(index, docs, pause).then(function () {
+          return docs;
+        });
+      });
+    }
+    var tokenize = index.constructor.getDefault("tokenize");
+    var reader = response.body.getReader();
+    var decoder = new TextDecoder();
+    var docs = [];
+    var waiting = [];
+    var added = 0;
+    var buffer = "";
+    var depth = 0;
+    var inString = false;
+    var escaped = false;
+    var start = -1;
+    var complete = false;
+
+    var length = function (i) {
+      return (docs[i].text || "").length;
+    };
+
+    var scan = function (from) {
+      for (var i = from; i < buffer.length; i++) {
+        var c = buffer.charCodeAt(i);
+        if (inString) {
+          if (escaped) escaped = false;
+          else if (c === 92) escaped = true;
+          else if (c === 34) inString = false;
+        } else if (depth === 0) {
+          // Only one array, with nothing but white space around it, so that a page
+          // of HTML served in its place is not taken for an empty list.
+          if (c === 91 && !complete) depth = 1;
+          else if (c !== 32 && c !== 10 && c !== 13 && c !== 9) throw new Error("Search text: not a JSON array");
+        } else if (c === 34) {
+          inString = true;
+        } else if (c === 123 || c === 91) {
+          if (depth === 1) start = i;
+          depth++;
+        } else if (c === 125 || c === 93) {
+          depth--;
+          if (depth === 1) {
+            waiting.push(docs.length);
+            docs.push(JSON.parse(buffer.slice(start, i + 1)));
+            start = -1;
+          } else if (depth === 0) {
+            complete = true;
+          }
+        }
+      }
+      // Only the page still arriving is kept.
+      buffer = start >= 0 ? buffer.slice(start) : "";
+      if (start >= 0) start = 0;
+    };
+
+    // The shortest page waiting, or -1 if there is none or, before the end of the
+    // download, if it is still too long to add.
+    var take = function (all) {
+      var best = -1;
+      for (var k = 0; k < waiting.length; k++) {
+        if (best < 0 || length(waiting[k]) < length(waiting[best])) best = k;
+      }
+      if (best < 0 || (!all && length(waiting[best]) > Math.max(added, WARM_UP))) return -1;
+      return waiting.splice(best, 1)[0];
+    };
+
+    var drain = function (all) {
+      var begun = Date.now();
+      var i = take(all);
+      if (i < 0) return Promise.resolve();
+      do {
+        prepare(docs[i], i, tokenize);
+        index.add(docs[i]);
+        added += length(i);
+      } while (Date.now() - begun < 8 && (i = take(all)) >= 0);
+      return pause().then(function () {
+        return drain(all);
+      });
+    };
+
+    var pump = function () {
+      return reader.read().then(function (chunk) {
+        var from = buffer.length;
+        if (chunk.done) {
+          buffer += decoder.decode();
+          scan(from);
+          if (!complete) {
+            throw new Error("Search text: incomplete JSON");
+          }
+          return drain(true);
+        }
+        buffer += decoder.decode(chunk.value, { stream: true });
+        scan(from);
+        return drain(false).then(pump);
+      });
+    };
+    return pump().then(function () {
+      return docs;
+    });
+  }
+
   function isHomeSection(doc) {
     return doc.relpermalink.indexOf("/#") === 0;
   }
@@ -377,6 +490,7 @@
   var core = {
     createIndex: createIndex,
     addDocuments: addDocuments,
+    addResponse: addResponse,
     search: search,
     matchedSentence: matchedSentence
   };
@@ -626,11 +740,8 @@
       request = fetch(search_config.textURL)
         .then(function (response) {
           if (!response.ok) throw new Error("Search text: HTTP " + response.status);
-          return response.json();
-        })
-        .then(function (data) {
           var built = createIndex(MiniSearch);
-          return addDocuments(built, data, pause).then(function () {
+          return addResponse(built, response, pause).then(function (data) {
             docs = data;
             index = built;
           });
