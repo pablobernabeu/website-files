@@ -1,7 +1,20 @@
-<link rel="stylesheet" href="{{ "css/publication-type-badges.css" | relURL }}">
-<link rel="stylesheet" href="{{ "css/software-type-badges.css" | relURL }}">
-<link rel="stylesheet" href="{{ "css/custom-nav.css" | relURL }}">
-<script src="{{ "js/open-science-badges.js" | relURL }}" defer></script>
-<script src="{{ "js/publication-type-badge-popup.js" | relURL }}" defer></script>
-<script src="{{ "js/github-button-fix.js" | relURL }}" defer></script>
-<script src="{{ "js/abstract-heading-style.js" | relURL }}" defer></script>
+{{- /* Each badge stylesheet and script is linked only where the page's HTML can
+     hold what it styles or runs. publication-type-badge.html draws a publication's
+     type badges and a software page's kind badges, with the open science badges of
+     either, for every publication and software page that li_compact.html or
+     page_header.html shows: on those pages, on the /publication/ and /software/
+     lists and in the home page's widgets. A topic or category page shows the kind
+     badges of the software it lists (tags/tag.html, _default/list.html). The GitHub
+     button is written into a post's body. The scripts look for their badges once,
+     at DOMContentLoaded, so nothing added later needs them. */ -}}
+{{- $publications := or .IsHome (eq .Type "publication") -}}
+{{- $openScience := or $publications (eq .Type "software") -}}
+{{- $software := or .IsHome (eq .Type "software") -}}
+{{- if and (not $software) (eq .Kind "taxonomy") -}}
+  {{- $software = gt (len (where .Data.Pages "Section" "software")) 0 -}}
+{{- end -}}
+{{ if $openScience }}<link rel="stylesheet" href="{{ "css/publication-type-badges.css" | relURL }}">{{ end }}
+{{ if $software }}<link rel="stylesheet" href="{{ "css/software-type-badges.css" | relURL }}">{{ end }}
+{{ if $openScience }}<script src="{{ "js/open-science-badges.js" | relURL }}" defer></script>{{ end }}
+{{ if $publications }}<script src="{{ "js/publication-type-badge-popup.js" | relURL }}" defer></script>{{ end }}
+{{ if strings.Contains .Content "github-workflow-button" }}<script src="{{ "js/github-button-fix.js" | relURL }}" defer></script>{{ end }}

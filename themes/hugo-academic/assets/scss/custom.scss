@@ -4211,9 +4211,9 @@ body.dark #bio > div > div > div.col-12.col-lg-8 > div.row > div > details > ul 
 }
 
 // A block folded behind its heading: the bio's Further Courses (about.html). Every
-// summary on the site is centred, full-width and unmarked, with margins that
-// publication-type-badges.css sets with !important and loads after this file, so
-// these rules name the class and the open state to outrank it. The heading keeps the
+// summary on the site is centred, full-width and unmarked, with margins set with
+// !important on `details summary`, so these rules name the class and the open state
+// to outrank them. The heading keeps the
 // size and place of the headings beside it, and a chevron after it, drawn like the
 // one of the Contents fold, points down while the block is closed and up while open.
 // The heading is an inline box, to keep the chevron beside the text, so its margins
@@ -8676,31 +8676,35 @@ html body.dark .search-hit a h6 {
   padding-left: 0; /* Optional: Removes the default list indentation */
 }
 
-// Collapsed code chunks styling - centre the Expand/Collapse button. The summary
-// margins are left to static/css/publication-type-badges.css, which loads after this
-// bundle and sets them with !important on `details summary` and
-// `details[open] summary`, so a margin set here on those selectors would never apply.
+// Every summary on the site is centred, full-width and unmarked, the Expand/Collapse
+// link of a code chunk among them, with a bottom margin of 0.5rem, or 0.3rem when
+// open. The margins carry !important, so a summary that needs others names more.
 details summary {
   cursor: pointer !important;
+  margin-bottom: 0.5rem !important;
   text-align: center !important;
   display: block !important;
   list-style: none !important;
   width: 100% !important;
-  
+
   &::-webkit-details-marker {
     display: none !important;
   }
+}
+
+details[open] summary {
+  margin-bottom: 0.3rem !important;
 }
 
 // The "Collapse" link of an open code chunk labels the code directly beneath it, so
 // it sits close to the block. That takes two rules. The summary's bottom margin and
 // the 1.25rem top margin that `.article-style pre` gives the code block are adjoining
 // sibling margins, which collapse to the larger of the two, so shrinking the summary
-// margin alone would leave the gap at 1.25rem. publication-type-badges.css already
-// gives `details[open] summary` 0.3rem. The value is repeated here, with the extra
-// class and the !important needed to outrank that rule, so the gap does not depend on
-// a stylesheet loaded elsewhere. A collapsed chunk keeps that file's 0.5rem, which
-// holds the "Expand" link clear of whatever follows.
+// margin alone would leave the gap at 1.25rem. `details[open] summary` above already
+// gives 0.3rem. The value is repeated here, with the extra class and the !important
+// needed to outrank that rule, so the gap does not depend on a rule written for every
+// summary. A collapsed chunk keeps that rule's 0.5rem, which holds the "Expand" link
+// clear of whatever follows.
 .article-style details[open] > summary {
   margin-bottom: 0.3rem !important;
 }
@@ -8735,8 +8739,7 @@ details summary {
 // 0.5rem sits inside the <details> and is added to it, so a collapsed chunk was
 // separated from what follows by 1.75rem rather than the 1.25rem intended.
 // Taking the inner margin off a closed chunk leaves exactly the rule above.
-// publication-type-badges.css sets it with !important on `details summary`, so
-// this has to answer in kind.
+// `details summary` above sets it with !important, so this has to answer in kind.
 .article-style details:not([open]) > summary {
   margin-bottom: 0 !important;
 }
@@ -10285,10 +10288,10 @@ body.dark {
   overflow-wrap: break-word;
 }
 
-// Every summary on the site is centred, full-width and unmarked, with margins that
-// publication-type-badges.css sets with !important, and that stylesheet loads after
-// this one. Naming the nav and the <details> makes these selectors outrank both it
-// and the code chunks' rules on `.article-style details > summary`.
+// Every summary on the site is centred, full-width and unmarked, with margins set
+// with !important on `details summary`. Naming the nav and the <details> makes these
+// selectors outrank both that rule and the code chunks' rules on
+// `.article-style details > summary`.
 .article-style nav.article-toc > details > summary {
   display: flex !important;
   align-items: center;
