@@ -721,8 +721,7 @@ body > div.container:last-of-type {
   }
   
   /* Constrain tag cloud height on small screens. With overflow-y hidden, a
-     visible overflow-x would compute to auto. The overlay that draws the
-     connecting lines is wider than the cloud, so a sideways swipe would then
+     visible overflow-x would compute to auto, and a sideways swipe could then
      scroll the tags out of place. */
   #tags .tag-cloud {
     max-height: none !important;
