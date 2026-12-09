@@ -10,7 +10,9 @@
 
   {{/* custom.scss carries ~150 rules anchored on body's direct children, 12 of them
        positional (#top > div:nth-child(n)). Inserting an element here, or wrapping the
-       content in a landmark, silently detaches all of them. Keep this level flat. */}}
+       content in a landmark, silently detaches all of them. Keep this level flat: each
+       layout marks its own content container with role="main" instead. The one
+       exception is the home page, whose sections sit in a <main> (widget_page.html). */}}
   {{ block "main" . }}{{ end }}
 
   {{ partial "site_js" . }}

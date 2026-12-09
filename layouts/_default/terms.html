@@ -8,7 +8,7 @@
 {{ $terms := slice }}
 {{ range .Data.Terms.Alphabetical }}{{ if ne .Name "s" }}{{ $terms = $terms | append . }}{{ end }}{{ end }}
 
-<div class="universal-wrapper taxonomy-index">
+<div class="universal-wrapper taxonomy-index" role="main">
   <p class="taxonomy-index-lede">{{ len $terms }} {{ lower .Title }}, A to Z, with the number of pages on each.</p>
   {{ $letter := "" }}
   <div class="taxonomy-index-cols">
