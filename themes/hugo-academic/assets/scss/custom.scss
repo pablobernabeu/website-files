@@ -8903,21 +8903,61 @@ body.dark h3 {
   }
 }
 
-// The home page's opening line (`intro` in content/home/publication.md), styled
-// as a section subtitle. On desktop the heading block, hidden above, is shown
-// again for it, with the title still hidden.
+// The home page's opening line (`intro` in content/home/publication.md), set as a
+// lede: a step larger than the abstracts, about 80 characters to the line, in a
+// grey between theirs and the author lists' (8:1 light, 7.2:1 dark). The measure is
+// right padding, not max-width, so that the rule under it on desktop spans the
+// column at any text size; on narrow screens the padding falls to zero. font-size
+// needs !important to beat the subtitle rules, which carry it.
 #publication .section-heading > .home-intro {
-  margin-top: 0;
-  margin-bottom: 1rem;
+  margin: 0.5rem 0 1.75rem;
+  padding-right: calc(100% - 38em);
+  font-size: 1.125rem !important;
+  line-height: 1.55;
+  color: #4e4f5c;
+  text-wrap: pretty;
 }
 
+body.dark #publication .section-heading > .home-intro {
+  color: #abb8c9;
+}
+
+// The link takes the sentence's colour, as links in prose do elsewhere, so the
+// green underline marks it; it never breaks across lines.
+#publication .section-heading > .home-intro a {
+  color: inherit;
+  white-space: nowrap;
+}
+
+// On desktop the heading block, hidden above, is shown again for the line, with
+// the list's 15 px gutter on the right so that the rule ends level with the
+// thumbnails. The rule stands in for the 'Publications' title, which is hidden
+// there from sight but not from screen readers. Below 992 px the title shows and
+// separates the line from the list.
 @media (min-width: 992px) {
   #publication .col-12.section-heading:has(> .home-intro) {
     display: block !important;
+    padding-right: 15px !important;
+  }
+
+  #publication .col-12.section-heading:has(> .home-intro) > h2 {
+    display: block !important;
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0 !important;
+    overflow: hidden !important;
+    clip: rect(0 0 0 0);
+    white-space: nowrap !important;
   }
 
   #publication .section-heading > .home-intro {
-    margin-bottom: 1.75rem;
+    margin: 0 0 2rem;
+    padding-bottom: 1.5rem;
+    border-bottom: 1px solid var(--border-color);
+    font-size: 1.15rem !important;
+    line-height: 1.5;
+    text-wrap: balance;
   }
 }
 
