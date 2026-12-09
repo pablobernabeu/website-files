@@ -17,6 +17,12 @@
      image's width would keep its height and stretch it, while width alone keeps the
      proportions. Other elements keep theirs.
 
+     A figure drawn as inline SVG comes twice, wide and narrow, and a style that
+     applies only inside the page's article shows one of them. A reader would show
+     both, so the narrow copy is dropped and the wide one, which suits a reader's
+     column, is kept. A Mermaid diagram is drawn by a script from its source, which
+     a reader would show as code, so it is replaced by a line linking to the page.
+
      An inline SVG written by svglite wraps its style sheet in a CDATA section.
      Once the item is escaped for the feed, the minifier turns "]]&gt;" back into
      "]]>", a sequence that XML forbids in text, and a parser then rejects every
@@ -25,6 +31,10 @@
      A "]]>" that remains is ordinary text and has its bracket escaped. */}}
 {{ $base := strings.TrimSuffix "/" site.BaseURL }}
 {{ $content := .Content | replaceRE `(?s)<script\b.*?</script>` "" }}
+{{ $content = $content | replaceRE `(?s)<svg\b[^>]*\sclass=["'][^"']*\bfig-narrow\b[^>]*>.*?</svg>` "" }}
+{{ $diagram := printf `<p><em>See the diagram on <a href="%s">the original page</a>.</em></p>` .Permalink }}
+{{ $content = $content | replaceRE `(?s)<div\b[^>]*\sclass=["'](?:[^"']*\s)?mermaid(?:\s[^"']*)?["'][^>]*>.*?</div>` $diagram }}
+{{ $content = $content | replaceRE `(?s)<pre\b[^>]*\sclass=["'](?:[^"']*\s)?mermaid(?:\s[^"']*)?["'][^>]*>.*?</pre>` $diagram }}
 {{ $content = $content | replaceRE `(?s)<!\[CDATA\[(.*?)\]\]>` "${1}" }}
 {{ $content = $content | replaceRE `\]\]>` "]]&gt;" }}
 {{ $content = $content | replaceRE `\s(srcset|sizes)=("[^"]*"|'[^']*')` "" }}
