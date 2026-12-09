@@ -1,0 +1,65 @@
+{{/* The authors of a page as schema.org Person objects, one for each person, for the
+     author of an article or the performer of a talk in the JSON-LD. Search engines
+     read a single name such as 'Pablo Bernabeu, Dermot Lynott and Louise Connell'
+     as one person, so the names are given separately.
+
+     A publication takes its authors from the cite.bib in its bundle, as its citation
+     tags do (citation_meta.html), since the front matter stops at the twentieth name
+     of a longer list, as APA does. Without a readable author line there, each
+     'Surname, I. I.' in the front matter's APA string, such as '**Bernabeu, P.**,
+     Lynott, D., & Connell, L.', is taken as one author. Any other page splits its
+     authors at commas and at 'and' or '&', after removing any markup, and leaves out
+     a name ending in 'et al.', which stands for people it does not name. A page
+     without authors is credited to the site's owner, as by get_author_name.
+
+     The owner, whether written 'Pablo Bernabeu', 'Bernabeu, Pablo' or 'Bernabeu, P.',
+     also gets the home page, which holds the bio, and the ORCID iD from the profile
+     links, to tell the owner apart from others of the same name. */}}
+{{ $page := . }}
+{{ $names := slice }}
+{{ if eq $page.Type "publication" }}
+  {{ $names = (partial "functions/bib_entry" $page).authors }}
+  {{ if not $names }}{{ with $page.Params.authors }}
+    {{ $names = findRE `[\p{L}][\p{L}'’-]*(?: [\p{L}][\p{L}'’-]*)*, \p{Lu}\.(?:[- ]?\p{Lu}\.)*` (index . 0 | replaceRE `\*\*` "") }}
+  {{ end }}{{ end }}
+{{ else }}
+  {{ with $page.Params.authors }}
+    {{ range . }}
+      {{/* A username with a profile, such as 'admin', stands for the name on it. */}}
+      {{ $entry := . }}
+      {{ with site.GetPage (printf "/authors/%s" (anchorize .)) }}{{ with .Params.name }}{{ $entry = . }}{{ end }}{{ end }}
+      {{ range split ($entry | plainify | htmlUnescape | replaceRE `,?\s+(?:and|&)\s+` ", ") ", " }}
+        {{ with trim . " " }}{{ if not (findRE `(?i)\bet al\.?$` .) }}{{ $names = $names | append . }}{{ end }}{{ end }}
+      {{ end }}
+    {{ end }}
+  {{ else }}
+    {{ $names = slice (partial "functions/get_author_name" $page | plainify | htmlUnescape) }}
+  {{ end }}
+{{ end }}
+
+{{ $owner := "" }}
+{{ $orcid := "" }}
+{{ range first 1 (where (where site.Pages "Section" "authors") "Params.superuser" true) }}
+  {{ $owner = .Params.name }}
+  {{ range .Params.profileicons }}
+    {{ with findRE `https://orcid\.org/\d{4}-\d{4}-\d{4}-\d{3}[\dX]` . 1 }}{{ $orcid = index . 0 }}{{ end }}
+  {{ end }}
+{{ end }}
+{{ $owner_forms := slice }}
+{{ with $owner }}
+  {{ $parts := split . " " }}
+  {{ $family := index $parts (sub (len $parts) 1) }}
+  {{ $given := delimit (first (sub (len $parts) 1) $parts) " " }}
+  {{ $owner_forms = slice . (printf "%s, %s" $family $given) (printf "%s, %s." $family (substr $given 0 1)) }}
+{{ end }}
+
+{{ $people := slice }}
+{{ range $names }}
+  {{ $person := dict "@type" "Person" "name" . }}
+  {{ if in $owner_forms . }}
+    {{ $person = merge $person (dict "url" site.BaseURL) }}
+    {{ with $orcid }}{{ $person = merge $person (dict "sameAs" .) }}{{ end }}
+  {{ end }}
+  {{ $people = $people | append $person }}
+{{ end }}
+{{ return $people }}

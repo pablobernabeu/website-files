@@ -10,21 +10,7 @@
   {{ $schema = cond (in $page.Params.publication_types "7") "Thesis" "ScholarlyArticle" }}
 {{ end }}
 
-{{ $author := partial "functions/get_author_name" $page | plainify | htmlUnescape }}
-
-{{/* A publication takes its authors from the cite.bib in its bundle, as its citation
-     tags do (layouts/partials/citation_meta.html), since the front matter stops at
-     the twentieth name of a longer list, as APA does. Without a readable author line
-     there, each "Surname, I. I." in the front matter's APA-formatted string, such as
-     "**Bernabeu, P.**, Lynott, D., & Connell, L.", is taken as one author. Should
-     nothing match, the single author above stands. */}}
-{{ $authors := slice }}
-{{ if eq $page.Type "publication" }}
-  {{ $authors = (partial "functions/bib_entry" $page).authors }}
-  {{ if not $authors }}{{ with $page.Params.authors }}
-    {{ $authors = findRE `[\p{L}][\p{L}'’-]*(?: [\p{L}][\p{L}'’-]*)*, \p{Lu}\.(?:[- ]?\p{Lu}\.)*` (index . 0 | replaceRE `\*\*` "") }}
-  {{ end }}{{ end }}
-{{ end }}
+{{ $authors := partial "functions/jsonld_people" $page }}
 
 {{/* A publication's page describes the work, so it takes the work's date (publishDate
      may be a preprint's or the page's) and gives only the year, as the citation tags
@@ -40,6 +26,12 @@
 {{ if $modified.Before $published }}{{ $modified = $published }}{{ end }}
 {{ $publisher := site.Params.org_name | default site.Title | markdownify | emojify }}
 {{ $logo_url := partial "functions/get_logo_url" $page -}}
+{{/* A publication was published by a journal or a press, not by this site, so it
+     names a publisher only where its cite.bib gives one, and a journal article
+     names its journal. */}}
+{{ $bib := "" }}
+{{ $kind := "" }}
+{{ if $is_pub }}{{ with partial "functions/bib_entry" $page }}{{ $bib = .bib }}{{ $kind = .kind }}{{ end }}{{ end }}
 
 <script type="application/ld+json">
 {
@@ -61,20 +53,9 @@
   {{ if or (not $is_pub) (not ($page.Lastmod.Equal $page.Date)) }}
   "dateModified": {{ $modified.Format "2006-01-02T15:04:05Z07:00" }},
   {{ end }}
-  {{ if $authors }}
-  "author": [
-    {{ range $i, $name := $authors }}{{ if $i }},{{ end }}
-    {
-      "@type": "Person",
-      "name": {{ $name }}
-    }{{ end }}
-  ],
-  {{ else }}{{ with $author }}
-  "author": {
-    "@type": "Person",
-    "name": {{.}}
-  },
-  {{ end }}{{ end }}
+  {{ with $authors }}
+  "author": {{ . }},
+  {{ end }}
   {{ with $page.Params.doi }}
   "identifier": {
     "@type": "PropertyValue",
@@ -83,6 +64,20 @@
   },
   "sameAs": {{ printf "https://doi.org/%s" . }},
   {{ end }}
+  {{ if $is_pub }}
+  {{ with partial "functions/bib_field" (dict "bib" $bib "field" "publisher") }}
+  "publisher": {
+    "@type": "Organization",
+    "name": {{ . }}
+  },
+  {{ end }}
+  {{ if eq $kind "@article" }}{{ with partial "functions/bib_field" (dict "bib" $bib "field" "journal(?:title)?") }}
+  "isPartOf": {
+    "@type": "Periodical",
+    "name": {{ . }}
+  },
+  {{ end }}{{ end }}
+  {{ else }}
   "publisher": {
     "@type": "Organization",
     "name": {{$publisher}},
@@ -91,6 +86,7 @@
       "url": {{$logo_url}}
     }
   },
+  {{ end }}
   "description": {{$summary}}
 }
 </script>

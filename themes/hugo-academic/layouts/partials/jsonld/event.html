@@ -1,7 +1,7 @@
 {{ $page := .page }}
 {{ $summary := .summary | plainify | htmlUnescape }}
 {{ $featured_image := ($page.Resources.ByType "image").GetMatch "*featured*" }}
-{{ $author := partial "functions/get_author_name" $page | plainify | htmlUnescape }}
+{{ $performers := partial "functions/jsonld_people" $page }}
 
 {{/* Google requires a location for an Event. Front matter 'location' holds a
      short venue description, or 'Online' for a talk given online, which becomes
@@ -59,11 +59,8 @@
   {{with $page.Params.date_end}}
   "endDate": {{ (time .).Format "2006-01-02T15:04:05Z07:00" }},
   {{end}}
-  {{with $author}}
-  "performer": {
-    "@type": "Person",
-    "name": {{.}}
-  },
+  {{with $performers}}
+  "performer": {{ . }},
   {{end}}
   "description": {{$summary}}
 }
