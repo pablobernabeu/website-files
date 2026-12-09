@@ -18,7 +18,14 @@ exclude = [
   # Mail links
   "^mailto:",
   # Apple podcast embeds (require auth)
-  "embed\\.podcasts\\.apple\\.com"
+  "embed\\.podcasts\\.apple\\.com",
+  # The theme's documentation, named only in comments in content/home/*.md and
+  # in the front matter of four older posts, which no reader sees. The site's
+  # certificate is no longer valid, so each run reported all 23 as errors.
+  "^https://sourcethemes\\.com/academic/docs/",
+  # The template of an R sprintf() call in the post on convergence warnings,
+  # which builds a DOI link for each row of a table.
+  "^https://doi\\.org/%s$"
 ]
 
 # Accept these status codes as valid (some DOI resolvers return 403 to bots).

@@ -6,7 +6,8 @@ on:
     - cron: "0 5 * * 1"
   workflow_dispatch: # Allow manual triggering
 
-# Checks out the tree and opens an issue when lychee reports dead links.
+# Checks out the tree, and opens, updates or closes an issue on the dead links
+# that lychee reports.
 permissions:
   contents: read
   issues: write
@@ -49,6 +50,16 @@ jobs:
             "content/**/*.md"
             "content/**/*.Rmd"
           fail: false
+          # The next step writes the summary, once the report is complete.
+          jobSummary: false
+
+      # Beneath each dead link the report names the Wayback Machine's latest
+      # copy of the page, where there is one, as a replacement to consider.
+      - name: Add archived copies of the dead pages to the report
+        if: ${{ !cancelled() && hashFiles('lychee/out.md') != '' }}
+        run: |
+          python3 .github/scripts/add_archived_copies.py lychee/out.md
+          cat lychee/out.md >> "$GITHUB_STEP_SUMMARY"
 
       - name: Upload report
         if: always()
@@ -59,17 +70,19 @@ jobs:
           retention-days: 30
 
       # A dead link usually stays dead for weeks, so a run updates the issue that
-      # is still open rather than opening another one each Monday.
+      # is still open rather than opening another one each Monday, and a run
+      # that finds no broken link closes it. Only this workflow's own issues are
+      # touched: those with its exact title and the automated label.
       - name: Find the open broken-links issue
         id: open-issue
-        if: steps.lychee.outputs.exit_code != 0
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          number="$(gh issue list --repo "$GITHUB_REPOSITORY" --state open --label automated \
+          numbers="$(gh issue list --repo "$GITHUB_REPOSITORY" --state open --label automated \
             --search 'in:title "Broken links detected"' --json number,title \
-            --jq '[.[] | select(.title == "Broken links detected")][0].number // empty')"
-          echo "number=$number" >> "$GITHUB_OUTPUT"
+            --jq '[.[] | select(.title == "Broken links detected") | .number] | sort | reverse | map(tostring) | join(" ")')"
+          echo "numbers=$numbers" >> "$GITHUB_OUTPUT"
+          echo "number=${numbers%% *}" >> "$GITHUB_OUTPUT"
 
       - name: Create or update the broken-links issue
         # lychee-action v2 passes lychee's exit code on as a step output; it no
@@ -81,6 +94,19 @@ jobs:
           content-filepath: lychee/out.md
           issue-number: ${{ steps.open-issue.outputs.number }}
           labels: maintenance, automated
+
+      # Compared as text: a missing exit code must not count as a clean run.
+      - name: Close the broken-links issue after a clean run
+        if: steps.lychee.outputs.exit_code == '0' && steps.open-issue.outputs.numbers != ''
+        env:
+          GH_TOKEN: ${{ github.token }}
+          NUMBERS: ${{ steps.open-issue.outputs.numbers }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          for number in $NUMBERS; do
+            gh issue close "$number" --repo "$GITHUB_REPOSITORY" \
+              --comment "The check on $(date -u +'%-d %B %Y') found no broken links: $RUN_URL"
+          done
 
   # The job above reads the Markdown sources, where it leaves root-relative
   # links unchecked, and never sees the links that the templates write:
@@ -200,16 +226,18 @@ jobs:
           path: lychee/built-site.md
           retention-days: 30
 
+      # As in the job above: one issue, updated while links are broken and
+      # closed by a clean run.
       - name: Find the open internal-links issue
         id: open-issue
-        if: steps.lychee.outputs.exit_code != 0
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          number="$(gh issue list --repo "$GITHUB_REPOSITORY" --state open --label automated \
+          numbers="$(gh issue list --repo "$GITHUB_REPOSITORY" --state open --label automated \
             --search 'in:title "Broken internal links detected"' --json number,title \
-            --jq '[.[] | select(.title == "Broken internal links detected")][0].number // empty')"
-          echo "number=$number" >> "$GITHUB_OUTPUT"
+            --jq '[.[] | select(.title == "Broken internal links detected") | .number] | sort | reverse | map(tostring) | join(" ")')"
+          echo "numbers=$numbers" >> "$GITHUB_OUTPUT"
+          echo "number=${numbers%% *}" >> "$GITHUB_OUTPUT"
 
       - name: Create or update the internal-links issue
         if: steps.lychee.outputs.exit_code != 0
@@ -219,3 +247,15 @@ jobs:
           content-filepath: lychee/built-site.md
           issue-number: ${{ steps.open-issue.outputs.number }}
           labels: maintenance, automated
+
+      - name: Close the internal-links issue after a clean run
+        if: steps.lychee.outputs.exit_code == '0' && steps.open-issue.outputs.numbers != ''
+        env:
+          GH_TOKEN: ${{ github.token }}
+          NUMBERS: ${{ steps.open-issue.outputs.numbers }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          for number in $NUMBERS; do
+            gh issue close "$number" --repo "$GITHUB_REPOSITORY" \
+              --comment "The check on $(date -u +'%-d %B %Y') found no broken internal links: $RUN_URL"
+          done
