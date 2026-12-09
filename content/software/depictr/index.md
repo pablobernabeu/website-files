@@ -105,6 +105,6 @@ The recommended workflow is to keep the plotting code with the analysis, record 
 
 ## References
 
-Bernabeu, P. (2026a). *depictr: A unified, colourblind-safe toolkit for publication-ready statistical visualisation* (Version 0.3.0) [Computer software]. PyPI. https://pypi.org/project/depictr/0.3.0/
+Bernabeu, P. (2026a). *depictr: A unified, colourblind-safe toolkit for publication-ready statistical visualisation* (Version 0.4.0) [Computer software]. PyPI. https://pypi.org/project/depictr/0.4.0/
 
-Bernabeu, P. (2026b). *depictr: A unified toolkit for visualising statistical models and data* (Version 0.3.0) [Computer software]. Comprehensive R Archive Network (CRAN). https://doi.org/10.32614/CRAN.package.depictr
+Bernabeu, P. (2026b). *depictr: A unified toolkit for visualising statistical models and data* (Version 0.4.0) [Computer software]. Comprehensive R Archive Network (CRAN). https://doi.org/10.32614/CRAN.package.depictr

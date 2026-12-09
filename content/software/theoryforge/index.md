@@ -80,6 +80,6 @@ Store the theory document, schema version, validation report, derived implicatio
 
 ## References
 
-Bernabeu, P. (2026a). *theoryforge: Systematic theory development* (Version 0.6.0) [Computer software]. Comprehensive R Archive Network (CRAN). https://doi.org/10.32614/CRAN.package.theoryforge
+Bernabeu, P. (2026a). *theoryforge: Systematic theory development* (Version 0.8.0) [Computer software]. Comprehensive R Archive Network (CRAN). https://doi.org/10.32614/CRAN.package.theoryforge
 
-Bernabeu, P. (2026b). *theoryforge: Systematic theory development* (Version 0.6.0) [Computer software]. PyPI. https://pypi.org/project/theoryforge/0.6.0/
+Bernabeu, P. (2026b). *theoryforge: Systematic theory development* (Version 0.7.0) [Computer software]. PyPI. https://pypi.org/project/theoryforge/0.7.0/

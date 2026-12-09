@@ -94,6 +94,6 @@ Save the design, the source lexicon, the matching report and the generated exper
 
 ## References
 
-Bernabeu, P. (2026a). *lexsync: Lexical optimisation and hardware-timed experiment generation* (Version 0.1.0) [Computer software]. Comprehensive R Archive Network (CRAN). https://doi.org/10.32614/CRAN.package.lexsync
+Bernabeu, P. (2026a). *lexsync: Lexical optimisation and hardware-timed experiment generation* (Version 0.2.0) [Computer software]. Comprehensive R Archive Network (CRAN). https://doi.org/10.32614/CRAN.package.lexsync
 
-Bernabeu, P. (2026b). *lexsync: Lexical optimisation and hardware-timed experiment generation* (Version 0.1.1) [Computer software]. PyPI. https://pypi.org/project/lexsync/0.1.1/
+Bernabeu, P. (2026b). *lexsync: Lexical optimisation and hardware-timed experiment generation* (Version 0.2.0) [Computer software]. PyPI. https://pypi.org/project/lexsync/0.2.0/

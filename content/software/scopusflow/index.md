@@ -96,8 +96,8 @@ Keep the plan, native result object, DOI comparison and generated PRISMA-S recor
 
 ## References
 
-Bernabeu, P. (2026a). *scopusflow: A reproducible workflow layer for Scopus bibliographic searches* (Version 0.4.0) [Computer software]. Comprehensive R Archive Network (CRAN). https://doi.org/10.32614/CRAN.package.scopusflow
+Bernabeu, P. (2026a). *scopusflow: A reproducible workflow layer for Scopus bibliographic searches* (Version 0.5.0) [Computer software]. Comprehensive R Archive Network (CRAN). https://doi.org/10.32614/CRAN.package.scopusflow
 
-Bernabeu, P. (2026b). *scopusflow: A reproducible workflow layer over pybliometrics for Scopus searches* (Version 0.3.0) [Computer software]. PyPI. https://pypi.org/project/scopusflow/0.3.0/
+Bernabeu, P. (2026b). *scopusflow: A reproducible workflow layer over pybliometrics for Scopus searches* (Version 0.4.0) [Computer software]. PyPI. https://pypi.org/project/scopusflow/0.4.0/
 
 Rethlefsen, M. L., Kirtley, S., Waffenschmidt, S., Ayala, A. P., Moher, D., Page, M. J., Koffel, J. B., & PRISMA-S Group. (2021). PRISMA-S: An extension to the PRISMA statement for reporting literature searches in systematic reviews. *Systematic Reviews*, *10*(1), Article 39. https://doi.org/10.1186/s13643-020-01542-z
