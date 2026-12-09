@@ -195,7 +195,7 @@
 
   {{/* A list page advertises its own feed, and any other page the site-wide one. */}}
   {{ with .OutputFormats.Get "RSS" }}
-  <link rel="alternate" href="{{.RelPermalink}}" type="application/rss+xml" title="{{site.Title}}">
+  <link rel="alternate" href="{{.RelPermalink}}" type="application/rss+xml" title="{{ partial "functions/get_feed_title" $ }}">
   {{ else }}
   <link rel="alternate" href="{{ "index.xml" | relURL }}" type="application/rss+xml" title="{{site.Title}}">
   {{ end }}

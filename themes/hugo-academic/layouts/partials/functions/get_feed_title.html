@@ -1,0 +1,15 @@
+{{/* Function to return the name of a page's feed: the title of the feed link in
+     the page's head and, for categories, the title of the feed itself.
+
+     A tag's or category's feed is named after the topic, as the topic's page is
+     in its title, so that a reader who follows several topics can tell them
+     apart. The R category's feed keeps the site's name: R-bloggers republishes
+     that feed and seems to take the blog's name from its title. Other pages
+     name their feed after the site. */}}
+{{ $title := site.Title | markdownify | emojify | plainify | htmlUnescape }}
+{{ if eq .Kind "taxonomy" }}
+  {{ if and (in (slice "tags" "categories") .Data.Plural) (ne .RelPermalink "/categories/r/") }}
+    {{ $title = printf "%s | %s" (.Title | markdownify | emojify | plainify | htmlUnescape) $title }}
+  {{ end }}
+{{ end }}
+{{ return $title }}
