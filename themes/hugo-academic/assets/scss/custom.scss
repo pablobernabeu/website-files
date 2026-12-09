@@ -3092,13 +3092,23 @@ body.dark {
 
 #profile > div:nth-child(5) > div > ul {
   margin-bottom: 1.5rem !important;
+  list-style: none;
 }
 
-#profile > div:nth-child(5) > div > ul > div> div > a:link, #profile > div:nth-child(5) > div > ul > div> div > a {
+// The subsections were <div>s inside the <ul>, which is not a list to a screen
+// reader. As <li>s they would take the font size of the interests list above
+// (ul.ul-interests li) and the negative margin of every list item (ul > li),
+// so both are reset to keep them as they were.
+#profile > div:nth-child(5) > div > ul > li {
+  font-size: inherit;
+  margin-bottom: 0;
+}
+
+#profile > div:nth-child(5) > div > ul > li > div > a:link, #profile > div:nth-child(5) > div > ul > li > div > a {
   margin-right: -10px;
 }
 
-#profile > div:nth-child(5) > div > ul > div> div > a:link, #profile > div:nth-child(5) > div > ul > div> div > a:visited {
+#profile > div:nth-child(5) > div > ul > li > div > a:link, #profile > div:nth-child(5) > div > ul > li > div > a:visited {
   color: var(--text-secondary);
   background-color: transparent;
   display: block;
@@ -3108,7 +3118,7 @@ body.dark {
   transition: 0.4s, background-position 0s;
 }
 
-#profile > div:nth-child(5) > div > ul > div> div > a:hover {
+#profile > div:nth-child(5) > div > ul > li > div > a:hover {
   color: var(--text-hover);
 }
 
@@ -7528,7 +7538,7 @@ section.home-section .table-preview-toggle:focus:not(:focus-visible),
   
   // remove Experience from profile subsections in mobile only
   @media (max-width: 991px) {
-    #profile > div:nth-child(5) > div > ul > div:nth-child(1) {
+    #profile > div:nth-child(5) > div > ul > li:nth-child(1) {
       display: none;
     }
   }
@@ -9154,13 +9164,13 @@ body.dark .video-placeholder:focus-visible {
     margin-right: 0 !important;
   }
   
-  #profile > div:nth-child(5) > div > ul > div:nth-child(1) > div {
+  #profile > div:nth-child(5) > div > ul > li:nth-child(1) > div {
     display: block !important;
     visibility: visible !important;
     opacity: 1 !important;
   }
   
-  #profile > div:nth-child(5) > div > ul > div:nth-child(1) > div > a {
+  #profile > div:nth-child(5) > div > ul > li:nth-child(1) > div > a {
     display: inline !important;
     visibility: visible !important;
     opacity: 1 !important;

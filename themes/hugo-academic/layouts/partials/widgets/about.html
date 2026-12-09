@@ -87,9 +87,10 @@
       {{ with $person.subsections }}
       <div>
         <h3 style='color:darkgrey; text-align:right;'>{{ i18n "subsections" | markdownify }}</h3>
-        <ul class="ul-interests" style='color:darkgrey; text-align:right;'>
+        {{/* role=list keeps it a list for VoiceOver, which drops the role of a list drawn without markers. */}}
+        <ul class="ul-interests" role="list" style='color:darkgrey; text-align:right;'>
           {{ range . }}
-          <div>{{ . | markdownify | emojify }}</div>
+          <li>{{ . | markdownify | emojify }}</li>
           {{ end }}
         </ul>
       </div>
