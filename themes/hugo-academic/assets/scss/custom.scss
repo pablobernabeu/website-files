@@ -9396,19 +9396,29 @@ body #publication > div > div > div.col-12 > div > div.media-body > div.btn-link
 // counts a <select> focused by a click as focused from the keyboard, so a click
 // marks the field with data-pointer-focus (layouts/section/publication.html)
 // until a key is pressed in it or it loses focus, and a marked field shows no
-// outline.
-.universal-wrapper .form-row.mb-4 .pub-filters:focus {
+// outline. The search field beside them is a Bootstrap field too and takes the
+// same outline. A text field shows it after a click as well, as browsers do.
+.universal-wrapper .form-row.mb-4 .pub-filters:focus,
+.universal-wrapper .form-row.mb-4 .filter-search:focus {
   border-color: #ced4da;
   box-shadow: none;
 }
 
-.universal-wrapper .form-row.mb-4 .pub-filters:focus-visible:not([data-pointer-focus]) {
+.universal-wrapper .form-row.mb-4 .pub-filters:focus-visible:not([data-pointer-focus]),
+.universal-wrapper .form-row.mb-4 .filter-search:focus-visible {
   outline: 2px solid #0e7490;
   outline-offset: 2px;
 }
 
-body.dark .universal-wrapper .form-row.mb-4 .pub-filters:focus-visible:not([data-pointer-focus]) {
+body.dark .universal-wrapper .form-row.mb-4 .pub-filters:focus-visible:not([data-pointer-focus]),
+body.dark .universal-wrapper .form-row.mb-4 .filter-search:focus-visible {
   outline-color: #67e8f9;
+}
+
+// Bootstrap's grey placeholder is 2.2:1 on the dark field. The dark theme's
+// tertiary text colour gives 4.9:1 and still reads paler than typed text.
+body.dark .universal-wrapper .form-row.mb-4 .filter-search::placeholder {
+  color: var(--text-tertiary);
 }
 
 .universal-wrapper .form-row.mb-4 > div:nth-child(2),
