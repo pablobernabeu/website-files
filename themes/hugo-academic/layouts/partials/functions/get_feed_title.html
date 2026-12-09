@@ -3,12 +3,12 @@
 
      A tag's or category's feed is named after the topic, as the topic's page is
      in its title, so that a reader who follows several topics can tell them
-     apart. The R category's feed keeps the site's name: R-bloggers republishes
-     that feed and seems to take the blog's name from its title. Other pages
-     name their feed after the site. */}}
+     apart. The site's name follows the topic's, so the R category's feed, which
+     R-bloggers republishes, still carries it. Other pages name their feed after
+     the site. */}}
 {{ $title := site.Title | markdownify | emojify | plainify | htmlUnescape }}
 {{ if eq .Kind "taxonomy" }}
-  {{ if and (in (slice "tags" "categories") .Data.Plural) (ne .RelPermalink "/categories/r/") }}
+  {{ if in (slice "tags" "categories") .Data.Plural }}
     {{ $title = printf "%s | %s" (.Title | markdownify | emojify | plainify | htmlUnescape) $title }}
   {{ end }}
 {{ end }}
