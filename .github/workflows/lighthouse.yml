@@ -1,8 +1,12 @@
 name: Lighthouse
 
-# Weekly performance / accessibility / best-practices / SEO audit of the live
+# Monthly performance / accessibility / best-practices / SEO audit of the live
 # site. Assertions are soft (warnings) so normal fluctuation never fails the
 # job, and the uploaded report link in the logs is the signal to watch.
+#
+# Each page is measured three times and judged on the median score
+# (lighthouserc.json), because a single run's performance score varies from run
+# to run, and Lighthouse CI would otherwise judge the best of the three.
 #
 # Besides the home page and the post list, the URLs cover the three article
 # pages that carry the most weight: the emissions post for its interactive map
@@ -11,8 +15,8 @@ name: Lighthouse
 
 on:
   schedule:
-    # Mondays at 06:00 UTC
-    - cron: "0 6 * * 1"
+    # The 1st of each month at 06:00 UTC
+    - cron: "0 6 1 * *"
   workflow_dispatch:
 
 # Checks out the tree for lighthouserc.json; the report is uploaded to
