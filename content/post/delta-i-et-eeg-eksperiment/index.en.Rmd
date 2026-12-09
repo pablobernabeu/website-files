@@ -10,7 +10,6 @@ tags:
   - electroencephalography
   - eksperiment
   - Tromsø
-  - tromso
   - uit
   - norges arktiske universitet
   - arctic university of norway

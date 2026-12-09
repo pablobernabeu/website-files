@@ -9,7 +9,7 @@ categories:
   - psycholinguistics
   - event-related potentials
 tags:
-  - Brain Vision
+  - BrainVision
   - cognition
   - cognitive neuroscience
   - conceptual modality switch

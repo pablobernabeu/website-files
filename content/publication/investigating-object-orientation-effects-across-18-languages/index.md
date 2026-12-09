@@ -29,7 +29,7 @@ open_data: true
 # slides: example
 summary:
 tags:
-  - object orientation effect
+  - object orientation effects
   - conceptual processing
   - reading
   - event-related potentials

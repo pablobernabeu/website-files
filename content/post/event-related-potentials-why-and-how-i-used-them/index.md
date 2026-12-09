@@ -14,7 +14,7 @@ tags:
   - preprocessing
   - methodology
   - cognitive neuroscience
-  - Brain Vision
+  - BrainVision
   - R
   - statistics
   - linear mixed-effects models
