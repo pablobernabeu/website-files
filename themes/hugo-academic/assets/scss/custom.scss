@@ -2843,7 +2843,6 @@ body.dark {
   h4 a,
   .cv-btn,
   .cv-btn a,
-  .article-categories a,
   .tag-cloud a {
     text-decoration: none !important;
     text-decoration-color: transparent !important;
@@ -2868,7 +2867,6 @@ body.dark {
   h4 a:hover,
   .cv-btn:hover,
   .cv-btn a:hover,
-  .article-categories a:hover,
   .tag-cloud a:hover {
     text-decoration: none !important;
     text-decoration-color: transparent !important;
@@ -3210,8 +3208,9 @@ a.dsq-brlink {
   text-underline-offset: 2px;
 }
 
-// The category list and the CV button are exempt here, as in the dark theme.
-.article-categories a,
+// The CV button is exempt here, as in the dark theme. The category links are not: in
+// the dark theme they are the colour of the text around them, and in the light theme
+// barely darker, so the underline is what marks them as links.
 .cv-btn,
 .cv-btn a {
   text-decoration: none !important;
@@ -6137,6 +6136,18 @@ body.dark .article-style h6 a:hover, body.dark .article-style h6 a:active {
   text-decoration-thickness: 2px !important;
   text-underline-offset: 3px !important;
   background-color: transparent !important;
+}
+
+/* On the light theme the same links in the Videos headings are slate blue beside the
+   heading's dark grey (2.4:1), too close to mark them, so they take the green underline
+   of content links. On hover the home headings' own underline takes over. */
+#multimedia h2 a:link:not(:hover),
+#multimedia h3 a:link:not(:hover),
+#multimedia h4 a:link:not(:hover) {
+  text-decoration: underline !important;
+  text-decoration-color: #16a34a !important;
+  text-decoration-thickness: 1px !important;
+  text-underline-offset: 3px !important;
 }
 
 article .article-metadata {
