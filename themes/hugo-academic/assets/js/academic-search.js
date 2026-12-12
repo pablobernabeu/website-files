@@ -611,7 +611,7 @@
 
   function showResults(found, query) {
     var results = found.results;
-    var $hits = $("#search-hits");
+    var $hits = $("#search-hits").attr("data-search-query", query);
     var status;
     var shown = results.length - SHOWN > MARGIN ? SHOWN : results.length;
     current = { query: query, found: found, shown: shown };
@@ -658,14 +658,18 @@
 
   // Pre-process new search query.
   function initSearch(force) {
+    if (composingQuery) return;
     var query = $("#search-query").val();
 
     // If query deleted or empty, clear results immediately and update URL.
     if (query.length < 1) {
       $("#search-hits").empty();
       $("#search-status").empty();
-      updateURL(window.location.protocol + "//" + window.location.host + window.location.pathname +
-        window.location.hash);
+      var url = new URL(window.location.href);
+      if (url.searchParams.has("q")) {
+        url.searchParams.delete("q");
+        updateURL(url.href);
+      }
       return;
     }
 
@@ -869,27 +873,43 @@
     }, function () {});
   }
 
-  // On search box key up, process query.
-  $("#search-query").keyup(function (e) {
-    clearTimeout($.data(this, "searchTimer")); // Ensure only one timer runs!
+  var composingQuery = false;
+  var searchTimer;
 
-    // Check if query is empty - clear immediately without timer
-    var query = $(this).val();
-    if (query.length < 1) {
-      $("#search-hits").empty();
-      $("#search-status").empty();
+  function queueSearch() {
+    clearTimeout(searchTimer);
+    if (!$("#search-query").val()) {
+      initSearch(false);
       return;
     }
+    searchTimer = setTimeout(function () { runSearch(false); }, 250);
+  }
 
-    if (e.keyCode == 13) {
-      runSearch(true);
-    } else {
-      $(this).data(
-        "searchTimer",
-        setTimeout(function () {
-          runSearch(false);
-        }, 250)
-      );
-    }
-  });
+  // Listen after the input's persistence handler has seen the edit. Restoring a
+  // saved search already restores its results and does not require a new search.
+  $(document)
+    .on("input.searchquery", "#search-query", function (e) {
+      if (e.originalEvent && e.originalEvent.isTrusted && !e.originalEvent.isComposing && !composingQuery) {
+        queueSearch();
+      }
+    })
+    .on("compositionstart.searchquery", "#search-query", function () {
+      composingQuery = true;
+      clearTimeout(searchTimer);
+    })
+    .on("compositionend.searchquery", "#search-query", function () {
+      composingQuery = false;
+      queueSearch();
+    })
+    .on("keydown.searchquery", "#search-query", function (e) {
+      if (composingQuery || (e.originalEvent && e.originalEvent.isComposing) || e.which === 229) return;
+      if (e.key === "Escape") {
+        // The overlay closes on Escape. Keep the browser from also clearing the field.
+        e.preventDefault();
+        return;
+      }
+      if (e.key !== "Enter") return;
+      clearTimeout(searchTimer);
+      if (this.value) runSearch(true);
+    });
 })();

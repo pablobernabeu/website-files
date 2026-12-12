@@ -23,7 +23,7 @@
         </div>
         <div class="col-auto">
           <select class="pub-filters form-control form-control-sm" data-filter-group="year" aria-label="Filter by year">
-            <option value="*">{{ i18n "date" }}</option>
+            <option value="*">{{ i18n "all_years" }}</option>
             {{ $years_sorted := $.Scratch.GetSortedMapValues "years" }}
             {{ if $years_sorted }}
             {{ range $year := sort $years_sorted "" "desc" }}
@@ -36,7 +36,7 @@
         </div>
         <div class="col-auto">
           <select class="pub-filters pubtype-select form-control form-control-sm" data-filter-group="pubtype" aria-label="Filter by publication type">
-            <option value="*">{{ i18n "publication_type" }}</option>
+            <option value="*">{{ i18n "all_publication_types" }}</option>
             {{ $pub_types := partial "functions/get_pub_types" $ }}
             {{ range $index, $taxonomy := site.Taxonomies.publication_types }}
             <option value=".pubtype-{{ (int $index) }}">
@@ -52,50 +52,11 @@
         </div>
       </div>
 
+      {{ $count := len .Pages }}
+      <p id="pub-filter-status" class="small mb-3" role="status">{{ $count }} publication{{ if ne $count 1 }}s{{ end }}</p>
+
       <script>
       (function () {
-        function initPubReset() {
-          var btn = document.getElementById('pub-reset-filters');
-          if (!btn) return;
-          var searchInput = document.querySelector('.filter-search');
-          var selects = document.querySelectorAll('.pub-filters');
-
-          function isActive() {
-            if (searchInput && searchInput.value.trim() !== '') return true;
-            for (var i = 0; i < selects.length; i++) {
-              if (selects[i].value !== '*') return true;
-            }
-            return false;
-          }
-
-          function updateVisibility() {
-            btn.style.visibility = isActive() ? 'visible' : 'hidden';
-          }
-
-          if (searchInput) {
-            searchInput.addEventListener('input', updateVisibility);
-            searchInput.addEventListener('keyup', updateVisibility);
-          }
-          for (var i = 0; i < selects.length; i++) {
-            selects[i].addEventListener('change', updateVisibility);
-          }
-
-          btn.addEventListener('click', function () {
-            if (searchInput) {
-              searchInput.value = '';
-              searchInput.dispatchEvent(new Event('keyup', { bubbles: true }));
-            }
-            for (var i = 0; i < selects.length; i++) {
-              selects[i].value = '*';
-              selects[i].dispatchEvent(new Event('change', { bubbles: true }));
-            }
-            if (window.location.hash) {
-              history.replaceState(null, '', window.location.pathname + window.location.search);
-            }
-            btn.style.visibility = 'hidden';
-          });
-        }
-
         // Chrome counts a <select> focused by a click as focused from the
         // keyboard (:focus-visible), so the filters' focus outline would show
         // after a click. A click marks the field until a key is pressed in it
@@ -111,15 +72,10 @@
           }
         }
 
-        function init() {
-          markPointerFocus();
-          initPubReset();
-        }
-
         if (document.readyState === 'loading') {
-          document.addEventListener('DOMContentLoaded', init);
+          document.addEventListener('DOMContentLoaded', markPointerFocus);
         } else {
-          init();
+          markPointerFocus();
         }
       })();
       </script>

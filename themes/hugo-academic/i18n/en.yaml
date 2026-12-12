@@ -151,11 +151,17 @@
 - id: publication_type
   translation: Type
 
+- id: all_publication_types
+  translation: All types
+
 - id: presentation_format
   translation: Format
 
 - id: date
   translation: Date
+
+- id: all_years
+  translation: All years
 
 - id: last_updated
   translation: Last updated on

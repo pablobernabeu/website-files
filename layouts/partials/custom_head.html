@@ -436,7 +436,7 @@
       // Function to save search results
       function saveSearchResults() {
         const searchHits = document.getElementById("search-hits");
-        if (searchHits && hasSearchResults()) {
+        if (searchHits && searchHits.dataset.searchQuery === savedQuery && searchHits.innerHTML) {
           savedResults = searchHits.innerHTML;
           localStorage.setItem("searchResults", savedResults);
         }
@@ -448,6 +448,7 @@
           const searchHits = document.getElementById("search-hits");
           if (searchHits) {
             searchHits.innerHTML = savedResults;
+            searchHits.dataset.searchQuery = savedQuery;
           }
         }
       }
@@ -460,12 +461,20 @@
         );
       }
 
+      function rememberQuery(query) {
+        if (query === savedQuery) return;
+        savedQuery = query;
+        savedResults = "";
+        localStorage.removeItem("searchResults");
+        if (query) localStorage.setItem("searchQuery", query);
+        else localStorage.removeItem("searchQuery");
+      }
+
       // Save query continuously
       function saveQuery() {
         const searchInput = document.getElementById("search-query");
         if (searchInput && searchInput.value.trim()) {
-          savedQuery = searchInput.value;
-          localStorage.setItem("searchQuery", savedQuery);
+          rememberQuery(searchInput.value);
         }
       }
 
@@ -516,17 +525,17 @@
 
             // If setting a non-empty value, save it
             if (newValue && newValue.trim()) {
-              savedQuery = newValue;
-              localStorage.setItem("searchQuery", newValue);
+              rememberQuery(newValue);
             }
           },
           configurable: true,
         });
 
-        searchInput.addEventListener("input", function () {
-          if (this.value && this.value.trim()) {
-            savedQuery = this.value;
-            localStorage.setItem("searchQuery", this.value);
+        searchInput.addEventListener("input", function (event) {
+          // Read the underlying value so a cleared field forgets the saved query.
+          if (event.isTrusted && !event.isComposing) {
+            const value = originalDescriptor.get.call(this);
+            rememberQuery(value.trim() ? value : "");
           }
 
           // Update prevent close status
@@ -540,8 +549,11 @@
           }
         });
 
-        // Also set the initial value if we have a saved query
-        if (savedQuery) {
+        // A search may already be in progress when this listener is installed.
+        const initialValue = originalDescriptor.get.call(searchInput);
+        if (initialValue.trim()) {
+          rememberQuery(initialValue);
+        } else if (savedQuery) {
           originalDescriptor.set.call(searchInput, savedQuery);
         }
       }
@@ -613,7 +625,7 @@
       if (searchHits) {
         new MutationObserver(function (mutations) {
           mutations.forEach(function (mutation) {
-            if (mutation.type === "childList" && hasSearchResults()) {
+            if (mutation.type === "childList") {
               // Results changed, save them after a short delay
               setTimeout(saveSearchResults, 300);
             }

@@ -31,9 +31,12 @@
   {{ else if and .Params.subtitle (not .IsHome) }}
     {{/* A section page with its own subtitle (e.g. /publication/) is described by it. */}}
     {{ $desc = .Params.subtitle | markdownify | plainify | htmlUnescape }}
+  {{ else if and (eq .Kind "taxonomy") (eq .Data.Plural "tags") }}
+    {{ $desc = printf "Pages tagged ‘%s’ on %s’s website." (.Title | markdownify | plainify | htmlUnescape) site.Title }}
+  {{ else if and (eq .Kind "taxonomy") (eq .Data.Plural "categories") }}
+    {{ $desc = printf "Pages filed under ‘%s’ on %s’s website." (.Title | markdownify | plainify | htmlUnescape) site.Title }}
   {{ else if and site.Params.description (not .IsHome) }}
-    {{/* List/section/taxonomy pages (categories, tags, /post/, /publication/, etc.) have no
-         page-specific summary, so they all fell back to the exact same site-wide description —
+    {{/* List pages without a page-specific summary all fell back to the exact same site-wide description,
          flagged by Bing as duplicate meta descriptions across ~30 pages. Prefix with the page's
          own title so each list page's <meta name="description"> is unique, while the homepage
          (IsHome) keeps the plain site description. Deliberately NOT run through markdownify:

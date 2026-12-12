@@ -19,8 +19,9 @@
 
   {{/* Show search box if Academic's search engine is enabled. */}}
   {{ if eq site.Params.search.engine 1 }}
-  <form class="d-flex align-items-center mb-3" style="max-width: 760px; margin-left: auto; margin-right: auto;">
+  <form action="{{ "/" | relURL }}" method="get" class="d-flex align-items-center mb-3" style="max-width: 760px; margin-left: auto; margin-right: auto;">
     <input name="q" type="search" class="form-control" aria-label="Search this site" placeholder="{{ i18n "search_placeholder" }}" autocomplete="off">
+    <button type="submit" class="btn btn-primary ml-2">{{ i18n "search" }}</button>
   </form>
   {{ end }}
 

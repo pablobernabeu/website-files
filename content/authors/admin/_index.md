@@ -20,7 +20,7 @@ interests:
   - Data science & programming
   - Research methods & open science
 subsections:
-  - '<div class = "profile-subsection"><a href = "/#bio" class = "profile-subsection">Experience <i class="fas fa-arrow-right fa-xs" style="color:lightgrey;"></i></a></div>'
+  - '<div class = "profile-subsection"><a href = "/#experience" class = "profile-subsection">Recent work <i class="fas fa-arrow-right fa-xs" style="color:lightgrey;"></i></a></div>'
   - '<div class = "profile-subsection"><a href = "/#teaching-supervision" class = "profile-subsection">Teaching and supervision</a></div>'
   - '<div class = "profile-subsection"><a href = "/#funding-awards" class = "profile-subsection">Funding and awards</a></div>'
   - '<div class = "profile-subsection"><a href = "/#other-work" class = "profile-subsection">Other work</a></div>'
@@ -118,8 +118,8 @@ education:
 
 <div style = 'margin-bottom: 5%;'>
 <a href="/cv-pablo-bernabeu.pdf" class="cv-btn">
-  <i class="fa fa-file"></i> &nbsp;
-  <span>View <b>CV</b></span>
+  <i class="fa fa-file" aria-hidden="true"></i> &nbsp;
+  <span>View <b>CV</b> (PDF)</span>
 </a>
 </div>
 

@@ -570,148 +570,111 @@
    * Filter publications.
    * --------------------------------------------------------------------------- */
 
-  // Active publication filters.
-  let pubFilters = {};
+  function initPublicationFilters() {
+    const $grid = $("#container-publications");
+    if (!$grid.length) return;
+    const search = document.querySelector(".filter-search");
+    const year = document.querySelector('.pub-filters[data-filter-group="year"]');
+    const type = document.querySelector(".pubtype-select");
+    if (!search || !year || !type) return;
 
-  // Search term.
-  let searchRegex;
+    const reset = document.getElementById("pub-reset-filters");
+    const status = document.getElementById("pub-filter-status");
+    const publications = Array.from($grid[0].querySelectorAll(".isotope-item"));
+    const typePrefix = ".pubtype-";
 
-  // Filter values (concatenated).
-  let filterValues;
-
-  // Publication container.
-  let $grid_pubs = $("#container-publications");
-
-  // Whether a publication matches the search term and the filters.
-  function pubMatches(item) {
-    let $item = $(item);
-    let searchResults = searchRegex ? $item.text().match(searchRegex) : true;
-    let filterResults = filterValues ? $item.is(filterValues) : true;
-    return searchResults && filterResults;
-  }
-
-  // Initialise Isotope, if the method exists at all.
-  if (typeof $.fn.isotope === "function") {
-    $grid_pubs.isotope({
-      itemSelector: ".isotope-item",
-      percentPosition: true,
-      masonry: {
-        // Use Bootstrap compatible grid layout.
-        columnWidth: ".grid-sizer",
-      },
-      filter: function () {
-        return pubMatches(this);
-      },
-    });
-  }
-
-  // Isotope is running on the list only if the real plugin has stored its
-  // instance on the container. The method alone proves nothing, because
-  // site_js.html defines $.fn.isotope as a no-op when the library is missing.
-  const pubsUseIsotope = Boolean($grid_pubs.data("isotope"));
-
-  // Show the publications that match and hide the others. Without Isotope
-  // (if its download fails, say), the entries are hidden directly, so that the
-  // filters, the address and the Reset button behave just as they do with it.
-  function applyPubFilters() {
-    if (pubsUseIsotope) {
-      $grid_pubs.isotope();
-      return;
+    if (typeof $.fn.isotope === "function") {
+      $grid.isotope({
+        itemSelector: ".isotope-item",
+        percentPosition: true,
+        masonry: {
+          columnWidth: ".grid-sizer",
+        },
+      });
     }
-    $grid_pubs.find(".isotope-item").each(function () {
-      this.hidden = !pubMatches(this);
-    });
-  }
+    // site_js.html supplies a no-op if the library could not be downloaded.
+    const useIsotope = Boolean($grid.data("isotope"));
 
-  // Filter by search term.
-  let $quickSearch = $(".filter-search").keyup(
-    debounce(function () {
-      let searchTerms = $quickSearch.val().trim().split(/\s+/).filter(term => term.length > 0);
-      if (searchTerms.length > 0) {
-        // Create regex that matches all terms in any order
-        let regexPattern = searchTerms.map(term => `(?=.*${term.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')})`).join('') + '.*';
-        searchRegex = new RegExp(regexPattern, "gis");
+    function applyFilters() {
+      const terms = search.value.toLowerCase().trim().split(/\s+/).filter(Boolean);
+      const selector = [year.value, type.value].filter(value => value !== "*").join("");
+      const matching = new Set(publications.filter(function (publication) {
+        if (selector && !publication.matches(selector)) return false;
+        if (!terms.length) return true;
+        const text = publication.textContent.toLowerCase();
+        return terms.every(term => text.includes(term));
+      }));
+
+      if (useIsotope) {
+        $grid.isotope({ filter: function () { return matching.has(this); } });
       } else {
-        searchRegex = null;
-      }
-      applyPubFilters();
-    })
-  );
-
-  // Debounce input to prevent spamming filter requests.
-  function debounce(fn, threshold) {
-    let timeout;
-    threshold = threshold || 100;
-    return function debounced() {
-      clearTimeout(timeout);
-      let args = arguments;
-      let _this = this;
-
-      function delayed() {
-        fn.apply(_this, args);
+        publications.forEach(function (publication) {
+          publication.hidden = !matching.has(publication);
+        });
       }
 
-      timeout = setTimeout(delayed, threshold);
-    };
-  }
-
-  // Flatten object by concatenating values.
-  function concatValues(obj) {
-    let value = "";
-    for (let prop in obj) {
-      value += obj[prop];
-    }
-    return value;
-  }
-
-  $(".pub-filters").on("change", function () {
-    let $this = $(this);
-
-    // Get group key.
-    let filterGroup = $this[0].getAttribute("data-filter-group");
-
-    // Set filter for group.
-    pubFilters[filterGroup] = this.value;
-
-    // Combine filters.
-    filterValues = concatValues(pubFilters);
-
-    // Activate filters.
-    applyPubFilters();
-
-    // If filtering by publication type, update the URL hash to enable direct linking to results.
-    if (filterGroup == "pubtype") {
-      // Set hash URL to current filter.
-      let url = $(this).val();
-      if (url.substr(0, 9) == ".pubtype-") {
-        window.location.hash = url.substr(9);
-      } else {
-        window.location.hash = "";
+      const active = terms.length > 0 || Boolean(selector);
+      if (reset) reset.style.visibility = active ? "visible" : "hidden";
+      if (status) {
+        const count = matching.size;
+        const message = count === 0 && active
+          ? "No publications match these filters."
+          : count + (count === 1 ? " publication" : " publications");
+        if (status.textContent !== message) status.textContent = message;
       }
     }
-  });
 
-  // Filter publications according to hash in URL.
-  function filter_publications() {
-    let urlHash = window.location.hash.replace("#", "");
-    let filterValue = "*";
-
-    // Check if hash is numeric.
-    if (urlHash != "" && !isNaN(urlHash)) {
-      filterValue = ".pubtype-" + urlHash;
+    // Publication-type badges link here with a numeric fragment, such as #4.
+    function applyHashFilter() {
+      const value = typePrefix + window.location.hash.slice(1);
+      type.value = Array.from(type.options).some(option => option.value === value) ? value : "*";
+      applyFilters();
     }
 
-    // Set filter.
-    let filterGroup = "pubtype";
-    pubFilters[filterGroup] = filterValue;
-    filterValues = concatValues(pubFilters);
+    let searchTimer;
+    search.addEventListener("input", function () {
+      clearTimeout(searchTimer);
+      searchTimer = setTimeout(applyFilters, 100);
+    });
+    year.addEventListener("change", applyFilters);
+    type.addEventListener("change", function () {
+      if (type.value !== "*" || /^#\d+$/.test(window.location.hash)) {
+        window.location.hash = type.value === "*" ? "" : type.value.slice(typePrefix.length);
+      }
+      applyFilters();
+    });
+    window.addEventListener("hashchange", applyHashFilter);
 
-    // Activate filters.
-    applyPubFilters();
+    const skipLink = document.querySelector('.skip-link[href="#main-content"]');
+    const skipTarget = document.getElementById("main-content");
+    if (skipLink && skipTarget) {
+      skipLink.addEventListener("click", function (event) {
+        if (type.value === "*" || event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
+        // Keep the URL's publication filter while moving focus past navigation.
+        event.preventDefault();
+        skipTarget.focus({ preventScroll: true });
+        scrollToAnchor("#main-content");
+      });
+    }
 
-    // Set selected option.
-    $(".pubtype-select").val(filterValue);
+    if (reset) {
+      reset.addEventListener("click", function () {
+        clearTimeout(searchTimer);
+        search.value = "";
+        year.value = "*";
+        type.value = "*";
+        if (/^#\d+$/.test(window.location.hash)) {
+          history.replaceState(history.state, "", window.location.pathname + window.location.search);
+        }
+        if (document.activeElement === reset) search.focus({ preventScroll: true });
+        applyFilters();
+      });
+    }
+
+    applyHashFilter();
   }
+
+  initPublicationFilters();
 
   /* ---------------------------------------------------------------------------
    * Google Maps or OpenStreetMap via Leaflet.
@@ -1390,13 +1353,6 @@
       });
     });
 
-    // Enable publication filter for publication index page.
-    if ($(".pub-filters-select")) {
-      filter_publications();
-      // Useful for changing hash manually (e.g. in development):
-      // window.addEventListener('hashchange', filter_publications, false);
-    }
-
     // Scroll to top of page.
     $(".back-to-top").click(function (event) {
       event.preventDefault();
@@ -1406,7 +1362,11 @@
         },
         800,
         function () {
-          window.location.hash = "";
+          // A publication type is stored in the archive's fragment.
+          const publicationType = $(".pubtype-select").val();
+          if (publicationType !== `.pubtype-${window.location.hash.slice(1)}`) {
+            window.location.hash = "";
+          }
         }
       );
     });
