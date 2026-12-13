@@ -236,19 +236,12 @@
     navigationHighlighting = enhancedNavigationHighlighting();
   }
 
-  function removeQueryParamsFromUrl() {
+  function removeSearchQueryFromUrl() {
     if (window.history.replaceState) {
-      let urlWithoutSearchParams =
-        window.location.protocol +
-        "//" +
-        window.location.host +
-        window.location.pathname +
-        window.location.hash;
-      window.history.replaceState(
-        { path: urlWithoutSearchParams },
-        "",
-        urlWithoutSearchParams
-      );
+      const url = new URL(window.location.href);
+      if (!url.searchParams.has("q")) return;
+      url.searchParams.delete("q");
+      window.history.replaceState(window.history.state, "", url.href);
     }
   }
 
@@ -587,6 +580,8 @@
       $grid.isotope({
         itemSelector: ".isotope-item",
         percentPosition: true,
+        // Rapid filter changes can interrupt a fade before Isotope hides the row.
+        transitionDuration: 0,
         masonry: {
           columnWidth: ".grid-sizer",
         },
@@ -595,16 +590,12 @@
     // site_js.html supplies a no-op if the library could not be downloaded.
     const useIsotope = Boolean($grid.data("isotope"));
 
-    function applyFilters() {
-      const terms = search.value.toLowerCase().trim().split(/\s+/).filter(Boolean);
-      const selector = [year.value, type.value].filter(value => value !== "*").join("");
-      const matching = new Set(publications.filter(function (publication) {
-        if (selector && !publication.matches(selector)) return false;
-        if (!terms.length) return true;
-        const text = publication.textContent.toLowerCase();
-        return terms.every(term => text.includes(term));
-      }));
+    function normalizeFilterText(text) {
+      const folded = text.normalize ? text.normalize("NFD").replace(/[\u0300-\u036f]/g, "") : text;
+      return folded.toLowerCase();
+    }
 
+    function showMatches(matching, active, errorMessage) {
       if (useIsotope) {
         $grid.isotope({ filter: function () { return matching.has(this); } });
       } else {
@@ -613,15 +604,57 @@
         });
       }
 
-      const active = terms.length > 0 || Boolean(selector);
-      if (reset) reset.style.visibility = active ? "visible" : "hidden";
       if (status) {
         const count = matching.size;
-        const message = count === 0 && active
+        const message = errorMessage || (count === 0 && active
           ? "No publications match these filters."
-          : count + (count === 1 ? " publication" : " publications");
+          : count + (count === 1 ? " publication" : " publications"));
         if (status.textContent !== message) status.textContent = message;
       }
+    }
+
+    let pendingRegex;
+
+    function cancelPendingRegex() {
+      if (!pendingRegex) return;
+      pendingRegex.cancel();
+      pendingRegex = null;
+    }
+
+    function applyFilters() {
+      cancelPendingRegex();
+      search.removeAttribute("aria-invalid");
+
+      const pattern = window.siteRegex && window.siteRegex.parse(search.value.trim());
+      const terms = pattern ? [] : normalizeFilterText(search.value).trim().split(/\s+/).filter(Boolean);
+      const selector = [year.value, type.value].filter(value => value !== "*").join("");
+      const candidates = selector ? publications.filter(publication => publication.matches(selector)) : publications;
+      const active = Boolean(pattern || terms.length || selector);
+      if (reset) reset.style.visibility = active ? "visible" : "hidden";
+
+      if (pattern) {
+        const task = window.siteRegex.run(pattern, candidates.map(publication => [publication.textContent.trim()]));
+        pendingRegex = task;
+        task.promise.then(function (matches) {
+          if (pendingRegex !== task) return;
+          pendingRegex = null;
+          showMatches(new Set(matches.map(match => candidates[match.row])), active);
+        }, function (error) {
+          if (pendingRegex !== task) return;
+          pendingRegex = null;
+          if (error.name === "AbortError") return;
+          if (error.name === "SyntaxError") search.setAttribute("aria-invalid", "true");
+          showMatches(new Set(candidates), active, error.message);
+        });
+        return;
+      }
+
+      const matching = new Set(candidates.filter(function (publication) {
+        if (!terms.length) return true;
+        const text = normalizeFilterText(publication.textContent);
+        return terms.every(term => text.includes(term));
+      }));
+      showMatches(matching, active);
     }
 
     // Publication-type badges link here with a numeric fragment, such as #4.
@@ -633,6 +666,7 @@
 
     let searchTimer;
     search.addEventListener("input", function () {
+      cancelPendingRegex();
       clearTimeout(searchTimer);
       searchTimer = setTimeout(applyFilters, 100);
     });
@@ -792,8 +826,8 @@
       $("[id=search-query]").blur();
       $("body").removeClass("searching compensate-for-scrollbar");
 
-      // Remove search query params from URL as user has finished searching.
-      removeQueryParamsFromUrl();
+      // Remove the search query from the URL.
+      removeSearchQueryFromUrl();
 
       // Prevent fixed positioned elements (e.g. navbar) moving due to scrollbars.
       $("#fancybox-style-noscroll").remove();
@@ -1221,6 +1255,14 @@
       toggleSearchDialog();
     });
 
+    // Search uses links with button roles, so Space activates them as well as Enter.
+    const searchButtons = "#navbar-main a.js-search-trigger[role='button'], #search a.js-search[role='button']";
+    $(document).on("keydown keyup", searchButtons, function (e) {
+      if (e.key !== " " || e.altKey || e.ctrlKey || e.metaKey) return;
+      e.preventDefault();
+      if (e.type === "keyup") this.click();
+    });
+
     // On search icon click toggle search dialog (close button inside modal).
     $(document).on("click", ".js-search", function (e) {
       e.preventDefault();
@@ -1356,6 +1398,8 @@
     // Scroll to top of page.
     $(".back-to-top").click(function (event) {
       event.preventDefault();
+      const link = this;
+      const fromKeyboard = event.originalEvent && event.originalEvent.detail === 0;
       $("html, body").animate(
         {
           scrollTop: 0,
@@ -1367,15 +1411,27 @@
           if (publicationType !== `.pubtype-${window.location.hash.slice(1)}`) {
             window.location.hash = "";
           }
+          if (fromKeyboard && document.activeElement === link) {
+            document.body.focus({ preventScroll: true });
+          }
         }
       );
     });
 
     // Load citation modal on 'Cite' click.
+    let citationRequest;
+    const citationCopyFeedback = new Map();
     $(".js-cite-modal").click(function (e) {
       e.preventDefault();
       let filename = $(this).attr("data-filename");
       let modal = $("#modal");
+      if (citationRequest) citationRequest.abort();
+      for (const reset of citationCopyFeedback.values()) reset();
+      const code = modal.find(".modal-body code")[0];
+      const copy = modal.find(".js-copy-cite").removeAttr("href").attr("aria-disabled", "true");
+      const download = modal.find(".js-download-cite").removeAttr("href").attr("aria-disabled", "true");
+      code.textContent = "";
+      $("#modal-error").empty();
       const apa = this.nextElementSibling;
       const hasApa = !!(apa && apa.matches("template.cite-apa"));
       const apaText = modal.find(".cite-apa-text")[0];
@@ -1383,17 +1439,17 @@
       modal.find(".cite-apa-block, .js-copy-apa").prop("hidden", !hasApa);
       modal.find(".js-copy-cite-label").text(hasApa ? "Copy BibTeX" : "Copy");
       $("#modal-status").text("");
-      modal
-        .find(".modal-body code")
-        .load(filename, function (response, status, xhr) {
-          if (status == "error") {
-            let msg = "Error: ";
-            $("#modal-error").html(msg + xhr.status + " " + xhr.statusText);
-          } else {
-            // The file starts with a blank line, which opened the block with one.
-            const code = modal.find(".modal-body code")[0];
-            code.textContent = code.textContent.trim();
-            $(".js-download-cite").attr("href", filename);
+      citationRequest = $.ajax({ url: filename, dataType: "text" })
+        .done(function (response) {
+          const bibtex = (response || "").trim();
+          if (!bibtex) return;
+          code.textContent = bibtex;
+          copy.attr("href", "#").removeAttr("aria-disabled");
+          download.attr("href", filename).removeAttr("aria-disabled");
+        })
+        .fail(function (xhr, status) {
+          if (status !== "abort") {
+            $("#modal-error").text("Error: " + xhr.status + " " + xhr.statusText);
           }
         });
       // Bootstrap gives focus back to the opener only for dialogs opened through
@@ -1450,13 +1506,21 @@
     // APA reference with its DOI written out. The button says 'Copied!' for a moment,
     // as in the related references, and a status line tells screen readers.
     function copyCitationText(button, text, what) {
+      const request = citationRequest;
       const done = () => {
+        if (request !== citationRequest || !$("#modal").hasClass("show")) return;
+        const previous = citationCopyFeedback.get(button);
+        if (previous) previous();
         const label = button.innerHTML;
         button.innerHTML = '<i class="fas fa-check"></i> Copied!';
         $("#modal-status").text(what + " copied to the clipboard");
-        setTimeout(() => {
+        const reset = () => {
+          clearTimeout(timer);
           button.innerHTML = label;
-        }, 1500);
+          citationCopyFeedback.delete(button);
+        };
+        const timer = setTimeout(reset, 1500);
+        citationCopyFeedback.set(button, reset);
       };
       if (navigator.clipboard && navigator.clipboard.writeText) {
         navigator.clipboard.writeText(text).then(done, () => {});
@@ -1468,8 +1532,7 @@
       document.body.appendChild(area);
       area.select();
       try {
-        document.execCommand("copy");
-        done();
+        if (document.execCommand("copy")) done();
       } catch (err) {
         /* The text stays in the dialog to be selected by hand. */
       }
@@ -1478,12 +1541,16 @@
 
     $(".js-copy-cite").click(function (e) {
       e.preventDefault();
+      // Copy feedback replaces the clicked label before outside clicks are checked.
+      e.stopPropagation();
       const code = document.querySelector("#modal .modal-body code");
-      copyCitationText(this, code.textContent.trim(), "BibTeX");
+      const text = code.textContent.trim();
+      if (text) copyCitationText(this, text, "BibTeX");
     });
 
     $(".js-copy-apa").click(function (e) {
       e.preventDefault();
+      e.stopPropagation();
       const text = document.querySelector("#modal .cite-apa-text").textContent;
       copyCitationText(this, text.replace(/\s+/g, " ").trim(), "APA reference");
     });

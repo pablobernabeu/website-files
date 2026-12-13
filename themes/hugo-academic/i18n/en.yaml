@@ -229,6 +229,12 @@
 - id: search_placeholder
   translation: "   Search..."
 
+- id: search_regex_placeholder
+  translation: Search or /pattern/
+
+- id: search_regex_hint
+  translation: Use /pattern/ for a regular expression or /pattern/i to ignore case.
+
 - id: search_results
   translation: results found
 

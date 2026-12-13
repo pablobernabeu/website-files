@@ -183,8 +183,10 @@
 </a>
 {{ end }}
 {{ with $page.Params.doi }}
-{{ if not $doi_grouped }}
-<a class="btn btn-outline-primary my-1 mr-1{{ if $is_list }} btn-sm{{end}}" href="https://doi.org/{{ . }}">
+{{ $doi_link := printf "https://doi.org/%s" . }}
+{{/* Compare the URL text because relURL returns template.HTML. */}}
+{{ if and (not $doi_grouped) (ne $doi_link (printf "%s" $pdf)) }}
+<a class="btn btn-outline-primary my-1 mr-1{{ if $is_list }} btn-sm{{end}}" href="{{ $doi_link }}">
   DOI
 </a>
 {{ end }}

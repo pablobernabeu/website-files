@@ -14,8 +14,9 @@
 
       <div id="search-box">
         {{ if eq site.Params.search.engine 1 }}
-        <input name="q" id="search-query" aria-label="{{ i18n "search" }}" placeholder="{{i18n "search_placeholder"}}" autocapitalize="off"
+        <input name="q" id="search-query" aria-label="{{ i18n "search" }}" aria-describedby="search-regex-hint" title="{{ i18n "search_regex_hint" }}" placeholder="{{ i18n "search_regex_placeholder" }}" autocapitalize="off"
         autocomplete="off" autocorrect="off" spellcheck="false" type="search">
+        <span id="search-regex-hint" class="sr-only">{{ i18n "search_regex_hint" }}</span>
         {{ else }}
         <!-- Search box will appear here -->
         {{ end }}

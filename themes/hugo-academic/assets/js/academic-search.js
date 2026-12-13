@@ -477,7 +477,11 @@
       if (!best || score > best.score) best = { start: s.start, end: s.end, pos: pos, score: score };
       if (score === full) break;
     }
-    if (!best) return null;
+    return best ? makeSnippet(result.doc, best) : null;
+  }
+
+  function makeSnippet(doc, best) {
+    var text = doc.full;
     var start = best.start;
     var end = best.end;
     if (end - start > SNIPPET_LENGTH) {
@@ -489,13 +493,15 @@
       end = Math.min(best.end, start + SNIPPET_LENGTH);
       if (end < best.end) end = Math.max(text.lastIndexOf(" ", end), best.pos + 1);
     }
-    var snippet = text.slice(start, end).trim();
-    var tab = result.doc.parts.filter(function (part) {
+    var excerpt = text.slice(start, end);
+    var snippet = excerpt.trim();
+    var tab = doc.parts.filter(function (part) {
       return part.start <= best.start;
     }).pop();
     var endsLine = end === best.end && (end >= text.length || text[end] === "\n");
     return {
       text: snippet,
+      offset: start + excerpt.indexOf(snippet),
       cutStart: start > best.start,
       cutEnd: end < best.end,
       fragment: textFragment(snippet, tab && tab.id, endsLine)
@@ -525,6 +531,7 @@
   }
   var $ = window.jQuery;
   var MiniSearch = window.MiniSearch;
+  var $query = $("#search-query");
 
   // Results shown before the 'Show all' button, and how many more may follow
   // without one, as in the long-table preview (static/js/table-preview.js).
@@ -535,15 +542,13 @@
 
   // Get query from URI.
   function getSearchQuery(name) {
-    return decodeURIComponent(
-      (location.search.split(name + "=")[1] || "").split("&")[0]
-    ).replace(/\+/g, " ");
+    return new URLSearchParams(location.search).get(name) || "";
   }
 
   // Set query in URI without reloading the page.
   function updateURL(url) {
     if (history.replaceState) {
-      window.history.replaceState({ path: url }, "", url);
+      window.history.replaceState(window.history.state, "", url);
     }
   }
 
@@ -551,6 +556,21 @@
     return String(s).replace(/[&<>"']/g, function (c) {
       return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
     });
+  }
+
+  function splitsSurrogatePair(text, index) {
+    return /[\ud800-\udbff]/.test(text.charAt(index - 1)) && /[\udc00-\udfff]/.test(text.charAt(index));
+  }
+
+  // Mark the part of the match visible in this field or excerpt.
+  function markMatch(text, match, offset) {
+    var start = Math.max(0, match.start - offset);
+    var end = Math.min(text.length, match.start + match.length - offset);
+    if (end <= start) return escapeHTML(text);
+    if (splitsSurrogatePair(text, start)) start--;
+    if (splitsSurrogatePair(text, end)) end++;
+    return escapeHTML(text.slice(0, start)) + "<mark>" + escapeHTML(text.slice(start, end)) +
+      "</mark>" + escapeHTML(text.slice(end));
   }
 
   // Fills the placeholders of the form `{{x}}`. A function as the replacement
@@ -584,17 +604,30 @@
     var template = $("#search-hit-template").html();
     var html = [];
     for (var key = from; key < to; key++) {
-      var doc = results[key].doc;
-      var snippet = escapeHTML(doc.summary || "");
-      var sentence = isHomeSection(doc) ? null : matchedSentence(results[key], queryTerms);
+      var result = results[key];
+      var doc = result.doc;
+      var match = result.regexMatch;
+      var summary = doc.summary || "";
+      var snippet = match && match.field === 1 ? markMatch(summary, match, 0) : escapeHTML(summary);
+      var sentence = null;
+      if (!isHomeSection(doc)) {
+        if (match && match.field === 3 && match.length) {
+          var bounds = sentenceAround(doc.full, match.start);
+          bounds.pos = match.start;
+          sentence = makeSnippet(doc, bounds);
+        } else {
+          sentence = matchedSentence(result, queryTerms);
+        }
+      }
       if (sentence) {
+        var markedSentence = match && match.field === 3 ? markMatch(sentence.text, match, sentence.offset) : escapeHTML(sentence.text);
         snippet = (sentence.cutStart ? "\u2026 " : "") +
           '<a class="search-hit-sentence" href="' + escapeHTML(doc.relpermalink + sentence.fragment) + '">' +
-          escapeHTML(sentence.text) + "</a>" + (sentence.cutEnd ? " \u2026" : "");
+          markedSentence + "</a>" + (sentence.cutEnd ? " \u2026" : "");
       }
       html.push(render(template, {
         key: key,
-        title: escapeHTML(doc.title),
+        title: match && match.field === 0 ? markMatch(doc.title, match, 0) : escapeHTML(doc.title),
         type: escapeHTML(typeLabel(doc)),
         relpermalink: escapeHTML(doc.relpermalink),
         snippet: snippet
@@ -602,7 +635,7 @@
     }
     $("#search-hits").append(html.join(""));
     for (key = from; key < to; key++) {
-      $("#summary-" + key).mark(results[key].terms, MARK_OPTIONS);
+      if (results[key].terms.length) $("#summary-" + key).mark(results[key].terms, MARK_OPTIONS);
     }
   }
 
@@ -634,23 +667,87 @@
     $("#search-status").text(status);
   }
 
+  var regexRequest = null;
+
+  function cancelRegexSearch() {
+    if (!regexRequest) return;
+    var task = regexRequest;
+    regexRequest = null;
+    task.cancel();
+  }
+
+  function regexPattern(query) {
+    return window.siteRegex ? window.siteRegex.parse(query) : null;
+  }
+
+  // Both the live search and a restored Show all button use this dispatch.
+  function displayResults(query, afterDisplay) {
+    cancelRegexSearch();
+    $query.removeAttr("aria-invalid");
+    var pattern = regexPattern(query);
+    if (pattern && !document.body.classList.contains("searching")) return;
+    var $hits = $("#search-hits");
+    var display = function (found) {
+      $hits.empty();
+      showResults(found, query);
+      if (afterDisplay) afterDisplay();
+    };
+    if (!pattern) {
+      display(search(index, docs, query, MiniSearch));
+      return;
+    }
+
+    var rows = docs.map(function (doc) {
+      return [doc.title || "", doc.summary || "", (doc.tags || []).concat(doc.categories || []).join(" "), doc.full];
+    });
+    $hits.empty();
+    $("#search-status").empty();
+    var task = window.siteRegex.run(pattern, rows);
+    regexRequest = task;
+    var finish = function () {
+      if (regexRequest !== task) return false;
+      regexRequest = null;
+      return $query.val() === query && document.body.classList.contains("searching");
+    };
+    task.promise.then(function (matches) {
+      if (!finish()) return;
+      var results = matches.map(function (hit) {
+        return {
+          doc: docs[hit.row],
+          regexMatch: hit,
+          terms: []
+        };
+      });
+      results.sort(function (a, b) {
+        return (a.regexMatch.field - b.regexMatch.field) || (isHomeSection(a.doc) - isHomeSection(b.doc)) || (a.doc.id - b.doc.id);
+      });
+      display({ results: results, allWords: true, queryTerms: [] });
+    }, function (error) {
+      if (!finish() || error.name === "AbortError") return;
+      current = null;
+      if (error.name === "SyntaxError") $query.attr("aria-invalid", "true");
+      $hits.empty().attr("data-search-query", query).append($("<div>").addClass("search-no-results").text(error.message));
+      $("#search-status").text(error.message);
+    });
+  }
+
   // The button is handled from the document because layouts/partials/custom_head.html
   // keeps the last results and puts them back when the overlay is opened again,
   // perhaps on another page; those are searched again before the rest is added.
   // The button goes, and the first result it brought takes the focus.
   $(document).on("click.searchresults", "#search-hits .search-show-all button", function () {
-    var reveal = function () {
-      var query = $("#search-query").val();
-      if (!current || current.query !== query) {
-        $("#search-hits").empty();
-        showResults(search(index, docs, query, MiniSearch), query);
-      }
+    var appendRemaining = function () {
       var results = current.found.results;
       var from = current.shown;
       $("#search-hits .search-show-all").remove();
       appendResults(results, from, results.length, current.found.queryTerms);
       current.shown = results.length;
       $("#summary-" + from + " a").first().focus();
+    };
+    var reveal = function () {
+      var query = $query.val();
+      if (!current || current.query !== query) displayResults(query, appendRemaining);
+      else appendRemaining();
     };
     if (ready()) reveal();
     else whenReady().then(reveal, function () {});
@@ -659,7 +756,7 @@
   // Pre-process new search query.
   function initSearch(force) {
     if (composingQuery) return;
-    var query = $("#search-query").val();
+    var query = $query.val();
 
     // If query deleted or empty, clear results immediately and update URL.
     if (query.length < 1) {
@@ -686,8 +783,7 @@
       return;
     }
 
-    $("#search-hits").empty();
-    showResults(search(index, docs, query, MiniSearch), query);
+    displayResults(query);
 
     // A query typed just before the overlay closed can still be searched
     // afterwards, when the index arrives, and by then toggleSearchDialog() has
@@ -695,8 +791,9 @@
     if (!$("body").hasClass("searching")) {
       return;
     }
-    updateURL(window.location.protocol + "//" + window.location.host + window.location.pathname +
-      "?q=" + encodeURIComponent(query) + window.location.hash);
+    var urlWithQuery = new URL(window.location.href);
+    urlWithQuery.searchParams.set("q", query);
+    updateURL(urlWithQuery.href);
   }
 
   // A result is a plain link. A click that asks for a new tab or window (Ctrl, Cmd,
@@ -785,7 +882,7 @@
   // list them in one long task. ready() says whether the query in the box can be
   // searched now; whenReady() resolves when it, or `query`, can.
   var several = function (query) {
-    return MiniSearch.getDefault("tokenize")(query).filter(Boolean).length > 1;
+    return !regexPattern(query) && MiniSearch.getDefault("tokenize")(query).filter(Boolean).length > 1;
   };
   var ready = function () {
     return index !== null && !(phrased && several($("#search-query").val()));
@@ -824,12 +921,21 @@
   // (see manageSearchOverlayFocus in academic.js), so watching for that class
   // starts the download whichever of them was used, before a key is typed.
   if (window.MutationObserver) {
+    var wasOpen = document.body.classList.contains("searching");
     var overlayWatcher = new MutationObserver(function () {
-      if (index) {
-        overlayWatcher.disconnect();
-      } else if (document.body.classList.contains("searching")) {
-        load().catch(function () {});
+      var open = document.body.classList.contains("searching");
+      if (open === wasOpen) return;
+      wasOpen = open;
+      if (!open) {
+        cancelRegexSearch();
+        return;
       }
+      if (!index) load().catch(function () {});
+      // Closing may interrupt a pattern before it replaces the previous results.
+      var query = $query.val();
+      var $hits = $("#search-hits");
+      if (!regexRequest && regexPattern(query) &&
+        (!$hits.children().length || $hits.attr("data-search-query") !== query)) runSearch(false);
     });
     overlayWatcher.observe(document.body, { attributes: true, attributeFilter: ["class"] });
   }
@@ -863,6 +969,8 @@
   var initialQuery = getSearchQuery("q");
   if (initialQuery) {
     whenReady(initialQuery).then(function () {
+      // A reader may edit or close search while the index is downloading.
+      if (!initialQuery || getSearchQuery("q") !== initialQuery) return;
       $("body").addClass("searching");
       $(".search-results")
         .css({ opacity: 0, visibility: "visible" })
@@ -878,7 +986,9 @@
 
   function queueSearch() {
     clearTimeout(searchTimer);
-    if (!$("#search-query").val()) {
+    cancelRegexSearch();
+    $query.removeAttr("aria-invalid");
+    if (!$query.val()) {
       initSearch(false);
       return;
     }
@@ -889,13 +999,18 @@
   // saved search already restores its results and does not require a new search.
   $(document)
     .on("input.searchquery", "#search-query", function (e) {
-      if (e.originalEvent && e.originalEvent.isTrusted && !e.originalEvent.isComposing && !composingQuery) {
+      var originalEvent = e.originalEvent;
+      if (!originalEvent || !originalEvent.isTrusted) return;
+      initialQuery = "";
+      if (!originalEvent.isComposing && !composingQuery) {
         queueSearch();
       }
     })
-    .on("compositionstart.searchquery", "#search-query", function () {
+    .on("compositionstart.searchquery", "#search-query", function (e) {
+      if (e.originalEvent && e.originalEvent.isTrusted) initialQuery = "";
       composingQuery = true;
       clearTimeout(searchTimer);
+      cancelRegexSearch();
     })
     .on("compositionend.searchquery", "#search-query", function () {
       composingQuery = false;
