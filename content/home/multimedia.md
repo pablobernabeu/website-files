@@ -97,6 +97,88 @@ document.addEventListener('DOMContentLoaded', function() {
 
 <div class="multimedia-entry bg-alt">
 
+### <span style='color:grey; font-size:70%;'>2026 ·</span>&nbsp; Open science: Research that others can examine, reuse and challenge
+
+<div class="multimedia-summary">
+
+What would someone need to check a finding? In this 20-minute talk, Pablo Bernabeu, a postdoctoral researcher in the Department of Education at the University of Oxford, introduces open science as research that others can examine, reuse and challenge.
+
+The talk begins with the history of openness in science, from Merton's norms of science and the arXiv preprint server to the Bermuda Principles for genome data. It then covers the modern movement, the inquiry into Diederik Stapel's data fabrication and Registered Reports, which let journals accept a study in principle before its results are known. A running example, a study testing whether an AI writing tutor improves independent writing, shows how preregistration, FAIR data, analysis scripts and archived releases let others check a result. The example also asks which records, such as learners' conversations with the tutor, should stay restricted, and how openness differs across experiments, interview studies, the humanities and computing. Along the way, the talk looks at practical tools, open teaching, open access and the support this work needs.
+
+The final part turns to AI in research. It distinguishes AI used as an analysis assistant, a measurement tool and an intervention, and sets out what to record when a model scores data. It shows how a reproducible result can still be wrong when the same learners appear in training and test data, asks how open an 'open' AI model is, and reviews a 2026 experiment on whether AI helps research teams reproduce published results. The talk closes with a practical suggestion: ask someone else to rerun one analysis from your files.
+
+The [slides](/presentation/open-science/slides/) and their [PDF version](/presentation/open-science/slides/open-science.pdf) are available on this site.
+
+#### References
+
+<div style="padding-left: 2em; text-indent: -2em;">
+
+Allen, C., & Mehler, D. M. A. (2019). Open science challenges, benefits and tips in early career and beyond. *PLOS Biology*, *17*(5), Article e3000246. https://doi.org/10.1371/journal.pbio.3000246
+
+Bartlett, J., Mahrholz, G., & Nordmann, E. (2026). Practice what you preach: Designing student assignments that advance open and reproducible science. *Advances in Methods and Practices in Psychological Science*, *9*(2), Article 25152459261425883. https://doi.org/10.1177/25152459261425883
+
+Brodeur, A., Valenta, D., Marcoci, A., Aparicio, J. P., Mikola, D., Barbarioli, B., Alexander, R., Deer, L., Stafford, T., Vilhuber, L., Bensch, G., Motoki, F., Abdelhady, M., Abdelmoula, Y., Baki, G. A., Aguirre, T., Aiyer, S., Akhtar, S., Akhtar, F., … Zozoungbo, C. (2026). AI-assisted teams outperform AI-led teams but not human-only teams in assessing research reproducibility in quantitative social science. *Proceedings of the National Academy of Sciences*, *123*(22), Article e2524747123. https://doi.org/10.1073/pnas.2524747123
+
+Budapest Open Access Initiative. (2002, February 14). *Budapest Open Access Initiative*. https://www.budapestopenaccessinitiative.org/read/
+
+Carroll, S. R., Garba, I., Figueroa-Rodríguez, O. L., Holbrook, J., Lovett, R., Materechera, S., Parsons, M., Raseroka, K., Rodriguez-Lonebear, D., Rowe, R., Sara, R., Walker, J. D., Anderson, J., & Hudson, M. (2020). The CARE Principles for Indigenous Data Governance. *Data Science Journal*, *19*, Article 43. https://doi.org/10.5334/dsj-2020-043
+
+Dunn, C. W., Schultz, D. T., & Musser, J. M. (2026). Designing reproducible large-language-model-assisted scientific analyses. *Patterns*, *7*(9), Article 101644. https://doi.org/10.1016/j.patter.2026.101644
+
+Ginsparg, P. (2011). ArXiv at 20. *Nature*, *476*(7359), 145–147. https://doi.org/10.1038/476145a
+
+Grant, S., Corker, K. S., Mellor, D., Stewart, S. L. K., Mayo-Wilson, E., Cashin, A. G., Lagisz, M., Moher, D., Umpierre, D., Barbour, V., Buck, S., Collins, G. S., Hazlett, H. F., Hrynaszkiewicz, I., Lee, C. J., Parker, T. H., Rethlefsen, M. L., Toomey, E., Nosek, B. A., & TOP Advisory Board. (2026). TOP 2025: An update to the Transparency and Openness Promotion Guidelines. *Research Integrity and Peer Review*, *11*(1), Article 40. https://doi.org/10.1186/s41073-026-00223-0
+
+Kapoor, S., Cantrell, E. M., Peng, K., Pham, T. H., Bail, C. A., Gundersen, O. E., Hofman, J. M., Hullman, J., Lones, M. A., Malik, M. M., Nanayakkara, P., Poldrack, R. A., Raji, I. D., Roberts, M., Salganik, M. J., Serra-Garcia, M., Stewart, B. M., Vandewiele, G., & Narayanan, A. (2024). REFORMS: Consensus-based recommendations for machine-learning-based science. *Science Advances*, *10*(18), Article eadk3452. https://doi.org/10.1126/sciadv.adk3452
+
+Kapoor, S., & Narayanan, A. (2023). Leakage and the reproducibility crisis in machine-learning-based science. *Patterns*, *4*(9), Article 100804. https://doi.org/10.1016/j.patter.2023.100804
+
+Kwa, T., West, B., Becker, J., Deng, A., Garcia, K., Hasin, M., Jawhar, S., Kinniment, M., Rush, N., Von Arx, S., Bloom, R., Broadley, T., Du, H., Goodrich, B., Jurkovic, N., Miles, L., Nix, S., Lin, T., Parikh, N., … Chan, L. (2025). Measuring AI ability to complete long software tasks. *Advances in Neural Information Processing Systems*, *38*, 102382–102435. https://doi.org/10.52202/085713-3086
+
+Levelt Committee, Noort Committee, & Drenth Committee. (2012). *Flawed science: The fraudulent research practices of social psychologist Diederik Stapel*. Tilburg University, University of Amsterdam, and University of Groningen. https://www.tilburguniversity.edu/sites/default/files/download/Final%20report%20Flawed%20Science_2.pdf
+
+Merton, R. K. (1973). The normative structure of science. In N. W. Storer (Ed.), *The sociology of science: Theoretical and empirical investigations* (pp. 267–278). University of Chicago Press. https://movicoma.blogs.uoc.edu/wp-content/uploads/sites/35/2016/07/merton_normativeStructureOfScience_1942.pdf (Original work published 1942)
+
+Messeri, L., & Crockett, M. J. (2024). Artificial intelligence and illusions of understanding in scientific research. *Nature*, *627*(8002), 49–58. https://doi.org/10.1038/s41586-024-07146-0
+
+National Human Genome Research Institute. (2003, February). *Reaffirmation and extension of NHGRI rapid data release policies: Large-scale sequencing and other community resource projects*. https://www.genome.gov/10506537/reaffirmation-and-extension-of-nhgri-rapid-data-release-policies
+
+Nosek, B. A., Ebersole, C. R., DeHaven, A. C., & Mellor, D. T. (2018). The preregistration revolution. *Proceedings of the National Academy of Sciences*, *115*(11), 2600–2606. https://doi.org/10.1073/pnas.1708274114
+
+Nosek, B. A., Hardwicke, T. E., Moshontz, H., Allard, A., Corker, K. S., Dreber, A., Fidler, F., Hilgard, J., Kline Struhl, M., Nuijten, M. B., Rohrer, J. M., Romero, F., Scheel, A. M., Scherer, L. D., Schönbrodt, F. D., & Vazire, S. (2022). Replicability, robustness, and reproducibility in psychological science. *Annual Review of Psychology*, *73*(1), 719–748. https://doi.org/10.1146/annurev-psych-020821-114157
+
+Omroep Brabant. (2013, September 1). *Toespraak Diederik Stapel in TEDx Braintrain (lange versie)* [Speech by Diederik Stapel on the TEDx Braintrain (extended version)] [Video]. YouTube. https://www.youtube.com/watch?v=WUGh2VWR4JA
+
+Open Source Initiative. (2024). *The open source AI definition (Version 1.0)*. https://opensource.org/ai/open-source-ai-definition
+
+Prosser, A. M. B., Bagnall, R., & Higson-Sweeney, N. (2024). Reflection over compliance: Critiquing mandatory data sharing policies for qualitative research. *Journal of Health Psychology*, *29*(7), 653–658. https://doi.org/10.1177/13591053231225903
+
+Scheel, A. M., Schijen, M. R. M. J., & Lakens, D. (2021). An excess of positive results: Comparing the standard psychology literature with Registered Reports. *Advances in Methods and Practices in Psychological Science*, *4*(2), Article 25152459211007467. https://doi.org/10.1177/25152459211007467
+
+Svecnik, E., & Krammer, G. (2026). Open data in educational research: Possibilities, challenges, and reflections. *Zeitschrift für Bildungsforschung*. Advance online publication. https://doi.org/10.1007/s35834-026-00565-1
+
+United Nations Educational, Scientific and Cultural Organization. (2019, November 25). *Recommendation on open educational resources (OER)*. https://www.unesco.org/en/legal-affairs/recommendation-open-educational-resources-oer
+
+United Nations Educational, Scientific and Cultural Organization. (2021, November 23). *Recommendation on open science*. https://www.unesco.org/en/legal-affairs/recommendation-open-science
+
+Widder, D. G., Whittaker, M., & West, S. M. (2024). Why “open” AI systems are actually closed, and why this matters. *Nature*, *635*(8040), 827–833. https://doi.org/10.1038/s41586-024-08141-1
+
+Wilkinson, M. D., Dumontier, M., Aalbersberg, I. J., Appleton, G., Axton, M., Baak, A., Blomberg, N., Boiten, J.-W., da Silva Santos, L. B., Bourne, P. E., Bouwman, J., Brookes, A. J., Clark, T., Crosas, M., Dillo, I., Dumon, O., Edmunds, S., Evelo, C. T., Finkers, R., … Mons, B. (2016). The FAIR Guiding Principles for scientific data management and stewardship. *Scientific Data*, *3*(1), Article 160018. https://doi.org/10.1038/sdata.2016.18
+
+Wilson, G., Bryan, J., Cranston, K., Kitzes, J., Nederbragt, L., & Teal, T. K. (2017). Good enough practices in scientific computing. *PLOS Computational Biology*, *13*(6), Article e1005510. https://doi.org/10.1371/journal.pcbi.1005510
+
+</div>
+
+</div>
+
+<div class="multimedia-video">
+<a class="video-placeholder" href="https://www.youtube.com/watch?v=CN4ahO9ZhNs" aria-label="Play video: Open science: Research that others can examine, reuse and challenge" style="position:absolute; top:0; left:0; width:95%; height:95%;"><img src="/img/videos/CN4ahO9ZhNs.webp" width="960" height="540" alt="" loading="lazy" decoding="async"></a>
+</div>
+
+</div>
+
+<div class="multimedia-entry">
+
 ### <span style='color:grey; font-size:70%;'>2026 · <i class='fa-solid fa-wand-magic-sparkles' aria-hidden='true'></i> NotebookLM ·</span>&nbsp; Unlock the Lab: Your guide to reading science like a scientist
 
 <div class="multimedia-summary">
@@ -131,7 +213,7 @@ Hao, Q., Xu, F., Li, Y., & Evans, J. (2026). Artificial intelligence tools expan
 
 </div>
 
-<div class="multimedia-entry">
+<div class="multimedia-entry bg-alt">
 
 ### <span style='color:grey; font-size:70%;'>2026 · <i class='fa-solid fa-wand-magic-sparkles' aria-hidden='true'></i> NotebookLM ·</span>&nbsp; Modality switch effects: The brain friction of switching senses
 
@@ -167,7 +249,7 @@ Wentura, D., Shi, E., & Degner, J. (2024). Examining modal and amodal language p
 
 </div>
 
-<div class="multimedia-entry bg-alt">
+<div class="multimedia-entry">
 
 ### <span style='color:grey; font-size:70%;'>2026 · <i class='fa-solid fa-wand-magic-sparkles' aria-hidden='true'></i> NotebookLM ·</span>&nbsp; The dead salmon problem: Multiple tests, minimality and data driven alternatives
 
@@ -209,7 +291,7 @@ Rubin, M. (2021). When to adjust alpha during multiple testing: A consideration 
 
 </div>
 
-<div class="multimedia-entry">
+<div class="multimedia-entry bg-alt">
 
 ### <span style='color:grey; font-size:70%;'>2026 · <i class='fa-solid fa-wand-magic-sparkles' aria-hidden='true'></i> NotebookLM ·</span>&nbsp; The digital parrot or the universal machine? Debating the mind in the model
 
@@ -260,7 +342,7 @@ Warstadt, A., Mueller, A., Choshen, L., Wilcox, E., Zhuang, C., Ciro, J., Mosque
 
 </div>
 
-<div class="multimedia-entry bg-alt">
+<div class="multimedia-entry">
 
 ### <span style='color:grey; font-size:70%;'>2026 · <i class='fa-solid fa-wand-magic-sparkles' aria-hidden='true'></i> NotebookLM ·</span>&nbsp; Beyond the cloud: Reclaiming data sovereignty in speech transcription
 
@@ -278,7 +360,7 @@ View [sources and related content](/2025/speech-transcription-python).
 
 </div>
 
-<div class="multimedia-entry">
+<div class="multimedia-entry bg-alt">
 
 ### <span style='color:grey; font-size:70%;'>2025 · <i class='fa-solid fa-wand-magic-sparkles' aria-hidden='true'></i> NotebookLM ·</span>&nbsp; The modular mini-grammar: Building testable and reproducible artificial languages using FAIR principles
 
@@ -306,7 +388,7 @@ View [sources and related content](/presentation/making-research-materials-finda
 
 </div>
 
-<div class="multimedia-entry bg-alt">
+<div class="multimedia-entry">
 
 ### <span style='color:grey; font-size:70%;'>2025 · <i class='fa-solid fa-wand-magic-sparkles' aria-hidden='true'></i> NotebookLM ·</span>&nbsp; Third language learning and morphosyntactic transfer
 
@@ -326,7 +408,7 @@ View [sources and related content](/publication/third-language-longitudinal-data
 
 </div>
 
-<div class="multimedia-entry">
+<div class="multimedia-entry bg-alt">
 
 ### <span style='color:grey; font-size:70%;'>2025 · <i class='fa-solid fa-wand-magic-sparkles' aria-hidden='true'></i> NotebookLM ·</span>&nbsp; Behind the curtains: Methods used to investigate conceptual processing
 
@@ -350,7 +432,7 @@ View [sources and related content](/publication/pablo-bernabeu-2022-phd-thesis).
 
 </div>
 
-<div class="multimedia-entry bg-alt">
+<div class="multimedia-entry">
 
 ### <span style='color:grey; font-size:70%;'>2025 · <i class='fa-solid fa-wand-magic-sparkles' aria-hidden='true'></i> NotebookLM ·</span>&nbsp; The architecture of meaning: Inside the words we use
 
@@ -382,7 +464,7 @@ View [sources and related content](/publication/pablo-bernabeu-2022-phd-thesis).
 
 </div>
 
-<div class="multimedia-entry">
+<div class="multimedia-entry bg-alt">
 
 ### <span style='color:grey; font-size:70%;'>2025 ·</span>&nbsp; Segmentation of ERPs involving several markers and time adjustments in BrainVision Analyzer
 
@@ -394,7 +476,7 @@ This live demonstration guides you through the process of segmenting event-relat
 
 </div>
 
-<div class="multimedia-entry bg-alt">
+<div class="multimedia-entry">
 
 ### <span style='color:grey; font-size:70%;'>2025 ·</span>&nbsp; Visualising EEG effects with topographic mapping in BrainVision Analyzer
 
@@ -406,7 +488,7 @@ This tutorial walks through the key steps: creating grand averages across partic
 
 </div>
 
-<div class="multimedia-entry">
+<div class="multimedia-entry bg-alt">
 
 ### <span style='color:grey; font-size:70%;'>2025 ·</span>&nbsp; Naming results files exported from Gorilla Experiment Builder
 
@@ -416,7 +498,7 @@ This tutorial walks through the key steps: creating grand averages across partic
 
 </div>
 
-<div class="multimedia-entry bg-alt">
+<div class="multimedia-entry">
 
 ### <span style='color:grey; font-size:70%;'>2024 ·</span>&nbsp; [Reducing the impedance in electroencephalography using a blunt needle, electrolyte gel and wiggling](/2024/lowering-impedance-in-electroencephalography-using-a-blunt-needle-electrolyte-gel-and-wiggling)
 
@@ -426,7 +508,7 @@ This tutorial walks through the key steps: creating grand averages across partic
 
 </div>
 
-<div class="multimedia-entry">
+<div class="multimedia-entry bg-alt">
 
 ### <span style='color:grey; font-size:70%;'>2024 ·</span>&nbsp; [Briefing participants to prevent muscle artifacts in electroencephalography sessions](/2024/preventing-muscle-artifacts-in-electroencephalography-sessions)
 
@@ -436,7 +518,7 @@ This tutorial walks through the key steps: creating grand averages across partic
 
 </div>
 
-<div class="multimedia-entry bg-alt">
+<div class="multimedia-entry">
 
 ### <span style='color:grey; font-size:70%;'>2021 ·</span>&nbsp; [Linguistic and embodied systems in conceptual processing: Variation across individuals and items](/presentation/linguistic-and-embodied-systems-in-conceptual-processing-variation-across-individuals-and-items)
 
@@ -446,7 +528,7 @@ This tutorial walks through the key steps: creating grand averages across partic
 
 </div>
 
-<div class="multimedia-entry">
+<div class="multimedia-entry bg-alt">
 
 ### <span style='color:grey; font-size:70%;'>2020 ·</span>&nbsp; [Reproducibilidad en torno a una aplicación web](/presentation/2020-10-08-reproducibilidad-en-torno-a-una-aplicacion-web)
 
@@ -456,7 +538,7 @@ This tutorial walks through the key steps: creating grand averages across partic
 
 </div>
 
-<div class="multimedia-entry bg-alt">
+<div class="multimedia-entry">
 
 ### <span style='color:grey; font-size:70%;'>2020 ·</span>&nbsp; Workshop on <i class="fa-brands fa-r-project" role="img" aria-label="R"></i>&nbsp;Markdown, dashboards and Binder (see [programme and materials](https://github.com/pablobernabeu/CarpentryCon-2020-workshop-Open-Data-Reproducibility))
 
@@ -466,7 +548,7 @@ This tutorial walks through the key steps: creating grand averages across partic
 
 </div>
 
-<div class="multimedia-entry">
+<div class="multimedia-entry bg-alt">
 
 ### <span style='color:grey; font-size:70%;'>2020 ·</span>&nbsp; Personal profile and experience at Lancaster University Department of Psychology
 
@@ -476,7 +558,7 @@ This tutorial walks through the key steps: creating grand averages across partic
 
 </div>
 
-<div class="multimedia-entry bg-alt">
+<div class="multimedia-entry">
 
 ### <span style='color:grey; font-size:70%;'>2020 ·</span>&nbsp; Embedding open research and reproducibility in the UG and PGT curricula
 
@@ -486,7 +568,7 @@ This tutorial walks through the key steps: creating grand averages across partic
 
 </div>
 
-<div class="multimedia-entry">
+<div class="multimedia-entry bg-alt">
 
 ### <span style='color:grey; font-size:70%;'>2019 ·</span>&nbsp; Part of application for [Gorilla Grant](#funding-awards)
 
@@ -496,7 +578,7 @@ This tutorial walks through the key steps: creating grand averages across partic
 
 </div>
 
-<div class="multimedia-entry bg-alt">
+<div class="multimedia-entry">
 
 ### <span style='color:grey; font-size:70%;'>2019 ·</span>&nbsp; Part of application for [Software Sustainability Institute Fellowship](#funding-awards)
 
@@ -506,7 +588,7 @@ This tutorial walks through the key steps: creating grand averages across partic
 
 </div>
 
-<div class="multimedia-entry">
+<div class="multimedia-entry bg-alt">
 
 ### <span style='color:grey; font-size:70%;'>2019 ·</span>&nbsp; Demonstration of procedure for bundled PSA Studies [002](/publication/investigating-object-orientation-effects-across-18-languages/) and [003](/publication/multi-region-investigation-of-man-as-default-in-attitudes/)
 
