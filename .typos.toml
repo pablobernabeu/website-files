@@ -104,6 +104,7 @@ extraversion = "extraversion"  # personality psychology term
 # Acronyms / stylisations
 ND = "ND"                 # as in CC BY-NC-ND
 BA = "BA"                 # Bachelor of Arts degree (e.g. "BA English")
+OER = "OER"               # open educational resources (UNESCO recommendation)
 # (LangUE moved to [default.extend-identifiers] above to avoid a "UE" split)
 # Additional author surnames flagged as misspellings
 Perfors = "Perfors"       # Amy Perfors
@@ -111,6 +112,7 @@ Smeesters = "Smeesters"   # Dirk Smeesters
 Frane = "Frane"           # Andrew V. Frane
 Vally = "Vally"           # D. Z. Vally
 Ture = "Ture"             # Ferhan Ture
+Widder = "Widder"         # David Gray Widder
 # R code and code-reading patterns in the stored experiment transcripts
 parm = "parm"             # the parm argument of confint()
 approximat = "approximat" # regex stem matching approximate and approximation
