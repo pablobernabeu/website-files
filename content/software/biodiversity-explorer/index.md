@@ -120,12 +120,12 @@ The application is written in R with Shiny ([Chang et al., 2026](https://doi.org
 
 Bernabeu, P. (2026). *Biodiversity Explorer: An interactive map of GBIF occurrences across the megadiverse countries* (Version 1.0.0) [Computer software]. GitHub. https://github.com/pablobernabeu/biodiversity-explorer
 
-Chang, W., Cheng, J., Allaire, J. J., Sievert, C., Schloerke, B., Aden-Buie, G., Xie, Y., Allen, J., McPherson, J., Dipert, A., & Borges, B. (2026). *shiny: Web application framework for R* (Version 1.14.0) [Computer software]. https://doi.org/10.32614/CRAN.package.shiny
+Chang, W., Cheng, J., Allaire, J. J., Sievert, C., Schloerke, B., Aden-Buie, G., Xie, Y., Allen, J., McPherson, J., Dipert, A., & Borges, B. (2026). *shiny: Web application framework for R* (Version 1.14.0) [Computer software]. Comprehensive R Archive Network (CRAN). https://doi.org/10.32614/CRAN.package.shiny
 
 International Union for Conservation of Nature. (2026). *The IUCN Red List of Threatened Species* (Version 2026-1) [Data set]. GBIF. https://doi.org/10.15468/0qnb58
 
 Mittermeier, R. A., Robles Gil, P., & Mittermeier, C. G. (1997). *Megadiversity: Earth's biologically wealthiest nations*. CEMEX.
 
-Nowicki, J., Żyła, K., Siemiński, L., Rogala, M., Vibal, R., Makowski, T., & Basa, R. (2026). *rhino: A framework for enterprise Shiny applications* (Version 1.12.0) [Computer software]. https://doi.org/10.32614/CRAN.package.rhino
+Nowicki, J., Żyła, K., Siemiński, L., Rogala, M., Vibal, R., Makowski, T., & Basa, R. (2026). *rhino: A framework for enterprise Shiny applications* (Version 1.12.0) [Computer software]. Comprehensive R Archive Network (CRAN). https://doi.org/10.32614/CRAN.package.rhino
 
 UNEP-WCMC. (2020, December 24). *Megadiverse countries*. Biodiversity A–Z. https://www.biodiversitya-z.org/content/megadiverse-countries
