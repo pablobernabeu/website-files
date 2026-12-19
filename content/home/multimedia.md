@@ -101,7 +101,7 @@ document.addEventListener('DOMContentLoaded', function() {
 
 <div class="multimedia-summary">
 
-What would someone need to check a finding? In this 20-minute talk, Pablo Bernabeu, a postdoctoral researcher in the Department of Education at the University of Oxford, introduces open science as research that others can examine, reuse and challenge.
+What would someone need to check a finding? In this 14-minute talk, Pablo Bernabeu, a postdoctoral researcher in the Department of Education at the University of Oxford, introduces open science as research that others can examine, reuse and challenge.
 
 The talk begins with the history of openness in science, from Merton's norms of science and the arXiv preprint server to the Bermuda Principles for genome data. It then covers the modern movement, the inquiry into Diederik Stapel's data fabrication and Registered Reports, which let journals accept a study in principle before its results are known. A running example, a study testing whether an AI writing tutor improves independent writing, shows how preregistration, FAIR data, analysis scripts and archived releases let others check a result. The example also asks which records, such as learners' conversations with the tutor, should stay restricted, and how openness differs across experiments, interview studies, the humanities and computing. Along the way, the talk looks at practical tools, open teaching, open access and the support this work needs.
 
