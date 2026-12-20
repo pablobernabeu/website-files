@@ -5,6 +5,7 @@ software_kind: web-application
 abstract: 'Biodiversity Explorer is an open-source web application for exploring species occurrence records across the 17 megadiverse countries, which are together home to most of the world''s species. It combines records from the Global Biodiversity Information Facility (GBIF) with the IUCN Red List category of each species, so that the colours on the map show how threatened the recorded species are. Users can filter the records by taxonomic group, conservation status and year, focus on one species, compare countries side by side and download the current selection together with its provenance.'
 authors:
 date: "2026-11-01"
+doi: "10.5281/zenodo.25460576"
 featured: false
 image:
   caption: ''
@@ -114,11 +115,11 @@ Only occurrence records licensed CC0 1.0 or CC BY 4.0 enter the sample, so the d
 
 ## Source Code and Contributions
 
-The application is written in R with Shiny ([Chang et al., 2026](https://doi.org/10.32614/CRAN.package.shiny)), organised with the Rhino framework ([Nowicki et al., 2026](https://doi.org/10.32614/CRAN.package.rhino)), and its map is drawn with Leaflet. The data engine, from the GBIF sampler to the functions that filter and summarise the records, is the separate `gbifexplorer` package, which can be installed, tested and reused on its own. Unit tests written with testthat and end-to-end tests written with Cypress run on GitHub Actions at every push, and the application is hosted on Posit Connect Cloud. The [source code is available on GitHub](https://github.com/pablobernabeu/biodiversity-explorer) under the MIT licence ([Bernabeu, 2026](https://github.com/pablobernabeu/biodiversity-explorer)). Feature requests, bug reports and other suggestions can be submitted as [issues](https://github.com/pablobernabeu/biodiversity-explorer/issues).
+The application is written in R with Shiny ([Chang et al., 2026](https://doi.org/10.32614/CRAN.package.shiny)), organised with the Rhino framework ([Nowicki et al., 2026](https://doi.org/10.32614/CRAN.package.rhino)), and its map is drawn with Leaflet. The data engine, from the GBIF sampler to the functions that filter and summarise the records, is the separate `gbifexplorer` package, which can be installed, tested and reused on its own. Unit tests written with testthat and end-to-end tests written with Cypress run on GitHub Actions at every push, and the application is hosted on Posit Connect Cloud. The [source code is available on GitHub](https://github.com/pablobernabeu/biodiversity-explorer) under the MIT licence ([Bernabeu, 2026](https://doi.org/10.5281/zenodo.25460577)). Feature requests, bug reports and other suggestions can be submitted as [issues](https://github.com/pablobernabeu/biodiversity-explorer/issues).
 
 ## References
 
-Bernabeu, P. (2026). *Biodiversity Explorer: An interactive map of GBIF occurrences across the megadiverse countries* (Version 1.0.0) [Computer software]. GitHub. https://github.com/pablobernabeu/biodiversity-explorer
+Bernabeu, P. (2026). *Biodiversity Explorer: An interactive map of GBIF occurrences across the megadiverse countries* (Version 1.0.0) [Computer software]. Zenodo. https://doi.org/10.5281/zenodo.25460577
 
 Chang, W., Cheng, J., Allaire, J. J., Sievert, C., Schloerke, B., Aden-Buie, G., Xie, Y., Allen, J., McPherson, J., Dipert, A., & Borges, B. (2026). *shiny: Web application framework for R* (Version 1.14.0) [Computer software]. Comprehensive R Archive Network (CRAN). https://doi.org/10.32614/CRAN.package.shiny
 
