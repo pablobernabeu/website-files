@@ -216,7 +216,7 @@ The notes below describe the main steps and difficulties in developing the app, 
 
 ## Static Version Published on RPubs
 
-A reduced, [*static* version](https://rpubs.com/pcbernabeu/Dutch-modality-exclusivity-norms) makes the content more widely available. Without some of the reactive features, the dashboard can be published as a standard website (e.g., on a personal website or on [RPubs](https://rpubs.com/)) with no need for a Shiny server. Although this type of website is called 'static', it can keep many interactive features through JavaScript-based R packages such as leaflet for maps, DT for tables and plotly for plots.
+A reduced, [*static* version](https://pablobernabeu.github.io/dashboards/Dutch-modality-exclusivity-norms/) makes the content more widely available. Without some of the reactive features, the dashboard can be published as a standard website (e.g., on a personal website or on [RPubs](https://rpubs.com/)) with no need for a Shiny server. Although this type of website is called 'static', it can keep many interactive features through JavaScript-based R packages such as leaflet for maps, DT for tables and plotly for plots.
 
 To create the Flexdashboard-only version from the Flexdashboard-Shiny version, I deleted `runtime: shiny` from the YAML header and disabled the Shiny reactive inputs and objects, as shown below.
 
