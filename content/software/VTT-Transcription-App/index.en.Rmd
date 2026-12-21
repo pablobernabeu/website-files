@@ -18,7 +18,7 @@ links:
 - name: GitHub repository
   url: 'https://github.com/pablobernabeu/VTT-Transcription-App'
 - name: Web application
-  url: 'https://pablo-bernabeu.shinyapps.io/VTT-Transcription-App/'
+  url: 'https://pablobernabeu.github.io/vtt-transcription/'
 #  projects:
 # - internal-project
 publishDate: "2021-01-01"
@@ -79,11 +79,11 @@ Once a caption file is uploaded, the application removes metadata such as timest
 
 ## <i class="fa-solid fa-globe"></i>&nbsp;Web Application
 
-The application can be used below or [opened in a separate window](https://pablo-bernabeu.shinyapps.io/VTT-Transcription-App).
+The application can be used below or [opened in a separate window](https://pablobernabeu.github.io/vtt-transcription/).
 
 <div style = 'margin-bottom: 25px;'>
 <div style = 'position: relative; padding-top: 56.25%; height: 1100px;'>
-<iframe title="Application: WebVTT caption transcription app" src = 'https://pablo-bernabeu.shinyapps.io/VTT-Transcription-App' frameborder = '0' allowfullscreen style = 'position: absolute; top: 0; left: 0; width: 100%; height: 100%;'></iframe>
+<iframe title="Application: WebVTT caption transcription app" src = 'https://pablobernabeu.github.io/vtt-transcription/' frameborder = '0' allowfullscreen style = 'position: absolute; top: 0; left: 0; width: 100%; height: 100%;'></iframe>
 </div>
 </div>
 

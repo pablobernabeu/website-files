@@ -45,9 +45,9 @@ url_source: ~
 url_video: ~
 links:
 - name: Stimulus data dashboard
-  url: 'https://pablobernabeu.shinyapps.io/Dutch-modality-exclusivity-norms'
+  url: 'https://pablobernabeu.github.io/dutch-norms/'
 - name: Results data dashboard
-  url: 'https://pablobernabeu.shinyapps.io/ERP-waveform-visualization_CMS-experiment/'
+  url: 'https://pablobernabeu.github.io/erp-waveforms/'
 - name: Conference paper
   url: '/publication/bernabeu-etal-2017/'
 image:

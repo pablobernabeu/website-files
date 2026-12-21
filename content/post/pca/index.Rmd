@@ -209,7 +209,7 @@ Below is an example combining PCA plots with code similar to the above. These pl
 
 ![Four PCA scatter plots of words on rotated components: English and Dutch properties and concepts](https://pablobernabeu.github.io/2018/naive-principal-component-analysis-in-r/4.png)
 
-An example of these analyses is [available in available in this RStudio environment](https://pablobernabeu.shinyapps.io/Dutch-modality-exclusivity-norms), in the `norms.R` script.
+An example of these analyses is [available in available in this RStudio environment](https://pablobernabeu.github.io/dutch-norms/), in the `norms.R` script.
 
 
 ## References

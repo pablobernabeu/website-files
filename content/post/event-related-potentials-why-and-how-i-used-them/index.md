@@ -156,7 +156,7 @@ Word reading ERPs can look somewhat like this after the preprocessing (<a href='
 
 <img loading="lazy" decoding="async" src='Four main waveform plots stacked.png' alt="Four stacked ERP waveform plots over 0-800 ms for quick and slow groups at anterior and posterior electrodes, comparing auditory, haptic and visual conditions"></img>
 
-To visualise these waveforms throughout the different sections of the data, a [dashboard is available](https://pablobernabeu.shinyapps.io/ERP-waveform-visualization_CMS-experiment).
+To visualise these waveforms throughout the different sections of the data, a [dashboard is available](https://pablobernabeu.github.io/erp-waveforms/).
 
 ## Statistical analysis
 

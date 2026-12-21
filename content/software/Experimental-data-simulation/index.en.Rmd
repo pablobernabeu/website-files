@@ -19,7 +19,7 @@ links:
 - name: GitHub repository
   url: 'https://github.com/pablobernabeu/Experimental-data-simulation/'
 - name: Web application
-  url: 'https://pablo-bernabeu.shinyapps.io/experimental-data-simulation/'
+  url: 'https://pablobernabeu.github.io/data-simulation/'
 #  projects:
 # - internal-project
 publishDate: "2020-01-01"
@@ -91,7 +91,7 @@ General guidelines include the following:
 
 More specific guidelines are available in each tab.
 
-## <i class="fa-solid fa-globe"></i>&nbsp;The Web Application Can Be [Launched Here](https://pablo-bernabeu.shinyapps.io/experimental-data-simulation/)
+## <i class="fa-solid fa-globe"></i>&nbsp;The Web Application Can Be [Launched Here](https://pablobernabeu.github.io/data-simulation/)
 
 Figure 1 shows the *Dependent* tab, where the parameters of the dependent variables are set.
 

@@ -16,7 +16,7 @@ image:
 url_fulltext: 'https://doi.org/10.31234/osf.io/s2c5h'
 links:
 - name: Complete web application
-  url: 'https://pablobernabeu.shinyapps.io/Dutch-modality-exclusivity-norms/'
+  url: 'https://pablobernabeu.github.io/dutch-norms/'
 - name: Reduced dashboard
   url: '/dashboards/Dutch-modality-exclusivity-norms'
 - name: Posit Cloud
@@ -230,6 +230,6 @@ To create the Flexdashboard-only version from the Flexdashboard-Shiny version, I
 
 ## References
 
-Bernabeu, P. (2018). *Dutch modality exclusivity norms for 336 properties and 411 concepts* [Web application]. https://pablobernabeu.shinyapps.io/Dutch-modality-exclusivity-norms/
+Bernabeu, P. (2018). *Dutch modality exclusivity norms for 336 properties and 411 concepts* [Web application]. https://pablobernabeu.github.io/dutch-norms/
 
 Bernabeu, P. (2024). *Dutch-modality-exclusivity-norms-Bernabeu-2018* (Version 1.0.0) [Computer software]. Zenodo. https://doi.org/10.5281/zenodo.10615944

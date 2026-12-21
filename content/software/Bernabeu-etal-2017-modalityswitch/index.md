@@ -15,7 +15,7 @@ image:
   preview_only: false
 links:
 - name: Web application
-  url: 'https://pablobernabeu.shinyapps.io/ERP-waveform-visualization_CMS-experiment/'
+  url: 'https://pablobernabeu.github.io/erp-waveforms/'
 - name: Research paper
   url: '/publication/bernabeu-etal-2017/'
 - name: Master's thesis
@@ -209,4 +209,4 @@ tags$head(tags$link(rel="shortcut icon", href="https://image.ibb.co/fXUwzb/favic
 
 Bernabeu, P. (2024). *Modality-switch-effects-emerge-early-and-increase-throughout-conceptual-processing* (Version 1.0.0) [Computer software]. Zenodo. https://doi.org/10.5281/zenodo.10616355
 
-Bernabeu, P., Willems, R. M., & Louwerse, M. M. (2017). *Modality switch effects emerge early and increase throughout conceptual processing: Evidence from ERPs* [Web application]. https://pablobernabeu.shinyapps.io/ERP-waveform-visualization_CMS-experiment/
+Bernabeu, P., Willems, R. M., & Louwerse, M. M. (2017). *Modality switch effects emerge early and increase throughout conceptual processing: Evidence from ERPs* [Web application]. https://pablobernabeu.github.io/erp-waveforms/
