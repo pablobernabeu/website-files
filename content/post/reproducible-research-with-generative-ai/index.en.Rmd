@@ -259,8 +259,12 @@ web_svg <- function(svg, id, alt, layout) {
 narrow_layouts <- list()
 draw_narrow <- function(plot, width, height) {
   label <- knitr::opts_current$get('label')
+  # Inside the chunk, fig.alt is still the name of the object that holds the text
+  alt <- knitr::opts_current$get('fig.alt')
+  if (is.language(alt)) alt <- eval(alt, knitr::knit_global())
+  stopifnot(is.character(alt), length(alt) == 1)
   narrow_layouts[[label]] <<- web_svg(svg_text(plot, width, height), sprintf('fig-%s-narrow', label),
-                                       knitr::opts_current$get('fig.alt'), 'narrow')
+                                       alt, 'narrow')
   invisible(NULL)
 }
 # pandoc never sees the SVG, which htmlPreserve() keeps aside until the page is written
