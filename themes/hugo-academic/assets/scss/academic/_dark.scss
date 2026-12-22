@@ -135,5 +135,5 @@ body.dark,
 
 .dark .btn-primary,
 .dark .btn.btn-primary.active {
-  color: initial;
+  color: #fff; // 4.9:1 on the blue, where the initial black was 4.3:1
 }

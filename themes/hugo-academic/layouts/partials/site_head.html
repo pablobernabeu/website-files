@@ -49,7 +49,12 @@
   {{ else }}
     {{ $desc = $superuser_role }}
   {{ end }}
-  <meta name="description" content="{{ $desc }}">
+  {{/* Search engines and link previews show two or three lines, while some summaries and
+       abstracts run to 2,000 characters, so the tags take the first 300, cut between words.
+       The JSON-LD below keeps the whole text. htmlUnescape comes before truncate, which
+       escapes its input, so that a quotation mark is not escaped twice. */}}
+  {{ $desc_short := $desc | plainify | htmlUnescape | truncate 300 }}
+  <meta name="description" content="{{ $desc_short }}">
 
   {{ range .Translations }}
   <link rel="alternate" hreflang="{{ .Lang }}" href="{{ .Permalink }}">
@@ -250,7 +255,7 @@
   <meta property="og:url" content="{{ .Permalink }}">
   <meta property="og:type" content="{{ if .IsPage }}article{{ else }}website{{ end }}">
   <meta property="og:title" content="{{ if not .IsHome }}{{ .Params.name | default .Title | markdownify | emojify | plainify | htmlUnescape }} | {{ end }}{{ site.Title | markdownify | emojify }}">
-  <meta property="og:description" content="{{ $desc }}">
+  <meta property="og:description" content="{{ $desc_short }}">
   {{- with $og_image -}}
   <meta property="og:image" content="{{.}}">
   <meta property="twitter:image" content="{{.}}">

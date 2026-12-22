@@ -1067,7 +1067,7 @@ body.dark .modal-title {
 // Format titles in post, presentation and software lists
 #top > div > div > div.media-body > h3 > a,
 #top > div.universal-wrapper.pt-3 > p > a,
-#presentation_list > div.col-lg-10 > div > div.media-body > h3 > a,
+:is(#presentation_list, .presentation-year) > div.col-lg-10 > div > div.media-body > h3 > a,
 .software-archive .media-body > h3 > a {
   font-size: 1.5rem !important;
   font-weight: 600 !important;
@@ -1082,7 +1082,7 @@ body.dark .modal-title {
 
 #top > div > div > div.media-body > h3 > a:hover,
 #top > div.universal-wrapper.pt-3 > p > a:hover,
-#presentation_list > div.col-lg-10 > div > div.media-body > h3 > a:hover,
+:is(#presentation_list, .presentation-year) > div.col-lg-10 > div > div.media-body > h3 > a:hover,
 .software-archive .media-body > h3 > a:hover {
   color: #1a365d !important;
   background-color: transparent !important;
@@ -1092,7 +1092,7 @@ body.dark .modal-title {
 // `body.dark#top`, with no space, because #top is the <body> itself.
 body.dark#top > div > div > div.media-body > h3 > a,
 body.dark#top > div.universal-wrapper.pt-3 > p > a,
-body.dark #presentation_list > div.col-lg-10 > div > div.media-body > h3 > a,
+body.dark :is(#presentation_list, .presentation-year) > div.col-lg-10 > div > div.media-body > h3 > a,
 body.dark .software-archive .media-body > h3 > a {
   color: #63b3ed !important;
   background-color: transparent !important;
@@ -1101,15 +1101,18 @@ body.dark .software-archive .media-body > h3 > a {
 
 body.dark#top > div > div > div.media-body > h3 > a:hover,
 body.dark#top > div.universal-wrapper.pt-3 > p > a:hover,
-body.dark #presentation_list > div.col-lg-10 > div > div.media-body > h3 > a:hover,
+body.dark :is(#presentation_list, .presentation-year) > div.col-lg-10 > div > div.media-body > h3 > a:hover,
 body.dark .software-archive .media-body > h3 > a:hover {
   color: #90cdf4 !important;
   background-color: transparent !important;
   background-image: none !important;
 }
 
+// The list on /presentation/ has one row per year, each with the class
+// .presentation-year. The rules were written for an id that all the rows shared, and
+// :is() keeps the weight of that id, which they need to override the general rules.
 // Increase bottom margin for presentation list h3 titles
-#presentation_list > div.col-lg-10 > div > div.media-body > h3 {
+:is(#presentation_list, .presentation-year) > div.col-lg-10 > div > div.media-body > h3 {
   margin-bottom: 0.75rem !important;
 }
 
@@ -2107,7 +2110,7 @@ article .article-container.pt-3 > div.btn-links.mb-3 > button:not(.full-text-btn
 }
 
 // Fix presentation metadata padding and margin
-#presentation_list > div.col-lg-10 > div > div.media-body > div.stream-meta.article-metadata > div > span {
+:is(#presentation_list, .presentation-year) > div.col-lg-10 > div > div.media-body > div.stream-meta.article-metadata > div > span {
   padding-top: 0.3rem !important;
   margin-bottom: 0.2rem !important;
   display: inline-block !important;
@@ -2117,35 +2120,35 @@ article .article-container.pt-3 > div.btn-links.mb-3 > button:not(.full-text-btn
 // middot before it is inline too, with no space between the two, so that the
 // line can break before the middot but never just after it, which would leave
 // the middot at the end of the line above.
-#presentation_list > div.col-lg-10 > div > div.media-body > div.stream-meta.article-metadata > div > span.middot-divider,
-#presentation_list > div.col-lg-10 > div > div.media-body > div.stream-meta.article-metadata > div > span.presentation-location {
+:is(#presentation_list, .presentation-year) > div.col-lg-10 > div > div.media-body > div.stream-meta.article-metadata > div > span.middot-divider,
+:is(#presentation_list, .presentation-year) > div.col-lg-10 > div > div.media-body > div.stream-meta.article-metadata > div > span.presentation-location {
   display: inline !important;
 }
 
 // The space before the middot comes from the date's margin and the word space,
 // not from the middot's own padding, so that a middot that starts a new line
 // is flush with the date above it. Together they match the padding after it.
-#presentation_list > div.col-lg-10 > div > div.media-body > div.stream-meta.article-metadata > div > span.middot-divider {
+:is(#presentation_list, .presentation-year) > div.col-lg-10 > div > div.media-body > div.stream-meta.article-metadata > div > span.middot-divider {
   padding-left: 0 !important;
 }
 
-#presentation_list > div.col-lg-10 > div > div.media-body > div.stream-meta.article-metadata > div > span.presentation-date {
+:is(#presentation_list, .presentation-year) > div.col-lg-10 > div > div.media-body > div.stream-meta.article-metadata > div > span.presentation-date {
   margin-right: 0.15em !important;
 }
 
 // Increase font size and reduce top margin for presentation metadata
-#presentation_list > div.col-lg-10 > div > div.media-body > div.stream-meta.article-metadata {
+:is(#presentation_list, .presentation-year) > div.col-lg-10 > div > div.media-body > div.stream-meta.article-metadata {
   font-size: 1.1rem !important;
   margin-top: 0.1rem !important;
   line-height: 1.4 !important;
 }
 
-#presentation_list > div.col-lg-10 > div > div.media-body > div.stream-meta.article-metadata * {
+:is(#presentation_list, .presentation-year) > div.col-lg-10 > div > div.media-body > div.stream-meta.article-metadata * {
   font-size: 1.1rem !important;
 }
 
 // Reduce right margin/padding in presentation list left column
-#presentation_list > div.col-lg-2 {
+:is(#presentation_list, .presentation-year) > div.col-lg-2 {
   margin-right: 0 !important;
   padding-right: 0.5rem !important;
   max-width: 80px !important;
@@ -2153,12 +2156,12 @@ article .article-container.pt-3 > div.btn-links.mb-3 > button:not(.full-text-btn
 }
 
 // Reduce top margin for year headings in presentation list
-#presentation_list > div.col-lg-2 > h3 {
+:is(#presentation_list, .presentation-year) > div.col-lg-2 > h3 {
   margin-top: 0.5rem !important;
 }
 
 // Adjust margins for presentation list container
-#presentation_list {
+:is(#presentation_list, .presentation-year) {
   margin-left: 2rem !important;
   margin-right: -2rem !important;
 }
@@ -2167,44 +2170,44 @@ article .article-container.pt-3 > div.btn-links.mb-3 > button:not(.full-text-btn
 // to the right has nothing to line up with. It would narrow the text and push
 // the thumbnails past the edge of a small screen.
 @media (max-width: 991.98px) {
-  #presentation_list {
+  :is(#presentation_list, .presentation-year) {
     margin-left: 0 !important;
     margin-right: 0 !important;
   }
 }
 
 // Remove right padding and margin from presentation list right column
-#presentation_list > div.col-lg-10 {
+:is(#presentation_list, .presentation-year) > div.col-lg-10 {
   margin-right: 0 !important;
   padding-right: 0 !important;
 }
 
 // Add consistent bottom margin to presentation list items
-#presentation_list > div.col-lg-10 > div {
+:is(#presentation_list, .presentation-year) > div.col-lg-10 > div {
   margin-bottom: 2rem !important;
 }
 
 // Reduce margin above presentation button links
-#presentation_list > div.col-lg-10 > div > div.media-body > div.btn-links {
+:is(#presentation_list, .presentation-year) > div.col-lg-10 > div > div.media-body > div.btn-links {
   margin-top: 0.6rem !important;
   font-size: 0.85rem !important;
 }
 
-#presentation_list > div.col-lg-10 > div > div.media-body > div.btn-links * {
+:is(#presentation_list, .presentation-year) > div.col-lg-10 > div > div.media-body > div.btn-links * {
   font-size: 0.85rem !important;
 }
 
 // Remove link underline in presentation buttons
-#presentation_list > div.col-lg-10 > div > div.media-body > div.btn-links > a {
+:is(#presentation_list, .presentation-year) > div.col-lg-10 > div > div.media-body > div.btn-links > a {
   text-decoration: none !important;
 }
 
 // Light font color in dark theme for presentation buttons
-body.dark #presentation_list > div.col-lg-10 > div > div.media-body > div.btn-links {
+body.dark :is(#presentation_list, .presentation-year) > div.col-lg-10 > div > div.media-body > div.btn-links {
   color: #e2e8f0 !important;
 }
 
-body.dark #presentation_list > div.col-lg-10 > div > div.media-body > div.btn-links > a {
+body.dark :is(#presentation_list, .presentation-year) > div.col-lg-10 > div > div.media-body > div.btn-links > a {
   color: #e2e8f0 !important;
 }
 
@@ -4638,6 +4641,20 @@ body.dark .theme-menu .dropdown-item:hover {
   padding-top: 0 !important;
 }
 
+// The heading of a list page is a centred 760px box, or starts 1.5rem in up to
+// 800px wide (see 'Reduce margins around publication page title'), while the list
+// below it had 1rem of padding in an 800px box, so the two started 5 to 7.5px apart.
+// This padding starts the list where the heading starts.
+.universal-wrapper.list-page {
+  padding-left: 20px;
+}
+
+@media (max-width: 800px) {
+  .universal-wrapper.list-page {
+    padding-left: 1.5rem;
+  }
+}
+
 // The A to Z index of a taxonomy (/tags/, /categories/; layouts/_default/terms.html):
 // the terms in columns under their initial letters, each with its number of pages
 // in grey. A letter's group stays in one column.
@@ -6215,6 +6232,23 @@ p {
 // Reduce padding between list items
 ul > li {
   margin-bottom: -0.5%;
+}
+
+// The tables of results in the two posts of 2022 on reporting mixed-effects models
+// come from kableExtra ('lightable-classic'), whose own stylesheet writes #222 text and
+// whose cells carry a white or ivory background inline with !important. No rule here can
+// outrank that, so in the dark theme the cells without one (the header, the row groups
+// and the notes) put #222 on the dark table, at 1.1:1. They take a white background
+// instead, and the whole table reads as it does in the light theme.
+body.dark .lightable-classic :is(th, td) {
+  background-color: #fff !important;
+  color: #222 !important;
+}
+
+// Caption lines that four posts write as <span style='font-size:90%; color: #899499;'>.
+// The grey is 5.8:1 on the dark page but 3.1:1 on the white one, where #5f696d is 5.6:1.
+body:not(.dark) .article-style span[style*="color: #899499"] {
+  color: #5f696d !important;
 }
 
 // STICKY TABLE HEADERS - DISABLED

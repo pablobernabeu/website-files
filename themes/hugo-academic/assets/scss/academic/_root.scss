@@ -195,7 +195,7 @@ hr {
 blockquote {
   padding: .5rem 1rem;
   margin: .8rem 0;
-  color: #7a7a7a;
+  color: #6b6b6b; /* 5.3:1 on white; the theme's #7a7a7a was 4.3:1 */
   border-left: .25rem solid #e5e5e5;
 }
 blockquote p:last-child {

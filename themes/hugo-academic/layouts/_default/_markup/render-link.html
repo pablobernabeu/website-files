@@ -1,2 +1,3 @@
-{{/* A Hugo Markdown render hook to parse links. */}}
+{{- /* A Hugo Markdown render hook to parse links. The trim markers keep the line break
+     after this comment out of the page, where it would add a space before every link. */ -}}
 <a href="{{ .Destination | safeURL }}"{{ with .Title}} title="{{ . }}"{{ end }}>{{ .Text | safeHTML }}</a>
