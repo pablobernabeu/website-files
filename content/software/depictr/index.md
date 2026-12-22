@@ -18,7 +18,7 @@ citations:
   - label: 'Citation (CRAN)'
     file: cite-cran.bib
     group: R
-  - label: 'Citation (PyPI)'
+  - label: 'Citation (Zenodo)'
     file: cite-pypi.bib
     group: Python
 categories:
@@ -105,6 +105,6 @@ The recommended workflow is to keep the plotting code with the analysis, record 
 
 ## References
 
-Bernabeu, P. (2026a). *depictr: A unified, colourblind-safe toolkit for publication-ready statistical visualisation* (Version 0.4.0) [Computer software]. PyPI. https://pypi.org/project/depictr/0.4.0/
+Bernabeu, P. (2026a). *depictr: A unified, colourblind-safe toolkit for publication-ready statistical visualisation* (Version 0.4.0) [Computer software]. Zenodo. https://doi.org/10.5281/zenodo.24443182
 
 Bernabeu, P. (2026b). *depictr: A unified toolkit for visualising statistical models and data* (Version 0.4.0) [Computer software]. Comprehensive R Archive Network (CRAN). https://doi.org/10.32614/CRAN.package.depictr

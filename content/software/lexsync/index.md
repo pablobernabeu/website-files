@@ -16,11 +16,11 @@ doi: 10.32614/CRAN.package.lexsync
 doi_group: R
 citations:
   # The CRAN entry keeps the file name cite.bib, the address it was published
-  # at before the PyPI entry was added.
+  # at before the Python entry was added.
   - label: 'Citation (CRAN)'
     file: cite.bib
     group: R
-  - label: 'Citation (PyPI)'
+  - label: 'Citation (Zenodo)'
     file: cite-pypi.bib
     group: Python
 categories:
@@ -96,4 +96,4 @@ Save the design, the source lexicon, the matching report and the generated exper
 
 Bernabeu, P. (2026a). *lexsync: Lexical optimisation and hardware-timed experiment generation* (Version 0.2.0) [Computer software]. Comprehensive R Archive Network (CRAN). https://doi.org/10.32614/CRAN.package.lexsync
 
-Bernabeu, P. (2026b). *lexsync: Lexical optimisation and hardware-timed experiment generation* (Version 0.2.0) [Computer software]. PyPI. https://pypi.org/project/lexsync/0.2.0/
+Bernabeu, P. (2026b). *lexsync: Lexical optimisation and hardware-timed experiment generation* (Version 0.2.0) [Computer software]. Zenodo. https://doi.org/10.5281/zenodo.24432278

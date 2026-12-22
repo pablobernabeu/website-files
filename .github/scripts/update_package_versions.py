@@ -3,19 +3,24 @@
 """
 Keep the package pages citing the current CRAN and PyPI release of each package.
 
-A package page under content/software/ cites its package on CRAN, on PyPI or on both, through a
+A package page under content/software/ cites its R package, its Python package or both, through a
 .bib file behind each Citation button and an APA reference in the page itself. Both name a
-version, and a PyPI reference links that version's page, so every release leaves them behind.
-For each .bib file that cites a CRAN DOI (10.32614/CRAN.package.<name>) or a PyPI project page,
-this reads the current release from the registry (the package's DESCRIPTION file on CRAN, the
-JSON API on PyPI). Where the release is newer than the version cited, it rewrites the version and
-the versioned PyPI address in the .bib and in the page's reference to the same entry.
+version. An R package is cited by its CRAN DOI (10.32614/CRAN.package.<name>), which every version
+shares. PyPI assigns no DOI, so a Python package is cited by the DOI of Zenodo's record of the
+release, which is different for each version. Its .bib has a Zenodo DOI and the note
+'Python package', and its title starts with the package's name.
+
+This reads the current release of each from its registry (the package's DESCRIPTION file on CRAN,
+the JSON API on PyPI). Where the release is newer than the version cited, it rewrites the version
+in the .bib and in the page's reference to the same entry and, for a Python package, replaces the
+DOI with that of Zenodo's record of the new release.
 
 Some things are reported and left for a hand edit:
 
   * a release from a later year than the one cited, since the year, the 2026a/2026b letters and
     the in-text citations change together;
   * a registry title that no longer matches the cited title (titles are in sentence case here);
+  * a Python release that Zenodo has not archived yet, since it has no DOI to cite;
   * a reference that cannot be found in the page, is found more than once or disagrees with its
     .bib, and a registry version that is older than the cited one or not a plain release.
 
@@ -41,7 +46,8 @@ IN_CI = os.environ.get("GITHUB_ACTIONS") == "true"
 USER_AGENT = "package-version-check/1.0 (Python urllib)"
 
 CRAN_DOI = re.compile(r"10\.32614/CRAN\.package\.([A-Za-z0-9.]+)")
-PYPI_URL = re.compile(r"https://pypi\.org/project/([A-Za-z0-9._-]+)/")
+ZENODO_DOI = re.compile(r"10\.5281/zenodo\.(\d+)")
+ZENODO_API = "https://zenodo.org/api/records"
 BIB_FIELD = re.compile(r"^(\s*)(\w+)(\s*=\s*)\{(.*)\}(\s*,?\s*)$")
 REF_VERSION = re.compile(r"\(Version ([^)\s]+)\)")
 RELEASE = re.compile(r"\d+(\.\d+)*")
@@ -98,6 +104,20 @@ def pypi_release(name):
 REGISTRIES = {"CRAN": cran_release, "PyPI": pypi_release}
 
 
+def zenodo_doi(cited_doi, version):
+    """The DOI of Zenodo's record of a version, or None if there is none. The record cited now
+    names the concept that groups every version of the package. A version archived twice has two
+    records, and the later one is taken. 25 is the most that Zenodo lists without an account, and
+    the newest come first."""
+    record = ZENODO_DOI.fullmatch(cited_doi).group(1)
+    concept = json.loads(fetch(f"{ZENODO_API}/{record}"))["conceptrecid"]
+    found = json.loads(fetch(f"{ZENODO_API}?q=conceptrecid:{concept}"
+                             "&all_versions=true&sort=mostrecent&size=25"))
+    records = [hit["id"] for hit in found["hits"]["hits"]
+               if hit["metadata"].get("version", "").lstrip("v") == version]
+    return f"10.5281/zenodo.{max(records)}" if records else None
+
+
 def release_key(version):
     """A version as a tuple of integers for comparison, or None if it is not a plain release."""
     if not RELEASE.fullmatch(version):
@@ -146,11 +166,12 @@ def bib_entries(files):
         if "version" not in fields:
             continue
         doi = CRAN_DOI.fullmatch(fields.get("doi", ""))
-        pypi = PYPI_URL.match(fields.get("url", ""))
         if doi:
             yield bib, "CRAN", doi.group(1), fields
-        elif pypi:
-            yield bib, "PyPI", pypi.group(1), fields
+        elif (ZENODO_DOI.fullmatch(fields.get("doi", ""))
+              and fields.get("note") == "Python package"):
+            name = re.sub(r"[{}]", "", fields.get("title", "")).split(":")[0].strip()
+            yield bib, "PyPI", name, fields
 
 
 def pages_of(bundle):
@@ -159,10 +180,9 @@ def pages_of(bundle):
     return sorted(p for p in bundle.glob("index*") if p.suffix in (".md", ".Rmd", ".html"))
 
 
-def reference_marker(registry, name):
-    if registry == "CRAN":
-        return re.compile(re.escape(f"10.32614/CRAN.package.{name}") + r"(?![\w.])")
-    return re.compile(re.escape(f"pypi.org/project/{name}/"))
+def reference_marker(doi):
+    """Matches a DOI, and not a longer one that begins with it."""
+    return re.compile(re.escape(doi) + r"(?![\w.])")
 
 
 def set_bib_field(text, field, value):
@@ -196,8 +216,20 @@ def check(files, bib, registry, name, fields, release, changes, notes):
             notes.append(f"{label}: {rel} cites {cited}, but {registry} has {current}.")
         return
 
-    # The reference in the page that cites the same entry, found by its registry address.
-    marker = reference_marker(registry, name)
+    cited_doi = new_doi = fields["doi"]
+    if registry == "PyPI":
+        try:
+            new_doi = zenodo_doi(cited_doi, current)
+        except (OSError, ValueError, KeyError) as err:
+            notes.append(f"{label}: could not read Zenodo ({err}), so {rel} still cites {cited}.")
+            return
+        if not new_doi:
+            notes.append(f"{label}: {current} is on PyPI, but Zenodo has no record of it, so "
+                         f"{rel} still cites {cited}.")
+            return
+
+    # The reference in the page that cites the same entry, found by its DOI.
+    marker = reference_marker(cited_doi)
     edits = []
     for page in pages_of(bib.parent):
         lines = files.read(page).splitlines(keepends=True)
@@ -214,18 +246,16 @@ def check(files, bib, registry, name, fields, release, changes, notes):
                          f"{rel} cites {cited}, so neither was changed.")
             return
         line = REF_VERSION.sub(f"(Version {current})", line, count=1)
-        if registry == "PyPI":
-            line = line.replace(f"pypi.org/project/{name}/{cited}/",
-                                f"pypi.org/project/{name}/{current}/")
-        lines[hits[0]] = line
+        lines[hits[0]] = marker.sub(new_doi, line)
         edits.append((page, "".join(lines)))
 
     if not edits:
         notes.append(f"{label}: {rel} has no page beside it, so it still cites {cited}.")
         return
     text = set_bib_field(files.read(bib), "version", current)
-    if registry == "PyPI":
-        text = set_bib_field(text, "url", f"https://pypi.org/project/{name}/{current}/")
+    if new_doi != cited_doi:
+        text = set_bib_field(text, "doi", new_doi)
+        text = set_bib_field(text, "url", f"https://doi.org/{new_doi}")
     files.update(bib, text)
     for page, page_text in edits:
         files.update(page, page_text)

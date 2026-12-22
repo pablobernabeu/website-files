@@ -18,7 +18,7 @@ citations:
   - label: 'Citation (CRAN)'
     file: cite-cran.bib
     group: R
-  - label: 'Citation (PyPI)'
+  - label: 'Citation (Zenodo)'
     file: cite-pypi.bib
     group: Python
 categories:
@@ -82,4 +82,4 @@ Store the theory document, schema version, validation report, derived implicatio
 
 Bernabeu, P. (2026a). *theoryforge: Systematic theory development* (Version 0.8.0) [Computer software]. Comprehensive R Archive Network (CRAN). https://doi.org/10.32614/CRAN.package.theoryforge
 
-Bernabeu, P. (2026b). *theoryforge: Systematic theory development* (Version 0.7.0) [Computer software]. PyPI. https://pypi.org/project/theoryforge/0.7.0/
+Bernabeu, P. (2026b). *theoryforge: Systematic theory development* (Version 0.7.0) [Computer software]. Zenodo. https://doi.org/10.5281/zenodo.24432186
