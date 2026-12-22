@@ -5,6 +5,8 @@ Alt-text detector for the site's content.
 Flags images that lack alt text so they can be given meaningful descriptions:
   * raw <img ...> tags with NO alt= attribute      -> "missing alt"   (warning)
   * markdown ![](...) images with empty alt         -> "empty alt"     (notice/review)
+  * inline SVG figures whose <title id="fig-..."> is empty or a bare
+    identifier such as 'alt_results'                -> "placeholder"   (warning)
 
 Intentional decorative images written as <img alt=""> are NOT flagged
 (empty alt is the correct marker for decorative images). Generated knitr
@@ -15,7 +17,8 @@ Scans content/ for .md/.Rmd/.markdown/.html, skipping generated asset dirs.
 
 Exit code: 0 (advisory) by default. Set ALT_CHECK_STRICT=1 to exit 1 when any
 content images (excluding generated figures) are missing alt -- i.e. to turn
-this into a hard CI gate once the backlog is cleared.
+this into a hard CI gate once the backlog is cleared. Placeholder SVG titles count
+towards that gate too.
 """
 import os
 import re
@@ -31,6 +34,11 @@ IN_CI = os.environ.get("GITHUB_ACTIONS") == "true"
 img_re = re.compile(r'''<img\b(?:"[^"]*"|'[^']*'|[^>"'])*>''', re.IGNORECASE)
 alt_re = re.compile(r"\balt\s*=", re.IGNORECASE)
 md_empty_re = re.compile(r"!\[\s*\]\([^)]+\)")
+# Figures drawn into the page as SVG carry their alt text in a <title> whose id
+# starts with 'fig-', and screen readers announce it. An empty title, or one that
+# is a bare identifier such as 'alt_results', means the text never reached it.
+svg_title_re = re.compile(r"""<title\s+id=['"]fig-[^'"]*['"]\s*>(.*?)</title>""", re.IGNORECASE | re.DOTALL)
+placeholder_re = re.compile(r"^[A-Za-z_][A-Za-z0-9_.]*$")
 
 
 def lineno(text, pos):
@@ -44,6 +52,7 @@ def is_generated_figure(tag):
 missing_content = []   # raw <img> no alt, hand-authored content image
 missing_figure = []    # raw <img> no alt, generated knitr figure
 empty_md = []          # markdown ![](...) empty alt
+bad_svg_title = []     # inline SVG figure whose title is empty or a placeholder
 
 for dirpath, _dirs, filenames in os.walk(ROOT):
     for fn in filenames:
@@ -65,6 +74,10 @@ for dirpath, _dirs, filenames in os.walk(ROOT):
             (missing_figure if is_generated_figure(tag) else missing_content).append(entry)
         for m in md_empty_re.finditer(text):
             empty_md.append((path, lineno(text, m.start()), m.group(0)[:110]))
+        for m in svg_title_re.finditer(text):
+            title = m.group(1).strip()
+            if not title or placeholder_re.match(title):
+                bad_svg_title.append((path, lineno(text, m.start()), m.group(0)[:110]))
 
 
 def group(items):
@@ -87,13 +100,15 @@ def show(title, items, level):
 show('Content <img> with NO alt attribute  (add alt="..." or alt="")', missing_content, "warning")
 show('Markdown ![](...) with empty alt  (confirm decorative or add alt)', empty_md, "notice")
 show('Generated knitr figures with no alt  (needs .Rmd fig.alt + re-render)', missing_figure, "notice")
+show('Inline SVG figures whose title is empty or a placeholder  (fix the .Rmd + re-render)', bad_svg_title, "warning")
 
 print(
     f"\nSUMMARY: {len(missing_content)} content image(s) missing alt, "
     f"{len(empty_md)} empty-alt markdown image(s), "
-    f"{len(missing_figure)} generated figure(s) missing alt."
+    f"{len(missing_figure)} generated figure(s) missing alt, "
+    f"{len(bad_svg_title)} inline SVG figure(s) with an empty or placeholder title."
 )
 
-if os.environ.get("ALT_CHECK_STRICT") == "1" and missing_content:
+if os.environ.get("ALT_CHECK_STRICT") == "1" and (missing_content or bad_svg_title):
     print("\nALT_CHECK_STRICT=1 and content images are missing alt -> failing.")
     sys.exit(1)
