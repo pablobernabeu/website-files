@@ -61,7 +61,7 @@ url_code: 'https://github.com/pablobernabeu/Experimental-data-simulation/blob/ma
 
 The application saves time and offers flexible control over the parameters.
 
-## How It Works
+## Overview
 
 The diagram below outlines the path from setting the parameters to downloading the simulated data set.
 

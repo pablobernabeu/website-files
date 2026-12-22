@@ -55,7 +55,7 @@ In [**Biodiversity Explorer**](https://pablobernabeu.github.io/biodiversity), ea
 
 The application is intended for teaching, outreach and exploratory work in ecology and conservation. It runs in the browser on computers and phones, needs no account, and keeps the current view in its web address, so that a lecturer can give students a link to the exact view they should explore.
 
-## How It Works
+## Overview
 
 The diagram below traces the data from the GBIF occurrence API to the application.
 

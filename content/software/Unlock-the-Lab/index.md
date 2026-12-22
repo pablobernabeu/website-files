@@ -54,7 +54,7 @@ The application is suitable for university workshops, open science training even
   </iframe>
 </div>
 
-## How It Works
+## Overview
 
 The diagram below traces a participant's path through the application, from the educational introduction to the results.
 

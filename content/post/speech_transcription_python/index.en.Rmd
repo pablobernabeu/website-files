@@ -26,7 +26,7 @@ tags:
 subtitle: ''
 summary: "A workflow that transcribes research recordings with OpenAI's Whisper models on a laptop or a computing cluster, so that the audio stays with the institution that holds it. It can also label speakers, mask names and flag passages that need checking."
 authors: []
-lastmod: ~
+lastmod: '2026-12-22'
 featured: no
 draft: no
 image:

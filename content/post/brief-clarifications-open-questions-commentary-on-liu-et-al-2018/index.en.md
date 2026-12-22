@@ -24,7 +24,7 @@ tags:
   - methodology
 summary: 'Critical examination of the claims by Liu et al. (2018) about methodological inconsistencies in ERP studies of conceptual modality switching, arguing that their conclusions overlook theoretical and methodological justifications for varying analytical approaches.'
 authors: []
-lastmod: ''
+lastmod: '2026-12-22'
 featured: no
 image:
   caption: ''

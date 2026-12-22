@@ -62,7 +62,7 @@ url_data: 'https://github.com/pablobernabeu/Dutch-modality-exclusivity-norms-Ber
 
 The complete app (Bernabeu, 2018) runs on Flexdashboard with Shiny, and the reduced dashboard on Flexdashboard alone. The data, the analysis code and the application code are archived on Zenodo (Bernabeu, 2024).
 
-## How It Works
+## Overview
 
 The diagram below shows how the data pass from the Flexdashboard front-end through the Shiny back-end to each tab, and how the static version branches off from the front-end.
 

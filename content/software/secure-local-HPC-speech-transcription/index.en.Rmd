@@ -70,7 +70,7 @@ xaringanExtra::use_clipboard()
 ```
 
 
-## How It Works
+## Overview
 
 The diagram below outlines the workflow, from the audio input to the finished transcript.
 

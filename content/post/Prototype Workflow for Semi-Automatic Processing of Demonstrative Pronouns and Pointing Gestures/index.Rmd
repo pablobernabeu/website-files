@@ -35,7 +35,7 @@ For reference, the GitHub repository includes an [*ELAN* folder](https://github.
 
 <img src='https://github.com/pablobernabeu/prototype-process-pronouns-gestures/blob/main/ELAN/plots/1_scatterplot.png?raw=true' alt='Plot of manually-annotated data for the alignment between demonstrative pronouns and pointing gestures.' style='margin-top:2px;'></img>
 
-## How It Works: Running the Program
+## Running the Program
 
 The prototype system, which is available [on GitHub](https://github.com/pablobernabeu/prototype-process-pronouns-gestures), requires primary data in the form of video and corresponding audio files, which should be placed in `mnt/primary data`. The video and audio files in each pair should have the same name (e.g., `1.mp4` and `1.wav`). The video should feature a person in a medium or medium close-up shot. 
 

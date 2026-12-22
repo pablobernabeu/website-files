@@ -22,7 +22,7 @@ tags:
 subtitle: ''
 summary: 'Overview of event-related potentials as a research method, covering electroencephalography fundamentals, ERP definitions and processing, and their application to studying the time course of cognitive processes like conceptual processing.'
 authors: []
-lastmod: ''
+lastmod: '2026-12-22'
 featured: no
 image:
   caption: ''

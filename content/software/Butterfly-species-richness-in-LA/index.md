@@ -59,7 +59,7 @@ The <a href='https://github.com/jcoliver/bioscan/blob/master/data/iNaturalist-cl
 
 I developed this dashboard after reproducing the [analyses of the original study](https://github.com/jcoliver/bioscan) in a [ReproHack session](https://www.reprohack.org/).
 
-## How It Works
+## Overview
 
 The diagram below shows how the three sources of data are combined in R before they reach the dashboard.
 

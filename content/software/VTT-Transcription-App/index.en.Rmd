@@ -56,7 +56,7 @@ url_code: 'https://github.com/pablobernabeu/VTT-Transcription-App/blob/main/inde
 ---
 
 
-## How It Works
+## Overview
 
 The diagram below outlines how the application turns a caption file into a plain-text document.
 

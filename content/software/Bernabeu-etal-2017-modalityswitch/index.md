@@ -63,7 +63,7 @@ The data come from a psychology experiment on word comprehension in which electr
 
 By creating this app, I tried to reach beyond the scope of open science at the time, which was often confined to files shared on data repositories. I made the case for using Shiny apps in science in a [blog post](/2017/the-case-for-data-dashboards-first-steps-in-r-shiny/) and in [slides](https://www.slideshare.net/PabloBernabeu/presenting-data-interactively-online-using-r-shiny-126064157).
 
-## How It Works
+## Overview
 
 The diagram below shows how the two choices in the app, whose data to plot and where on the scalp, combine into its four tabs.
 

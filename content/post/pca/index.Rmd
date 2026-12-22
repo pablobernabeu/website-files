@@ -8,7 +8,7 @@ authors:
 tags: [s, principal component analysis, statistics, dimensionality reduction, R]
 categories: [statistics, R]
 date: '2018-01-01'
-lastmod:
+lastmod: '2026-12-22'
 featured: true
 draft: false
 
