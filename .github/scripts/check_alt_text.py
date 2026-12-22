@@ -68,7 +68,8 @@ for dirpath, _dirs, filenames in os.walk(ROOT):
             continue
         for m in img_re.finditer(text):
             tag = m.group(0)
-            if alt_re.search(tag):
+            # '<img [^>]*>' in a code chunk is a regular expression, not an image.
+            if alt_re.search(tag) or tag.startswith("<img [^"):
                 continue
             entry = (path, lineno(text, m.start()), " ".join(tag.split())[:110])
             (missing_figure if is_generated_figure(tag) else missing_content).append(entry)
