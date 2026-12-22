@@ -32,7 +32,7 @@ projects: []
 ---
 
 
-Sometimes it's useful to do a bibliometric analysis. To this end, the [`rscopus_plus`](https://github.com/pablobernabeu/rscopus_plus) functions (Bernabeu, 2024) extend the R package [`rscopus`](https://github.com/muschellij2/rscopus) (Muschelli, 2022) to administer the search quota and enable specific searches and comparisons. 
+Sometimes it's useful to do a bibliometric analysis. To this end, the [`rscopus_plus`](https://github.com/pablobernabeu/rscopus_plus) functions (Bernabeu, 2024) extend the R package [`rscopus`](https://github.com/muschellij2/rscopus) (Muschelli, 2019) to administer the search quota and enable specific searches and comparisons. 
 
 - [`scopus_search_plus`](https://github.com/pablobernabeu/rscopus_plus/blob/main/scopus_search_plus.R) runs `rscopus::scopus_search` as many times as necessary based on the number of results and the search quota.
 
@@ -174,5 +174,5 @@ The total number of publications over the current period is shown in brackets af
 
 Bernabeu, P. (2024). *rscopus_plus*. OSF. https://doi.org/10.17605/OSF.IO/BUZQ6
 
-Muschelli, J. (2022). *Package ‘rscopus’*. Comprehensive R Archive Network (CRAN). https://cran.r-project.org/web/packages/rscopus/rscopus.pdf
+Muschelli, J. (2019). *rscopus: Scopus database 'API' interface* (Version 0.6.6) [Computer software]. Comprehensive R Archive Network (CRAN). https://doi.org/10.32614/CRAN.package.rscopus
 

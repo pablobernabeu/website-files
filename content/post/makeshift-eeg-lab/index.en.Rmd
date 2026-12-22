@@ -195,8 +195,8 @@ makeshift_lab %>%
 
 ### References
 
-Ledwidge, P., Foust, J., & Ramsey, A. (2018). Recommendations for developing an EEG laboratory at a primarily undergraduate institution. *Journal of Undergraduate Neuroscience Education, 17*(1), A10. https://www.ncbi.nlm.nih.gov/pmc/articles/PMC6312138
+Ledwidge, P., Foust, J., & Ramsey, A. (2018). Recommendations for developing an EEG laboratory at a primarily undergraduate institution. *Journal of Undergraduate Neuroscience Education, 17*(1), A10–A19. https://www.ncbi.nlm.nih.gov/pmc/articles/PMC6312138
 
-Luck, S. J. (2014). Online Chapter 16: Setting up and running an ERP lab. In S. J. Luck (Ed.), *An introduction to
-the event-related potential technique*. Cambridge, MA: MIT Press. Retrieved from http://mitp-content-server.mit.edu:18180/books/content/sectbyfn?collid=books_pres_0&fn=Ch_16_0.pdf&id=8575
+Luck, S. J. (2014). Online Chapter 16: Setting up and running an ERP lab. In *An introduction to
+the event-related potential technique* (2nd ed.). MIT Press. http://mitp-content-server.mit.edu:18180/books/content/sectbyfn?collid=books_pres_0&fn=Ch_16_0.pdf&id=8575
 

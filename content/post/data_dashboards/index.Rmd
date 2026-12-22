@@ -453,7 +453,7 @@ dev.off()
 
 ```
 
-High-resolution plots can be rendered into a PDF document in a snap. Conveniently, all text is indexed, so it can be searched (Ctrl+f / Cmd+f / 🔍) ([see example](https://osf.io/2tpxn/)). Furthermore, you may also [merge the rendered PDF](http://www.ilovepdf.com/) with any other documents.
+High-resolution plots can be rendered into a PDF document in a snap. Conveniently, all text is indexed, so it can be searched (Ctrl+f / Cmd+f / 🔍) ([see example](https://osf.io/2tpxn/)). Furthermore, you may also [merge the rendered PDF](https://www.ilovepdf.com/) with any other documents.
 
 <div class="document-viewer-container" style="height: 80vh; min-height: 400px;">
 <iframe src="https://cdn.jsdelivr.net/gh/pablobernabeu/Modality-switch-effects-emerge-early-and-increase-throughout-conceptual-processing@master/ERPs/Plots/List%20plots%20per%20participant%20and%20brain%20area.pdf" width="100%" height="100%" style="border: none" title="Document Viewer" loading="lazy">

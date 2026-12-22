@@ -42,7 +42,7 @@ knitr::opts_chunk$set(message = FALSE, warning = FALSE, error = FALSE,
 
 Whereas the direction of main effects can be interpreted from the sign of the estimate, the interpretation of interaction effects often requires plots. This task is facilitated by the R package [`sjPlot`](https://cran.r-project.org/web/packages/sjPlot/sjPlot.pdf) (Lüdecke, 2022). In Bernabeu (2022), the sjPlot function called `plot_model` served as the basis for the creation of some [custom functions](https://github.com/pablobernabeu/language-sensorimotor-simulation-PhD-thesis/tree/main/R_functions). Two of these functions are [`deciles_interaction_plot`](https://github.com/pablobernabeu/language-sensorimotor-simulation-PhD-thesis/blob/main/R_functions/deciles_interaction_plot.R) and [`sextiles_interaction_plot`](https://github.com/pablobernabeu/language-sensorimotor-simulation-PhD-thesis/blob/main/R_functions/sextiles_interaction_plot.R). These functions allow the plotting of interactions between two continuous variables. In the case of `deciles_interaction_plot`, one of the variables is divided into ten bins, known as deciles, and the other variable is unchanged. In the case of `sextiles_interaction_plot`, one of the variables is divided into six bins, or sextiles, and the other variable is unchanged. Sample size per bin can be printed in the legend, which is particularly useful for research involving individual differences. 
 
-Below, we'll use these functions with models fitted using [`lmerTest`](https://cran.r-project.org/web/packages/lmerTest/lmerTest.pdf) (Kuznetsova et al., 2022), although the functions also work with several other models (see [sjPlot manual](https://cran.r-project.org/web/packages/sjPlot/sjPlot.pdf)). The plots can be reproduced using the materials at https://osf.io/gt5uf.
+Below, we'll use these functions with models fitted using [`lmerTest`](https://cran.r-project.org/web/packages/lmerTest/lmerTest.pdf) (Kuznetsova et al., 2020), although the functions also work with several other models (see [sjPlot manual](https://cran.r-project.org/web/packages/sjPlot/sjPlot.pdf)). The plots can be reproduced using the materials at https://osf.io/gt5uf.
 
 
 ## Deciles interaction plot
@@ -75,8 +75,8 @@ Below, we'll use these functions with models fitted using [`lmerTest`](https://c
 
 Bernabeu, P. (2022). *Language and sensorimotor simulation in conceptual processing: Multilevel analysis and statistical power*. Lancaster University. https://doi.org/10.17635/lancaster/thesis/1795
 
-Kuznetsova, A., Brockhoff, P. B., & Christensen, R. H. B. (2022). *Package ‘lmerTest’*. Comprehensive R Archive Network (CRAN). https://cran.r-project.org/web/packages/lmerTest/lmerTest.pdf
+Kuznetsova, A., Brockhoff, P. B., & Christensen, R. H. B. (2020). *lmerTest: Tests in linear mixed effects models* (Version 3.1-3) [Computer software]. Comprehensive R Archive Network (CRAN). https://doi.org/10.32614/CRAN.package.lmerTest
 
-Lüdecke, D. (2022). *Package ‘sjPlot’*. Comprehensive R Archive Network (CRAN). https://cran.r-project.org/web/packages/sjPlot/sjPlot.pdf
+Lüdecke, D. (2022). *sjPlot: Data visualization for statistics in social science* [Computer software]. Comprehensive R Archive Network (CRAN). https://doi.org/10.32614/CRAN.package.sjPlot
 
 

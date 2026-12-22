@@ -40,7 +40,7 @@ The script is shown below.
 
 ## References
 
-Guevara, E. R. (2010). NoWaC: A large web-based corpus for Norwegian. In *Proceedings of the NAACL HLT 2010 Sixth Web as Corpus Workshop* (pp. 1-7). https://aclanthology.org/W10-1501
+Guevara, E. R. (2010). NoWaC: A large web-based corpus for Norwegian. In *Proceedings of the NAACL HLT 2010 Sixth Web as Corpus Workshop* (pp. 1–7). Association for Computational Linguistics. https://aclanthology.org/W10-1501
 
 Rodina, Y., & Westergaard, M. (2015). Grammatical gender in Norwegian: Language acquisition and language change. *Journal of Germanic Linguistics, 27*(2), 145–187. https://doi.org/10.1017/S1470542714000245
 

@@ -13,7 +13,7 @@ tags:
   - credible intervals
   - s
 subtitle: ''
-summary: "Here I share the format applied to tables presenting the results of Bayesian models in Bernabeu (2022). The sample table presents a mixed-effects model that was fitted using the R package 'brms' (Bürkner et al., 2022)."
+summary: "Here I share the format applied to tables presenting the results of Bayesian models in Bernabeu (2022). The sample table presents a mixed-effects model that was fitted using the R package 'brms' (Bürkner, 2022)."
 authors: []
 lastmod: 
 featured: no
@@ -39,7 +39,7 @@ xaringanExtra::use_clipboard()
 ```
 
 
-Here I share the format applied to tables presenting the results of *Bayesian* models in Bernabeu (2022; the [table for frequentist models is covered in this other post](/2022/a-table-of-results-for-frequentist-mixed-effects-models-grouping-variables-and-specifying-random-slopes)). The sample table presents a Bayesian mixed-effects model that was fitted using the R package [`brms`](https://cran.r-project.org/web/packages/brms/brms.pdf) (Bürkner et al., 2022). The mixed effects were driven by the maximal principle (Brauer & Curtin, 2018). The format of the table resembles one of the examples published by the [American Psychological Association](https://apastyle.apa.org/style-grammar-guidelines/tables-figures/sample-tables). However, there are also deviations from those examples. For instance, in the present table, the effects are grouped under informative labels to facilitate the readers' comprehension, using the [`kableExtra`](https://cran.r-project.org/web/packages/kableExtra/kableExtra.pdf) package (Zhu, 2022). Furthermore, the random slopes are specified using superscript letters and a footnote. The table can be reproduced using the materials at https://osf.io/gt5uf.
+Here I share the format applied to tables presenting the results of *Bayesian* models in Bernabeu (2022; the [table for frequentist models is covered in this other post](/2022/a-table-of-results-for-frequentist-mixed-effects-models-grouping-variables-and-specifying-random-slopes)). The sample table presents a Bayesian mixed-effects model that was fitted using the R package [`brms`](https://cran.r-project.org/web/packages/brms/brms.pdf) (Bürkner, 2022). The mixed effects were driven by the maximal principle (Brauer & Curtin, 2018). The format of the table resembles one of the examples published by the [American Psychological Association](https://apastyle.apa.org/style-grammar-guidelines/tables-figures/sample-tables). However, there are also deviations from those examples. For instance, in the present table, the effects are grouped under informative labels to facilitate the readers' comprehension, using the [`kableExtra`](https://cran.r-project.org/web/packages/kableExtra/kableExtra.pdf) package (Zhu, 2021). Furthermore, the random slopes are specified using superscript letters and a footnote. The table can be reproduced using the materials at https://osf.io/gt5uf.
 
 
 ### Loading packages and the results of the models
@@ -457,7 +457,7 @@ Bernabeu, P. (2022). *Language and sensorimotor simulation in conceptual process
 
 Brauer, M., & Curtin, J. J. (2018). Linear mixed-effects models and the analysis of nonindependent data: A unified framework to analyze categorical and continuous independent variables that vary within-subjects and/or within-items. *Psychological Methods, 23*(3), 389–411. https://doi.org/10.1037/met0000159
 
-Bürkner, P.-C., Gabry, J., Weber, S., Johnson, A., Modrak, M., Badr, H. S., Weber, F., Ben-Shachar, M. S., & Rabel, H. (2022). *Package ‘brms’*. Comprehensive R Archive Network (CRAN). https://cran.r-project.org/web/packages/brms/brms.pdf
+Bürkner, P.-C. (2022). *brms: Bayesian regression models using 'Stan'* (Version 2.17.0) [Computer software]. Comprehensive R Archive Network (CRAN). https://doi.org/10.32614/CRAN.package.brms
 
-Zhu, H. (2022). *Package ‘kableExtra’*. Comprehensive R Archive Network (CRAN). https://cran.r-project.org/web/packages/kableExtra/kableExtra.pdf
+Zhu, H. (2021). *kableExtra: Construct complex table with 'kable' and pipe syntax* (Version 1.3.4) [Computer software]. Comprehensive R Archive Network (CRAN). https://doi.org/10.32614/CRAN.package.kableExtra
 

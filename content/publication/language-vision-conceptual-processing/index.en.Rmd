@@ -88,7 +88,7 @@ graph TD
 ```
 ### Reference
 
-Bernabeu, P., Lynott, D., & Connell, L. (2022). *Language and vision in conceptual processing: Multilevel analysis and statistical power*. OSF. https://osf.io/dnskh
+Bernabeu, P., Lynott, D., & Connell, L. (2022). *Language and vision in conceptual processing: Multilevel analysis and statistical power*. OSF. https://doi.org/10.17605/OSF.IO/UERYQ
 
 ### Related podcasts
 

@@ -58,7 +58,7 @@ library(papaja)
 ```
 
 
-This post presents a code-through of a Bayesian workflow in R, which can be reproduced using the materials at https://osf.io/gt5uf. The content is *closely* based on @bernabeu2022a, which was in turn based on lots of other references. In addition to those, you may wish to consider @nicenboimInprep, a book in preparation that is already available online (https://vasishth.github.io/bayescogsci/book).
+This post presents a code-through of a Bayesian workflow in R, which can be reproduced using the materials at https://osf.io/gt5uf. The content is *closely* based on @bernabeu2022a, which was in turn based on lots of other references. In addition to those, you may wish to consider @nicenboimInprep, a book that is also available online (https://vasishth.github.io/bayescogsci/book).
 
 In @bernabeu2022a, a Bayesian analysis was performed to complement the estimates that had been obtained in the frequentist analysis. Whereas the goal of the frequentist analysis had been hypothesis testing, for which $p$ values were used, the goal of the Bayesian analysis was parameter estimation. Accordingly, we estimated the posterior distribution of every effect, without calculating Bayes factors [for other examples of the same *estimation approach*, see @milekEavesdroppingHappinessRevisited2018; @preglaVariabilitySentenceComprehension2021; @rodriguez-ferreiroSemanticPrimingSchizotypal2020; for comparisons between estimation and hypothesis testing, see @cummingNewStatisticsWhy2014; @kruschkeBayesianNewStatistics2018; @schmalzWhatBayesFactor2021; @tendeiroReviewIssuesNull2019; @tendeiroOnTheWhite2022; @rouderBayesianInferencePsychology2018; @vanravenzwaaijAdvantagesMasqueradingIssues2021]. In the estimation approach, the estimates are interpreted by considering the position of their credible intervals in relation to the expected effect size. That is, the closer an interval is to an effect size of 0, the smaller the effect of that predictor. For instance, an interval that is symmetrically centred on 0 indicates a very small effect, whereas---in comparison---an interval that does not include 0 at all indicates a far larger effect.
 
@@ -73,7 +73,7 @@ Priors are one of the hardest nuts to crack in Bayesian statistics. First, it ca
 
 ## 1. Checking what priors can be set
 
-The `brms::get_prior` function can be used to check what effects in the model can be assigned a prior. The output (see [example](http://paul-buerkner.github.io/brms/reference/get_prior.html)) will include the current (perhaps default) prior on each effect.
+The `brms::get_prior` function can be used to check what effects in the model can be assigned a prior. The output (see [example](https://paul-buerkner.github.io/brms/reference/get_prior.html)) will include the current (perhaps default) prior on each effect.
 
 <script src="https://emgithub.com/embed-v2.js?target=https%3A%2F%2Fgithub.com%2Fpablobernabeu%2Flanguage-sensorimotor-simulation-PhD-thesis%2Fblob%2Fmain%2Fsemanticpriming%2Fbayesian_analysis%2Fprior_predictive_checks%2Fsemanticpriming_priorpredictivecheck_informativepriors.R%23L28-L100&style=a11y-dark&type=code&showBorder=on&showLineNumbers=on&showFileMeta=on&showFullPath=on&showCopy=on"></script>
 

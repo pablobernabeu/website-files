@@ -105,7 +105,7 @@ graph TD
 
 Alday, P. M. (2019). How much baseline correction do we need in ERP research? Extended GLM model can replace baseline correction while lifting its limits. *Psychophysiology*, *56*(12), e13451. <https://doi.org/10.1111/psyp.13451>
 
-Bardel, C., & Falk, Y. (2012). The L2 status factor and the declarative/procedural distinction. In J. Cabrelli, S. Flynn, & J. Rothman (Eds.), *Third Language Acquisition in Adulthood* (pp. 61--78). John Benjamins Publishing Company. <https://doi.org/10.1075/sibil.46.06bar>
+Bardel, C., & Falk, Y. (2012). The L2 status factor and the declarative/procedural distinction. In J. Cabrelli, S. Flynn, & J. Rothman (Eds.), *Third language acquisition in adulthood* (pp. 61--78). John Benjamins Publishing Company. <https://doi.org/10.1075/sibil.46.06bar>
 
 Brauer, M., & Curtin, J. J. (2018). Linear mixed-effects models and the analysis of nonindependent data: A unified framework to analyze categorical and continuous independent variables that vary within-subjects and/or within-items. *Psychological Methods*, *23*(3), 389--411. <https://doi.org/10.1037/met0000159>
 
@@ -121,7 +121,7 @@ González Alonso, J., Alemán Bañón, J., DeLuca, V., Miller, D., Pereira Soare
 
 González Alonso, J., Bernabeu, P., Silva, G., DeLuca, V., Poch, C., Ivanova, I., & Rothman, J. (2025). Starting from the very beginning: Unraveling third language (L3) development with longitudinal data from artificial language learning and EEG. *International Journal of Multilingualism*, *22*(1), 119--142. <https://doi.org/10.1080/14790718.2024.2415993>
 
-Grossmann, J. A., Aschenbrenner, S., Teichmann, B., & Meyer, P. (2023). Foreign language learning can improve response inhibition in individuals with lower baseline cognition: Results from a randomized controlled superiority trial. *Frontiers in Aging Neuroscience*, *15*. <https://doi.org/10.3389/fnagi.2023.1123185>
+Grossmann, J. A., Aschenbrenner, S., Teichmann, B., & Meyer, P. (2023). Foreign language learning can improve response inhibition in individuals with lower baseline cognition: Results from a randomized controlled superiority trial. *Frontiers in Aging Neuroscience*, *15*, Article 1123185. <https://doi.org/10.3389/fnagi.2023.1123185>
 
 Hudson Kam, C. L., & Newport, E. L. (2005). Regularizing unpredictable variation: The roles of adult and child learners in language formation and change. *Language Learning and Development*, *1*(2), 151--195. <https://doi.org/10.1080/15475441.2005.9684215>
 
@@ -145,7 +145,7 @@ Pereira Soares, S. M., Kupisch, T., & Rothman, J. (2022). Testing potential tran
 
 Rothman, J. (2011). L3 syntactic transfer selectivity and typological determinacy: The typological primacy model. *Second Language Research*, *27*(1), 107--127. <https://doi.org/10.1177/0267658310386439>
 
-Rothman, J., Alemán Bañón, J., & González Alonso, J. (2015). Neurolinguistic measures of typological effects in multilingual transfer: Introducing an ERP methodology. *Frontiers in Psychology*, *6*. <https://doi.org/10.3389/fpsyg.2015.01087>
+Rothman, J., Alemán Bañón, J., & González Alonso, J. (2015). Neurolinguistic measures of typological effects in multilingual transfer: Introducing an ERP methodology. *Frontiers in Psychology*, *6*, Article 1087. <https://doi.org/10.3389/fpsyg.2015.01087>
 
 Sala, G., & Gobet, F. (2017). Does far transfer exist? Negative evidence from chess, music, and working memory training. *Current Directions in Psychological Science*, *26*(6), 515--520. <https://doi.org/10.1177/0963721417712760>
 
@@ -155,7 +155,7 @@ Stowe, L. A., Kaan, E., Sabourin, L., & Taylor, R. C. (2018). The sentence wrap-
 
 Swanson, H. L. (2015). Growth in working memory and inhibition predicts literacy in English language learners: A cross-sectional and longitudinal study. *Memory*, *23*(5), 748--773. <https://doi.org/10.1080/09658211.2014.927504>
 
-Uddén, J., & Männel, C. (2018). Artificial grammar learning and its neurobiology in relation to language processing and development. In S.-A. Rueschemeyer & M. G. Gaskell (Eds.), *The Oxford Handbook of Psycholinguistics* (p. 0). Oxford University Press. <https://doi.org/10.1093/oxfordhb/9780198786825.013.33>
+Uddén, J., & Männel, C. (2018). Artificial grammar learning and its neurobiology in relation to language processing and development. In S.-A. Rueschemeyer & M. G. Gaskell (Eds.), *The Oxford handbook of psycholinguistics* (2nd ed., pp. 754--783). Oxford University Press. <https://doi.org/10.1093/oxfordhb/9780198786825.013.33>
 
 Wendebourg, K., Öttl, B., Meurers, D., & Kaup, B. (2025). Semantic information boosts the acquisition of a novel grammatical system in different presentation formats. *Language and Cognition*, *17*, e30. <https://doi.org/10.1017/langcog.2023.47>
 

@@ -36,7 +36,7 @@ I am dealing with nested data, and I remember from an article by [Clark (1973)](
 <div style='padding-left: min(60px, 8vw);'>
 <blockquote style='color: black; background-color: #F4FFF3; margin-bottom: 55px;'>
 
-In the early days, researchers would aggregate the data across these repeated measures to prevent the violation of the assumption of independence of observations, which is one of the most important assumptions in statistics. With the advent of mixed-effects models, researchers began accounting for these repeated measures using random intercepts and slopes. However, problems of convergence led many researchers to remove random slopes. This became widespread until, over the past few years, we have realised that random slopes are necessary to prevent an inflation of the Type I error due to the violation of the assumption of independence ([Brauer & Curtin, 2018](https://psych.wisc.edu/Brauer/BrauerLab/wp-content/uploads/2014/04/Brauer-Curtin-2018-on-LMEMs.pdf); [Singmann & Kellen, 2019](http://singmann.org/download/publications/singmann_kellen-introduction-mixed-models.pdf)). Please see Table 17 in Brauer and Curtin (2018). For these reasons, the models in the current article are anti-conservative. To redress this problem, please consider the inclusion of random slopes by participant for all between-items variables [e.g., `(stimulus_condition | participant)`], and random slopes by item for all between-participants variables [e.g., `(extraversion | item)`]. Interaction terms should also have the corresponding slopes, except when the variables in the interaction vary within different units, that is, one between participants and one between items ([Brauer & Curtin, 2018](https://psych.wisc.edu/Brauer/BrauerLab/wp-content/uploads/2014/04/Brauer-Curtin-2018-on-LMEMs.pdf)). Each of the random intercepts and random slopes included in the model should be noted in the main text, for instance using footnotes in the results table (see [example](https://bookdown.org/pablobernabeu/language-sensorimotor-conceptual-processing-statistical-power/study-2.1-semantic-priming.html#semanticpriming-results)).
+In the early days, researchers would aggregate the data across these repeated measures to prevent the violation of the assumption of independence of observations, which is one of the most important assumptions in statistics. With the advent of mixed-effects models, researchers began accounting for these repeated measures using random intercepts and slopes. However, problems of convergence led many researchers to remove random slopes. This became widespread until, over the past few years, we have realised that random slopes are necessary to prevent an inflation of the Type I error due to the violation of the assumption of independence ([Brauer & Curtin, 2018](https://doi.org/10.1037/met0000159); [Singmann & Kellen, 2019](https://doi.org/10.4324/9780429318405-2)). Please see Table 17 in Brauer and Curtin (2018). For these reasons, the models in the current article are anti-conservative. To redress this problem, please consider the inclusion of random slopes by participant for all between-items variables [e.g., `(stimulus_condition | participant)`], and random slopes by item for all between-participants variables [e.g., `(extraversion | item)`]. Interaction terms should also have the corresponding slopes, except when the variables in the interaction vary within different units, that is, one between participants and one between items ([Brauer & Curtin, 2018](https://doi.org/10.1037/met0000159)). Each of the random intercepts and random slopes included in the model should be noted in the main text, for instance using footnotes in the results table (see [example](https://bookdown.org/pablobernabeu/language-sensorimotor-conceptual-processing-statistical-power/study-2.1-semantic-priming.html#semanticpriming-results)).
 
 </blockquote>
 </div>
@@ -155,7 +155,7 @@ I wanted to ask please, do you know of any issues with the max iterations being 
 <div style='padding-left: min(60px, 8vw);'>
 <blockquote style='color: black; background-color: #F4FFF3; margin-bottom: 55px;'>
 
-There are no side-effects to increasing the number of iterations (see Remedy 6 in [Brauer & Curtin, 2018](https://psych.wisc.edu/Brauer/BrauerLab/wp-content/uploads/2014/04/Brauer-Curtin-2018-on-LMEMs.pdf)).
+There are no side-effects to increasing the number of iterations (see Remedy 6 in [Brauer & Curtin, 2018](https://doi.org/10.1037/met0000159)).
 
 </blockquote>
 </div>
@@ -164,11 +164,11 @@ There are no side-effects to increasing the number of iterations (see Remedy 6 i
 
 ## References
 
-Brauer, M., & Curtin, J. J. (2018). Linear mixed-effects models and the analysis of nonindependent data: A unified framework to analyze categorical and continuous independent variables that vary within-subjects and/or within-items. *Psychological Methods, 23*(3), 389-411. https://doi.org/10.1037/met0000159
+Brauer, M., & Curtin, J. J. (2018). Linear mixed-effects models and the analysis of nonindependent data: A unified framework to analyze categorical and continuous independent variables that vary within-subjects and/or within-items. *Psychological Methods, 23*(3), 389–411. https://doi.org/10.1037/met0000159
 
-Clark, H. H. (1973). The language-as-fixed-effect fallacy: A critique of language statistics in psychological research. *Journal of Verbal Learning and Verbal Behavior, 12*(4), 335-359. https://doi.org/10.1016/S0022-5371(73)80014-3
+Clark, H. H. (1973). The language-as-fixed-effect fallacy: A critique of language statistics in psychological research. *Journal of Verbal Learning and Verbal Behavior, 12*(4), 335–359. https://doi.org/10.1016/S0022-5371(73)80014-3
 
 Luke, S. G. (2017). Evaluating significance in linear mixed-effects models in R. *Behavior Research Methods, 49*(4), 1494–1502. https://doi.org/10.3758/s13428-016-0809-y
 
-Singmann, H., & Kellen, D. (2019). An introduction to mixed models for experimental psychology. In D. H. Spieler & E. Schumacher (Eds.), *New Methods in Cognitive Psychology* (pp. 4–31). Hove, UK: Psychology Press. http://singmann.org/download/publications/singmann_kellen-introduction-mixed-models.pdf
+Singmann, H., & Kellen, D. (2019). An introduction to mixed models for experimental psychology. In D. H. Spieler & E. Schumacher (Eds.), *New methods in cognitive psychology* (pp. 4–31). Routledge. https://doi.org/10.4324/9780429318405-2
 

@@ -169,7 +169,7 @@ According to Field et al. (2012), we would want:
 - Model **fit** > .9
 - All **communalities** > .7
 
-If any of this fails, consider changing the number of factors. Next, the rotated components that have been 'extracted' from the core of the set of variables can be added to the dataset. This would enable the use of these components as new variables that might prove powerful and useful (as in [this research](http://onlinelibrary.wiley.com/doi/10.1111/j.1551-6709.2010.01157.x/full)).
+If any of this fails, consider changing the number of factors. Next, the rotated components that have been 'extracted' from the core of the set of variables can be added to the dataset. This would enable the use of these components as new variables that might prove powerful and useful (as in [this research](https://doi.org/10.1111/j.1551-6709.2010.01157.x)).
 
     dataset = cbind(dataset, pc2$scores)
     summary(dataset$RC1, dataset$RC2)
@@ -216,5 +216,7 @@ An example of these analyses is available on GitHub, in the [`norms.R` script](h
 
 Bernabeu, P. (2018). *Dutch modality exclusivity norms for 336 properties and 411 concepts*. PsyArXiv. https://doi.org/10.31234/osf.io/s2c5h
 
-Field, A. P., Miles, J., & Field, Z. (2012). *Discovering Statistics Using R*. London, UK: Sage.
+Field, A. P., Miles, J., & Field, Z. (2012). *Discovering statistics using R*. Sage.
+
+Lynott, D., & Connell, L. (2009). Modality exclusivity norms for 423 object properties. *Behavior Research Methods, 41*(2), 558–564. https://doi.org/10.3758/BRM.41.2.558
 

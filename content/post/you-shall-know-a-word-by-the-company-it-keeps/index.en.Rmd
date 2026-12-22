@@ -98,7 +98,7 @@ Above each plot, a table gives the mean rescaled score of each group on the firs
 
 ### Reuters Newswire: Finance vs Energy
 
-The first corpus combines two newswire samples from the `tm` package ([Feinerer et al., 2008](https://doi.org/10.18637/jss.v025.i05)): `acq`, with 50 Reuters articles on corporate acquisitions, and `crude`, with 20 articles on crude oil markets. Both samples come from Reuters-21578, a collection of stories from the 1987 Reuters newswire that has served as a standard text categorisation benchmark since the 1990s ([Lewis, 1997](http://kdd.ics.uci.edu/databases/reuters21578/reuters21578.html)). The code builds a TF-IDF-weighted term-document matrix and reduces it to a 20-dimensional LSA space with truncated SVD. It then uses `LSAfun::Cosine()` ([Günther et al., 2015](https://doi.org/10.3758/s13428-014-0529-0)) to compute pairwise cosine similarities, a standard measure of how closely two word vectors align, on a scale from −1 (opposite) to +1 (identical). The similarities are printed at the end of the code, and Table 1 and Figure 1 show the PCA projection.
+The first corpus combines two newswire samples from the `tm` package ([Feinerer et al., 2008](https://doi.org/10.18637/jss.v025.i05)): `acq`, with 50 Reuters articles on corporate acquisitions, and `crude`, with 20 articles on crude oil markets. Both samples come from Reuters-21578, a collection of stories from the 1987 Reuters newswire that has served as a standard text categorisation benchmark since the 1990s ([Lewis, 1997](https://kdd.ics.uci.edu/databases/reuters21578/reuters21578.html)). The code builds a TF-IDF-weighted term-document matrix and reduces it to a 20-dimensional LSA space with truncated SVD. It then uses `LSAfun::Cosine()` ([Günther et al., 2015](https://doi.org/10.3758/s13428-014-0529-0)) to compute pairwise cosine similarities, a standard measure of how closely two word vectors align, on a scale from −1 (opposite) to +1 (identical). The similarities are printed at the end of the code, and Table 1 and Figure 1 show the PCA projection.
 
 ```{r lsa-reuters, message=FALSE, warning=FALSE, collapse=TRUE}
 pkgs <- c("LSAfun", "tm", "ggplot2", "plotly")
@@ -481,7 +481,7 @@ Large pretrained models based on Transformers, such as BERT ([Devlin et al., 201
 
 ## Fluency and Accuracy
 
-LLMs are first optimised for fluency. In pretraining, they learn to predict plausible continuations, with no built-in fact-checking. Later fine-tuning with human feedback makes them more helpful and somewhat more truthful, though they still make simple mistakes ([Ouyang et al., 2022](https://doi.org/10.48550/arXiv.2203.02155)). As [Radford et al. (2019)](https://cdn.openai.com/better-language-models/language_models_are_unsupervised_multitask_learners.pdf) describe for GPT-2, the training objective is to predict the next token in a sequence from all the tokens that precede it. That objective rewards fluent, likely text, and nothing in it rewards the model for replying 'I don't know'. Using their TruthfulQA benchmark, [Lin et al. (2022)](https://doi.org/10.18653/v1/2022.acl-long.229) found that GPT-3 and other models of the time generated many false answers that mimic popular misconceptions. The largest models were generally the *least* truthful, which is what one would expect if models learn false answers from their training data and larger models imitate that data more closely. Models therefore tend to guess when unsure, and to do so with confidence.
+LLMs are first optimised for fluency. In pretraining, they learn to predict plausible continuations, with no built-in fact-checking. Later fine-tuning with human feedback makes them more helpful and somewhat more truthful, though they still make simple mistakes ([Ouyang et al., 2022](https://doi.org/10.52202/068431-2011)). As [Radford et al. (2019)](https://cdn.openai.com/better-language-models/language_models_are_unsupervised_multitask_learners.pdf) describe for GPT-2, the training objective is to predict the next token in a sequence from all the tokens that precede it. That objective rewards fluent, likely text, and nothing in it rewards the model for replying 'I don't know'. Using their TruthfulQA benchmark, [Lin et al. (2022)](https://doi.org/10.18653/v1/2022.acl-long.229) found that GPT-3 and other models of the time generated many false answers that mimic popular misconceptions. The largest models were generally the *least* truthful, which is what one would expect if models learn false answers from their training data and larger models imitate that data more closely. Models therefore tend to guess when unsure, and to do so with confidence.
 
 Ask an LLM about a niche historical event, and it may cheerfully invent plausible-sounding dates, names and citations. Ask it about a scientific finding at the edges of its training data, and it may blend two real studies into one fictional hybrid, complete with a convincing journal name. This phenomenon, known as *hallucination*, may never be patched away entirely. [Z. Xu et al. (2024)](https://doi.org/10.48550/arXiv.2401.11817) proved, in a formal setting, that any computable LLM used as a general problem solver will inevitably hallucinate, because no such model can learn every computable function. Since that formal setting is part of the real world, they argue, the same limit applies to real-world LLMs. [Kalai et al. (2025)](https://doi.org/10.48550/arXiv.2509.04664) counter that the limit binds only base models, since a model that answers 'I don't know' when unsure need not hallucinate. In their analysis, models guess because training and most benchmarks score an abstention no better than a wrong answer. The model's fluency thus becomes its greatest liability, as it weaves a convincing narrative whether or not the facts support it.
 
@@ -517,7 +517,11 @@ Brown, T. B., Mann, B., Ryder, N., Subbiah, M., Kaplan, J., Dhariwal, P., Neelak
 
 Brunila, M., & LaViolette, J. (2022). What company do words keep? Revisiting the distributional semantics of J.R. Firth & Zellig Harris. In *Proceedings of NAACL 2022* (pp. 4403–4417). Association for Computational Linguistics. https://doi.org/10.18653/v1/2022.naacl-main.327
 
+Chen, Y., Benton, J., Radhakrishnan, A., Uesato, J., Denison, C., Schulman, J., Somani, A., Hase, P., Wagner, M., Roger, F., Mikulik, V., Bowman, S. R., Leike, J., Kaplan, J., & Perez, E. (2025). Reasoning models don't always say what they think. *arXiv*. https://doi.org/10.48550/arXiv.2505.05410
+
 Connell, L., & Lynott, D. (2024). What can language models tell us about human cognition? *Current Directions in Psychological Science, 33*(3), 181–189. https://doi.org/10.1177/09637214241242746
+
+Deerwester, S., Dumais, S. T., Furnas, G. W., Landauer, T. K., & Harshman, R. (1990). Indexing by latent semantic analysis. *Journal of the American Society for Information Science, 41*(6), 391–407. https://doi.org/10.1002/%28SICI%291097-4571%28199009%2941%3A6%3C391%3A%3AAID-ASI1%3E3.0.CO%3B2-9
 
 Devlin, J., Chang, M.-W., Lee, K., & Toutanova, K. (2019). BERT: Pre-training of deep bidirectional transformers for language understanding. In *Proceedings of NAACL-HLT 2019* (pp. 4171–4186). Association for Computational Linguistics. https://doi.org/10.18653/v1/N19-1423
 
@@ -527,13 +531,23 @@ Firth, J. R. (1957). A synopsis of linguistic theory, 1930–1955. In *Studies i
 
 Günther, F., Dudschig, C., & Kaup, B. (2015). LSAfun: An R package for computations based on latent semantic analysis. *Behavior Research Methods, 47*(4), 930–944. https://doi.org/10.3758/s13428-014-0529-0
 
+Harris, Z. S. (1954). Distributional structure. *Word, 10*(2–3), 146–162. https://doi.org/10.1080/00437956.1954.11659520
+
 He, J., Rungta, M., Koleczek, D., Sekhon, A., Wang, F. X., & Hasan, S. (2024). Does prompt formatting have any impact on LLM performance? *arXiv*. https://doi.org/10.48550/arXiv.2411.10541
+
+Kalai, A. T., Nachum, O., Vempala, S. S., & Zhang, E. (2025). Why language models hallucinate. *arXiv*. https://doi.org/10.48550/arXiv.2509.04664
+
+Kimi Team. (2025). Kimi K2: Open agentic intelligence. *arXiv*. https://doi.org/10.48550/arXiv.2507.20534
 
 Landauer, T. K., & Dumais, S. T. (1997). A solution to Plato's problem: The latent semantic analysis theory of acquisition, induction, and representation of knowledge. *Psychological Review, 104*(2), 211–240. https://doi.org/10.1037/0033-295X.104.2.211
 
-Lewis, D. D. (1997). *Reuters-21578 text categorization test collection, distribution 1.0* [Data set]. AT&T Labs–Research. http://kdd.ics.uci.edu/databases/reuters21578/reuters21578.html
+Lewis, D. D. (1997). *Reuters-21578 text categorization test collection, distribution 1.0* [Data set]. AT&T Labs–Research. https://kdd.ics.uci.edu/databases/reuters21578/reuters21578.html
+
+Li, K., Hopkins, A. K., Bau, D., Viégas, F., Pfister, H., & Wattenberg, M. (2023). Emergent world representations: Exploring a sequence model trained on a synthetic task. In *Proceedings of ICLR 2023*. https://doi.org/10.48550/arXiv.2210.13382
 
 Lin, S., Hilton, J., & Evans, O. (2022). TruthfulQA: Measuring how models mimic human falsehoods. In *Proceedings of the 60th Annual Meeting of the Association for Computational Linguistics (Volume 1: Long Papers)* (pp. 3214–3252). Association for Computational Linguistics. https://doi.org/10.18653/v1/2022.acl-long.229
+
+Lindsey, J., Gurnee, W., Ameisen, E., Chen, B., Pearce, A., Turner, N. L., Citro, C., Abrahams, D., Carter, S., Hosmer, B., Marcus, J., Sklar, M., Templeton, A., Bricken, T., McDougall, C., Cunningham, H., Henighan, T., Jermyn, A., Jones, A., … Batson, J. (2025). On the biology of a large language model. *Transformer Circuits Thread*. https://transformer-circuits.pub/2025/attribution-graphs/biology.html
 
 Louwerse, M. M. (2011). Symbol interdependency in symbolic and embodied cognition. *Topics in Cognitive Science, 3*(2), 273–302. https://doi.org/10.1111/j.1756-8765.2010.01106.x
 
@@ -544,6 +558,10 @@ Louwerse, M. M., & Zwaan, R. A. (2009). Language encodes geographical informatio
 Lund, K., & Burgess, C. (1996). Producing high-dimensional semantic spaces from lexical co-occurrence. *Behavior Research Methods, Instruments, & Computers, 28*(2), 203–208. https://doi.org/10.3758/BF03204766
 
 Mikolov, T., Chen, K., Corrado, G., & Dean, J. (2013). Efficient estimation of word representations in vector space. *arXiv*. https://doi.org/10.48550/arXiv.1301.3781
+
+OpenAI. (2023). GPT-4 technical report. *arXiv*. https://doi.org/10.48550/arXiv.2303.08774
+
+Ouyang, L., Wu, J., Jiang, X., Almeida, D., Wainwright, C. L., Mishkin, P., Zhang, C., Agarwal, S., Slama, K., Ray, A., Schulman, J., Hilton, J., Kelton, F., Miller, L., Simens, M., Askell, A., Welinder, P., Christiano, P., Leike, J., & Lowe, R. (2022). Training language models to follow instructions with human feedback. In *Advances in Neural Information Processing Systems* (Vol. 35, pp. 27730–27744). https://doi.org/10.52202/068431-2011
 
 Radford, A., Wu, J., Child, R., Luan, D., Amodei, D., & Sutskever, I. (2019). *Language models are unsupervised multitask learners*. OpenAI. https://cdn.openai.com/better-language-models/language_models_are_unsupervised_multitask_learners.pdf
 
@@ -560,3 +578,5 @@ Wu, M., Conde, J., Reviriego, P., & Brysbaert, M. (2026). How does fine-tuning i
 Xu, Q., Peng, Y., Nastase, S. A., Chodorow, M., Wu, M., & Li, P. (2025). Large language models without grounding recover non-sensorimotor but not sensorimotor features of human concepts. *Nature Human Behaviour, 9*(9), 1871–1886. https://doi.org/10.1038/s41562-025-02203-8
 
 Xu, Z., Jain, S., & Kankanhalli, M. (2024). Hallucination is inevitable: An innate limitation of large language models. *arXiv*. https://doi.org/10.48550/arXiv.2401.11817
+
+Zheng, M., Pei, J., Logeswaran, L., Lee, M., & Jurgens, D. (2024). When 'a helpful assistant' is not really helpful: Personas in system prompts do not improve performances of large language models. In *Findings of the Association for Computational Linguistics: EMNLP 2024* (pp. 15126–15154). Association for Computational Linguistics. https://doi.org/10.18653/v1/2024.findings-emnlp.888
