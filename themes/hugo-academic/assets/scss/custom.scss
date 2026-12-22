@@ -6247,7 +6247,8 @@ body.dark .lightable-classic :is(th, td) {
 
 // Caption lines that four posts write as <span style='font-size:90%; color: #899499;'>.
 // The grey is 5.8:1 on the dark page but 3.1:1 on the white one, where #5f696d is 5.6:1.
-body:not(.dark) .article-style span[style*="color: #899499"] {
+// The selector names the value alone, since hugo --minify drops the space after 'color:'.
+body:not(.dark) .article-style span[style*="#899499"] {
   color: #5f696d !important;
 }
 

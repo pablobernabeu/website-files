@@ -75,7 +75,7 @@ document.addEventListener("DOMContentLoaded", function() {
       s.textContent = "Expand";
       s.style.fontWeight = "bold";
       s.style.fontSize = "103%";
-      s.style.color = "#379E8A";
+      s.style.color = "var(--code-fold-expand, #237A69)";
     }
   });
 });
