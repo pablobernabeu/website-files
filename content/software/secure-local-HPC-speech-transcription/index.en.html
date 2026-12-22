@@ -26,16 +26,16 @@ tags:
   - data privacy
   - high-performance computing
   - privacy
-doi: 10.5281/zenodo.17624830
+doi: 10.5281/zenodo.24376789
 preregistered: false
 google_scholar: false
 open_materials: true
 open_data: true
-publication: 'Version 1.0.0 [Computer software]. Zenodo'
+publication: 'Version 2.2.1 [Computer software]. Zenodo'
 publication_short: ''
 diagram: true
-abstract: "Cloud-based speech-to-text services are convenient, but they often have file size limits, lack transparency for reproducible research and can pose privacy risks under regulations such as the General Data Protection Regulation (GDPR). This production-ready workflow runs OpenAI's Whisper models locally, so audio and transcripts stay on the user's own infrastructure. It scales to batch jobs on high-performance computing (HPC) clusters with GPU acceleration. For quality control and privacy, it can enhance the audio, attribute speech to speakers (diarisation), remove spurious repetitions produced by Whisper and mask personal names with context-aware filtering. Built around a single Python script, the workflow offers a reproducible and secure alternative for academic and enterprise transcription."
-summary: "A secure, local transcription workflow using OpenAI's Whisper, with batch processing on high-performance computing (HPC) clusters and built-in quality control. Designed for academic and enterprise use, it avoids the privacy and reproducibility limitations of cloud-based services."
+abstract: "Cloud-based speech-to-text services are convenient, but they often limit the size of files, do not report enough detail for the work to be reproduced and can pose privacy risks under regulations such as the General Data Protection Regulation (GDPR). This workflow runs OpenAI's Whisper models on a laptop or as batch jobs on a high-performance computing (HPC) cluster, so audio and transcripts stay on the user's own infrastructure. It can also enhance the audio, attribute speech to speakers (diarisation), remove spurious repetitions produced by Whisper, mask the personal names held in its dictionary and flag passages that need checking. Each run records its settings, its software versions and the checksums of its files."
+summary: "A local transcription workflow using OpenAI's Whisper, on a laptop or a high-performance computing (HPC) cluster, with optional speaker labels, name masking and flags for passages that need checking."
 featured: no
 url_code: https://github.com/pablobernabeu/secure_local_HPC_speech_transcription
 url_data: https://github.com/pablobernabeu/secure_local_HPC_speech_transcription/tree/main/example_output
@@ -69,12 +69,12 @@ slides: ''
 <div class="mermaid">
 graph TD
   A["Audio input"] --> B["Audio enhancement pipeline"]
-  B --> C["Whisper transcription<br/>with GPU acceleration"]
+  B --> C["Whisper transcription<br/>on a laptop or cluster"]
   H["Batch operations<br/>on HPC clusters"] --> C
   C --> D["Remove AI-generated<br/>repetitions"]
-  C --> E["Context-aware name masking"]
+  C --> E["Mask names held<br/>in the dictionary"]
   C --> F["Speaker diarisation"]
-  D --> G["Reproducible,<br/>privacy-preserving transcript"]
+  D --> G["Transcript, manifest and<br/>flags for review"]
   E --> G
   F --> G
 </div>
@@ -84,7 +84,7 @@ graph TD
 <p>If you use this workflow in your research, please cite:</p>
 <blockquote>
 <p class="hanging-indent">
-Bernabeu, P. (2025). <em>Secure and scalable speech transcription for local and HPC</em> (Version 1.0.0) [Computer software]. Zenodo. <a href="https://doi.org/10.5281/zenodo.17624830" class="uri">https://doi.org/10.5281/zenodo.17624830</a>
+Bernabeu, P. (2026). <em>Secure and scalable speech transcription for local and HPC</em> (Version 2.2.1) [Computer software]. Zenodo. <a href="https://doi.org/10.5281/zenodo.24376789" class="uri">https://doi.org/10.5281/zenodo.24376789</a>
 </p>
 </blockquote>
 </div>
