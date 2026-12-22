@@ -19,7 +19,7 @@ tags:
   - implicit learning
   - s
 subtitle: ''
-summary: 'Extension of the rscopus R package with functions that manage search quotas, retrieve DOIs for reference managers, search for additional DOIs, compare publication counts across topics, and visualize bibliometric comparisons over time.'
+summary: 'Extension of the rscopus R package with functions that manage search quotas, retrieve DOIs for reference managers, search for additional DOIs, compare publication counts across topics, and visualise bibliometric comparisons over time.'
 authors: []
 lastmod: ~
 featured: no
@@ -54,7 +54,7 @@ Sometimes it's useful to do a bibliometric analysis. To this end, the [`rscopus_
 
 ## Example of use
 
-As an example (also available [on GitHub](https://github.com/pablobernabeu/L2_L3_EF/blob/main/biblio_analysis.R)), we'll visualise the prevalence of three executive functions in the literatures on second and third language throughout the past two decades. 
+As an example (also available [on GitHub](https://github.com/pablobernabeu/L2_L3_EF/blob/main/biblio_analysis.R)), we'll visualise the prevalence of three cognitive functions in the literatures on second and third languages from 1990 to 2023. 
 
 First, we'll use [`scopus_comparison()`](https://github.com/pablobernabeu/rscopus_plus/blob/main/scopus_comparison.R) (fragment shown below).
 
@@ -90,11 +90,7 @@ search_period = 1990:2023
 quota = 20
 
 
-# Prevalence of three executive functions in second language studies from 2000 to 2023. 
-
-# In addition to "second language", the reference query includes the terms 
-# "learning" and "cognition" to make the scope of the search more relevant to 
-# the topic of interest. 
+# Prevalence of three cognitive functions in second language studies from 1990 to 2023. 
 
 reference_query = '"second language"'
 
@@ -126,11 +122,7 @@ plot_L2_EF =
         legend.position = 'none', plot.margin = margin(0, 0, 15, 0))
 
 
-# Prevalence of three executive functions in third language studies from 2000 to 2023. 
-
-# In addition to "third language", the reference query includes the terms "learning" 
-# and "cognition" to make the scope of the search more relevant to the topic of 
-# interest. 
+# Prevalence of three cognitive functions in third language studies from 1990 to 2023. 
 
 reference_query = '"third language"'
 
@@ -175,7 +167,7 @@ plot_L2_EF + plot_L3_EF +
 ```
 
 
-The total number of publications over the current period is shown between brackets after each query.
+The total number of publications over the current period is shown in brackets after each query.
 
 
 ## References

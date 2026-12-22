@@ -19,7 +19,7 @@ tags:
   - implicit learning
   - s
 subtitle: ''
-summary: 'Extension of the rscopus R package with functions that manage search quotas, retrieve DOIs for reference managers, search for additional DOIs, compare publication counts across topics, and visualize bibliometric comparisons over time.'
+summary: 'Extension of the rscopus R package with functions that manage search quotas, retrieve DOIs for reference managers, search for additional DOIs, compare publication counts across topics, and visualise bibliometric comparisons over time.'
 authors: []
 lastmod: ~
 featured: no
@@ -46,7 +46,7 @@ projects: []
 </div>
 <div id="example-of-use" class="section level2">
 <h2>Example of use</h2>
-<p>As an example (also available <a href="https://github.com/pablobernabeu/L2_L3_EF/blob/main/biblio_analysis.R">on GitHub</a>), we’ll visualise the prevalence of three executive functions in the literatures on second and third language throughout the past two decades.</p>
+<p>As an example (also available <a href="https://github.com/pablobernabeu/L2_L3_EF/blob/main/biblio_analysis.R">on GitHub</a>), we’ll visualise the prevalence of three cognitive functions in the literatures on second and third languages from 1990 to 2023.</p>
 <p>First, we’ll use <a href="https://github.com/pablobernabeu/rscopus_plus/blob/main/scopus_comparison.R"><code>scopus_comparison()</code></a> (fragment shown below).</p>
 <script src="https://emgithub.com/embed-v2.js?target=https%3A%2F%2Fgithub.com%2Fpablobernabeu%2Frscopus_plus%2Fblob%2Fmain%2Fscopus_comparison.R%23L2-L23&style=a11y-dark&type=code&showLineNumbers=on&showFileMeta=on&showCopy=on&fetchFromJsDelivr=on"></script>
 <p>Next, we’ll use <a href="https://github.com/pablobernabeu/rscopus_plus/blob/main/plot_scopus_comparison.R"><code>plot_scopus_comparison()</code></a> (fragment shown below).</p>
@@ -74,11 +74,7 @@ search_period = 1990:2023
 quota = 20
 
 
-# Prevalence of three executive functions in second language studies from 2000 to 2023. 
-
-# In addition to &quot;second language&quot;, the reference query includes the terms 
-# &quot;learning&quot; and &quot;cognition&quot; to make the scope of the search more relevant to 
-# the topic of interest. 
+# Prevalence of three cognitive functions in second language studies from 1990 to 2023. 
 
 reference_query = &#39;&quot;second language&quot;&#39;
 
@@ -110,11 +106,7 @@ plot_L2_EF =
         legend.position = &#39;none&#39;, plot.margin = margin(0, 0, 15, 0))
 
 
-# Prevalence of three executive functions in third language studies from 2000 to 2023. 
-
-# In addition to &quot;third language&quot;, the reference query includes the terms &quot;learning&quot; 
-# and &quot;cognition&quot; to make the scope of the search more relevant to the topic of 
-# interest. 
+# Prevalence of three cognitive functions in third language studies from 1990 to 2023. 
 
 reference_query = &#39;&quot;third language&quot;&#39;
 
@@ -156,7 +148,7 @@ plot_L2_EF + plot_L3_EF +
         legend.background = element_rect(color = &#39;grey80&#39;, fill = &#39;grey99&#39;), 
         legend.margin = margin(0, 5, 2, 0)) </code></pre>
 <p><img src="{{< blogdown/postref >}}index.en_files/figure-html/unnamed-chunk-1-1.png" width="720" alt="Two line charts of yearly publication percentages for working memory, inhibition and implicit learning, relative to second language and third language queries" /></p>
-<p>The total number of publications over the current period is shown between brackets after each query.</p>
+<p>The total number of publications over the current period is shown in brackets after each query.</p>
 </div>
 <div id="references" class="section level2">
 <h2>References</h2>
