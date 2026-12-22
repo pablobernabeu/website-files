@@ -73,7 +73,7 @@ graph TD
   C --> D["Info tab: HTML and CSS text<br/>plus rmarkdown output"]
   C --> E["Table tab: reactable<br/>(colours, bar charts)"]
   C --> F["Properties and Concepts tabs: plotly<br/>(principal component scatter plots,<br/>tooltips)"]
-  B --> G["Static Flexdashboard-only version<br/>on RPubs (Shiny removed)"]
+  B --> G["Static Flexdashboard-only version<br/>on this site (Shiny removed)"]
 {{< /diagram >}}
 
 The notes below describe the main steps and difficulties in developing the app, with excerpts from the code.
@@ -214,7 +214,7 @@ The notes below describe the main steps and difficulties in developing the app, 
      sprintf("%.2f", round(mean(selected_words()$Exclusivity),2)))))
    ```
 
-## Static Version Published on RPubs
+## Static Version
 
 A reduced, [*static* version](https://pablobernabeu.github.io/dashboards/Dutch-modality-exclusivity-norms/) makes the content more widely available. Without some of the reactive features, the dashboard can be published as a standard website (e.g., on a personal website or on [RPubs](https://rpubs.com/)) with no need for a Shiny server. Although this type of website is called 'static', it can keep many interactive features through JavaScript-based R packages such as leaflet for maps, DT for tables and plotly for plots.
 

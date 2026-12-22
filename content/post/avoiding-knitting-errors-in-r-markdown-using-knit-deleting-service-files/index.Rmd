@@ -11,7 +11,7 @@ tags:
   - papaja
   - render
 subtitle: ''
-summary: 'The function knit_deleting_service_files() helps avoid (R) Markdown knitting errors caused by files and folders remaining from previous knittings (e.g., manuscript.tex, ZHJhZnQtYXBhLlJtZA==.Rmd, manuscript.synctex.gz). The only obligatory argument for this function is the name of a .Rmd or .md file. The optional argument is a path to a directory containing this file. The function first offers deleting potential service files and folders in the directory. A confirmation is required in the console (see screenshot below). Next, the document is knitted. Last, the function offers deleting potential service files and folders again.'
+summary: 'The function knit_deleting_service_files() helps avoid (R) Markdown knitting errors caused by files and folders remaining from previous knittings (e.g., manuscript.tex, ZHJhZnQtYXBhLlJtZA==.Rmd, manuscript.synctex.gz). The only obligatory argument for this function is the name of a .Rmd or .md file. The optional argument is a path to a directory containing this file. The function first offers to delete potential service files and folders in the directory. A confirmation is required in the console (see screenshot below). Next, the document is knitted. Last, the function offers to delete potential service files and folders again.'
 authors: []
 lastmod: '2021-12-17T21:46:06Z'
 featured: no
@@ -26,7 +26,7 @@ projects: []
 
 The function [`knit_deleting_service_files()`](https://github.com/pablobernabeu/knit_deleting_service_files/blob/main/knit_deleting_service_files.R) helps avoid (R) Markdown [knitting errors](/2021/tackling-knitting-errors-in-r-markdown/) caused by files and folders remaining from previous knittings (e.g., manuscript.tex, ZHJhZnQtYXBhLlJtZA==.Rmd, manuscript.synctex.gz). The only obligatory argument for this function is the name of a .Rmd or .md file. The optional argument is a path to a directory containing this file.
 
-The function first offers deleting potential service files and folders, for which the user's approval is requested in the console (see screenshot below). Next, the document is knitted. Last, the function offers deleting potential service files and folders again.
+The function first offers to delete potential service files and folders, for which the user's approval is requested in the console (see screenshot below). Next, the document is knitted. Last, the function offers to delete potential service files and folders again.
 
 NOTE: The deletions, if accepted, are irreversible as they are made through [`unlink()`](https://stat.ethz.ch/R-manual/R-devel/library/base/html/unlink.html). Therefore, our familiar adage truly applies: this function comes with ABSOLUTELY NO WARRANTY. Please ensure you understand the [source code](https://github.com/pablobernabeu/knit_deleting_service_files/blob/main/knit_deleting_service_files.R) before using the function.
 

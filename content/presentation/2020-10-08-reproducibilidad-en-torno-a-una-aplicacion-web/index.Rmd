@@ -47,15 +47,15 @@ projects: []
 ---
 
 
-### Overview
+### Resumen
 
 ```{=html}
 <div class="mermaid">
 graph TD
-  A["Aplicacion web en R<br/>(shiny, flexdashboard)"] --> B["Uso sin programar"]
+  A["Aplicación web en R<br/>(shiny, flexdashboard)"] --> B["Uso sin programar"]
   A --> C["Exportar registro<br/>de actividad"]
-  A --> D["Codigo abierto:<br/>compartir, investigar, editar"]
-  A --> E["Exportar codigo R<br/>ajustado a cada usuario"]
+  A --> D["Código abierto:<br/>compartir, investigar, editar"]
+  A --> E["Exportar código R<br/>ajustado a cada usuario"]
   C --> F["Reproducibilidad"]
   D --> F
   E --> F

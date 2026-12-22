@@ -12,7 +12,7 @@ hide_metadata: true
 
 *Last updated: 7 December 2026*
 
-This is a static personal academic website. Its configuration does not enable site-owned analytics.
+This is a static personal academic website, and it runs no analytics of its own.
 
 ## Comments
 

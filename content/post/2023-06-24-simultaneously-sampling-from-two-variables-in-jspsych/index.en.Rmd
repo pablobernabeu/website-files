@@ -10,7 +10,7 @@ tags:
   - javascript
   - s
 subtitle: ''
-summary: 'Implementation using position indices in a for-of loop to simultaneously sample from two variables in jsPsych, enabling parallel presentation of prime and target words with synchronized trial indexing.'
+summary: 'Implementation using position indices in a for-of loop to simultaneously sample from two variables in jsPsych, enabling parallel presentation of prime and target words with synchronised trial indexing.'
 authors: []
 featured: no
 image:
@@ -29,7 +29,7 @@ In addition to the parallel sampling, I wonder how I could save the same trial i
 
 ## Solution
 
-Finally I solved this using position indices in a for-of loop (see below: `For loop that creates trial information iteratively over trials (3 steps)`).
+Finally, I solved this using position indices in a for-of loop (see below: `For loop that creates trial information iteratively over trials (3 steps)`).
 
 ```
 <!DOCTYPE html>

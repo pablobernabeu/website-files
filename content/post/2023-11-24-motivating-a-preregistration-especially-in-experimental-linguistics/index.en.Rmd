@@ -36,9 +36,9 @@ The number of researcher degrees of freedom, and their unforeseen influence, can
 
 ### How to gather the strength
 
-The best argument to motivate a preregistration may be that does not incur any extra time. It only requires frontloading an important portion of the work. This effort will be rewarded when the study is published, as preregistered analyses are received with greater trust by peer-reviewers and other readers. 
+The best argument to motivate a preregistration may be that it does not incur any extra time. It only requires frontloading an important portion of the work. This effort will be rewarded when the study is published, as preregistered analyses are received with greater trust by peer-reviewers and other readers. 
 
-If any contributors of a project can gather just enough time and interest to initiate a preregistration in time, the researchers can attempt to pocket this important asset for their study. They will reap the reward in time, and so will their field of research at large.
+If any contributors to a project can gather just enough time and interest to initiate a preregistration in time, the researchers can attempt to pocket this important asset for their study. They will reap the reward in time, and so will their field of research at large.
 
 ### What to do
 
@@ -48,7 +48,7 @@ The degree of detail in the preregistration can be determined by the researchers
 
 ### Solace
 
-Preregistration is not perfect, but is a lesser evil that reduces the misuse of statistical analysis in science (Mertzen et al., 2021; Roettger, 2023).
+Preregistration is not perfect, but is a lesser evil that reduces the misuse of statistical analysis in science (Mertzen et al., 2021; Roettger, 2021).
 
 > Even the strongest blizzards start with a single snowflake. (Sara Raasch) 
 

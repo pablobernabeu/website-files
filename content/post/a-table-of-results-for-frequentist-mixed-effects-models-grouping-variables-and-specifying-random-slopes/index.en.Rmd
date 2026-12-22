@@ -69,7 +69,7 @@ confint_semanticpriming_lmerTest =
 
 First, to facilitate the understanding of the results, the original names of the effects will be adjusted in the `lmerTest` summary and in the confidence intervals object. 
 
-Incidentally, the confidence intervals were obtained using the `confint.merMod` function from the `lme4` package, as neither `lmerTest` nor `lme4` currently provide confidence intervals in their default results output. However, computing the confidence intervals is uncomplicated ([see code](https://github.com/pablobernabeu/language-sensorimotor-simulation-PhD-thesis/blob/main/semanticpriming/frequentist_analysis/semanticpriming_lmerTest.R#L126-L130)).
+Incidentally, the confidence intervals were obtained using the `confint.merMod` function from the `lme4` package, as neither `lmerTest` nor `lme4` currently provides confidence intervals in its default output. However, computing the confidence intervals is uncomplicated ([see code](https://github.com/pablobernabeu/language-sensorimotor-simulation-PhD-thesis/blob/main/semanticpriming/frequentist_analysis/semanticpriming_lmerTest.R#L126-L130)).
 
 ```{r}
 

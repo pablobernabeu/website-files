@@ -46,7 +46,7 @@ projects: []
 <script>window.xaringanExtraClipboard(null, {"button":"Copy Code","success":"Copied!","error":"Press Ctrl+C to Copy"})</script>
 
 
-<p>Power calculations can feel reassuringly final. Choose an effect, enter a sample size and read off a percentage. That simplicity disappears in experiments where participants respond to many items. Participants and items both vary and their responses are crossed, so the model usually needs random slopes as well as random intercepts. A single power formula cannot capture that structure.</p>
+<p>Power calculations can feel reassuringly final. Choose an effect, enter a sample size and read off a percentage. That simplicity disappears in experiments where participants respond to many items. Participants and items both vary and are crossed with each other, so the model usually needs random slopes as well as random intercepts. A single power formula cannot capture that structure.</p>
 <p>I built <a href="/software/pilotr/">pilotr</a> (Bernabeu, 2026) to make the assumptions behind such a design visible before data collection. It stores a proposed study as a portable specification, simulates the observations that the specification implies and fits the planned analysis to them repeatedly. The R and Python packages read the same specification and generate the same data from the same seed. Below, I apply it to a semantic-priming study with 30 participants and 24 items to show what a design analysis has to weigh besides power.</p>
 <div id="development" class="section level2">
 <h2>Development</h2>
@@ -148,7 +148,7 @@ Figure 4: Precision, as the Probability That an Interval Excludes a Negligible E
 Figure 5: Magnitude Exaggeration Among the Statistically Significant Estimates, Against Power. Each design uses 12 replicates.
 </p>
 </div>
-<p>Type M error falls as power rises in both series, from about 1.4 (effect size) and 1.2 (sample size) at the lowest power to roughly 1 at the highest. With 12 replicates, it also wanders below 1, which a planning run with several hundred replicates would not.</p>
+<p>Type M error falls as power rises in both series, from about 1.4 (effect size) and 1.2 (sample size) at the lowest power to roughly 1 at the highest. With 12 replicates, it also wanders below 1, a deviation that several hundred replicates would shrink.</p>
 <p>Together, these diagnostics cover what a design analysis has to examine: detection, precision, magnitude error and singular fits. The frequent singular fits in this example call for a second look at the random-effects structure before anyone is recruited. Keeping that structure maximal protects the Type I error rate (Barr et al., 2013), and trimming it when the data cannot support it protects power (Matuschek et al., 2017). Simulation lets me weigh that trade-off while the design can still change.</p>
 </div>
 </div>

@@ -3,7 +3,7 @@
 
 title: "The case for data dashboards: First steps in R Shiny"
 subtitle: ""
-summary: "Dashboards for data visualisation, such as R Shiny and Tableau, allow the interactive exploration of data by means of drop-down lists and checkboxes, with no coding required from the final users. These web applications run on internet browsers, allowing for three viewing modes, catered to both analysts and the public at large: (1) private viewing (useful during analysis), (2) selective sharing (used within work groups), and (3) internet publication. Among the available platforms, R Shiny and Tableau stand out due to being relatively accessible to new users. Apps serve a broad variety of purposes. In science and beyond, these apps allow us to go the extra mile in sharing data. Alongside files and code shared in repositories, we can present the data in a website, in the form of plots or tables. This facilitates the public exploration of each section of the data (groups, participants, trials...) to anyone interested, and allows researchers to account for their proceeding in the analysis."
+summary: "Dashboards for data visualisation, such as R Shiny and Tableau, allow the interactive exploration of data by means of drop-down lists and checkboxes, with no coding required from the final users. These web applications run in internet browsers, allowing for three viewing modes, which cater for both analysts and the public at large: (1) private viewing (useful during analysis), (2) selective sharing (used within work groups), and (3) internet publication. Among the available platforms, R Shiny and Tableau stand out due to being relatively accessible to new users. Apps serve a broad variety of purposes. In science and beyond, these apps allow us to go the extra mile in sharing data. Alongside files and code shared in repositories, we can present the data on a website, in the form of plots or tables. This facilitates the public exploration of each section of the data (groups, participants, trials...) by anyone interested, and allows researchers to account for how they proceeded in the analysis."
 authors: []
 tags: [s, data presentation, dashboard, reproducibility, open science, open data, R, R Shiny, Flexdashboard]
 categories: [R, data dashboards, open data]
@@ -37,7 +37,7 @@ projects: []
 
 <img style = "float: right; margin-left: 30px;" width = "25%" src="https://pablobernabeu.github.io/2017/the-case-for-data-dashboards-first-steps-in-r-shiny/1.jpg" alt="OSF repository file listing for the modality switch experiment, with data files in a Dropbox folder" />
 
-Visualisation apps run on internet browsers. This allows for three options: private viewing (useful during analysis), selective sharing (used within work groups), or internet publication. Among the available platforms, [R Shiny](https://shiny.rstudio.com/) and [Tableau](https://www.tableau.com/) stand out due to being relatively accessible to new users. Apps serve a broad variety of purposes (see [this gallery](https://shiny.rstudio.com/gallery/) and [this one](https://www.tableau.com/products/desktop)). In science and beyond, these apps allow us to go [the extra mile in sharing data](https://www.frontiersin.org/articles/10.3389/fpsyg.2015.01782/full). Alongside files and code shared in repositories, we can present the data in a website, in the form of plots or tables. This facilitates the public exploration of each section of the data (groups, participants, trials...) [to anyone interested, and allows researchers to account for their proceeding](https://www.nature.com/articles/d41586-019-01506-x) in the analysis.
+Visualisation apps run in internet browsers. This allows for three options: private viewing (useful during analysis), selective sharing (used within work groups), or internet publication. Among the available platforms, [R Shiny](https://shiny.rstudio.com/) and [Tableau](https://www.tableau.com/) stand out due to being relatively accessible to new users. Apps serve a broad variety of purposes (see [this gallery](https://shiny.rstudio.com/gallery/) and [this one](https://www.tableau.com/products/desktop)). In science and beyond, these apps allow us to go [the extra mile in sharing data](https://www.frontiersin.org/articles/10.3389/fpsyg.2015.01782/full). Alongside files and code shared in repositories, we can present the data on a website, in the form of plots or tables. This facilitates the public exploration of each section of the data (groups, participants, trials...) [by anyone interested, and allows researchers to account for how they proceeded](https://www.nature.com/articles/d41586-019-01506-x) in the analysis.
 
 <img loading="lazy" decoding="async" width = '70%' src='https://pablobernabeu.github.io/2017/the-case-for-data-dashboards-first-steps-in-r-shiny/2.png' alt="Graphic titled Online visualisation apps in science, with The Extra Mile logo over an ERP waveform dashboard" />
 
@@ -45,11 +45,11 @@ Visualisation apps run on internet browsers. This allows for three options: priv
 
 Publishers and journals highly encourage authors to make the most of their data by facilitating its easy exploration by the readership--even though they don't normally offer the possibility of hosting any web applications yet.
 
-Apps can also prove valuable to those analysing the data. For instance, my app helped me to identify the extent of noise in a section of the data. Instead of running through a heavy score of code, the drop-down lists of the app let me seamlessly surf through the different sections.
+Apps can also prove valuable to those analysing the data. For instance, my app helped me to identify the extent of noise in a section of the data. Instead of running through a great deal of code, I could use the drop-down lists of the app to surf through the different sections.
 
 ![ERP waveform dashboard for Participant 1, anterior brain area, comparing three context-target conditions](https://pablobernabeu.github.io/2017/the-case-for-data-dashboards-first-steps-in-r-shiny/4.png)
 
-At a certain point, I found a data section that was consistently noisier than the rest, and eventually I had to discard it from further statistical analyses. Yet, instead of removing that from the app, I maintained it with a note attached. This particular trait in the data was rather salient.
+At a certain point, I found a data section that was consistently noisier than the rest, and eventually I had to discard it from further statistical analyses. Yet, instead of removing that from the app, I kept it with a note attached. This particular trait in the data was rather salient.
 
 ![ERP waveform dashboard for Participant 7, anterior brain area, showing a noticeably noisier signal](https://pablobernabeu.github.io/2017/the-case-for-data-dashboards-first-steps-in-r-shiny/5.png)
 
@@ -61,13 +61,13 @@ There are several platforms for creating apps (e.g., Tableau, D3.js, and R Shiny
 
 <img loading="lazy" decoding="async" style = "float: right; margin-left: 30px;" width = '30%' src='https://pablobernabeu.github.io/2017/the-case-for-data-dashboards-first-steps-in-r-shiny/6.png' alt="The five file areas of a Shiny app: Data, server, ui, Shiny deployer, and rsconnect folder" />
 
-Shiny apps draw on any standard R code that you may already have. This is most commonly plots or tables, but other stuff such as images or Markdown texts are valid too. This is a nice thing to keep in mind when having to create a new app. Part of the job may already be done! The app is distributed among five different areas.
+Shiny apps draw on any standard R code that you may already have. This is most commonly plots or tables, but other stuff such as images or Markdown texts is valid too. This is a nice thing to keep in mind when having to create a new app. Part of the job may already be done! The app is distributed among five different areas.
 
 - Data file(s): These are any data files you're using (e.g., with csv or rds extensions).
 
 ##### 1a. `server.R` script
 
-The `server` script contains the central processes: plots, tables, etc. Code that existed independently of the app app may be brought into this script by slightly adapting it. At the top, call the `shiny` library and any others used (e.g., 'ggplot2'), and also read in the data. The snippet below shows the beginning of an example `server.R` script.
+The `server` script contains the central processes: plots, tables, etc. Code that existed independently of the app may be brought into this script by slightly adapting it. At the top, call the `shiny` library and any others used (e.g., 'ggplot2'), and also read in the data. The snippet below shows the beginning of an example `server.R` script.
 
 ```
 
@@ -159,7 +159,7 @@ output$downloadPlot.1 <- downloadHandler(
 
 ##### 1b. `ui.R` script
 
-The `ui` script defines the user interface. For instance, a factor column in the data that has multiple categories may be neatly displayed with a drop-down list on the side bar of the website. The interface may present a central plot before by a legend key below. The snippet below shows the beginning of an example `ui.R` script.
+The `ui` script defines the user interface. For instance, a factor column in the data that has multiple categories may be neatly displayed with a drop-down list on the side bar of the website. The interface may present a central plot with a legend key below. The snippet below shows the beginning of an example `ui.R` script.
 
 ```
 
@@ -253,7 +253,7 @@ When the app is first deployed on the internet, a subfolder is automatically cre
 
 Steps to create a Shiny app from scratch:
 
-[**1. Tutorials (link).** Being open-source software, excellent directions are available through a Google search.](https://shiny.rstudio.com/articles/shinyapps.html)
+[**1. Tutorials (link).** As Shiny is open-source software, excellent directions are available through a Google search.](https://shiny.rstudio.com/articles/shinyapps.html)
 
 ![Google search results for r shiny tutorial, listing video tutorials, blogs and galleries with code](https://pablobernabeu.github.io/2017/the-case-for-data-dashboards-first-steps-in-r-shiny/7.png)
 
@@ -285,7 +285,7 @@ shinyApp(ui, server)
 
 Managing to run the app locally is a great first step before launching online (which may sometimes prove a bit trickier).
 
-[**2. User token (link).** Sign up and read in your private key—just to be done once in a computer.](https://shiny.rstudio.com/articles/shinyapps.html)
+[**2. User token (link).** Sign up and read in your private key—which only needs to be done once on each computer.](https://shiny.rstudio.com/articles/shinyapps.html)
 
 **3. Go for it.** After locally testing and saving the two main scripts (`ui.R` and `server.R`), run `deployApp()` to launch the app online.
 
@@ -300,11 +300,11 @@ entries = 50, streaming = FALSE)
 
 At best, the log output will mention any typos and unaccepted characters, pointing to specific lines in your code.
 
-It may take a couple of intense days to get a first Shiny app running. Although the usual rabbit holes do exist, years of Shiny have already yielded a sizeable body of free resources online (tutorials, blogs, vlogs). Moreover, there's also [the RStudio Community](https://community.rstudio.com/), and then StackOverflow etc., where you can post any needs/despair. Post your code, log, and explanation, and you’ll be rescued out in a couple of days. Long live those contributors.
+It may take a couple of intense days to get a first Shiny app running. Although the usual rabbit holes do exist, years of Shiny have already yielded a sizeable body of free resources online (tutorials, blogs, vlogs). Moreover, there's also [the RStudio Community](https://community.rstudio.com/), and then StackOverflow etc., where you can post any needs/despair. Post your code, log, and explanation, and you’ll be rescued in a couple of days. Long live those contributors.
 
 It's sometimes enough to upload a bare app, but you might then think it can look better.
 
-**5** (optional). **Advance.** Use tabs to combine multiple apps on one webpage, use different widgets, include a download option, etc. Tutorials like [this one on Youtube](https://www.youtube.com/watch?v=Q9sRKkaNveI) can take you there, especially those that provide the code, as in the description of that video. Use those scripts as templates. For example, I made use of tabs on the top of the dashboard in order to keep the side bar from having too many widgets. The appearance of these tabs can be adjusted. More importantly, the inputs in the sidebar can be modified depending on the active tab, by means of 'reactivity' conditions.
+**5** (optional). **Advance.** Use tabs to combine multiple apps on one webpage, use different widgets, include a download option, etc. Tutorials like [this one on YouTube](https://www.youtube.com/watch?v=Q9sRKkaNveI) can take you there, especially those that provide the code, as in the description of that video. Use those scripts as templates. For example, I made use of tabs on the top of the dashboard in order to keep the side bar from having too many widgets. The appearance of these tabs can be adjusted. More importantly, the inputs in the sidebar can be modified depending on the active tab, by means of 'reactivity' conditions.
 
 ```
 
@@ -436,9 +436,9 @@ The Shiny server (shinyapps.io) allows publishing dashboards built with various 
 
 #### Logistics
 
-Memory capacity can become an issue as you go on, which will be flagged in the error logs as: 'Shiny cannot use on-disk bookmarking'. This doesn't necessarily lead you to a paid subscription or to [host the website on a custom server](https://www.r-bloggers.com/alternative-approaches-to-scaling-shiny-with-rstudio-shiny-server-shinyproxy-or-custom-architecture/). Try pruning the data file, outsourcing data sections across the five available apps.
+Memory capacity can become an issue as you go on, which will be flagged in the error logs as: 'Shiny cannot use on-disk bookmarking'. This doesn't necessarily lead you to a paid subscription or to [host the website on a custom server](https://www.r-bloggers.com/alternative-approaches-to-scaling-shiny-with-rstudio-shiny-server-shinyproxy-or-custom-architecture/). Try pruning the data file, or spreading sections of the data across the five available apps.
 
-App providers have specific terms of use. To begin, Shiny has a free starter license with limited use, where free apps can handle a certain amount of data, and up to five apps may be created. Beyond that, RStudio offers a wide range of [subscriptions](http://www.shinyapps.io/#_pricing) starting at $9/month. For its part, Tableau in principle deals only with [subscriptions](https://www.tableau.com/pricing) from $35/month on. While they offer 1-year licenses to students and instructors for free, these don't include web hosting, unlike Shiny's free plan. [Further comparisons](https://www.linkedin.com/pulse/r-shiny-v-tableau-dawn-graphics-anand-gupta?lipi=urn%3Ali%3Apage%3Ad_flagship3_pulse_read%3BCDbB2MVuQA6l%2BRNxwqWzQg%3D%3D) of these platforms are available online. Last, I'll just mention a third language, [D3](https://d3js.org/), which is powerful, and may also be used [through R](https://rstudio.github.io/r2d3/).
+App providers have specific terms of use. To begin, Shiny has a free starter licence with limited use, where free apps can handle a certain amount of data, and up to five apps may be created. Beyond that, RStudio offered a wide range of [subscriptions](https://www.shinyapps.io/#_pricing) starting at $9/month at the time of writing. For its part, Tableau in principle dealt only with [subscriptions](https://www.tableau.com/pricing) from $35/month on. While they offer 1-year licences to students and instructors for free, these don't include web hosting, unlike Shiny's free plan. [Further comparisons](https://www.linkedin.com/pulse/r-shiny-v-tableau-dawn-graphics-anand-gupta?lipi=urn%3Ali%3Apage%3Ad_flagship3_pulse_read%3BCDbB2MVuQA6l%2BRNxwqWzQg%3D%3D) of these platforms are available online. Last, I'll just mention a third option, [D3](https://d3js.org/), which is powerful, and may also be used [through R](https://rstudio.github.io/r2d3/).
 
 In the case of very heavy data or frequent public use, if you don't want to host your Shiny app externally, you might consider rendering a PDF with your visualisations instead.
 
@@ -457,12 +457,12 @@ High-resolution plots can be rendered into a PDF document in a snap. Convenientl
 
 <div class="document-viewer-container" style="height: 80vh; min-height: 400px;">
 <iframe src="https://cdn.jsdelivr.net/gh/pablobernabeu/Modality-switch-effects-emerge-early-and-increase-throughout-conceptual-processing@master/ERPs/Plots/List%20plots%20per%20participant%20and%20brain%20area.pdf" width="100%" height="100%" style="border: none" title="Document Viewer" loading="lazy">
-<p>Your browser does not support embedded PDFs. <a href="https://cdn.jsdelivr.net/gh/pablobernabeu/Modality-switch-effects-emerge-early-and-increase-throughout-conceptual-processing@master/ERPs/Plots/List%20plots%20per%20participant%20and%20brain%20area.pdf" target="_blank">Download the PDF</a> instead.</p>
+<p>Your browser does not support embedded PDFs. <a href="https://cdn.jsdelivr.net/gh/pablobernabeu/Modality-switch-effects-emerge-early-and-increase-throughout-conceptual-processing@master/ERPs/Plots/List%20plots%20per%20participant%20and%20brain%20area.pdf" target="_blank" rel="noopener">Download the PDF</a> instead.</p>
 </iframe>
 </div>
 
 
 ### Summary in [slides](https://www.slideshare.net/PabloBernabeu/presenting-data-interactively-online-using-r-shiny-126064157)
 
-<iframe title="Slides: The case for data dashboards: First steps in R Shiny" src="https://www.slideshare.net/slideshow/embed_code/key/mDJ6IF1RGTiAR8" width="595" height="485" frameborder="0" marginwidth="0" marginheight="0" scrolling="no" style="border:1px solid #CCC; border-width:1px; margin-bottom:5px; max-width: 100%;" allowfullscreen> </iframe> <div style="margin-bottom:5px"> <strong> <a href="https://www.slideshare.net/PabloBernabeu/presenting-data-interactively-online-using-r-shiny-126064157" title="Presenting data interactively online using R Shiny" target="_blank">Presenting data interactively online using R Shiny</a> </strong> </div>
+<iframe title="Slides: The case for data dashboards: First steps in R Shiny" src="https://www.slideshare.net/slideshow/embed_code/key/mDJ6IF1RGTiAR8" width="595" height="485" frameborder="0" marginwidth="0" marginheight="0" scrolling="no" style="border:1px solid #CCC; border-width:1px; margin-bottom:5px; max-width: 100%;" allowfullscreen> </iframe> <div style="margin-bottom:5px"> <strong> <a href="https://www.slideshare.net/PabloBernabeu/presenting-data-interactively-online-using-r-shiny-126064157" title="Presenting data interactively online using R Shiny" target="_blank" rel="noopener">Presenting data interactively online using R Shiny</a> </strong> </div>
 

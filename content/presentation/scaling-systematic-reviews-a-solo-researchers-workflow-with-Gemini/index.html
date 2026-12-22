@@ -52,7 +52,7 @@ projects: []
 <div class="document-viewer-container" style="height: 80vh; min-height: 400px;">
 <iframe src="https://cdn.jsdelivr.net/gh/pablobernabeu/Gemini_literature_review_workflow@main/Gemini_showcase_presentation/Pablo_Bernabeu.pdf" width="100%" height="100%" style="border: none" title="Document Viewer" loading="lazy">
 <p>
-Your browser does not support embedded PDFs. <a href="https://cdn.jsdelivr.net/gh/pablobernabeu/Gemini_literature_review_workflow@main/Gemini_showcase_presentation/Pablo_Bernabeu.pdf" target="_blank">Download the PDF</a> instead.
+Your browser does not support embedded PDFs. <a href="https://cdn.jsdelivr.net/gh/pablobernabeu/Gemini_literature_review_workflow@main/Gemini_showcase_presentation/Pablo_Bernabeu.pdf" target="_blank" rel="noopener">Download the PDF</a> instead.
 </p>
 </iframe>
 </div>
@@ -65,14 +65,14 @@ Your browser does not support embedded PDFs. <a href="https://cdn.jsdelivr.net/g
 <div class="mermaid">
 graph TD
   A["Scopus API retrieves papers"] --> B["Batch process PDFs in NotebookLM<br/>to extract data points & prevent omissions"]
-  B --> C["Human validate a data sample;<br/>refine prompts and rerun if inaccurate"]
+  B --> C["Human validation of a data sample;<br/>refine prompts and rerun if inaccurate"]
   C --> D["Gemini for high-level<br/>synthesis and drafting"]
   D --> E["Human-led finalisation<br/>of the review"]
-  E --> F["Large scale review by a sole researcher,<br/>saving 30+ hours per review"]
+  E --> F["Large-scale review by a sole researcher,<br/>saving 30+ hours per review"]
 </div>
 </div>
-<div id="background-references" class="section level2">
-<h2>Background References</h2>
+<div id="background-references" class="section level3">
+<h3>Background references</h3>
 <div class="hanging-indent">
 <p>Bernabeu, P. (2024). <em>rscopus_plus</em>. OSF. <a href="https://doi.org/10.17605/OSF.IO/BUZQ6" class="uri">https://doi.org/10.17605/OSF.IO/BUZQ6</a></p>
 <p>Malik, M., &amp; Sime, J. A. (2025). Teamwork, co-regulation, and socially shared regulation skills within engineering education studies: A GenAI-assisted scoping review. <em>ASEE Annual Conference &amp; Exposition, Montreal, Quebec, Canada</em>. <a href="https://doi.org/10.18260/1-2--57199" class="uri">https://doi.org/10.18260/1-2--57199</a></p>

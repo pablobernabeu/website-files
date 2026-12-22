@@ -84,7 +84,7 @@ The [`4authors-year-doi-url` CSL style](https://github.com/pablobernabeu/4author
 
   - Zotero:
 
-    1. Go to Edit > Preferences.
+    1. Go to Edit > Settings (Edit > Preferences before Zotero 7).
 
     2. Go to the Cite tab and click the Styles sub-tab.
 

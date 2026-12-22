@@ -13,7 +13,7 @@ tags:
   - gestures
   - s
 subtitle: ''
-summary: 'Understanding the interplay between speech and gesture is crucial for linguistic and cognitive research. The current prototype, available on GitHub, aims to automate the analysis of temporal alignment between spoken demonstrative pronouns and pointing gestures in video recordings. By integrating computer vision (via Google’s MediaPipe) and speech recognition (using language-specific Vosk models) using Python, the workflow provides enriched video annotations and alignment data, offering valuable insights into deictic communication.'
+summary: 'The interplay between speech and gesture is important in linguistic and cognitive research. The current prototype, available on GitHub, aims to automate the analysis of temporal alignment between spoken demonstrative pronouns and pointing gestures in video recordings. The workflow, written in Python, combines computer vision (via Google’s MediaPipe) with speech recognition (using language-specific Vosk models) to produce annotated videos and alignment data for the study of deictic communication.'
 authors: []
 featured: no
 draft: no
@@ -28,8 +28,8 @@ projects: []
 
 <div id="integrating-speech-and-gesture-processing-for-linguistic-analysis-using-python" class="section level2">
 <h2>Integrating Speech and Gesture Processing for Linguistic Analysis using Python</h2>
-<p>Understanding the interplay between speech and gesture is crucial for linguistic and cognitive research. The current prototype, available <a href="https://github.com/pablobernabeu/prototype-process-pronouns-gestures">on GitHub</a>, aims to automate the analysis of temporal alignment between spoken demonstrative pronouns and pointing gestures in video recordings. By integrating computer vision (via Google’s <a href="https://ai.google.dev/edge/mediapipe/solutions/guide">MediaPipe</a>) and speech recognition (using <a href="https://alphacephei.com/vosk/models">language-specific Vosk models</a>) using Python, the workflow provides enriched video annotations and alignment data, offering valuable insights into deictic communication.</p>
-<p>For reference, the GitHub repository includes an <a href="https://github.com/pablobernabeu/prototype-process-pronouns-gestures/blob/main/ELAN"><em>ELAN</em> folder</a> containing output from a traditional annotation process using the <a href="https://archive.mpi.nl/tla/elan">ELAN program</a>. Ultimately, the performance of the semi-automated prototype must be validated against manual annotations created using ELAN or a similar program. For reference, below is a plot of manually-annotated data for the alignment between demonstrative pronouns and pointing gestures (see <a href="https://github.com/pablobernabeu/prototype-process-pronouns-gestures/blob/main/ELAN/plot_alignment.R">R code for the plot</a>).</p>
+<p>The interplay between speech and gesture is important in linguistic and cognitive research. The current prototype, available <a href="https://github.com/pablobernabeu/prototype-process-pronouns-gestures">on GitHub</a>, aims to automate the analysis of temporal alignment between spoken demonstrative pronouns and pointing gestures in video recordings. The workflow, written in Python, combines computer vision (via Google’s <a href="https://ai.google.dev/edge/mediapipe/solutions/guide">MediaPipe</a>) with speech recognition (using <a href="https://alphacephei.com/vosk/models">language-specific Vosk models</a>) to produce annotated videos and alignment data for the study of deictic communication.</p>
+<p>For reference, the GitHub repository includes an <a href="https://github.com/pablobernabeu/prototype-process-pronouns-gestures/blob/main/ELAN"><em>ELAN</em> folder</a> containing output from a traditional annotation process using the <a href="https://archive.mpi.nl/tla/elan">ELAN program</a>. Ultimately, the performance of the semi-automated prototype must be validated against manual annotations created using ELAN or a similar program. Below is a plot of manually annotated data for the alignment between demonstrative pronouns and pointing gestures (see <a href="https://github.com/pablobernabeu/prototype-process-pronouns-gestures/blob/main/ELAN/plot_alignment.R">R code for the plot</a>).</p>
 <div style="margin-top: 4%;">
 
 </div>
@@ -37,7 +37,7 @@ projects: []
 </div>
 <div id="how-it-works-running-the-program" class="section level2">
 <h2>How It Works: Running the Program</h2>
-<p>The prototype system, which is available <a href="https://github.com/pablobernabeu/prototype-process-pronouns-gestures">on GitHub</a>, requires primary data in the form of video and corresponding audio files, which should be placed in <code>mnt/primary data</code>. They video-audio pairs should be named in the same way (e.g., <code>1.mp4</code> and <code>1.wav</code>). The video should feature a person in a medium or medium close-up shot.</p>
+<p>The prototype system, which is available <a href="https://github.com/pablobernabeu/prototype-process-pronouns-gestures">on GitHub</a>, requires primary data in the form of video and corresponding audio files, which should be placed in <code>mnt/primary data</code>. The video and audio files in each pair should have the same name (e.g., <code>1.mp4</code> and <code>1.wav</code>). The video should feature a person in a medium or medium close-up shot.</p>
 <p>Running the following command initiates the processing pipeline:</p>
 <pre><code>python main.py --audio_folder &quot;mnt/primary data/audio&quot; \
                --video_folder &quot;mnt/primary data/video&quot; \
@@ -66,7 +66,7 @@ projects: []
 <div id="gesture-detection-video_processing.py" class="section level4">
 <h4>2. Gesture Detection (<a href="https://github.com/pablobernabeu/prototype-process-pronouns-gestures/blob/main/video_processing.py"><code>video_processing.py</code></a>)</h4>
 <ul>
-<li><p><a href="https://ai.google.dev/edge/mediapipe/solutions/vision/hand_landmarker">MediaPipe’s hand landmark estimation</a> detects pointing gestures based on the position of the wrist (landmark <code>0</code>) and the tip of the index finger (landmark <code>8</code>). The <a href="https://mediapipe-studio.webapps.google.com/demo/hand_landmarker">online demonstration</a> is worth a check.</p></li>
+<li><p><a href="https://ai.google.dev/edge/mediapipe/solutions/vision/hand_landmarker">MediaPipe’s hand landmark estimation</a> detects pointing gestures based on the position of the wrist (landmark <code>0</code>) and the tip of the index finger (landmark <code>8</code>). The <a href="https://mediapipe-studio.webapps.google.com/demo/hand_landmarker">online demonstration</a> is worth trying.</p></li>
 <li><p>A pointing gesture is recognised at the moment when these landmarks are maximally distant from each other.</p></li>
 </ul>
 <div class="script-container" data-src="https://emgithub.com/embed-v2.js?target=https%3A%2F%2Fgithub.com%2Fpablobernabeu%2Fprototype-process-pronouns-gestures%2Fblob%2Fmain%2Fvideo_processing.py&amp;style=a11y-dark&amp;type=code&amp;showFullPath=on&amp;showCopy=on&amp;showLineNumbers=on&amp;showFileMeta=on">
@@ -128,14 +128,14 @@ projects: []
 <h2>Current Challenges and Next Steps</h2>
 <div id="improving-pronoun-identification" class="section level4">
 <h4>1. Improving Pronoun Identification</h4>
-<p>One limitation of the current system is the overidentification of demonstrative pronouns. In languages such as English, French and German, many definite articles are mistakenly included because they share the same form as demonstrative pronouns. This issue could be addressed by replacing the current fuzzy <code>words_of_interest</code> list with a more precise list, where each pronoun is contextualised by its preceding and subsequent words.</p>
+<p>One limitation of the current system is the overidentification of demonstrative pronouns. In German, for instance, many definite articles are mistakenly included because they share the same form as demonstrative pronouns. This issue could be addressed by replacing the current fuzzy <code>words_of_interest</code> list with a more precise list, where each pronoun is contextualised by its preceding and subsequent words.</p>
 </div>
 <div id="enhancing-gesture-detection-accuracy" class="section level4">
 <h4>2. Enhancing Gesture Detection Accuracy</h4>
-<p>The system underidentifies pointing gestures, which impacts the overall analysis. Improving MediaPipe’s detection implementation and incorporating additional filtering methods—such as movement velocity thresholds—could significantly enhance accuracy.</p>
+<p>The system underidentifies pointing gestures, which affects the overall analysis. Improving MediaPipe’s detection implementation and incorporating additional filtering methods—such as movement velocity thresholds—could improve accuracy.</p>
 </div>
 </div>
 <div id="conclusion" class="section level2">
 <h2>Conclusion</h2>
-<p>This prototype represents an important step towards automating the analysis of speech-gesture interactions. By bridging linguistic and computer vision technologies, the system offers a scalable method for studying deictic communication, paving the way for further refinements in multimodal linguistic analysis.</p>
+<p>This prototype is a step towards automating the analysis of speech-gesture interactions. By combining speech recognition with computer vision, it offers a scalable method for studying deictic communication.</p>
 </div>

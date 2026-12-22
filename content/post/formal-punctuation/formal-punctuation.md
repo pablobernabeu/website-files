@@ -21,7 +21,7 @@ image:
 projects: []
 ---
 
-When writing formal pieces, some pitfalls in the punctuation are easy to avoid once you know them. Punctuation marks such as the comma, the semi-colon, the colon and the period are useful for organising phrases and clauses, facilitating the reading, and disambiguating. However, these marks are also liable to underuse, as in the case of run-on sentences; misuse, as in the comma splice; and overuse, as it often happens with the Oxford comma.
+When writing formal pieces, some pitfalls in the punctuation are easy to avoid once you know them. Punctuation marks such as the comma, the semi-colon, the colon and the full stop are useful for organising phrases and clauses, facilitating the reading, and disambiguating. However, these marks are also liable to underuse, as in the case of run-on sentences; misuse, as in the comma splice; and overuse, as often happens with the Oxford comma.
 
 
 ## Run-on sentences: insufficient punctuation {style="padding-top:2%;"}
@@ -39,7 +39,7 @@ Possible alternative:
 
 ## Comma splice: misused punctuation {style="padding-top:3%;"}
 
-A type of run-on sentence, the comma splice is characterised by the use of of too-weak punctuation forms; often, using a comma instead of a semi-colon or a period.
+A type of run-on sentence, the comma splice is characterised by the use of punctuation marks that are too weak; often, using a comma instead of a semi-colon or a full stop.
 
 Example (notice the comma before 'therefore'):
 
@@ -62,6 +62,6 @@ Find out more:
 
   [The Guardian guidelines](https://www.theguardian.com/commentisfree/2011/jul/04/oxford-comma-common-sense)
 
-  [Overuse of Oxford comma](https://www.vanguard-pa.com/single-post/2019/03/06/Oxford-Comma-The-Kanye-West-of-Punctuation)
+  [Overuse of Oxford comma](https://web.archive.org/web/20211130033047/https://www.vanguard-pa.com/single-post/2019/03/06/oxford-comma-the-kanye-west-of-punctuation)
 
 <br>

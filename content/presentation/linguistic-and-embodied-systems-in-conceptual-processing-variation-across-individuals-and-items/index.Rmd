@@ -54,7 +54,7 @@ graph TD
   C --> D
   D --> E["Study 1:<br/>merge existing datasets"]
   E --> G["Pilot studies using existing<br/>datasets + Hutchison et al. (2013)"]
-  G --> H["Simulation based<br/>power curves"]
+  G --> H["Simulation-based<br/>power curves"]
   H --> F["Study 2: collect novel data on<br/>vocabulary size, sensorimotor experience<br/>and attentional control"]
 </div>
 ```

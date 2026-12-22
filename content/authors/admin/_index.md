@@ -39,7 +39,7 @@ recent_work:
     - job: "[Postdoctoral Fellow](https://nva.sikt.no/projects/2559611)"
       institution: "Center for Language, Brain and Learning, UiT The Arctic University of Norway"
       year: "Nov 2022 -- Feb 2025"
-      extra: '-&nbsp; I worked at the [Department of Language and Culture](https://en.uit.no/enhet/isk), and specifically within the [PoLaR Lab](https://site.uit.no/polar) and [<span style = "white-space: nowrap;">C-LaBL</span>](https://uit.no/research/clabl). As the local manager of the [**LESS Project** (Linguistic Economy through transfer Source Selectivity)](https://nva.sikt.no/projects/2559611), I contributed to designing our main study and developing materials in Norwegian and English, as well as creating materials in Spanish and English for a partner study in Spain. After documenting and pretesting these materials, I prepared a [preregistration](https://osf.io/tjr54) for the studies. I recruited participants, designed the protocol for electroencephalography (EEG) sessions, and trained students and research assistants in both the protocol and EEG methodology more broadly. I also established and managed an EEG lab, conducted numerous sessions, supervised those led by research assistants, and monitored the longitudinal progress per participant. I presented the study design at conferences and collaborated with research assistants to preprocess, visualise and analyse EEG and behavioural data.'
+      extra: '-&nbsp; I worked at the [Department of Language and Culture](https://en.uit.no/enhet/isk), and specifically within the [PoLaR Lab](https://site.uit.no/polar) and [<span style = "white-space: nowrap;">C-LaBL</span>](https://uit.no/research/clabl). As the local manager of the [**LESS Project** (Linguistic Economy through transfer Source Selectivity)](https://nva.sikt.no/projects/2559611), I contributed to designing our main study and developing materials in Norwegian and English, as well as creating materials in Spanish and English for a partner study in Spain. After documenting and pretesting these materials, I prepared a [preregistration](https://osf.io/tjr54) for the studies. I recruited participants, designed the protocol for electroencephalography (EEG) sessions, and trained students and research assistants in both the protocol and EEG methodology more broadly. I also established and managed an EEG lab, conducted numerous sessions, supervised those led by research assistants, and monitored the longitudinal progress of each participant. I presented the study design at conferences and collaborated with research assistants to preprocess, visualise and analyse EEG and behavioural data.'
       extra2: '-&nbsp; Additional service: Co-organisation of multiple events, including the lunch meetings of [AcqVA Aurora](https://uit.no/research/acqva#747906_buttoncont1) and [<span style = "white-space: nowrap;">C-LaBL</span>](https://uit.no/research/clabl#836271_buttoncont2), and a public outreach event of C-LaBL. Peer review for *Cognition*, *Cognitive Science* and the EuroSLA Conference.'
     - job: "Statistical Consultant (25%)"
       institution: "AcqVA Aurora Center, UiT The Arctic University of Norway"
@@ -101,7 +101,7 @@ education:
     - course: "[Transcranial brain stimulation](https://www.ru.nl/donders/agenda/donders-tool-kits/vm-tool-kits/donders-brain-stimulation-tool-kit-version-2/)"
       institution: Donders Institute, Radboud University
       year: 2015
-      extra: \-&nbsp; I gained theoretical and practical experience in the technique of transcranial brain stimulation. This technique occupies a privileged position in the area of conceptual processing (i.e., the comprehension of words in the brain), as it allows tapping into the causality of experimental effects with a greater precision than most other techniques.
+      extra: \-&nbsp; I gained theoretical and practical experience in the technique of transcranial brain stimulation. This technique occupies a privileged position in the area of conceptual processing (i.e., the comprehension of words in the brain), as it can probe the causality of experimental effects with greater precision than most other techniques.
     - course: "[Neurobiology of language](https://lotschool.nl/wp-content/uploads/2019/06/LOT-Schools-1997-2019-2.pdf)"
       institution: Netherlands Graduate School of Linguistics
       year: 2015
@@ -109,11 +109,11 @@ education:
     - course: "[Psycholinguistics: Self-monitoring](https://lotschool.nl/wp-content/uploads/2019/06/LOT-Schools-1997-2019-2.pdf)"
       institution: Netherlands Graduate School of Linguistics
       year: 2015
-      extra: \-&nbsp; I learned about how speech errors can serve as a window into the psychology of language.
+      extra: \-&nbsp; I learned how speech errors can serve as a window into the psychology of language.
     - course: "Part of [Neuroimaging 1](https://www.ru.nl/courseguides/socsci/courses-osiris/cns/sow-dgcn02-neuroimaging/)"
       institution: Radboud University
       year: 2014
-      extra: \-&nbsp; I followed the first two months of this course as a listener to learn the principles of electroencephalography, event-related potentials, magnetoencephalography and functional magnetic resonance imaging.
+      extra: \-&nbsp; I attended the first two months of this course as a listener to learn the principles of electroencephalography, event-related potentials, magnetoencephalography and functional magnetic resonance imaging.
 ---
 
 <div style = 'margin-bottom: 5%;'>

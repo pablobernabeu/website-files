@@ -46,4 +46,4 @@ Finally, for the wider scientific community, a dataset shared with the analyses 
 
 ## A Commitment to Integrity
 
-Open science is a commitment to the idea that the best science is done in the light. Transparency makes published findings permanent and verifiable. At a time of widespread misinformation, findings that anyone can check carry particular weight. The aim is research that remains sound, reusable and trustworthy long after publication.
+Open science is a commitment to the idea that the best science is done in the light. Transparency allows published findings to be verified. At a time of widespread misinformation, findings that anyone can check carry particular weight. The aim is research that remains sound, reusable and trustworthy long after publication.

@@ -15,7 +15,7 @@ tags:
   - visualisation
   - statistics
 subtitle: ''
-summary: 'When a model has struggled to find enough information in the data to account for every predictor---especially for every random effect---, convergence warnings appear (Brauer & Curtin, 2018; Singmann & Kellen, 2019). In this article, I review the issue of convergence before presenting a new plotting function in R that facilitates the visualisation of the fixed effects fitted by different optimization algorithms (also dubbed optimizers).'
+summary: 'When a model has struggled to find enough information in the data to account for every predictor---especially for every random effect---, convergence warnings appear (Brauer & Curtin, 2018; Singmann & Kellen, 2019). In this article, I review the issue of convergence before presenting a new plotting function in R that facilitates the visualisation of the fixed effects fitted by different optimisation algorithms (also dubbed optimisers).'
 authors: []
 featured: no
 draft: no
@@ -39,19 +39,19 @@ xaringanExtra::use_clipboard()
 ```
 
 
-Linear mixed-effects models (LMM) offer a consistent way of performing regression and analysis of variance tests which allows accounting for non-independence in the data. Over the past decades, LMMs have subsumed most of the General Linear Model, with a steady increase in popularity (Meteyard & Davies, 2020). Since their conception, LMMs have presented the challenge of model *convergence*. In essence, the issue of convergence boils down to the widespread tension between parsimony and completeness in data analysis. That is, on the one hand, a good model must allow an accurate, parsimonious analysis of each predictor, and thus, it must not be overfitted with too many parameters. Yet, on the other hand, the model must be complete enough to account for a sufficient amount of variation in the data. In LMMs, any predictors that entail non-independent observations (also known as repeated measures) will normally bring both fixed and random effects into the model. Where a few of these predictors coexist, models often struggle to find enough information in the data to account for every predictor---and especially, for every random effect. This difficulty translates into convergence warnings (Brauer & Curtin, 2018; Singmann & Kellen, 2019). In this article, I review the issue of convergence before presenting a new plotting function in R that facilitates the diagnosis of convergence by visualising the fixed effects fitted by different optimization algorithms (also dubbed optimizers).
+Linear mixed-effects models (LMMs) offer a consistent way of performing regression and analysis of variance tests while accounting for non-independence in the data. Over the past decades, LMMs have subsumed most of the General Linear Model, with a steady increase in popularity (Meteyard & Davies, 2020). Since their conception, LMMs have presented the challenge of model *convergence*. In essence, the issue of convergence boils down to the widespread tension between parsimony and completeness in data analysis. That is, on the one hand, a good model must allow an accurate, parsimonious analysis of each predictor, and thus, it must not be overfitted with too many parameters. Yet, on the other hand, the model must be complete enough to account for a sufficient amount of variation in the data. In LMMs, any predictors that entail non-independent observations (also known as repeated measures) will normally bring both fixed and random effects into the model. Where a few of these predictors coexist, models often struggle to find enough information in the data to account for every predictor---and especially, for every random effect. This difficulty translates into convergence warnings (Brauer & Curtin, 2018; Singmann & Kellen, 2019). In this article, I review the issue of convergence before presenting a new plotting function in R that facilitates the diagnosis of convergence by visualising the fixed effects fitted by different optimisation algorithms (also dubbed optimisers).
 
 
 ## Completeness versus parsimony
 
-Both fixed and random effects comprise intercepts and slopes. The pressure exerted by each of those types of effects on the model is determined by the number of data points involved by each. First, slopes are more demanding than intercepts, as they involve a (far) larger number of data points. Second, random effects are more demanding than fixed effects, as random effects entail the number of estimates required for fixed effects *times* the number of levels in the grouping factor. As a result, on the most lenient end of the scale lies the fixed intercept, and on the heaviest end lie the random slopes. Convergence warnings in LMMs are often due to the random slopes alone. 
+Both fixed and random effects comprise intercepts and slopes. The pressure exerted by each of those types of effects on the model is determined by the number of data points that each involves. First, slopes are more demanding than intercepts, as they involve a (far) larger number of data points. Second, random effects are more demanding than fixed effects, as random effects entail the number of estimates required for fixed effects *times* the number of levels in the grouping factor. As a result, on the most lenient end of the scale lies the fixed intercept, and on the heaviest end lie the random slopes. Convergence warnings in LMMs are often due to the random slopes alone. 
 
 Sounds easy, then! Not inviting the random slopes to the party should solve the problem. Indeed, since random slopes involve the highest number of estimates by far, removing them does often remove convergence warnings. This, however, leads to a different problem. Surrendering the information provided by random slopes can result in the violation of the assumption of independence of observations. For years, the removal of random slopes due to convergence warnings was standard practice. Currently, in contrast, proposals increasingly consider other options, such as removing random effects if they do not significantly improve the fit of the model (Matuschek et al., 2017), and keeping the random slopes in the model in spite of the convergence warnings to safeguard the assumption of independence (see Table 17 in Brauer & Curtin, 2018; Singmann & Kellen, 2019).
 
 
-## The multiple-optimizers sanity check from `lme4::allFit()`
+## The multiple-optimisers sanity check from `lme4::allFit()` {#the-multiple-optimizers-sanity-check-from-lme4allfit}
 
-Framed within the drive to maintain random slopes wherever possible, the developers of the 'lme4' package propose a sanity check that uses a part of the 'lme4' *engine* called 'optimizer'. Every model has a default optimizer, unless a specific one is chosen through `control = lmerControl(optimizer = '...')` (in lmer models) or `control = glmerControl(optimizer = '...')` (in glmer models). The seven widely-available optimizers are:
+As part of the drive to maintain random slopes wherever possible, the developers of the 'lme4' package propose a sanity check that uses a part of the 'lme4' *engine* called 'optimizer'. Every model has a default optimiser, unless a specific one is chosen through `control = lmerControl(optimizer = '...')` (in lmer models) or `control = glmerControl(optimizer = '...')` (in glmer models). The seven widely available optimisers are:
 
 - bobyqa
 - Nelder_Mead
@@ -61,12 +61,12 @@ Framed within the drive to maintain random slopes wherever possible, the develop
 - nloptwrap.NLOPT_LN_NELDERMEAD
 - nloptwrap.NLOPT_LN_BOBYQA
 
-To assess whether convergence warnings render the results invalid, or on the contrary, the results can be deemed valid in spite of the warnings, Bates et al. (2022) suggest refitting models affected by convergence warnings with a variety of optimizers. The authors argue that if the different optimizers produce practically-equivalent results, the results are valid. The `allFit` function from the 'lme4' package allows the refitting of models using a number of optimizers. To use the seven optimizers listed above, two extra packages must be installed: 'dfoptim' and 'optimx' (see [lme4 manual](https://cran.r-project.org/web/packages/lme4/lme4.pdf)). The output from `allFit()` contains several statistics on the fixed and the random effects fitted by each optimizer (see [example](https://github.com/lme4/lme4/issues/512#issue-425198940)). 
+To assess whether convergence warnings render the results invalid or, on the contrary, whether the results can be deemed valid in spite of the warnings, Bates et al. (2022) suggest refitting models affected by convergence warnings with a variety of optimisers. The authors argue that if the different optimisers produce practically equivalent results, the results are valid. The `allFit` function from the 'lme4' package allows the refitting of models using a number of optimisers. To use the seven optimisers listed above, two extra packages must be installed: 'dfoptim' and 'optimx' (see [lme4 manual](https://cran.r-project.org/web/packages/lme4/lme4.pdf)). The output from `allFit()` contains several statistics on the fixed and the random effects fitted by each optimiser (see [example](https://github.com/lme4/lme4/issues/512#issue-425198940)). 
 
 
 ## Plotting the fixed effects from allFit()
 
-Several R users have ventured into [plotting the allFit() output](https://www.google.com/search?q=%22ggplot%22+%22allfit%22+optimizers) but there is not a function in 'lme4' yet at the time of writing. Bernabeu (2022) developed a [function](https://github.com/pablobernabeu/plot.fixef.allFit/blob/main/plot.fixef.allFit.R) that takes the output from `allFit()`, tidies it, selects the fixed effects and plots them using 'ggplot2'. The function is shown below, and can be copied through the `Copy Code` button at the top right corner. It can be renamed by changing `plot.fixef.allFit` to another valid name.
+Several R users have ventured into [plotting the allFit() output](https://www.google.com/search?q=%22ggplot%22+%22allfit%22+optimizers), but 'lme4' has no function for this at the time of writing. Bernabeu (2022) developed a [function](https://github.com/pablobernabeu/plot.fixef.allFit/blob/main/plot.fixef.allFit.R) that takes the output from `allFit()`, tidies it, selects the fixed effects and plots them using 'ggplot2'. The function is shown below, and can be copied through the `Copy Code` button at the top right corner. It can be renamed by changing `plot.fixef.allFit` to another valid name.
 
 <div style = 'height: 800px; border: 0.5px dotted grey; padding: 10px; resize: both; overflow: auto;'>
 
@@ -422,7 +422,7 @@ interaction_symbol_x = TRUE
 
 ```
 
-The argument `shared_y_axis_limits` deserves a comment. It allows using the same Y axis limits (i.e., range) in all plots or, alternatively, using plot-specific limits. The parameter is `TRUE` by default to prevent overinterpretations of small differences across optimizers (see the first figure below). In contrast, when `shared_y_axis_limits = FALSE`, plot-specific limits are used, which results in a narrower range of values in the Y axis (see the second figure below). Since data points will span the entire Y axis in that case, any difference across optimizers---regardless of its relative importance---might be perceived as large, unless the specific range of values in each plot is noticed.
+The argument `shared_y_axis_limits` deserves a comment. It allows using the same Y axis limits (i.e., range) in all plots or, alternatively, using plot-specific limits. The parameter is `TRUE` by default to prevent the overinterpretation of small differences across optimisers (see the first figure below). In contrast, when `shared_y_axis_limits = FALSE`, plot-specific limits are used, which results in a narrower range of values in the Y axis (see the second figure below). Since data points will span the entire Y axis in that case, any difference across optimisers---regardless of its relative importance---might be perceived as large, unless the specific range of values in each plot is noticed.
 
 
 ## Use case
@@ -456,7 +456,7 @@ summary(multi_fit)$fixef
 ```
 
 
-The effects to be visualised are selected below using the argument `select_predictors`. Notice that the intercept is plotted by default on the first row, along with the legend that lists all the optimizers used.
+The effects to be visualised are selected below using the argument `select_predictors`. Notice that the intercept is plotted by default on the first row, along with the legend that lists all the optimisers used.
 
 ```{r demo-plot.fixef.allFit-function-1, fig.dim = c(9, 7)}
 # Read in function from GitHub
@@ -477,7 +477,7 @@ plot.fixef.allFit(multi_fit,
 ```
 
 
-The plot produced by `plot.fixef.allFit()` by default replaces the colons in interaction effects (e.g., `spin:reg`) with ' &times; ' to facilitate the visibility (this can be overridden by setting `interaction_symbol_x = FALSE`). Yet, it is important to note that any interactions passed to `select_predictors` must have the colon, as that is the symbol present in the `lme4::allFit()` output.
+By default, the plot produced by `plot.fixef.allFit()` replaces the colons in interaction effects (e.g., `spin:reg`) with the symbol &times; to improve legibility (this can be overridden by setting `interaction_symbol_x = FALSE`). However, any interactions passed to `select_predictors` must have the colon, as that is the symbol present in the `lme4::allFit()` output.
 
 The output of `plot.fixef.allFit()` is a [ggplot2](https://ggplot2.tidyverse.org/) object that can be stored for further use, as in the example below, in which new parameters are used.
 

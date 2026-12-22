@@ -1,5 +1,5 @@
 ---
-abstract: 'Dashboard presenting open data from Prudic et al. (2018), who compared three ways of recording butterfly species richness in Los Angeles: Pollard walks by trained volunteers, Malaise traps with expert identification and crowd-sourced iNaturalist observations. The coding involved reshaping the data to a long format, merging data sets and, as ever, wrangling with the layout of a table.'
+abstract: 'Dashboard presenting open data from Prudic et al. (2018), who compared three ways of recording butterfly species richness in Los Angeles: Pollard walks by trained volunteers, Malaise traps with expert identification and crowd-sourced iNaturalist observations. The coding involved reshaping the data to a long format, merging data sets and, as ever, wrangling the layout of a table.'
 type: software
 software_kind: web-application
 aliases:
@@ -99,16 +99,24 @@ merging three data sets,
 
 ```r
 # The iNaturalist data set presents a challenge that differs from the 
-# pseudovariables found above. The number of animals of each species 
-# must be computed from repeated entries, per site.
+# pseudovariables found above. The number of observations of each species 
+# at each site must be computed from repeated entries.
 
 iNaturalist = merge(iNaturalist, 
                     iNaturalist %>% 
                       count(species, site, name = 'Number'))
+
+# Once the column names match, merge the BioScan and iNaturalist data sets
+
+dat = merge(BioScan, iNaturalist, all = TRUE)
+
+# Add the average wing span of each species
+
+dat = merge(dat, wingspan[, c('Species', 'wingspan_mm')], all.x = TRUE)
 ```
 
 
-and, as ever, wrangling with the layout of the dashboard pages to preserve the format of a table.
+and, as ever, wrangling the layout of the dashboard pages to preserve the format of a table.
 
 ```markdown
 Species details {style="background-color: #FCFCFC;"}

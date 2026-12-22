@@ -32,17 +32,17 @@ projects: []
 ---
 
 
-Event-related potentials (ERPs) offer a unique insight in the study of human cognition. Let's look at their reason-to-be for the purposes of research, and how they are defined and processed. Most of this content is based on my master's thesis, which I could fortunately conduct at the Max Planck Institute for Psycholinguistics (see <a href='https://psyarxiv.com/5gjvk/'>thesis</a> or <a href='https://psyarxiv.com/a5pcz/'>conference paper</a>).
+Event-related potentials (ERPs) offer a unique insight into human cognition. Let's look at why they are used in research, and how they are defined and processed. Most of this content is based on my master's thesis, which I was fortunate to conduct at the Max Planck Institute for Psycholinguistics (see <a href='https://psyarxiv.com/5gjvk/'>thesis</a> or <a href='https://psyarxiv.com/a5pcz/'>conference paper</a>).
 
 ## Electroencephalography
 
 The brain produces electrical activity all the time, which can be measured via electrodes on the scalp—a method known as electroencephalography (EEG). These pulses are produced for every one of our states and actions, in a voltage at a micro (µ) scale, typically between 10 µV (0.000010) and 100 µV (0.000100; Aurlien et al., 2004). The overlapping pulses happen at extremely high frequencies; indeed, the signal can be measured once per millisecond. The high frequency of this signal is very interesting for the study of some cognitive processes in particular, for which the time course is (or may be) critical. One such example is conceptual processing, namely, the process of understanding the meaning of words.
 
-Research has revealed the relation between certain EEG patterns and cognitive states and functions. Brain activity includes dozens of types, but broadly, it can be divided into neural oscillations and event-related potentials. Specific oscillations (also known as brain waves) are associated with *states* such as wakefulness, sleep, arousal, relaxation, etc. (Roohi-Azizi et al., 2017). Event-related potentials instead represent more finite *events*, such as the presentation of as a stimulus. In cognitive neuroscience, both oscillations and ERPs are studied, whereas in cognitive psychology, ERPs are much more common than oscillations. Let's dive into ERPs below.
+Research has revealed the relation between certain EEG patterns and cognitive states and functions. Brain activity includes dozens of types, but broadly, it can be divided into neural oscillations and event-related potentials. Specific oscillations (also known as brain waves) are associated with *states* such as wakefulness, sleep, arousal, relaxation, etc. (Roohi-Azizi et al., 2017). Event-related potentials instead represent more finite *events*, such as the presentation of a stimulus. In cognitive neuroscience, both oscillations and ERPs are studied, whereas in cognitive psychology, ERPs are much more common than oscillations. Let's now turn to ERPs.
 
 ### Event-related potentials
 
-In the lab, ERPs are elicited using controlled designs. In each trial, a series of stimuli are presented. At a fixed point therein, an EEG measurement begins and spans for a certain period. In turn, in the analysis, this measurement period is divided into *time windows*, which often correspond to specific ERP components (e.g., N400 window).
+In the lab, ERPs are elicited using controlled designs. In each trial, a series of stimuli are presented. At a fixed point therein, an EEG measurement begins and lasts for a certain period. In turn, in the analysis, this measurement period is divided into *time windows*, which often correspond to specific ERP components (e.g., N400 window).
 
 In psycholinguistics, for instance, a typical scenario is the presentation of words, and ERPs are systematically *time-locked* to the same position in consecutive trials, often the onset of a word. By this means, the experimental manipulation is collected, and the non-experimental variation—'noise'—is largely cancelled out by the aggregation of multiple trials that share the experimental manipulation.
 
@@ -60,13 +60,13 @@ The bigger take-home messages would be: (1) the processing of meaning might only
 
 ## The conceptual modality switch paradigm and its time course
 
-In demonstrating the relevance of embodied cognition, a sizeable series of studies have shown that reading about different conceptual modalities (e.g., auditory ‘loud bell’ followed by visual ‘pink background’) incurs processing costs (Pecher et al., 2003). Importantly, this manipulation does not concern the presentation mode of the stimulus, maintained constant, but the intrinsic semantic modality of the stimulus concepts. The conceptual modality switch effect has often been replicated (Pecher et al., 2004; Solomon & Barsalou, 2004; Marques, 2006; Vermeulen et al., 2007; van Dantzig et al., 2008; Lynott & Connell, 2009; Ambrosi et al., 2011; Collins et al., 2011; Hald et al., 2011; Hald et al., 2013; Scerrati et al., 2015).
+In demonstrating the relevance of embodied cognition, a sizeable series of studies have shown that reading about different conceptual modalities (e.g., auditory ‘loud bell’ followed by visual ‘pink background’) incurs processing costs (Pecher et al., 2003). Importantly, this manipulation does not concern the presentation mode of the stimulus, which is held constant, but the intrinsic semantic modality of the stimulus concepts. The conceptual modality switch effect has often been replicated (Pecher et al., 2004; Solomon & Barsalou, 2004; Marques, 2006; Vermeulen et al., 2007; van Dantzig et al., 2008; Lynott & Connell, 2009; Ambrosi et al., 2011; Collins et al., 2011; Hald et al., 2011; Hald et al., 2013; Scerrati et al., 2015).
 
 Bernabeu, Willems and Louwerse (2017) addressed a caveat with the time course of the conceptual modality switch paradigm. In previous experiments, trials presented a concept word followed by a property word. ERPs were time-locked to the latter property word. This design may have left uncontrolled a switch produced already at the concept. Indeed, the property word was already supposed to be in the particular modality of the trial. That pitfall could have had two consequences: loss of power and loss of certainty on the time course of the effect. Thus, Bernabeu et al. created a design in which ERPs were time-locked to the first word in target trials (see some [early input from researchers online](https://www.researchgate.net/post/Conceptual_modality_switch_effect_measured_at_first_word)). The purpose of this relocation was not to completely annul the possibility of post-core sensory processes, but to increase the time accuracy by measuring the modality switch from the point at which it is elicited.
 
 ![Experiment design: a context trial (visual, haptic or auditory) paired with an always-visual target trial, showing stimulus sequence, timings and ERP and RT measurement windows](designoverview.png)
 
-Implementing this design had an ancillary effect on the measurement of response times. A psycholinguistic experiment like this one requires controlling fundamental variables such as word frequency and length, by matching the means of these variables across experimental conditions. This must be controlled in the target words at least. As it is often the case, this control was only possible in the target words—the first one in target trials—, but it was not possible in the second word, which is the crucial one for response times. Response times could still be measured, but comparisons across conditions were not fully warranted. In sum, this was an ERP design. 
+Implementing this design had an ancillary effect on the measurement of response times. A psycholinguistic experiment like this one requires controlling fundamental variables such as word frequency and length, by matching the means of these variables across experimental conditions. This must be controlled in the target words at least. As is often the case, this control was only possible in the target words (the first word in each target trial), but not in the second word, which is the crucial one for response times. Response times could still be measured, but comparisons across conditions were not fully warranted. In sum, this was an ERP design. 
 
 ## ERP components
 
@@ -74,7 +74,7 @@ When the ERP signal is plotted, it displays multiple wave shapes, or *waveforms*
 
 Multiple components are known, each having been found to consistently peak around specific points in time during a cognitive process. The peak is one of several features characterising each component. A sketch list is shown below (van Hell & Kroll, 2013).
 
-1. **Polarity:** The component either peaks in the positive or the negative pole of the signal. This polarity is relative to the *baseline* point that is created in the preprocessing stage (see below);
+1. **Polarity:** The component peaks in either the positive or the negative pole of the signal. This polarity is relative to the *baseline* point that is created in the preprocessing stage (see below);
 
 2. **Latency:** the time course of the component, encompassing an onset, a peak and an overall duration. Time windows are normally set to match relevant components (e.g., the N400 window, etc.);
 
@@ -84,7 +84,7 @@ Multiple components are known, each having been found to consistently peak aroun
 
 5. **Functional role:** the cognitive functions that have been consistently associated with the component.
 
-Examples of components in language processing include the N400, consistently linked to semantic processing, that is, seeking the meaning of words or sentences. The N400 is characterised by a large, negative amplitude peaking at around 400 ms post word onset, primarily found in central and posterior sites. N400 *effects*, which are comparisons of the N400 component in different experimental conditions, have consistently appeared under violations of semantic expectations, i.e., related to meaning and events (Kutas & Federmeier, 2011; Swaab et al., 2012). Another well-known component in language is the P600, linked to syntactic processing, which allows the comprehension of sentences (Swaab et al., 2012). Other examples of components include lateralized readiness potentials, signalling motor preparation (Mordkoff & Gianaros, 2000), and the P3b component, which appears in the context of responses (van Vliet et al., 2014). Both of the latter components are relevant to researchers across domains, who often need to ward off *contamination* from these components in their experiments. In Bernabeu et al.’s experiment, for instance, part of the reason why ERPs were time-locked to the first word in target trials was to prevent contamination from these components. 
+Examples of components in language processing include the N400, consistently linked to semantic processing, that is, seeking the meaning of words or sentences. The N400 is characterised by a large, negative amplitude peaking at around 400 ms post word onset, primarily found in central and posterior sites. N400 *effects*, which are comparisons of the N400 component in different experimental conditions, have consistently appeared under violations of semantic expectations, i.e., related to meaning and events (Kutas & Federmeier, 2011; Swaab et al., 2012). Another well-known component in language is the P600, linked to syntactic processing, which allows the comprehension of sentences (Swaab et al., 2012). Other examples of components include lateralised readiness potentials, signalling motor preparation (Mordkoff & Gianaros, 2000), and the P3b component, which appears in the context of responses (van Vliet et al., 2014). Both of the latter components are relevant to researchers across domains, who often need to ward off *contamination* from these components in their experiments. In Bernabeu et al.’s experiment, for instance, part of the reason why ERPs were time-locked to the first word in target trials was to prevent contamination from these components. 
 
 ERP data sets are large, being the product of the number of electrodes (also called 'channels') times the number of time points, times the number of experimental conditions, and times the number of participants. In recent studies, the number of trials often adds to that product, whereas in previous experiments, the trials tended to be aggregated in each condition.
 
@@ -98,7 +98,7 @@ The EEG montage is an important factor. The options are broadly characterised by
 
 - **Number:** Traditionally, montages with 32, 64 or 128 electrodes have been used. The more electrodes, the 'denser' the montage, and the higher the spatial resolution.
 
-- **Wet / dry:** In some montages, the electrical conductance on the electrodes' contact point must be increased using some fluid solutions, such as a specific gel (often commercialised by the companies that also make EEG apparatuses). Conversely, other electrodes function in a dry way. Ensuring the proper conductance on wet electrodes has traditionally been very time-consuming for experimenters, often taking over half an hour of wiggling a blunt syringe distributing the saline solution around the tip. Traditionally, wet electrodes produced more reliable data than dry ones, but *the times they are a'changing* (di Flumeri, 2019).
+- **Wet / dry:** In some montages, the electrical conductance on the electrodes' contact point must be increased using some fluid solutions, such as a specific gel (often commercialised by the companies that also make EEG apparatuses). Conversely, other electrodes function in a dry way. Ensuring the proper conductance on wet electrodes has traditionally been very time-consuming for experimenters, often taking over half an hour of wiggling a blunt syringe distributing the saline solution around the tip. Traditionally, wet electrodes produced more reliable data than dry ones, but *the times they are a'changing* (Di Flumeri et al., 2019).
 
 An EEG/ERP experiment is time-consuming. The preparation (especially conductance-prompting with wet montages) and post-experiment procedures (especially washing the EEG cap) often take four or five times as long as the experiment proper. These procedures are especially long for higher-density, wet montages.
 
@@ -110,7 +110,7 @@ ERPs are not the first signal collected in experiments. They are obtained after 
 
 For Bernabeu et al. (2017), I used Brain Vision software, and followed the [tutorials from the well-known ERP Boot Camp](https://erpinfo.org/resources) of Steve Luck and Emily Kappenman. I applied the following pipeline for each participant:
 
-1. labeling channels (64 electrodes);
+1. labelling channels (64 electrodes);
 
 2. creating channel groups (anterior and posterior);
 
@@ -124,7 +124,7 @@ For Bernabeu et al. (2017), I used Brain Vision software, and followed the [tuto
 
 6. baseline correction, which is a standardisation based on a certain period immediately before the onset of the target manipulation;
 
-7. further correction of artifacts such as motor action potentials (or lateralised readiness potentials) resulting from even the subtlest muscle activity.
+7. further correction of artefacts such as motor action potentials (or lateralised readiness potentials) resulting from even the subtlest muscle activity.
 
 This pipeline is reflected in the [scripts exported from Brain Vision](https://osf.io/98fs6/).
 
@@ -175,7 +175,7 @@ With the myriad repeated measures involved in EEG, linear mixed-effects models a
 
 ## Conclusion
 
-Event-related potentials fulfil an important role in cognitive neuroscience and psychology, only surpassed by magnetic electroencephalography (MEG), which unites high temporal and spatial resolution. Learning how to use ERPs is demanding but even more rewarding. It certainly does not make for fast science, but allows the measurement of experimental effects online, that is, as they unfold. 
+Event-related potentials fulfil an important role in cognitive neuroscience and psychology, only surpassed by magnetoencephalography (MEG), which unites high temporal and spatial resolution. Learning how to use ERPs is demanding but even more rewarding. It certainly does not make for fast science, but allows the measurement of experimental effects online, that is, as they unfold. 
 
 You can learn about and overcome multiple challenges. One of the issues I faced once regarded some channels (electrodes) that appeared to be missing from the data. I posted a [question on ResearchGate](https://www.researchgate.net/post/EEG_error_datasets_missing_channels_Its_strange_because_they_were_recorded_well_and_faulty_files_are_quite_as_heavy_as_the_good_ones_Any_ideas), and emailed Brain Products, the maker of Brain Vision Recorder, which I was using.
 
@@ -187,7 +187,7 @@ You can learn about and overcome multiple challenges. One of the issues I faced 
 >
 > This issue might seem like a simple zoom I've bypassed, or similar... But unfortunately the channels are just not there. I've confirmed it as I tried to copy the pipeline from the good data sets onto the faulty ones, where I got the error 'No channels enabled.' In case you had access to the BVA analysis software, please find the raw files for one of the faulty data sets here.
 
-Thanks to invaluable help from a [ResearchGate contributor](https://www.researchgate.net/post/EEG_error_datasets_missing_channels_Its_strange_because_they_were_recorded_well_and_faulty_files_are_quite_as_heavy_as_the_good_ones_Any_ideas) and the Brain Products team, I could put the pieces back together.
+Thanks to invaluable help from a [ResearchGate contributor](https://www.researchgate.net/post/EEG_error_datasets_missing_channels_Its_strange_because_they_were_recorded_well_and_faulty_files_are_quite_as_heavy_as_the_good_ones_Any_ideas) and the Brain Products team, I was able to put the pieces back together.
 
 > Update: Problem solved.
 >

@@ -10,7 +10,7 @@ tags:
   - impedance
   - s
 subtitle: ~
-summary: Reducing the impedance in electroencephalography (EEG) is crucial for capturing high-quality brain activity signals. This process involves ensuring that electrodes make optimal contact with the skin without harming the participant. Below are a few tips to achieve this using a blunt needle, electrolyte gel and gentle wiggling.
+summary: Reducing the impedance in electroencephalography (EEG) improves the quality of the brain signals recorded. This involves ensuring that the electrodes make good contact with the skin without harming the participant. Below are a few tips to achieve this using a blunt needle, electrolyte gel and gentle wiggling.
 external_link: ~
 lastmod: ''
 featured: no
@@ -22,12 +22,12 @@ projects: []
 ---
 
 
-Reducing the impedance in electroencephalography (EEG) is crucial for capturing high-quality brain activity signals. This process involves ensuring that electrodes make optimal contact with the skin without harming the participant. Below are a few tips to achieve this using a blunt needle, electrolyte gel and gentle wiggling.
+Reducing the impedance in electroencephalography (EEG) improves the quality of the brain signals recorded. This involves ensuring that the electrodes make good contact with the skin without harming the participant. Below are a few tips to achieve this using a blunt needle, electrolyte gel and gentle wiggling.
 
 
 ## First, Do No Harm
 
-The primary goal is to reduce the impedance without damaging the skin or causing discomfort. Only use disposable, blunt needles, and never let the needle pierce the skin. While wiggling the needle under each electrode, do not any apply any force down on the skin. To achieve this, hold the syringe with the minimum grip force needed to control it. 
+The primary goal is to reduce the impedance without damaging the skin or causing discomfort. Only use disposable, blunt needles, and never let the needle pierce the skin. While wiggling the needle under each electrode, do not apply any downward force on the skin. To achieve this, hold the syringe with the minimum grip force needed to control it. 
 
 ## Manage the Angle and Depth of the Needle
 
@@ -58,5 +58,5 @@ Place your finger on the electrode throughout the wiggling to feel and control i
 
 Position yourself comfortably to work on each electrode, allowing for precise movements and minimising participant discomfort. Wiggle the needle in small circular motions to move hair aside and ensure good skin contact. Be careful not to scratch the skin in the process. 
 
-By following these tips, you’ll achieve lower impedance without causing harm, ensuring high-quality EEG data and a better experience for the participant. In short, you'll have moved the needle. 
+These tips should help you to lower the impedance without causing harm, which makes for better EEG data and a better experience for the participant. In short, you'll have moved the needle. 
 

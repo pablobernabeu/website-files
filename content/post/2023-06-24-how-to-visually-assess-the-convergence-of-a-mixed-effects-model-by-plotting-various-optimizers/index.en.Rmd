@@ -1,6 +1,6 @@
 ---
 title: How to visually assess the convergence of a mixed-effects model by plotting
-  various optimizers
+  various optimisers
 author: ''
 slug: how-to-visually-assess-the-convergence-of-a-mixed-effects-model-by-plotting-various-optimizers
 categories:
@@ -14,7 +14,7 @@ tags:
   - visualisation
   - s
 subtitle: ''
-summary: 'A custom R function to create ggplot2 visualizations of fixed effects from models refitted with multiple optimizers using lme4''s allFit function, enabling visual assessment of convergence validity in mixed-effects models.'
+summary: 'A custom R function to create ggplot2 visualisations of fixed effects from models refitted with multiple optimisers using lme4''s allFit function, enabling a visual assessment of convergence in mixed-effects models.'
 authors: []
 lastmod: '2023-06-24T16:42:34+02:00'
 featured: no
@@ -27,7 +27,7 @@ projects: []
 ---
 
 
-To assess whether convergence warnings render the results invalid, or on the contrary, the results can be deemed valid in spite of the warnings, [Bates et al. (2023)](https://cran.r-project.org/web/packages/lme4/lme4.pdf) suggest refitting models affected by convergence warnings with a variety of optimizers. The authors argue that, if the different optimizers produce practically-equivalent results, the results are valid. The `allFit` function from the ‘lme4’ package allows the refitting of models using a number of optimizers. To use the seven optimizers listed above, two extra packages must be installed: ‘dfoptim’ and ‘optimx’ (see lme4 manual). The output from `allFit` contains several statistics on the fixed and the random effects fitted by each optimizer. 
+To assess whether convergence warnings render the results invalid or, on the contrary, whether the results can be deemed valid in spite of the warnings, [Bates et al. (2023)](https://cran.r-project.org/web/packages/lme4/lme4.pdf) suggest refitting models affected by convergence warnings with a variety of optimisers. The authors argue that, if the different optimisers produce practically equivalent results, the results are valid. The `allFit` function from the ‘lme4’ package allows the refitting of models using a number of optimisers. To use the seven optimisers listed below, two extra packages must be installed: ‘dfoptim’ and ‘optimx’ (see lme4 manual). The output from `allFit` contains several statistics on the fixed and the random effects fitted by each optimiser. 
  
 ``` r
 library(lme4)
@@ -99,7 +99,7 @@ plot.fixef.allFit(multi_fit,
 #> Loading required package: patchwork
 ```
 
-![Panels of fixed effects across 7 optimizers, all converging to nearly identical values on a shared Y axis](XYQDug2.png)<!-- -->
+![Panels of fixed effects across 7 optimisers, all converging to nearly identical values on a shared Y axis](XYQDug2.png)<!-- -->
 
 ``` r
 
@@ -120,6 +120,6 @@ plot.fixef.allFit(multi_fit,
                   y_title = 'Fixed effect (*b*)')
 ```
 
-![Fixed effects across 7 optimizers on plot-specific Y axes zoomed to 7 decimals, showing tiny differences between optimizers](BYXJYxM.png)<!-- -->
+![Fixed effects across 7 optimisers on plot-specific Y axes zoomed to 7 decimals, showing tiny differences between optimisers](BYXJYxM.png)<!-- -->
 
 <sup>Created on 2023-06-26 with [reprex v2.0.2](https://reprex.tidyverse.org)</sup>

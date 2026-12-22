@@ -66,7 +66,7 @@ plot_model(fit, type = &#39;pred&#39;, terms = c(&#39;spin&#39;, &#39;trait&#39;
 #&gt; Warning: Ignoring unknown parameters: linewidth</code></pre>
 <p><img src="7VTcfLu.png" alt="sjPlot line chart of predicted fatigue versus spin with default trait colour bins at 8.9, 20.5 and 32.1" /><!-- --></p>
 <p><sup>Created on 2023-06-24 with <a href="https://reprex.tidyverse.org">reprex v2.0.2</a></sup></p>
-<p>However, I needed an extra feature, as sjPlot by default breaks down the colour (<code>fill</code>) variable into few levels that do not include the minimum or the maximum values in my variable. What I would like to do is to stratify the colour variable into equally-sized levels that include the minimum and the maximum values.</p>
+<p>However, I needed an extra feature, as sjPlot by default breaks down the colour (<code>fill</code>) variable into only a few levels, which do not include the minimum or the maximum values in my variable. What I would like to do is to stratify the colour variable into equally-sized levels that include the minimum and the maximum values.</p>
 <p>Furthermore, in the legend, I would also like to display the number of levels of a grouping variable (<code>ID</code>) that are contained in each level of the colour variable.</p>
 <p>Below is a solution using <a href="/2022/plotting-two-way-interactions-from-mixed-effects-models-using-ten-or-six-bins">custom functions called <code>deciles_interaction_plot</code> and <code>sextiles_interaction_plot</code></a>.</p>
 <pre class="r"><code>library(lme4)

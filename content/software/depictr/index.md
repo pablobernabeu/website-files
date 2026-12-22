@@ -82,7 +82,7 @@ The Python implementation also has a Streamlit app, which offers a gallery of th
 
 ## One Set of Conventions, Audited at the End
 
-Colour, interval and labelling conventions carry from the observed distribution of a simulated lexical-decision experiment, through the model estimates, to the figure that will leave the project. Figure 1 shows the observed distributions, Figure 2 the model estimates drawn from the same data, and Figure 3 the version that the accessibility audit asked for.
+Colour, interval and labelling conventions carry from the observed distribution of a simulated lexical-decision experiment, through the model estimates, to the figure that will be shared. Figure 1 shows the observed distributions, Figure 2 the model estimates drawn from the same data, and Figure 3 the version corrected after the accessibility audit.
 
 <figure>
 <img src="images/distribution-1.png" alt="Empirical cumulative distributions of lexical-decision reaction times for related and unrelated primes, with quartile guides" loading="lazy" decoding="async" style="display:block;width:100%;height:auto;">

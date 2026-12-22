@@ -16,7 +16,7 @@ tags:
   - universitetet i tromsø
   - s
 subtitle: ''
-summary: 'Recruitment announcement in Norwegian for participants who speak a Scandinavian language and English (but no other languages) to participate in a paid EEG experiment at UiT The Arctic University of Norway in Tromsø.'
+summary: 'Recruitment announcement in Norwegian (now closed) for participants who speak a Scandinavian language and English (but no other languages) to participate in a paid EEG experiment at UiT The Arctic University of Norway in Tromsø.'
 authors: []
 lastmod: ''
 featured: no
@@ -37,11 +37,11 @@ Rekrutteringen til denne studien er avsluttet.
 
 <div lang="nb">
 
-#### Ved å delta i vårt eksperiment og gjøre noen enkle oppgaver på en datamaskin, kan du bidra til forskning og tjene 250 kr i timen (gavekort). EEG er helt smertefritt.
+#### Ved å delta i vårt eksperiment og gjøre noen enkle oppgaver på en datamaskin kan du bidra til forskning og tjene 250 kr i timen (gavekort). EEG er helt smertefritt.
 
 <div>
 
-##### Eksperimentet foregår i Tromsø, ved UiT Norges Arktiske Universitet.
+##### Eksperimentet foregår i Tromsø, ved UiT Norges arktiske universitet.
 
 Vi ser etter deltakere med følgende egenskaper:
 
@@ -49,7 +49,7 @@ Vi ser etter deltakere med følgende egenskaper:
 
    ☑ Alder 18–45 år;
 
-   ☑ Snakker norsk som førstespråk og engelsk flytende. Utenom disse språkene, kan deltakerne også snakke svensk og dansk, men ikke andre språk (utover noen få ord);
+   ☑ Snakker norsk som førstespråk og engelsk flytende. Utenom disse språkene kan deltakerne også snakke svensk og dansk, men ikke andre språk (utover noen få ord);
 
    ☑ Ingen språkrelaterte lidelser eller vansker, som f.eks. dysleksi;
 
@@ -60,7 +60,7 @@ Vi ser etter deltakere med følgende egenskaper:
 
 I de fleste tilfeller vil deltakelse innebære å gjennomføre fem økter over en måned, med bonusutbetaling på slutten.
 
-Dersom du oppfyller disse kriteriene og ønsker å delta, vennligst registrer deg nedenfor for å motta mer informasjon, eller kontakt Pablo på epost-adressen p.bernabeu@uit.no.
+Dersom du oppfyller disse kriteriene og ønsker å delta, vennligst registrer deg nedenfor for å motta mer informasjon, eller kontakt Pablo på e-postadressen p.bernabeu@uit.no.
 
 
 <div style = 'margin-top: 4%;'></div>
@@ -74,7 +74,7 @@ Dersom du oppfyller disse kriteriene og ønsker å delta, vennligst registrer de
 
 <div style = 'margin-top: 5%;'></div>
 
-Tusen takk for din interesse i denne studien.
+Tusen takk for din interesse for denne studien.
 
 <div style = 'margin-top: 5%;'></div>
 

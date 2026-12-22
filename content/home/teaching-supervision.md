@@ -124,7 +124,7 @@ This course covers the theory and application of electroencephalography (EEG) in
 <details class="fold course-fold">
 <summary><h3>4. Increasing Reproducibility Throughout the Workflow of a Study</h3></summary>
 
-This course shows students how to build reproducible practices into each stage of a study. Drawing on open science principles, students will examine the role of psychology in the replication crisis and become familiar with frameworks such as FAIR, which aims to make data more Findable, Accessible, Interoperable and Reusable. Practical sessions will use tools such as the Open Science Framework and R Markdown, and provide training in reproducible experimental design, data analysis and manuscript preparation. Students will also practise searching for solutions reliably and responsibly, drawing on community forums and artificial intelligence applications. By the end of the course, students will be able to produce transparent and replicable research.
+This course shows students how to build reproducible practices into each stage of a study. Drawing on open science principles, students will examine the role of psychology in the replication crisis and become familiar with frameworks such as FAIR, which aims to make data more Findable, Accessible, Interoperable and Reusable. Practical sessions will use tools such as the Open Science Framework and R Markdown, and provide training in reproducible experimental design, data analysis and manuscript preparation. Students will also practise searching for solutions reliably and responsibly, drawing on community forums and artificial intelligence applications. By the end of the course, students will be able to produce transparent and reproducible research.
 
 </details>
 
@@ -149,5 +149,5 @@ Building on introductory statistics, this course teaches more advanced analyses 
 
 </details>
 
-In all these courses, I link theory to practice and treat reproducibility as part of sound methodology. The design of the courses draws on my experience in linguistics, psychology, statistics and research methods.
+In all these courses, I would link theory to practice and treat reproducibility as part of sound methodology. The design of the courses draws on my experience in linguistics, psychology, statistics and research methods.
 

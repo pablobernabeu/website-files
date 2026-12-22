@@ -22,7 +22,7 @@ projects: []
 ---
 
 
-In a highly recommendable [presentation available on Youtube](https://www.youtube.com/watch?v=Nj9J5iCSMB0), **Michael Frank** walks us through R Markdown. Below, I loosely summarise and partly elaborate on Frank's advice regarding collaboration among colleagues, some of whom may not be used to R Markdown ([see relevant time point in Frank's presentation](https://www.youtube.com/watch?v=Nj9J5iCSMB0&feature=youtu.be&t=2900&ab_channel=MichaelFrank)).
+In a highly recommended [presentation available on YouTube](https://www.youtube.com/watch?v=Nj9J5iCSMB0), **Michael Frank** walks us through R Markdown. Below, I loosely summarise and partly elaborate on Frank's advice regarding collaboration among colleagues, some of whom may not be used to R Markdown ([see relevant time point in Frank's presentation](https://www.youtube.com/watch?v=Nj9J5iCSMB0&feature=youtu.be&t=2900&ab_channel=MichaelFrank)).
 
 1. The first way is using GitHub, which has a great version control system, and even allows the rendering of Markdown text, if the file is given the extension '.md' on GitHub. Furthermore, GitHub has made private repositories with any number of collaborators free.
 

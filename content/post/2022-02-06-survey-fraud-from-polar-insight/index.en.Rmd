@@ -23,7 +23,7 @@ projects: []
 ---
 
 
-I recommend caution when receiving an invitation from Polar Insight (also dubbed 'Polar Intelligence') to complete a survey. When I received one, it ended up in a deceptive change of the terms. The deception emerged after two emails exchanged with the company's managing director, James Tattersfield, and an employee. 
+I recommend caution when receiving an invitation from Polar Insight (also dubbed 'Polar Intelligence') to complete a survey. When I received one, it led to a deceptive change of the terms. The deception emerged after two emails exchanged with the company's managing director, James Tattersfield, and an employee. 
 
 The case began when the managing director invited me to complete two tasks in exchange for a $125 USD voucher. The two tasks were a survey ('short form', in the director's words) and an hour-long interview. Below is the email:
 
@@ -106,9 +106,9 @@ Following this invitation, I---and presumably many other researchers---responded
 <img loading="lazy" decoding="async" src='images/Capture9.PNG' width=500px alt="Survey question 21: How often do you search for scholarly articles? Options from Many times a day to Never."></img>
 
  
-Once the company had received my survey completed, an employee wrote back to change the original terms, on the grounds that 'we have had a high volume of responses to our survey, so unfortunately, not everyone will be selected on this occasion'. Such a change of the terms was unethical, as it happened after I had accepted the invitation from the company under the original terms. Crucially, if the company had truthfully specified the terms in the first email, they would not have received back anywhere as many surveys completed. Ethics is important in the distribution of surveys, even in business. It is noteworthy that Polar Insight boasts a portfolio of clients on its website that covers a range of private sectors as well as public bodies. It is, therefore, striking that this company decided to scam a PhD student.
+Once the company had received my completed survey, an employee wrote back to change the original terms, on the grounds that 'we have had a high volume of responses to our survey, so unfortunately, not everyone will be selected on this occasion'. Such a change of the terms was unethical, as it happened after I had accepted the invitation from the company under the original terms. Crucially, if the company had truthfully specified the terms in the first email, they would not have received anywhere near as many completed surveys. Ethics is important in the distribution of surveys, even in business. It is noteworthy that Polar Insight boasts a portfolio of clients on its website that covers a range of private sectors as well as public bodies. It is, therefore, striking that this company decided to scam a PhD student.
 
-I emailed the company and the CEO James Tattersfield to request my reward. After they had ignored my emails, and then replied with evasive responses, I contacted the CEO on LinkedIn. Again, he yielded evasive responses only. 
+I emailed the company and the managing director to request my reward. After they had ignored my emails, and then replied with evasive responses, I contacted the managing director on LinkedIn. Again, he gave only evasive responses. 
 
 The present case incidentally demonstrates that the role of ethics committees---tasked with assessing surveys, among other things---goes beyond gross themes. Economic deception is one of the negligent acts that must be prevented. 
 

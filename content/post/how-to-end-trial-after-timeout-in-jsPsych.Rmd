@@ -10,7 +10,7 @@ tags:
   - jsPsych
   - s
 subtitle: 'Another crowdsourcing victory'
-summary: "I would like to ask for advice regarding a custom plugin for a serial reaction time task, that was created by @vekteo, and is available in Gorilla, where the code can be edited and tested. By default, trials are self-paced, but I would need them to time out after 2,000 ms. I am struggling to achieve this, and would be very grateful if someone could please advise me a bit."
+summary: "I would like to ask for advice regarding a custom plugin for a serial reaction time task that was created by @vekteo and is available in Gorilla, where the code can be edited and tested. By default, trials are self-paced, but I would need them to time out after 2,000 ms. I am struggling to achieve this, and would be very grateful if someone could please advise me a bit."
 external_link: 'https://github.com/jspsych/jsPsych/discussions/3223'
 lastmod: ''
 featured: no

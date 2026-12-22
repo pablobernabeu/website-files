@@ -109,7 +109,7 @@ graph TD
 
 #### Snippet 2
 
-*Tests were set throughout the workflow to control the frequency of some categories (R code).*
+*Tests were included throughout the workflow to control the frequency of some categories (R code).*
 
 <div style = 'margin-top: 0; margin-bottom: 4%;'>
 
@@ -138,7 +138,7 @@ for(i in seq_along(columns_to_check)) {
 
 #### Snippet 3
 
-*Seamless adjustment of parameters in each OpenSesame session (Python code).*
+*Adjustment of the parameters in each OpenSesame session (Python code).*
 
 <div style = 'margin-top: 0; margin-bottom: 4%;'>
 

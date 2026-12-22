@@ -72,7 +72,7 @@ plot_model(fit, type = 'pred', terms = c('spin', 'trait'))
 <sup>Created on 2023-06-24 with [reprex v2.0.2](https://reprex.tidyverse.org)</sup>
 
 
-However, I needed an extra feature, as sjPlot by default breaks down the colour (`fill`) variable into few levels that do not include the minimum or the maximum values in my variable. What I would like to do is to stratify the colour variable into equally-sized levels that include the minimum and the maximum values. 
+However, I needed an extra feature, as sjPlot by default breaks down the colour (`fill`) variable into only a few levels, which do not include the minimum or the maximum values in my variable. What I would like to do is to stratify the colour variable into equally-sized levels that include the minimum and the maximum values. 
 
 Furthermore, in the legend, I would also like to display the number of levels of a grouping variable (`ID`) that are contained in each level of the colour variable.
 

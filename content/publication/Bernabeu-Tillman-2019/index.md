@@ -51,7 +51,7 @@ graph TD
   A["Linguistic relativity:<br/>language influences cognition"] --> B["Motion event encoding<br/>(MEE) typology"]
   B --> C["Path-in-verb languages<br/>(e.g., leave)"]
   B --> D["Manner-in-verb languages<br/>(e.g., jump)"]
-  A --> E["Mixed prior results: no effect<br/>to verbal and nonverbal effects"]
+  A --> E["Mixed prior results: from no effect<br/>to verbal and nonverbal effects"]
   E --> F["Proposed enhancements"]
   F --> G["Refined typology across twenty<br/>languages (Verkerk, 2014)"]
   F --> H["Distinguish verbal and nonverbal<br/>subgroups, add filler items"]
