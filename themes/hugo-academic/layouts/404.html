@@ -1,5 +1,17 @@
 {{- define "main" -}}
 
+{{/* GitHub Pages shows this page for any address that no site under the domain
+     has. UK Guidance Changes was called What It Said until 26 December 2026, and
+     GitHub does not forward the address of a renamed project's site. Its pages
+     kept their paths, so an old address leads to the same path under the new
+     name. static/what-it-said/ forwards the first page and closes the old feed. */}}
+<script>
+(function () {
+  var old = /^\/what-it-said\/(.+)$/.exec(location.pathname);
+  if (old) location.replace("/uk-guidance-changes/" + old[1] + location.search + location.hash);
+})();
+</script>
+
 <div class="universal-wrapper pt-3" role="main">
 
   <h1>{{ i18n "page_not_found" }}</h1>
