@@ -300,7 +300,7 @@ I wanted to see how well that division of labour holds up, so I ran an experimen
 
 Before the experiment itself, it helps to see where the variation in a model's replies comes from and which of its sources a researcher can control. The next two sections review both, and the two after them describe the data and the runs. The code behind every step is folded throughout the post, and three appendices at the end hold the technical detail: the checks on the data, how a mixed model can be fitted by hand and what happened when the scripts were executed again.
 
-### Why the Same Request Gets Different Replies
+### Sources of Variation Between Replies {#why-the-same-request-gets-different-replies}
 
 The obvious suspect is the randomness of sampling, which the temperature setting controls. A temperature of zero should select the most probable token at every step, yet it does not make the models that providers host deterministic. When @ouyang2025 asked ChatGPT for code several times per problem, the programs often gave different outputs, and a temperature of zero reduced that variation without removing it. @atil2025 ran five models 10 times on each of eight tasks with settings meant to be deterministic, and accuracy still varied by up to 15 percentage points across runs.
 
@@ -308,7 +308,7 @@ He and Thinking Machines Lab [-@he2025] traced much of this behaviour to the pro
 
 Sampling is only one source of variation. Providers can change proprietary models at any time [@spirling2023] and retire them, after which requests to them fail [@anthropic-deprecations]. Between its March and June 2023 versions, GPT-4 fell from 84% to 51% accuracy in classifying numbers as prime or composite [@chen2024]. Meaning-preserving changes to the format of a prompt, the text given to a model, altered the accuracy of one open model by up to 76 percentage points [@sclar2024]. In a chat window, none of these sources is under the user's control, and few are recorded.
 
-### What the Researcher Can Still Control
+### Choices Left to the Researcher {#what-the-researcher-can-still-control}
 
 Reproducibility with generative AI therefore rests on three choices left to the researcher: the tools, the requests made of them and the record of both. For the tools, @mcloughlin2026 recommend open models, which can be run locally and so run again later, and, like @palmer2024, they ask that any use of a proprietary model be justified. Even an open model may not match the published one when a company serves it. In summer 2024, 11 of 31 services offering Meta's Llama models returned outputs whose distribution differed from that of the published model [@gao2025].
 
@@ -1174,7 +1174,7 @@ draw_narrow(fig_deviations(narrow = TRUE), width = 4.4, height = 5.2)
 fig_deviations()
 ```
 
-### What the Agents Chose When Left to Choose
+### Analyses Chosen Under the Open Request {#what-the-agents-chose-when-left-to-choose}
 
 Given the open request, the `r count_text(nrow(choices))` scripts converged on one analysis, a linear mixed-effects model of the untransformed reaction times with crossed random effects for participants and words. The maximal model, with by-participant and by-word priming slopes, gave a singular fit, one in which a random-effect variance is estimated at zero or a correlation at ±1. Its by-participant slope was perfectly correlated with the intercept, and every script dropped that slope. All `r count_text(nrow(choices))` then computed the interval from a *t* distribution with Satterthwaite's approximation of the degrees of freedom, which lmerTest adds to models fitted with lme4 [@kuznetsova2017]. `r stringr::str_to_sentence(count_text(sum(choices$frequency_covariate)))` also included word frequency as a covariate, although in a balanced design it cannot change the estimate, since every word appears after both types of prime.
 
@@ -1287,7 +1287,7 @@ stopifnot(abs(sqrt(vcov(reduced_fit)[2, 2]) - reduced_se) < 1e-3,
 
 An agent that ran no code could still fit a mixed model to the balanced data. Because every participant saw every word after both types of prime, the fit reduces to a few sums of squares that can be worked out by hand, and the prose replies did just that. Every reply to the specified request recovered the main features of lme4's fit, including a by-participant slope with a standard deviation of about `r sprintf('%.0f', participant_slope_sd)` ms whose correlation with the intercepts lay at the boundary. [Appendix B](#appendix-b) sets out the quantities the replies worked from.
 
-### Where Hand Calculation Runs Out
+### The Limits of Hand Calculation {#where-hand-calculation-runs-out}
 
 Removing trials takes that shortcut away. Some participant-word pairs lose one observation or both, and the REML fit then has to be found iteratively. All `r count_text(runs_per_cell)` scripts estimated a priming effect of `r ms(unbalanced_script$estimate)` ms, which differs from the raw difference in means of `r ms(unbalanced_raw_difference)` ms. The specified Wald interval now excludes zero, with a lower bound of `r ms(unbalanced_script$lower)` ms, whereas with Satterthwaite degrees of freedom, the same model's interval still includes it.
 
@@ -1310,7 +1310,7 @@ knitr::kable(
 
 The largest discrepancy in any reported number was only `r ms(max(largest_discrepancy), 2)` ms (Figure 1), and every prose reply called its numbers approximations, with a margin wider than its discrepancy. All their lower bounds, however, lay above the executed one, which was itself only `r ms(unbalanced_script$lower, 2)` ms above zero, close enough for the exact fit to decide whether the interval excluded zero.
 
-### How Long Each Route Took
+### Duration of Each Route {#how-long-each-route-took}
 
 When the analysis was specified, code was by far the quicker route (Figure 2). The median script took `r sprintf('%.1f', specified_script_minutes)` minutes from request to final reply, against `r sprintf('%.1f', minutes_of(condition_levels[2], 'prose'))` for a prose reply on the balanced data and `r sprintf('%.1f', minutes_of(condition_levels[3], 'prose'))` on the unbalanced data. Once written, the scripts computed their result in `r sprintf('%.1f', max(specified_seconds))` seconds or less, R's start-up included.
 
@@ -1915,7 +1915,7 @@ stopifnot(
   numeric_version(newer_versions$lme4) > numeric_version(stored_versions$lme4))
 ```
 
-### What These Runs Can Establish
+### Scope and Limitations of the Runs {#what-these-runs-can-establish}
 
 The experiment used one language model and one simulated data set, clean and fully described in the prompt, on which the lower bound of the interval lay close to zero. Real data bring exclusions, coding errors and gaps in documentation that these agents never faced. I designed the follow-up after seeing the results on the balanced data. The specified request also supplied the model formula and the function for the interval, so the agreement among its scripts tested implementation more than analysis. The prose route imitated a chat without a code interpreter, although many chat assistants now have one. An assistant that runs code and lets the researcher keep it could close much of the gap with a coding agent, although, as the Discussion explains, it runs that code away from the researcher's own project.
 
@@ -1923,7 +1923,7 @@ The two rounds differed in date, in the version of Claude Code, in the operating
 
 ## Discussion
 
-### What Executing the Code Added
+### The Contribution of Executed Code {#what-executing-the-code-added}
 
 No text in this experiment was repeated, yet every executed script printed the same output each time it ran. Because the versions of R, lme4, lmerTest and Matrix were recorded and can still be installed, the first round's scripts printed that output on another machine too. Under newer versions, their output changed only in its formatting. The scripts also left a record of the calculation that no prose reply could supply. Even where a reply matched the scripts, only recomputing its quantities could tell a correct reply from a confident error.
 
@@ -1935,7 +1935,7 @@ The task in this experiment was far simpler, and the close agreement of the firs
 
 @bertran2026 propose giving AI analysts a published specification, to reveal how much of their disagreement comes from underspecified choices. Here, the specified request kept the scripts consistent across rounds, whereas the open request divided them over one random slope, which decided whether their interval excluded zero. That consistency belonged to one model, at one effort level, on one structured task, and it may not survive the model's next update [@chen2024]. What can be kept is the code and a record of its environment, and together they leave any such difference open to inspection.
 
-### Where Coding Literacy Comes In
+### The Role of Coding Literacy {#where-coding-literacy-comes-in}
 
 By coding literacy, I mean being able to read and write code well enough to tell what a script does. The experiment did not vary it, but it shows where literacy came into the work, and at those points, much of what was needed turned out to be statistical knowledge.
 
@@ -1980,7 +1980,7 @@ Like everything else in this field, this is changing fast, and the tools are beg
 
 I have found no expert forecast for reproducibility itself, but I expect that within about three years, reproducibility will no longer be much of a hurdle in AI-assisted research, because the tools will build it in. They will record their environment, keep their scripts under version control and execute them again without being asked. That would leave the harder question, whether an analysis is sound, to the researcher.
 
-### What Experts Expect From Coding Agents
+### Expert Forecasts for Coding Agents {#what-experts-expect-from-coding-agents}
 
 ```{r forecast-data, include = FALSE}
 # The Forecasting Research Institute's results for one question [fri2026tasks]: the year

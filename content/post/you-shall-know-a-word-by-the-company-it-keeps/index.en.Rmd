@@ -457,7 +457,7 @@ loadings_table(res3$pca, res3$words)
 res3$plot
 ```
 
-### What the Plots Capture and What They Miss
+### Strengths and Limits of the Plots {#what-the-plots-capture-and-what-they-miss}
 
 Taken together, Figures 1–3 illustrate both the power and the limits of distributional models. Figure 1 clearly captures the real-world distinction between financial and energy markets. Domain-specific vocabulary clusters tightly, and a word such as 'price', which could belong to either market, is placed according to the company it predominantly keeps. This is the kind of structure that Louwerse and colleagues have documented at a larger scale. Figure 2 captures historical change, as the vocabulary of a young republic ('gentlemen', 'militia', 'vessels') gives way to that of a superpower ('jobs', 'nuclear', 'soviet') over two centuries of political evolution.
 

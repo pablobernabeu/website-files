@@ -407,7 +407,7 @@ p3a + p3b +
 China alone emitted `r pct(top_value('CHN', 'share'))` of the world total in 2024, the United States `r pct(top_value('USA', 'share'))` and India `r pct(top_value('IND', 'share'))`, and the 20 countries together accounted for `r pct(sum(top20$share), 0)`. Per-capita emissions reorder the list. Saudi Arabia, Australia and Canada, ranked `r ordinal(which(top20$iso3 == 'SAU'))`, `r ordinal(which(top20$iso3 == 'AUS'))` and `r ordinal(which(top20$iso3 == 'CAN'))` by total, emit `r fmt(top_value('SAU', 'per_capita_t'), 1)`, `r fmt(top_value('AUS', 'per_capita_t'), 1)` and `r fmt(top_value('CAN', 'per_capita_t'), 1)` t per person, more than the United States at `r fmt(top_value('USA', 'per_capita_t'), 1)` t and China at `r fmt(top_value('CHN', 'per_capita_t'), 1)` t. India and Pakistan sit at `r fmt(top_value('IND', 'per_capita_t'), 1)` and `r fmt(top_value('PAK', 'per_capita_t'), 1)` t. The population-weighted world average is `r fmt(world_per_capita, 1)` t per person, and `r sum(top20$per_capita_t > world_per_capita)` of the 20 countries lie above it.
 
 
-### What the Largest Emitters Emit
+### Sector Shares of the Largest Emitters {#what-the-largest-emitters-emit}
 
 Figure 4 breaks the 2024 emissions of the eight largest emitters and of the world down by EDGAR sector, summed over the four substances. The composition explains part of the per-capita differences above. Where power generation dominates, emissions follow the fuel mix of the grid, whereas a large agricultural share reflects livestock and rice paddies, which no change of energy source removes.
 
@@ -708,7 +708,7 @@ Whereas a few recurring causes account for Table 1, Table 2 has no single cause.
 
 Read together, the figures give a contextual account of emissions. Total emissions describe the size of each country's annual contribution to the global total, and per-capita values describe the average emissions of its residents. Sector shares suggest where mitigation could begin, and the HDI residuals show departures from a broad relationship between development and emissions. These are complementary summaries, and their interpretation depends on the boundary choices documented above, especially the exclusion of land use, land-use change and forestry, and the treatment of international transport.
 
-### How the Figures Were Produced
+### Calculation of the Figures {#how-the-figures-were-produced}
 
 ```{r session, include = FALSE}
 packages_used <- c('dplyr', 'tidyr', 'ggplot2', 'patchwork', 'scales', 'ggrepel',
