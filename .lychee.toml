@@ -25,13 +25,22 @@ exclude = [
   "^https://sourcethemes\\.com/academic/docs/",
   # The template of an R sprintf() call in the post on convergence warnings,
   # which builds a DOI link for each row of a table.
-  "^https://doi\\.org/%s$"
+  "^https://doi\\.org/%s$",
+  # The address of a folder at a fixed commit, which the code of a post completes
+  # with a file name. GitHub answers 404 to the folder itself.
+  "^https://raw\\.githubusercontent\\.com/.+/[0-9a-f]{40}/$",
+  # A data file that the City of Madison withdrew. The post that reads it is
+  # kept as it was taught in 2020, and says so.
+  "^https://opendata\\.arcgis\\.com/datasets/9e00ff81868e49b7ba65d4e628b9e14f_6\\.csv$"
 ]
 
 # Accept these status codes as valid (some DOI resolvers return 403 to bots).
 # Listing codes replaces lychee's default of any 2xx, so the range is kept.
-# Redirects are followed, so 301 and 302 never reach this check.
-accept = ["200..=299", 403, 429]
+# Redirects are followed, so 301 and 302 never reach this check. A 503 says that
+# the server refuses for now: on 28 December 2026, Springer Nature's sites gave
+# it to GitHub's machines for 48 links that worked. A page that is gone gives 404
+# or 410, or its host no longer resolves.
+accept = ["200..=299", 403, 429, 503]
 
 # A site that times out on every try is still listed in the report, but it no
 # longer fails the run by itself, so the issue closes once no link is dead.
