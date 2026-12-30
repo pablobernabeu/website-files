@@ -43,6 +43,11 @@ document.addEventListener('DOMContentLoaded', function() {
 });
 </script>
 
+<!-- Boxes of code and tables wider than the page can be scrolled from the keyboard. -->
+{{ if .IsPage }}
+<script src="{{ "js/scrollable-code.js" | relURL }}?v={{ substr (readFile "static/js/scrollable-code.js" | md5) 0 10 }}" defer></script>
+{{ end }}
+
 <!-- Article ancillary tags script -->
 {{ if .IsPage }}{{ with .Params.tags }}
 {{- /* Versioned like related-references.js below: the script now relies on the
