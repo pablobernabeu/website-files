@@ -1,0 +1,190 @@
+---
+title: 'mixedcheck: Plan the random effects before the data arrive'
+author: ''
+date: '2027-01-07'
+apa_captions: true
+slug: mixedcheck-plan-the-random-effects-before-the-data-arrive
+code_folding: hide
+categories:
+  - R
+  - statistics
+  - research methods
+tags:
+  - s
+  - R
+  - linear mixed-effects models
+  - random effects
+  - study design
+  - research methods
+  - Python
+  - psycholinguistics
+subtitle: ''
+summary: 'The random effects of a mixed model are often settled after a convergence warning, with the results in view. In a simulated semantic-priming study, the design alone fixes which random effects to start from, how they may be simplified and which must stay.'
+abstract: 'The choice of random effects can turn a null effect into a significant one, as simulated priming studies without a true effect show. The mixedcheck package settles that choice from the design of a study before any response is recorded. Its plan states the most complex random effects that the design supports, the order of their simplification and the terms that no simplification removes.'
+authors: []
+lastmod: ''
+featured: no
+draft: yes
+image:
+  caption: ''
+  focal_point: ''
+  preview_only: no
+package_docs:
+  - name: R documentation
+    url: https://pablobernabeu.github.io/mixedcheck/r/
+  - name: Python documentation
+    url: https://pablobernabeu.github.io/mixedcheck/python/
+projects: []
+---
+
+<script src="{{< blogdown/postref >}}index.en_files/clipboard/clipboard.min.js"></script>
+<link href="{{< blogdown/postref >}}index.en_files/xaringanExtra-clipboard/xaringanExtra-clipboard.css" rel="stylesheet" />
+<script src="{{< blogdown/postref >}}index.en_files/xaringanExtra-clipboard/xaringanExtra-clipboard.js"></script>
+<script>window.xaringanExtraClipboard(null, {"button":"Copy Code","success":"Copied!","error":"Press Ctrl+C to Copy"})</script>
+
+
+<p>A mixed-effects model needs a decision that few method sections explain, which is how the effects may vary between participants and between items. A common route is to fit the largest model, meet a convergence warning and remove terms until the warning goes away. By then, the results of every version are in view, and the terms that were removed can change the conclusion of the study.</p>
+<p>I built <a href="https://pablobernabeu.github.io/mixedcheck/">mixedcheck</a> (Bernabeu, 2026) to settle that decision from the design, before any response is recorded. From the layout of a study, a formula and a declaration of the design, it writes a plan. The plan fixes the random effects to start from, the order in which they may be simplified and the terms that must stay. The R and Python packages write the same plan from the same inputs. Here, I apply the R package to the semantic-priming study that I <a href="/2026/pilotr-pilot-the-study-before-running-it/">simulated with pilotr</a>, in which 30 participants respond to 24 words.</p>
+<div id="development" class="section level2">
+<h2>Development</h2>
+<p>The example begins with the cost of a poor choice of random effects. It then declares the design of the study, writes the plan and audits a formula that the design cannot support. The current version of mixedcheck writes and checks plans but fits no models, so the models of the first section are fitted with lme4 (Bates et al., 2015).</p>
+<div id="random-effects-and-false-positives" class="section level3">
+<h3>Random Effects and False Positives</h3>
+<p>Suppose that priming had no effect on average, although some participants and some words showed a benefit and others a cost. I simulated 500 such studies and analysed each of them with six models that share their fixed effects. One has random intercepts alone, for participants and for words. The other five are the models that the plan below allows, which all let the priming effect vary between participants and between words. Every significant result is a false positive, and at the 5% level a sound analysis should produce about 5% of them. Figure 1 shows the rate for each model.</p>
+<div class="figure" style="text-align: center"><span style="display:block;" id="fig:false-positives"></span>
+<img src="{{< blogdown/postref >}}index.en_files/figure-html/false-positives-1.png" alt="Dot plot of false-positive rates. The model with random intercepts alone reaches 12%, whereas the five models of the plan all stay near 4%, just below the 5% reference line" width="100%" />
+<p class="caption">
+Figure 1: False Positives in 500 Simulated Studies Without a Priming Effect. Points show the percentage of studies with a significant effect, and lines show 95% confidence intervals.
+</p>
+</div>
+<p>With random intercepts alone, 12% of the studies found an effect that did not exist. The size of the priming effect differs between participants and between words, but this model has no term for those differences. It treats them as noise that averages out over trials, so it is too sure of the average effect (Barr et al., 2013). The five models of the plan stay near 4%, and they rarely differ from one another. They disagreed on whether the effect was significant in only 5 of the 500 studies.</p>
+<p>The software would not have pointed to the right model. In 95% of the studies, lme4 reported a singular fit for the largest model, rung 0. This message means that at least one variance was estimated as zero or that random effects were perfectly correlated. It often leads researchers to simplify the model. Simplifying as far as rung 4 did no harm here, but one more step, to random intercepts alone, more than doubled the false positives. The size of the difference depends on the study. In these simulations, the priming effect had a standard deviation of about 32 ms between participants and 20 ms between words, and smaller variation would narrow the gap.</p>
+</div>
+<div id="declaration-of-the-design" class="section level3">
+<h3>Declaration of the Design</h3>
+<p>A plan needs to know what the columns of the data mean. The layout can be built before the study runs, with an empty column for the reaction times. Each participant sees each word once, after a related or an unrelated prime, and two lists counterbalance which words follow which prime.</p>
+<pre class="r"><code># The layout: 30 participants by 24 words, in two counterbalanced lists.
+layout &lt;- expand.grid(
+  item = sprintf(&#39;w%02d&#39;, 1:24), subject = sprintf(&#39;s%02d&#39;, 1:30),
+  stringsAsFactors = FALSE
+)[, c(&#39;subject&#39;, &#39;item&#39;)]
+subject_n &lt;- as.integer(substring(layout$subject, 2))
+item_n &lt;- as.integer(substring(layout$item, 2))
+layout$list &lt;- ifelse(subject_n %% 2 == 1, &#39;A&#39;, &#39;B&#39;)
+layout$prime &lt;- ifelse((item_n %% 2 == 1) == (layout$list == &#39;A&#39;),
+                       &#39;related&#39;, &#39;unrelated&#39;)
+
+# Word frequency and participants&#39; vocabulary, both standardised.
+set.seed(90210)
+layout$freq &lt;- round(rnorm(24), 2)[item_n]
+layout$vocab &lt;- round(rnorm(30), 2)[subject_n]
+
+# No response has been recorded yet.
+layout$RT &lt;- NA_real_
+head(layout, 3)</code></pre>
+<pre><code>#&gt;   subject item list     prime  freq vocab RT
+#&gt; 1     s01  w01    A   related -0.44  1.83 NA
+#&gt; 2     s01  w02    A unrelated -0.51  1.83 NA
+#&gt; 3     s01  w03    A   related  1.18  1.83 NA</code></pre>
+<p>The declaration then states what the columns cannot show by themselves. Participants and words are crossed, the prime was assigned within participants through the lists, and the priming effect is the one that the study sets out to estimate.</p>
+<pre class="r"><code>design &lt;- declaration(
+  units = list(
+    declare_unit(&#39;subject&#39;, &#39;subject&#39;, role = &#39;participant&#39;),
+    declare_unit(&#39;item&#39;, &#39;item&#39;, role = &#39;item&#39;)
+  ),
+  crossings = list(declare_crossing(c(&#39;subject&#39;, &#39;item&#39;), list_column = &#39;list&#39;)),
+  observation = declare_observation(key = c(&#39;subject&#39;, &#39;item&#39;)),
+  assignment = list(
+    declare_assignment(&#39;prime&#39;, &#39;subject&#39;, randomised = TRUE, level = &#39;within_unit&#39;)
+  ),
+  variables = list(
+    RT = declare_variable(&#39;outcome&#39;, measurement = &#39;positive_duration&#39;),
+    prime = declare_variable(&#39;assigned&#39;),
+    freq = declare_variable(&#39;baseline_covariate&#39;, measurement = &#39;continuous&#39;),
+    vocab = declare_variable(&#39;baseline_covariate&#39;, measurement = &#39;continuous&#39;)
+  ),
+  estimands = list(declare_estimand(&#39;priming&#39;, &#39;prime&#39;, kind = &#39;total_effect&#39;)),
+  features = c(&#39;crossed_experiment&#39;, &#39;counterbalanced&#39;, &#39;trial_level&#39;),
+  goal = &#39;confirmatory&#39;
+)</code></pre>
+</div>
+<div id="a-plan-written-from-the-design" class="section level3">
+<h3>A Plan Written From the Design</h3>
+<p>The formula gives the fixed effects and the grouping factors. The package works out the random slopes itself, from what varies within each participant and within each word. The prime is coded as −0.5 and 0.5, so that the intercepts refer to the average of the two conditions.</p>
+<pre class="r"><code>plan &lt;- design_plan(
+  layout,
+  &#39;log(RT) ~ prime + freq + vocab + (1 | subject) + (1 | item)&#39;,
+  design,
+  coding = list(prime = list(contrast = &#39;simple&#39;))
+)</code></pre>
+<p>Figure 2 shows the result as a ladder of five models, called rungs. Rung 0 holds the most complex random effects that the design implies, in line with the advice to keep them maximal (Barr et al., 2013). The priming effect varies within participants and within words, so both have a slope for it. A word has one frequency and a participant one vocabulary score, so words have no slope for frequency and participants none for vocabulary.</p>
+<pre class="r"><code>plot_plan(plan, which = &#39;ladder&#39;)</code></pre>
+<div class="figure" style="text-align: center"><span style="display:block;" id="fig:ladder"></span>
+<img src="{{< blogdown/postref >}}index.en_files/figure-html/ladder-1.png" alt="Grid of six random effects by five rungs. The intercepts and the slopes of prime for participants and for items are framed as protected in every rung. Correlations are removed in rungs 1 and 2, the slope of frequency for participants in rung 3 and the slope of vocabulary for items in rung 4. Both lme4 and brms can fit every rung." width="100%" />
+<p class="caption">
+Figure 2: Random Effects of Each Rung of the Plan. Thick frames mark the random effects that no rung removes. The last two rows show whether each modelling package can fit the rung.
+</p>
+</div>
+<p>The simplifications come in a fixed order. Correlations between random effects go first, for participants and then for words, and the slopes of the two covariates follow. The ladder ends at rung 4, because the random intercepts and the slopes for priming are protected. A smaller model would return to the false positives of Figure 1.</p>
+<p>The plan also names the rule that will choose among the rungs once the data are in. By default, the analysis moves down a rung when a model does not converge, or when it finds no variation in a random effect that is not protected. If even rung 4 fails, no confirmatory model is reported. The function <code>preregistration_text()</code> writes all of this out with the formula of every rung, and <code>describe_plan()</code> explains it in plain language. This is how the description presents the protected effects:</p>
+<pre class="r"><code>description &lt;- strsplit(describe_plan(plan), &#39;\n&#39;)[[1]]
+start &lt;- grep(&#39;^Rung 4, the simplest&#39;, description)
+end &lt;- grep(&#39;^A rule fixed in advance&#39;, description)
+cat(description[start:(end - 2)], sep = &#39;\n&#39;)</code></pre>
+<pre><code>#&gt; Rung 4, the simplest model that the plan allows, is the protected rung.
+#&gt; A focal estimand is a quantity that the study sets out to estimate. No
+#&gt; rung removes these random effects:
+#&gt; 
+#&gt; - The random intercept for &#39;subject&#39;, because the declaration names
+#&gt;   these groups as the units of a randomised assignment.
+#&gt; - The random intercept for &#39;item&#39;, because the declaration names these
+#&gt;   groups as one of the study&#39;s units.
+#&gt; - The random slope of &#39;prime&#39; for &#39;subject&#39;, because the declaration
+#&gt;   names a focal estimand for &#39;prime&#39;, and &#39;prime&#39; varies within these
+#&gt;   groups.
+#&gt; - The random slope of &#39;prime&#39; for &#39;item&#39;, because the declaration names
+#&gt;   a focal estimand for &#39;prime&#39;, and &#39;prime&#39; varies within these groups.</code></pre>
+</div>
+<div id="a-term-that-the-design-cannot-support" class="section level3">
+<h3>A Term That the Design Cannot Support</h3>
+<p>The function <code>audit()</code> checks a formula against the design. Researchers sometimes add a random intercept for each combination of a participant and a word, to allow for responses that are particular to the pair. In this study, each pair has a single trial. The audit below shows every finding that calls for attention.</p>
+<pre class="r"><code>findings &lt;- audit(
+  layout,
+  &#39;log(RT) ~ prime + freq + vocab + (1 + prime | subject) +
+     (1 + prime | item) + (1 | subject:item)&#39;,
+  design
+)$document$findings
+
+needs_attention &lt;- Filter(function(finding) {
+  identical(finding$status$finding$value, &#39;consequential&#39;)
+}, findings)
+for (finding in needs_attention) {
+  cat(strwrap(paste0(finding$check, &#39;: &#39;, finding$message$text), width = 88), &#39;&#39;, sep = &#39;\n&#39;)
+}</code></pre>
+<pre><code>#&gt; identifiability.gram_rank: The design does not identify the covariance parameters of
+#&gt; the random part: the Gram matrix of their bases has rank 7 for 8 parameters. Parameters
+#&gt; that the fixed effects absorb: none. Parameters that cannot be separated from one
+#&gt; another: &#39;1 | subject:item: var((Intercept))&#39; and &#39;residual&#39;.
+#&gt; 
+#&gt; identifiability.residual_confounding: Each combination of a level of &#39;subject:item&#39; and
+#&gt; a cell of &#39;1 | subject:item&#39; has one row, so the random effects of &#39;1 | subject:item&#39;
+#&gt; are confounded with the residual and not identified.
+#&gt; 
+#&gt; structure.cluster_sizes: Every level of &#39;subject:item&#39; has one row, so its random
+#&gt; intercept duplicates the residual and the two variances are not separately identified.</code></pre>
+<p>All three findings have the same cause. With one trial for each pair, the variation between pairs is the same thing as the variation between trials, and no amount of data collected in this way would separate them. A model with this term may still converge, so a warning from the fitting software cannot be relied on to reveal the problem.</p>
+</div>
+</div>
+<div id="discussion" class="section level2">
+<h2>Discussion</h2>
+<p>A plan of this kind moves the choice of random effects from the results to the design. That matters most when a study is close to the significance threshold, where the difference between two defensible models can decide what is reported. The plan also leaves a record. It has an identifier computed from its contents, so a later reader can check that the analysis followed the plan that was written.</p>
+<p>The ladder is a compromise between two risks. Random slopes protect against false positives, but slopes that the data do not support cost statistical power (Matuschek et al., 2017). The plan therefore allows the slopes of the covariates to go and keeps those of the effect under study. How well the default rule balances the two risks is known only for simulated conditions so far.</p>
+<p>The package is at an early stage. Plans written by the current versions state that they are not for preregistration, because the format of the plan may still change. Until that changes, a preregistration can state the same decisions in its own words: the starting model, the order of simplification, the protected terms and the rule for choosing. The <a href="https://pablobernabeu.github.io/mixedcheck/r/">R documentation</a> and the <a href="https://pablobernabeu.github.io/mixedcheck/python/">Python documentation</a> follow a complete example from the layout to an audit of the collected data, and further guides cover <a href="https://pablobernabeu.github.io/mixedcheck/r/articles/crossed-designs.html">crossed</a> and <a href="https://pablobernabeu.github.io/mixedcheck/r/articles/nested-designs.html">nested</a> designs. The script that <a href="simulate-null-studies.R">simulated the null studies</a> and its <a href="null-studies.csv">results</a> accompany this post.</p>
+</div>
+<div id="references" class="section level2">
+<h2>References</h2>
+<p>Barr, D. J., Levy, R., Scheepers, C., &amp; Tily, H. J. (2013). Random effects structure for confirmatory hypothesis testing: Keep it maximal. <em>Journal of Memory and Language</em>, <em>68</em>(3), 255–278. <a href="https://doi.org/10.1016/j.jml.2012.11.001" class="uri">https://doi.org/10.1016/j.jml.2012.11.001</a></p>
+<p>Bates, D., Mächler, M., Bolker, B., &amp; Walker, S. (2015). Fitting linear mixed-effects models using lme4. <em>Journal of Statistical Software</em>, <em>67</em>(1), 1–48. <a href="https://doi.org/10.18637/jss.v067.i01" class="uri">https://doi.org/10.18637/jss.v067.i01</a></p>
+<p>Bernabeu, P. (2026). <em>mixedcheck: Design audits and random-effects plans for mixed-effects models</em> [Computer software]. <a href="https://pablobernabeu.github.io/mixedcheck/" class="uri">https://pablobernabeu.github.io/mixedcheck/</a></p>
+<p>Matuschek, H., Kliegl, R., Vasishth, S., Baayen, H., &amp; Bates, D. (2017). Balancing Type I error and power in linear mixed models. <em>Journal of Memory and Language</em>, <em>94</em>, 305–315. <a href="https://doi.org/10.1016/j.jml.2017.01.001" class="uri">https://doi.org/10.1016/j.jml.2017.01.001</a></p>
+</div>
