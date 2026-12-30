@@ -12,3 +12,5 @@ PROCEDURAL NOTES
 
 After changing the font set, run 'python3 scripts/fetch_fonts.py' to fetch the new fonts.
 
+4. The CV is 'static/cv-pablo-bernabeu.pdf'. To replace it, run 'python scripts/update_cv.py <new PDF>'.
+
