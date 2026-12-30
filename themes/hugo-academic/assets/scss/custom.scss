@@ -10505,6 +10505,29 @@ body.dark {
   color: var(--heading-anchor-hover) !important;
 }
 
+// Reduced motion. The elements revealed on scroll and the fade of articles and
+// sections keep their final state but reach it at once, without the slide or the
+// passing colours, for readers who ask their system for less movement.
+@media (prefers-reduced-motion: reduce) {
+  .visible,
+  article,
+  .home-section {
+    animation-delay: 0s !important;
+    animation-duration: 1ms !important;
+  }
+
+  .btn-links a,
+  .btn-links button,
+  .portrait-title > h3,
+  .section-heading,
+  .section-heading > h1,
+  .social-icon,
+  .tag-cloud a {
+    transform: none !important;
+    transition: none !important;
+  }
+}
+
 // Printing. academic.js opens folded code and switches to the light theme for the
 // print, since the dark theme's pale text would be close to invisible on paper, where
 // browsers leave out backgrounds by default. What only works on screen is left out,
