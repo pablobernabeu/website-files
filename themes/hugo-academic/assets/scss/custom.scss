@@ -104,6 +104,9 @@ body.dark {
 }
 
 .font-size-menu .dropdown-item {
+  // These items are buttons, which a browser would otherwise draw as narrow
+  // boxes with a background of their own, hence the full width below.
+  background-color: transparent !important;
   padding: 0.5rem !important;
   cursor: pointer;
   color: #cbd5e1 !important;
@@ -114,7 +117,7 @@ body.dark {
   justify-content: center;
   gap: 0.15rem !important;
   min-width: auto !important;
-  width: auto !important;
+  width: 100% !important;
 }
 
 .font-size-menu .dropdown-item:hover {
@@ -189,6 +192,9 @@ body.dark {
 }
 
 .theme-menu .dropdown-item {
+  // These items are buttons, which a browser would otherwise draw as narrow
+  // boxes with a background of their own, hence the full width below.
+  background-color: transparent !important;
   padding: 0.5rem !important;
   cursor: pointer;
   color: #cbd5e1 !important;
@@ -199,7 +205,7 @@ body.dark {
   justify-content: center;
   gap: 0.15rem !important;
   min-width: auto !important;
-  width: auto !important;
+  width: 100% !important;
   pointer-events: auto !important;
 }
 
@@ -226,7 +232,7 @@ body.dark {
     margin-right: 0.6rem;
   }
   
-  #navbar-main > div > ul > li.nav-item.dropdown.theme-dropdown > div > a.dropdown-item.js-set-theme-light > i {
+  #navbar-main > div > ul > li.nav-item.dropdown.theme-dropdown > div > button.dropdown-item.js-set-theme-light > i {
     margin-right: 0.55rem !important;
   }
   
@@ -236,15 +242,15 @@ body.dark {
   }
   
   // Increase right padding for theme dropdown items to prevent occlusion
-  #navbar-main > div > ul > li.nav-item.dropdown.theme-dropdown > div > a.dropdown-item.js-set-theme-dark,
-  #navbar-main > div > ul > li.nav-item.dropdown.theme-dropdown > div > a.dropdown-item.js-set-theme-light {
+  #navbar-main > div > ul > li.nav-item.dropdown.theme-dropdown > div > button.dropdown-item.js-set-theme-dark,
+  #navbar-main > div > ul > li.nav-item.dropdown.theme-dropdown > div > button.dropdown-item.js-set-theme-light {
     padding-right: 1rem !important;
   }
 }
 
 // Desktop: decrease icon right margin for dark theme
 @media (min-width: 992px) {
-  #navbar-main > div > ul > li.nav-item.dropdown.theme-dropdown > div > a.dropdown-item.js-set-theme-dark > i {
+  #navbar-main > div > ul > li.nav-item.dropdown.theme-dropdown > div > button.dropdown-item.js-set-theme-dark > i {
     margin-right: 0.25rem !important;
   }
 }
