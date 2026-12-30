@@ -1,0 +1,307 @@
+---
+title: 'readsync: Rehearsal of a reading experiment without an eye-tracker'
+author: ''
+date: '2027-02-15'
+apa_captions: true
+slug: readsync-rehearsal-of-a-reading-experiment-without-an-eye-tracker
+code_folding: hide
+categories:
+  - Python
+  - psycholinguistics
+  - research methods
+tags:
+  - s
+  - Python
+  - psycholinguistics
+  - reading
+  - eye-tracking
+  - electroencephalography
+  - research methods
+  - reproducibility
+subtitle: ''
+summary: 'A session of a reading experiment can run with synthetic gaze, on a computer without an eye-tracker or an EEG system. The rehearsal shows that the shortest target words allow an average error of only about half a degree and that a short run of faulty samples can remove a marker from the EEG recording.'
+abstract: 'A reading experiment with eye-tracking and electroencephalography (EEG) can be rehearsed before any hardware is booked. A rehearsal with the readsync package and synthetic gaze covers the size of the word interest areas, the word and region events, the comprehension score, the export, the encrypted log and the quality report. Calibration, real gaze and the timing of the markers remain for the laboratory.'
+authors: []
+lastmod: ''
+featured: no
+draft: yes
+image:
+  caption: ''
+  focal_point: ''
+  preview_only: no
+package_docs:
+  - name: Source code and guide
+    url: https://github.com/pablobernabeu/readsync
+  - name: Architecture
+    url: https://github.com/pablobernabeu/readsync/blob/main/ARCHITECTURE.md
+  - name: Stimulus format
+    url: https://github.com/pablobernabeu/readsync/blob/main/stimuli/README.md
+projects: []
+---
+
+<script src="{{< blogdown/postref >}}index.en_files/clipboard/clipboard.min.js"></script>
+<link href="{{< blogdown/postref >}}index.en_files/xaringanExtra-clipboard/xaringanExtra-clipboard.css" rel="stylesheet" />
+<script src="{{< blogdown/postref >}}index.en_files/xaringanExtra-clipboard/xaringanExtra-clipboard.js"></script>
+<script>window.xaringanExtraClipboard(null, {"button":"Copy Code","success":"Copied!","error":"Press Ctrl+C to Copy"})</script>
+
+
+<p>A reading experiment with eye-tracking and electroencephalography (EEG) has many parts that must agree, such as the position of each word on the screen, the markers sent to the EEG recording and the comprehension questions. A mistake in one can go unnoticed until participants have been recorded, although most of these parts can be rehearsed on an ordinary computer.</p>
+<p>I wrote <a href="https://github.com/pablobernabeu/readsync">readsync</a> (Bernabeu, 2026), a Python package, to run such experiments. It presents annotated texts and turns the gaze into word and region events. Each event is also sent as a marker, a short message that records the event in the eye-tracker’s data file and in the EEG recording. The tracker, the display and the marker channel each have a stand-in that needs no hardware.</p>
+<p>readsync is alpha software, has not yet been tested with an EyeLink and is not on the Python Package Index (PyPI). Here, a script rehearses an experiment with a set of sentences from the repository.</p>
+<div id="development" class="section level2">
+<h2>Development</h2>
+<p>The script <a href="session.py">session.py</a> produced every result below, and the excerpts below leave out its imports and settings. These commands, run in a virtual environment, install the development version and run the script. Release 0.1.0 lacks some functions used here.</p>
+<pre class="bash"><code>git clone https://github.com/pablobernabeu/readsync
+pip install ./readsync matplotlib
+python session.py --readsync readsync</code></pre>
+<div id="materials-for-one-session" class="section level3">
+<h3>Materials for One Session</h3>
+<p>The word-length set has 34 sentences in 17 pairs. The sentences of a pair differ only in a target word, short in one and long in the other, such as <em>job</em> and <em>career</em>. Each target is annotated as a region and labelled with a component of reading, here <code>decoding</code>. Because nobody should read both versions of a sentence, the script takes the short word from the odd pairs and the long word from the even ones.</p>
+<pre class="python"><code>stimuli = load_stimulus_set(clone / &#39;stimuli&#39; / &#39;controlled_length_en.json&#39;)
+
+# One list: the short word of the odd pairs and the long word of the even pairs.
+items = [
+    item for item in stimuli.items
+    if (int(item.properties[&#39;pair&#39;][1:]) % 2 == 1) == (item.condition == &#39;short&#39;)
+]</code></pre>
+<p>The set has no comprehension questions, so the script adds six, three of them with yes as the answer.</p>
+</div>
+<div id="word-interest-areas-and-tracker-accuracy" class="section level3">
+<h3>Word Interest Areas and Tracker Accuracy</h3>
+<p>readsync sets the text in letters of equal width, so the position of a word in the sentence gives its interest area, the box that it fills on the screen. The script keeps the default letters, 16 pixels wide, and assumes a 24-inch display seen from 70 cm. One degree of visual angle then spans 2.8 letters, close to the three or so of a laboratory reading study (Rayner et al., 2010).</p>
+<p>In one comparison, the average error was 0.91° for an EyeLink 1000 in remote mode, with the head free to move, and 1.45° for a webcam system unrelated to readsync (Kaduk et al., 2024).</p>
+<p>When the reader looks at the centre of a word, the measured gaze stays in the box only if the horizontal error is below half the width. As a rule of thumb, the script asks for a box at least twice as wide as the average error. The rule is rough, because the published error also counts the vertical distance and the error of a single fixation can exceed the average. Figure 1 compares the <a href="target-widths.csv">targets</a> with that width for each device.</p>
+<div class="figure" style="text-align: center"><span style="display:block;" id="fig:target-widths"></span>
+<img src="target-widths.png" alt="Dot plot of target widths in degrees of visual angle. The short targets lie between 1.0 and 1.7 degrees, all below the EyeLink line at 1.82. The long targets lie between 2.1 and 4.2 degrees, all above that line, and five of them are above the webcam line at 2.90" width="100%" />
+<p class="caption">
+Figure 1: Width of the Interest Areas of the 34 Target Words. The vertical lines mark twice the average error of each device in Kaduk et al. (2024).
+</p>
+</div>
+<p>All 17 long targets are wide enough for the EyeLink, and none of the 17 short ones is. With the webcam, only five long targets pass.</p>
+<p>All the short targets would pass with an average error of 0.51° or less, so the error found when the calibration is validated decides the matter. Unless it is small, word length, which the study manipulates, would also affect how often the gaze is assigned to the right word.</p>
+<p>With letters of 28 pixels, every target would be wide enough even for the error of 0.91°, and every sentence would still fit on one line, although one degree would then span only 1.6 letters. The boxes are 0.9° high and, for the same error, would need about twice that height.</p>
+</div>
+<div id="word-and-region-events" class="section level3">
+<h3>Word and Region Events</h3>
+<p>The comments in this function name the parts that replace the stand-ins in the laboratory, where <code>MultiMarkerSink</code> passes each marker to the EyeLink and to the EEG recorder.</p>
+<pre class="python"><code>def rehearse(name, tracker, responses):
+    sink = NullMarkerSink()                # MultiMarkerSink() in the laboratory
+    log = EventLog(work / f&#39;{name}.log&#39;, key=key)
+    session = ReadingSession(
+        participant=participant,
+        tracker=tracker,                   # EyeLinkTracker() in the laboratory
+        presenter=HeadlessPresenter(       # PsychoPyPresenter() on a screen
+            scripted_responses=responses,
+        ),
+        log=log, layout=layout, marker_sink=sink,
+    )
+    return session.run_items(items), log, sink</code></pre>
+<p>The synthetic gaze of <code>NullTracker</code> rests on each word in turn for a quarter of a second and stays on the last one until the sentence disappears after 10 s. Every word should therefore be entered once, from left to right.</p>
+<p>The log holds 10,200 gaze samples and 152 word entries, one for each word and in order. The gaze entered and left each of the 17 target regions once. With the start and end of each sentence and the answers, the session sent 226 markers. These two belong to the target of the first sentence:</p>
+<pre><code>region_enter passage=L01s region=target layer=decoding
+region_exit passage=L01s region=target layer=decoding</code></pre>
+<p>readsync does not yet send the shared integer codes on which toolboxes such as EYE-EEG align the two recordings.</p>
+</div>
+<div id="comprehension-score" class="section level3">
+<h3>Comprehension Score</h3>
+<p>The stand-in for the display gives prepared answers. With one of them wrong, the session scored 5 out of 6. A second run, with yes as the answer to every question, scored 3, so a rule for excluding participants has to ask for more.</p>
+</div>
+<div id="export-and-encrypted-log" class="section level3">
+<h3>Export and Encrypted Log</h3>
+<p>After the session, <code>log_to_csv()</code> verifies the log and exports it as a CSV file with one row per event, 10,428 in this case. Table 1 shows six of the 20 columns for the entry into the first target and the exit from it.</p>
+<table>
+<caption><span id="tab:excerpt">Table 1: </span>Exported Events at the Entry Into the First Target and at the Exit From It. Words are counted from 0.</caption>
+<thead>
+<tr class="header">
+<th align="left">Event</th>
+<th align="right">Time (s)</th>
+<th align="left">Sentence</th>
+<th align="right">Word</th>
+<th align="right">Gaze x (px)</th>
+<th align="left">Region</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td align="left">gaze</td>
+<td align="right">1.017</td>
+<td align="left"></td>
+<td align="right"></td>
+<td align="right">396</td>
+<td align="left"></td>
+</tr>
+<tr class="even">
+<td align="left">word_enter</td>
+<td align="right">1.017</td>
+<td align="left">L01s</td>
+<td align="right">4</td>
+<td align="right"></td>
+<td align="left"></td>
+</tr>
+<tr class="odd">
+<td align="left">region_enter</td>
+<td align="right">1.017</td>
+<td align="left">L01s</td>
+<td align="right"></td>
+<td align="right"></td>
+<td align="left">target</td>
+</tr>
+<tr class="even">
+<td align="left">gaze</td>
+<td align="right">1.267</td>
+<td align="left"></td>
+<td align="right"></td>
+<td align="right">476</td>
+<td align="left"></td>
+</tr>
+<tr class="odd">
+<td align="left">word_enter</td>
+<td align="right">1.267</td>
+<td align="left">L01s</td>
+<td align="right">5</td>
+<td align="right"></td>
+<td align="left"></td>
+</tr>
+<tr class="even">
+<td align="left">region_exit</td>
+<td align="right">1.267</td>
+<td align="left">L01s</td>
+<td align="right"></td>
+<td align="right"></td>
+<td align="left">target</td>
+</tr>
+</tbody>
+</table>
+<p>The log is encrypted, and each line depends on the one before it. Table 2 shows the effect of <a href="log-changes.csv">four changes</a> to it.</p>
+<table>
+<caption><span id="tab:log-changes">Table 2: </span>Results of Reading a Log After a Change. The first three changes were made at the line that holds the wrong answer. Records are counted from 0.</caption>
+<colgroup>
+<col width="21%" />
+<col width="78%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th align="left">Change</th>
+<th align="left">Result</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td align="left">One character altered</td>
+<td align="left">DecryptionError: record 6133 could not be read: ciphertext failed authentication</td>
+</tr>
+<tr class="even">
+<td align="left">One line deleted</td>
+<td align="left">IntegrityError: chain broken at record 6133</td>
+</tr>
+<tr class="odd">
+<td align="left">Two lines swapped</td>
+<td align="left">IntegrityError: chain broken at record 6133</td>
+</tr>
+<tr class="even">
+<td align="left">Last line deleted</td>
+<td align="left">The log opens</td>
+</tr>
+</tbody>
+</table>
+<p>Three of the four changes stop the log from opening, although <code>recover_events()</code> still returned the 6,133 events before the altered line.</p>
+<p>Without its last line, the log still opens. The loss shows in the quality report, which has no closing status, and in the number of records, 10,427 against the 10,428 that the session returned.</p>
+</div>
+<div id="quality-report-with-faulty-samples" class="section level3">
+<h3>Quality Report With Faulty Samples</h3>
+<p>The quality report of this session showed no invalid, missing or repeated samples. To test the report, the script defines a small tracker that disturbs four sentences. Three of them have 0.5 s of invalid, missing or repeated samples. In the fourth, every sample arrives 0.1 s late.</p>
+<pre class="python"><code>def poll(self, t):
+    if self.onset is None:
+        self.onset = t
+    sample = super().poll(t)
+    if self.fault == &#39;late&#39;:
+        return super().poll(t - DELAY)
+    if self.fault and WINDOW[0] &lt;= round(t - self.onset, 3) &lt; WINDOW[1]:
+        if self.fault == &#39;invalid&#39;:
+            return replace(sample, valid=False)
+        return None if self.fault == &#39;missing&#39; else self.last
+    self.last = sample
+    return sample</code></pre>
+<p>Figure 2 shows the word events that remained, and Table 3 gives the <a href="faulty-passages.csv">figures of the report</a>.</p>
+<div class="figure" style="text-align: center"><span style="display:block;" id="fig:faulty-passages"></span>
+<img src="faulty-passages.png" alt="Four sentences drawn along a time axis, with a tick at each word event. In the first three, only the target has no event, because the gaze both reached and left it during the faulty samples, and the event for the next word comes late. In the fourth, every word has its event, and all but the first are slightly to the right of the start of the word" width="100%" />
+<p class="caption">
+Figure 2: Word Events in the Four Sentences With Faulty Samples. Each word is drawn at the time when the synthetic gaze reaches it. The targets are in bold.
+</p>
+</div>
+<table>
+<caption><span id="tab:faulty-table">Table 3: </span>Quality Report for the Sentences With Faulty Samples.</caption>
+<colgroup>
+<col width="30%" />
+<col width="10%" />
+<col width="10%" />
+<col width="21%" />
+<col width="26%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th align="left">Fault</th>
+<th align="right">Invalid</th>
+<th align="right">Missing</th>
+<th align="right">Repeated samples</th>
+<th align="left">Event for the target</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td align="left">Samples marked invalid</td>
+<td align="right">5%</td>
+<td align="right">0%</td>
+<td align="right">0</td>
+<td align="left">None</td>
+</tr>
+<tr class="even">
+<td align="left">No samples delivered</td>
+<td align="right">0%</td>
+<td align="right">5%</td>
+<td align="right">0</td>
+<td align="left">None</td>
+</tr>
+<tr class="odd">
+<td align="left">Last sample repeated</td>
+<td align="right">0%</td>
+<td align="right">0%</td>
+<td align="right">30</td>
+<td align="left">None</td>
+</tr>
+<tr class="even">
+<td align="left">Every sample 0.1 s late</td>
+<td align="right">0%</td>
+<td align="right">0%</td>
+<td align="right">0</td>
+<td align="left">100 ms late</td>
+</tr>
+</tbody>
+</table>
+<p>The report placed each of the first three faults in its own column and showed zeros for the other 13 sentences. In all three, the target lost its region event, and the EEG recording would have no marker for it. The event for the next word came 150 ms late, when the samples resumed.</p>
+<p>Over the whole session, only about 0.3% of the samples were invalid and about 0.3% missing. The session figures also gave the repeated samples and the longest gap, but only the figures for each sentence show where the faults fell.</p>
+<p>The report did not show the late samples, although the event for every word except the first came 100 ms late. The delay appeared only in a comparison of each event’s time with the tracker’s own time for the sample, which the export also contains.</p>
+<p>The EyeLink’s times come from a separate clock, so the same comparison would not reveal a constant delay. Its data file stamps the markers and the samples on one clock, which should allow the delay to be measured there.</p>
+</div>
+</div>
+<div id="discussion" class="section level2">
+<h2>Discussion</h2>
+<div id="limits-of-a-rehearsal" class="section level3">
+<h3>Limits of a Rehearsal</h3>
+<p>A rehearsal says nothing about calibration or real gaze, because the synthetic gaze needs no calibration and rests on the centre of every word for the same time. The word widths have to be computed again for the real display.</p>
+<p>Word events mark the first sample that lands on a word, so measures based on fixations should come from the tracker’s own data file.</p>
+<p>The timing of the markers against the display has not been measured, so a study that depends on it should measure it on its own equipment.</p>
+<p>Besides the EyeLink, readsync has not yet been tested with the Lab Streaming Layer library, which carries the markers to the EEG recording. The automatic tests do not cover the drawing of the text in PsychoPy (Peirce et al., 2019).</p>
+</div>
+<div id="use-of-the-results" class="section level3">
+<h3>Use of the Results</h3>
+<p>The rehearsal suggests four changes to the plan. The letters should be larger unless validation shows an average error of about half a degree or less, and the sentences need comprehension questions. The quality report has to be read sentence by sentence, and the final number of records in the log has to be stored apart from it.</p>
+</div>
+</div>
+<div id="references" class="section level2">
+<h2>References</h2>
+<p>Bernabeu, P. (2026). <em>readsync: A toolkit for synchronised reading experiments with eye-tracking and EEG</em> (Development version after 0.1.0) [Computer software]. <a href="https://github.com/pablobernabeu/readsync" class="uri">https://github.com/pablobernabeu/readsync</a></p>
+<p>Kaduk, T., Goeke, C., Finger, H., &amp; König, P. (2024). Webcam eye tracking close to laboratory standards: Comparing a new webcam-based system and the EyeLink 1000. <em>Behavior Research Methods</em>, <em>56</em>(5), 5002–5022. <a href="https://doi.org/10.3758/s13428-023-02237-8" class="uri">https://doi.org/10.3758/s13428-023-02237-8</a></p>
+<p>Peirce, J., Gray, J. R., Simpson, S., MacAskill, M., Höchenberger, R., Sogo, H., Kastman, E., &amp; Lindeløv, J. K. (2019). PsychoPy2: Experiments in behavior made easy. <em>Behavior Research Methods</em>, <em>51</em>(1), 195–203. <a href="https://doi.org/10.3758/s13428-018-01193-y" class="uri">https://doi.org/10.3758/s13428-018-01193-y</a></p>
+<p>Rayner, K., Slattery, T. J., &amp; Bélanger, N. N. (2010). Eye movements, the perceptual span, and reading speed. <em>Psychonomic Bulletin &amp; Review</em>, <em>17</em>(6), 834–839. <a href="https://doi.org/10.3758/PBR.17.6.834" class="uri">https://doi.org/10.3758/PBR.17.6.834</a></p>
+</div>

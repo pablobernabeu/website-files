@@ -1,0 +1,5 @@
+change,outcome,message
+One character altered,DecryptionError,record 6133 could not be read: ciphertext failed authentication
+One line deleted,IntegrityError,chain broken at record 6133
+Two lines swapped,IntegrityError,chain broken at record 6133
+Last line deleted,The log opens,

@@ -1,0 +1,136 @@
+{
+  "version": "0.1.0",
+  "set": {
+    "items": 34,
+    "pairs": 17,
+    "questions_in_file": 0
+  },
+  "list": {
+    "sentences": 17,
+    "conditions": {
+      "short": 9,
+      "long": 8
+    },
+    "words": 152,
+    "questions": 6,
+    "yes_answers": 3
+  },
+  "geometry": {
+    "screen_px": [
+      1920,
+      1080
+    ],
+    "screen_width_mm": 531,
+    "distance_mm": 700,
+    "char_width_px": 16,
+    "line_height_px": 40,
+    "letters_per_degree": 2.760982022134302,
+    "line_height_deg": 0.9054590993203874,
+    "error": {
+      "eyelink": 0.91,
+      "webcam": 1.45
+    },
+    "needed": {
+      "eyelink": 1.82,
+      "webcam": 2.9
+    },
+    "targets": {
+      "short": 17,
+      "long": 17
+    },
+    "wide_enough": {
+      "eyelink": {
+        "short": 0,
+        "long": 17
+      },
+      "webcam": {
+        "short": 0,
+        "long": 5
+      }
+    },
+    "larger_char_width_px": 28,
+    "larger_right_edge_px": 1696,
+    "larger_lines": 1
+  },
+  "session": {
+    "events": {
+      "session_start": 1,
+      "passage_onset": 17,
+      "gaze": 10200,
+      "word_enter": 152,
+      "region_enter": 17,
+      "region_exit": 17,
+      "passage_offset": 17,
+      "response": 6,
+      "session_end": 1
+    },
+    "markers": 226,
+    "seconds_per_sentence": 10.0,
+    "seconds_per_word": [
+      0.25
+    ],
+    "last_word_reached": 2.0,
+    "words_in_order": true,
+    "regions_on_target": true,
+    "target_markers": [
+      "region_enter passage=L01s region=target layer=decoding",
+      "region_exit passage=L01s region=target layer=decoding"
+    ]
+  },
+  "comprehension": {
+    "questions": 6,
+    "correct": 5,
+    "correct_always_yes": 3
+  },
+  "clean_quality": {
+    "status": "completed",
+    "planned": 17,
+    "passages": 17,
+    "samples": 10200,
+    "invalid": 0.0,
+    "loss": 0.0,
+    "stale": 0
+  },
+  "export": {
+    "event_rows": 10428,
+    "event_columns": 20,
+    "area_rows": 152,
+    "area_columns": 11
+  },
+  "log": {
+    "lines": 10428,
+    "wrong_answer_line": 6134,
+    "recovered": 6133,
+    "shortened_status": null,
+    "shortened_records": 10427,
+    "head_records": 10428,
+    "shortened_matches_head": false
+  },
+  "faults": {
+    "window": [
+      0.9,
+      1.4
+    ],
+    "delay": 0.1,
+    "flagged_elsewhere": 0,
+    "region_entries": 14,
+    "word_entries": 149,
+    "session_invalid": 0.0029,
+    "session_loss": 0.0029,
+    "session_repeated": 30,
+    "late_lag": [
+      0.1
+    ],
+    "late_word_delays_ms": [
+      0,
+      100,
+      100,
+      100,
+      100,
+      100,
+      100,
+      100,
+      100
+    ]
+  }
+}

@@ -1,0 +1,5 @@
+passage,fault,invalid,loss,repeated,largest_gap,words,words_entered,target_entered,target_delay_ms,next_word_delay_ms
+L04l,invalid,0.05,0.0,0,0.0167,9,8,no,,150
+L07s,missing,0.0,0.05,0,0.5167,9,8,no,,150
+L11s,repeated,0.0,0.0,30,0.0167,9,8,no,,150
+L15s,late,0.0,0.0,0,0.0167,9,9,yes,100,100

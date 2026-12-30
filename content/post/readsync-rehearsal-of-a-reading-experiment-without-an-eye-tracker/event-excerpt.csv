@@ -1,0 +1,7 @@
+type,t,passage,word,x,region
+gaze,1.017,,,396.0,
+word_enter,1.017,L01s,4,,
+region_enter,1.017,L01s,,,target
+gaze,1.267,,,476.0,
+word_enter,1.267,L01s,5,,
+region_exit,1.267,L01s,,,target

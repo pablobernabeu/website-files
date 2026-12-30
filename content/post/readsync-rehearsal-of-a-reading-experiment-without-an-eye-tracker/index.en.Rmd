@@ -1,0 +1,299 @@
+---
+title: 'readsync: Rehearsal of a reading experiment without an eye-tracker'
+author: ''
+date: '2027-02-15'
+apa_captions: true
+slug: readsync-rehearsal-of-a-reading-experiment-without-an-eye-tracker
+code_folding: hide
+categories:
+  - Python
+  - psycholinguistics
+  - research methods
+tags:
+  - s
+  - Python
+  - psycholinguistics
+  - reading
+  - eye-tracking
+  - electroencephalography
+  - research methods
+  - reproducibility
+subtitle: ''
+summary: 'A session of a reading experiment can run with synthetic gaze, on a computer without an eye-tracker or an EEG system. The rehearsal shows that the shortest target words allow an average error of only about half a degree and that a short run of faulty samples can remove a marker from the EEG recording.'
+abstract: 'A reading experiment with eye-tracking and electroencephalography (EEG) can be rehearsed before any hardware is booked. A rehearsal with the readsync package and synthetic gaze covers the size of the word interest areas, the word and region events, the comprehension score, the export, the encrypted log and the quality report. Calibration, real gaze and the timing of the markers remain for the laboratory.'
+authors: []
+lastmod: ''
+featured: no
+draft: yes
+image:
+  caption: ''
+  focal_point: ''
+  preview_only: no
+package_docs:
+  - name: Source code and guide
+    url: https://github.com/pablobernabeu/readsync
+  - name: Architecture
+    url: https://github.com/pablobernabeu/readsync/blob/main/ARCHITECTURE.md
+  - name: Stimulus format
+    url: https://github.com/pablobernabeu/readsync/blob/main/stimuli/README.md
+projects: []
+---
+
+```{r setup, include = FALSE, error = FALSE}
+knitr::opts_chunk$set(message = FALSE, warning = FALSE, echo = FALSE,
+                      fig.align = 'center', out.width = '100%', comment = '#>')
+options(knitr.kable.NA = '')
+xaringanExtra::use_clipboard()
+
+# session.py wrote these files, and every figure in the text comes from them.
+s <- jsonlite::read_json('summary.json')
+widths <- read.csv('target-widths.csv')
+excerpt <- read.csv('event-excerpt.csv')
+log_changes <- read.csv('log-changes.csv')
+faulty <- read.csv('faulty-passages.csv')
+
+n <- function(x) format(x, big.mark = ',')
+percent <- function(x, digits = 0) paste0(round(100 * x, digits), '%')
+words <- c('one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine')
+word <- function(x) words[x]
+wide <- s$geometry$wide_enough
+largest_error <- min(widths$width_deg) / 2     # at which every target is wide enough
+larger_density <- s$geometry$letters_per_degree * s$geometry$char_width_px /
+  s$geometry$larger_char_width_px
+row.names(faulty) <- faulty$fault
+short_faults <- faulty[c('invalid', 'missing', 'repeated'), ]
+late_word_delays <- unlist(s$faults$late_word_delays_ms)
+
+# The statements below are made in words, so the post stops if one is no longer true.
+stopifnot(
+  # The version, the materials and the display
+  s$version == '0.1.0', s$set$questions_in_file == 0, s$geometry$screen_width_mm == 531,
+  # Word widths and accuracy
+  abs(s$geometry$letters_per_degree - 3) < 0.5, abs(largest_error - 0.5) < 0.05,
+  wide$eyelink$long == s$geometry$targets$long, wide$eyelink$short == 0,
+  wide$webcam$short == 0, wide$webcam$long < s$geometry$targets$long,
+  s$geometry$larger_lines == 1,
+  s$geometry$larger_right_edge_px <= s$geometry$screen_px[[1]],
+  abs(s$geometry$needed$eyelink / s$geometry$line_height_deg - 2) < 0.1,
+  # Word and region events
+  identical(unlist(s$session$seconds_per_word), 0.25),
+  s$session$last_word_reached < s$session$seconds_per_sentence,
+  s$session$words_in_order, s$session$regions_on_target,
+  s$session$events$word_enter == s$list$words,
+  s$session$events$region_enter == s$list$sentences,
+  s$session$events$region_exit == s$list$sentences,
+  # Comprehension score
+  s$comprehension$questions == s$list$questions,
+  s$comprehension$correct == s$comprehension$questions - 1,
+  s$comprehension$correct_always_yes == s$list$yes_answers,
+  # Export and log
+  identical(excerpt$type, c('gaze', 'word_enter', 'region_enter',
+                            'gaze', 'word_enter', 'region_exit')),
+  identical(log_changes$outcome == 'The log opens', c(FALSE, FALSE, FALSE, TRUE)),
+  all(endsWith(sub(' could.*', '', log_changes$message[1:3]),
+               paste('record', s$log$wrong_answer_line - 1))),
+  s$log$recovered == s$log$wrong_answer_line - 1, is.null(s$log$shortened_status),
+  s$log$shortened_records == s$log$head_records - 1,
+  # Quality report
+  s$clean_quality$invalid == 0, s$clean_quality$loss == 0, s$clean_quality$stale == 0,
+  s$faults$flagged_elsewhere == 0, s$faults$session_repeated == faulty['repeated', 'repeated'],
+  max(faulty$largest_gap) >= diff(unlist(s$faults$window)),
+  identical(which(short_faults$invalid > 0), 1L), identical(which(short_faults$loss > 0), 2L),
+  identical(which(short_faults$repeated > 0), 3L),
+  short_faults$target_entered == 'no', short_faults$words_entered == short_faults$words - 1,
+  short_faults$next_word_delay_ms == short_faults$next_word_delay_ms[1],
+  faulty['late', c('invalid', 'loss', 'repeated')] == 0,
+  faulty['late', 'words_entered'] == faulty['late', 'words'],
+  late_word_delays[1] == 0, late_word_delays[-1] == 1000 * s$faults$delay,
+  identical(unlist(s$faults$late_lag), s$faults$delay)
+)
+```
+
+A reading experiment with eye-tracking and electroencephalography (EEG) has many parts that must agree, such as the position of each word on the screen, the markers sent to the EEG recording and the comprehension questions. A mistake in one can go unnoticed until participants have been recorded, although most of these parts can be rehearsed on an ordinary computer.
+
+I wrote [readsync](https://github.com/pablobernabeu/readsync) (Bernabeu, 2026), a Python package, to run such experiments. It presents annotated texts and turns the gaze into word and region events. Each event is also sent as a marker, a short message that records the event in the eye-tracker's data file and in the EEG recording. The tracker, the display and the marker channel each have a stand-in that needs no hardware.
+
+readsync is alpha software, has not yet been tested with an EyeLink and is not on the Python Package Index (PyPI). Here, a script rehearses an experiment with a set of sentences from the repository.
+
+## Development
+
+The script [session.py](session.py) produced every result below, and the excerpts below leave out its imports and settings. These commands, run in a virtual environment, install the development version and run the script. Release 0.1.0 lacks some functions used here.
+
+```bash
+git clone https://github.com/pablobernabeu/readsync
+pip install ./readsync matplotlib
+python session.py --readsync readsync
+```
+
+### Materials for One Session
+
+The word-length set has `r s$set$items` sentences in `r s$set$pairs` pairs. The sentences of a pair differ only in a target word, short in one and long in the other, such as *job* and *career*. Each target is annotated as a region and labelled with a component of reading, here `decoding`. Because nobody should read both versions of a sentence, the script takes the short word from the odd pairs and the long word from the even ones.
+
+```python
+stimuli = load_stimulus_set(clone / 'stimuli' / 'controlled_length_en.json')
+
+# One list: the short word of the odd pairs and the long word of the even pairs.
+items = [
+    item for item in stimuli.items
+    if (int(item.properties['pair'][1:]) % 2 == 1) == (item.condition == 'short')
+]
+```
+
+The set has no comprehension questions, so the script adds `r word(s$list$questions)`, `r word(s$list$yes_answers)` of them with yes as the answer.
+
+### Word Interest Areas and Tracker Accuracy
+
+readsync sets the text in letters of equal width, so the position of a word in the sentence gives its interest area, the box that it fills on the screen. The script keeps the default letters, `r s$geometry$char_width_px` pixels wide, and assumes a 24-inch display seen from `r s$geometry$distance_mm / 10` cm. One degree of visual angle then spans `r round(s$geometry$letters_per_degree, 1)` letters, close to the three or so of a laboratory reading study (Rayner et al., 2010).
+
+In one comparison, the average error was `r s$geometry$error$eyelink`° for an EyeLink 1000 in remote mode, with the head free to move, and `r s$geometry$error$webcam`° for a webcam system unrelated to readsync (Kaduk et al., 2024).
+
+When the reader looks at the centre of a word, the measured gaze stays in the box only if the horizontal error is below half the width. As a rule of thumb, the script asks for a box at least twice as wide as the average error. The rule is rough, because the published error also counts the vertical distance and the error of a single fixation can exceed the average. Figure 1 compares the [targets](target-widths.csv) with that width for each device.
+
+```{r target-widths, fig.cap = sprintf('Width of the Interest Areas of the %s Target Words. The vertical lines mark twice the average error of each device in Kaduk et al. (2024).', nrow(widths)), fig.alt = sprintf('Dot plot of target widths in degrees of visual angle. The short targets lie between %.1f and %.1f degrees, all below the EyeLink line at %.2f. The long targets lie between %.1f and %.1f degrees, all above that line, and %s of them are above the webcam line at %.2f', min(widths$width_deg[widths$condition == 'short']), max(widths$width_deg[widths$condition == 'short']), s$geometry$needed$eyelink, min(widths$width_deg[widths$condition == 'long']), max(widths$width_deg[widths$condition == 'long']), word(wide$webcam$long), s$geometry$needed$webcam)}
+knitr::include_graphics('target-widths.png')
+```
+
+All `r s$geometry$targets$long` long targets are wide enough for the EyeLink, and none of the `r s$geometry$targets$short` short ones is. With the webcam, only `r word(wide$webcam$long)` long targets pass.
+
+All the short targets would pass with an average error of `r round(largest_error, 2)`° or less, so the error found when the calibration is validated decides the matter. Unless it is small, word length, which the study manipulates, would also affect how often the gaze is assigned to the right word.
+
+With letters of `r s$geometry$larger_char_width_px` pixels, every target would be wide enough even for the error of `r s$geometry$error$eyelink`°, and every sentence would still fit on one line, although one degree would then span only `r round(larger_density, 1)` letters. The boxes are `r round(s$geometry$line_height_deg, 1)`° high and, for the same error, would need about twice that height.
+
+### Word and Region Events
+
+The comments in this function name the parts that replace the stand-ins in the laboratory, where `MultiMarkerSink` passes each marker to the EyeLink and to the EEG recorder.
+
+```python
+def rehearse(name, tracker, responses):
+    sink = NullMarkerSink()                # MultiMarkerSink() in the laboratory
+    log = EventLog(work / f'{name}.log', key=key)
+    session = ReadingSession(
+        participant=participant,
+        tracker=tracker,                   # EyeLinkTracker() in the laboratory
+        presenter=HeadlessPresenter(       # PsychoPyPresenter() on a screen
+            scripted_responses=responses,
+        ),
+        log=log, layout=layout, marker_sink=sink,
+    )
+    return session.run_items(items), log, sink
+```
+
+The synthetic gaze of `NullTracker` rests on each word in turn for a quarter of a second and stays on the last one until the sentence disappears after `r s$session$seconds_per_sentence` s. Every word should therefore be entered once, from left to right.
+
+The log holds `r n(s$session$events$gaze)` gaze samples and `r s$session$events$word_enter` word entries, one for each word and in order. The gaze entered and left each of the `r s$session$events$region_enter` target regions once. With the start and end of each sentence and the answers, the session sent `r s$session$markers` markers. These two belong to the target of the first sentence:
+
+```{r markers, comment = ''}
+cat(unlist(s$session$target_markers), sep = '\n')
+```
+
+readsync does not yet send the shared integer codes on which toolboxes such as EYE-EEG align the two recordings.
+
+### Comprehension Score
+
+The stand-in for the display gives prepared answers. With one of them wrong, the session scored `r s$comprehension$correct` out of `r s$comprehension$questions`. A second run, with yes as the answer to every question, scored `r s$comprehension$correct_always_yes`, so a rule for excluding participants has to ask for more.
+
+### Export and Encrypted Log
+
+After the session, `log_to_csv()` verifies the log and exports it as a CSV file with one row per event, `r n(s$export$event_rows)` in this case. Table 1 shows six of the `r s$export$event_columns` columns for the entry into the first target and the exit from it.
+
+```{r excerpt}
+knitr::kable(
+  excerpt,
+  col.names = c('Event', 'Time (s)', 'Sentence', 'Word', 'Gaze x (px)', 'Region'),
+  align = 'lrlrrl',
+  caption = 'Exported Events at the Entry Into the First Target and at the Exit From It. Words are counted from 0.'
+)
+```
+
+The log is encrypted, and each line depends on the one before it. Table 2 shows the effect of [four changes](log-changes.csv) to it.
+
+```{r log-changes}
+knitr::kable(
+  data.frame(
+    change = log_changes$change,
+    result = ifelse(log_changes$message == '', log_changes$outcome,
+                    paste0(log_changes$outcome, ': ', log_changes$message))
+  ),
+  col.names = c('Change', 'Result'),
+  caption = 'Results of Reading a Log After a Change. The first three changes were made at the line that holds the wrong answer. Records are counted from 0.'
+)
+```
+
+Three of the four changes stop the log from opening, although `recover_events()` still returned the `r n(s$log$recovered)` events before the altered line.
+
+Without its last line, the log still opens. The loss shows in the quality report, which has no closing status, and in the number of records, `r n(s$log$shortened_records)` against the `r n(s$log$head_records)` that the session returned.
+
+### Quality Report With Faulty Samples
+
+The quality report of this session showed no invalid, missing or repeated samples. To test the report, the script defines a small tracker that disturbs four sentences. Three of them have `r s$faults$window[[2]] - s$faults$window[[1]]` s of invalid, missing or repeated samples. In the fourth, every sample arrives `r s$faults$delay` s late.
+
+```python
+def poll(self, t):
+    if self.onset is None:
+        self.onset = t
+    sample = super().poll(t)
+    if self.fault == 'late':
+        return super().poll(t - DELAY)
+    if self.fault and WINDOW[0] <= round(t - self.onset, 3) < WINDOW[1]:
+        if self.fault == 'invalid':
+            return replace(sample, valid=False)
+        return None if self.fault == 'missing' else self.last
+    self.last = sample
+    return sample
+```
+
+Figure 2 shows the word events that remained, and Table 3 gives the [figures of the report](faulty-passages.csv).
+
+```{r faulty-passages, fig.cap = 'Word Events in the Four Sentences With Faulty Samples. Each word is drawn at the time when the synthetic gaze reaches it. The targets are in bold.', fig.alt = 'Four sentences drawn along a time axis, with a tick at each word event. In the first three, only the target has no event, because the gaze both reached and left it during the faulty samples, and the event for the next word comes late. In the fourth, every word has its event, and all but the first are slightly to the right of the start of the word'}
+knitr::include_graphics('faulty-passages.png')
+```
+
+```{r faulty-table}
+faults <- c(invalid = 'Samples marked invalid', missing = 'No samples delivered',
+            repeated = 'Last sample repeated',
+            late = paste('Every sample', s$faults$delay, 's late'))
+knitr::kable(
+  data.frame(
+    fault = faults[faulty$fault], invalid = percent(faulty$invalid),
+    missing = percent(faulty$loss), repeated = faulty$repeated,
+    target = ifelse(faulty$target_entered == 'yes', paste(faulty$target_delay_ms, 'ms late'), 'None')
+  ),
+  row.names = FALSE, align = 'lrrrl',
+  col.names = c('Fault', 'Invalid', 'Missing', 'Repeated samples', 'Event for the target'),
+  caption = 'Quality Report for the Sentences With Faulty Samples.'
+)
+```
+
+The report placed each of the first three faults in its own column and showed zeros for the other `r s$list$sentences - nrow(faulty)` sentences. In all three, the target lost its region event, and the EEG recording would have no marker for it. The event for the next word came `r short_faults$next_word_delay_ms[1]` ms late, when the samples resumed.
+
+Over the whole session, only about `r percent(s$faults$session_invalid, 1)` of the samples were invalid and about `r percent(s$faults$session_loss, 1)` missing. The session figures also gave the repeated samples and the longest gap, but only the figures for each sentence show where the faults fell.
+
+The report did not show the late samples, although the event for every word except the first came `r faulty['late', 'target_delay_ms']` ms late. The delay appeared only in a comparison of each event's time with the tracker's own time for the sample, which the export also contains.
+
+The EyeLink's times come from a separate clock, so the same comparison would not reveal a constant delay. Its data file stamps the markers and the samples on one clock, which should allow the delay to be measured there.
+
+## Discussion
+
+### Limits of a Rehearsal
+
+A rehearsal says nothing about calibration or real gaze, because the synthetic gaze needs no calibration and rests on the centre of every word for the same time. The word widths have to be computed again for the real display.
+
+Word events mark the first sample that lands on a word, so measures based on fixations should come from the tracker's own data file.
+
+The timing of the markers against the display has not been measured, so a study that depends on it should measure it on its own equipment.
+
+Besides the EyeLink, readsync has not yet been tested with the Lab Streaming Layer library, which carries the markers to the EEG recording. The automatic tests do not cover the drawing of the text in PsychoPy (Peirce et al., 2019).
+
+### Use of the Results
+
+The rehearsal suggests four changes to the plan. The letters should be larger unless validation shows an average error of about half a degree or less, and the sentences need comprehension questions. The quality report has to be read sentence by sentence, and the final number of records in the log has to be stored apart from it.
+
+## References
+
+Bernabeu, P. (2026). *readsync: A toolkit for synchronised reading experiments with eye-tracking and EEG* (Development version after 0.1.0) [Computer software]. https://github.com/pablobernabeu/readsync
+
+Kaduk, T., Goeke, C., Finger, H., & König, P. (2024). Webcam eye tracking close to laboratory standards: Comparing a new webcam-based system and the EyeLink 1000. *Behavior Research Methods*, *56*(5), 5002–5022. https://doi.org/10.3758/s13428-023-02237-8
+
+Peirce, J., Gray, J. R., Simpson, S., MacAskill, M., Höchenberger, R., Sogo, H., Kastman, E., & Lindeløv, J. K. (2019). PsychoPy2: Experiments in behavior made easy. *Behavior Research Methods*, *51*(1), 195–203. https://doi.org/10.3758/s13428-018-01193-y
+
+Rayner, K., Slattery, T. J., & Bélanger, N. N. (2010). Eye movements, the perceptual span, and reading speed. *Psychonomic Bulletin & Review*, *17*(6), 834–839. https://doi.org/10.3758/PBR.17.6.834
